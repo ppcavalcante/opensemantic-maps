@@ -1,9 +1,10 @@
 # OpenSemantic Maps
 
-**Semantic API maps for Opengrep: a complete, labelled inventory of where a
-program takes input, does something irreversible, and checks things, produced
-for any codebase in seconds. Each inventory states its coverage and its
-measured recall.**
+**Semantic API maps for Opengrep: labelled inventories of where a Go, Python,
+Java, JavaScript/TypeScript or PHP program takes input, does something
+irreversible, and checks things. Each map classifies every symbol of its API
+surface, and states the recall measured on its pinned corpora. Points guide
+review; they assert no defect.**
 
 OpenSemantic Maps is independent of the Opengrep project. It uses Opengrep as
 its engine, and neither ships nor endorses an Opengrep build.
@@ -296,7 +297,11 @@ Homebrew openjdk 27, node 26.7.0 (with npm 11.19.0) and php 8.5.12 the Makefile
 names by path, and network for GitHub (the corpora, the PHPStan phar, Cacti's
 packages), PyPI, Maven Central and repo.jenkins-ci.org, and the npm registry.
 On a shared machine the whole run has taken more than an hour; growthbook's
-scan alone took 2,040 s of its own 3,600 s limit (`docs/BASELINES.md`).
+scan alone took 2,040 s of its own 3,600 s limit (`docs/BASELINES.md`). Each
+scan stops at `SCAN_SECONDS` (1,800 s; growthbook's at `SCAN_SECONDS_growthbook`,
+3,600 s). On a busy machine remoting's scan has passed that limit, so raise it,
+for example `make regress SCAN_SECONDS=5400 SCAN_SECONDS_growthbook=5400`; the
+limit stops a scan and changes no number.
 
 ## Optional test suites
 
