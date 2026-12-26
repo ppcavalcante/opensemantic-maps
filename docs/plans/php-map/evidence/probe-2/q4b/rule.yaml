@@ -1,0 +1,34 @@
+rules:
+- id: plain-only
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: str($P) == f"${$Q}"
+- id: tvar-regex
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C { ... $T $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: str($P) == f"${$Q}"
+  - metavariable-regex:
+      metavariable: $T
+      regex: (?i)^\??\\?pdo(\|null)?$
+- id: tvar-any
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C { ... $T $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: str($P) == f"${$Q}"

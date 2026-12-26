@@ -1,0 +1,196 @@
+{
+ "counts": {
+  "echo_stmt": 1,
+  "print_stmt": 4910,
+  "include_req": 1480,
+  "chain_call": 224,
+  "files_with_html_or_close_tag": 367,
+  "stream_literal": 67,
+  "shorttag_echo": 8,
+  "global_stmt": 887,
+  "echo_only_sq_literal": 358,
+  "echo_only_plain_dq": 280,
+  "chain_prop": 15,
+  "string_callable_arg": 200,
+  "echo_only_interp_dq": 72,
+  "dyn_call": 97,
+  "call_user_func": 70,
+  "GLOBALS": 16,
+  "arr_recv_call": 3,
+  "self_static_call": 69,
+  "parent_call": 11,
+  "files": 461
+ },
+ "examples": {
+  "echo_stmt": [
+   ".php-cs-fixer.php:94"
+  ],
+  "print_stmt": [
+   ".php-cs-fixer.php:44",
+   ".php-cs-fixer.php:116",
+   "about.php:35",
+   "about.php:44"
+  ],
+  "include_req": [
+   ".php-cs-fixer.php:4",
+   ".php-cs-fixer.php:66",
+   "about.php:25",
+   "about.php:25"
+  ],
+  "chain_call": [
+   ".php-cs-fixer.php:3",
+   ".php-cs-fixer.php:4",
+   ".php-cs-fixer.php:5",
+   ".php-cs-fixer.php:6"
+  ],
+  "stream_literal": [
+   "about.php:41",
+   "about.php:46",
+   "about.php:89",
+   "about.php:89"
+  ],
+  "shorttag_echo": [
+   "aggregate_graphs.php:1410",
+   "auth_profile.php:808",
+   "data_templates.php:1038",
+   "data_templates.php:1039"
+  ],
+  "global_stmt": [
+   "aggregate_graphs.php:107",
+   "aggregate_graphs.php:298",
+   "aggregate_graphs.php:479",
+   "aggregate_graphs.php:497"
+  ],
+  "echo_only_sq_literal": [
+   "aggregate_graphs.php:1145",
+   "aggregate_graphs.php:1167",
+   "aggregate_graphs.php:1436",
+   "aggregate_graphs.php:1485"
+  ],
+  "echo_only_plain_dq": [
+   "aggregate_graphs.php:1132",
+   "aggregate_graphs.php:1133",
+   "aggregate_graphs.php:1242",
+   "aggregate_graphs.php:1440"
+  ],
+  "chain_prop": [
+   "auth_login.php:86",
+   "auth_login.php:92",
+   "lib/rrd.php:5408",
+   "lib/rrd.php:5409"
+  ],
+  "string_callable_arg": [
+   "automation_templates.php:674",
+   "cactid.php:26",
+   "cactid.php:54",
+   "cactid.php:99"
+  ],
+  "echo_only_interp_dq": [
+   "data_queries.php:1151",
+   "data_templates.php:960",
+   "graph_xport.php:267",
+   "graph_xport.php:294"
+  ],
+  "dyn_call": [
+   "plugins.php:540",
+   "plugins.php:584",
+   "plugins.php:1972",
+   "poller_maintenance.php:1050"
+  ],
+  "call_user_func": [
+   "script_server.php:600",
+   "script_server.php:602",
+   "cli/upgrade_database.php:167",
+   "include/global_languages.php:106"
+  ],
+  "GLOBALS": [
+   "include/csrf.php:402",
+   "include/csrf.php:403",
+   "include/csrf.php:404",
+   "include/global_settings.php:1651"
+  ],
+  "arr_recv_call": [
+   "include/global_languages.php:759",
+   "include/global_languages.php:763",
+   "include/global_languages.php:795"
+  ],
+  "self_static_call": [
+   "lib/CactiFilesystem.php:38",
+   "lib/CactiFilesystem.php:42",
+   "lib/CactiFilesystem.php:46",
+   "lib/CactiFilesystem.php:50"
+  ],
+  "parent_call": [
+   "lib/CactiMailerTransport.php:31",
+   "lib/CactiMailerTransport.php:60",
+   "lib/CactiNotification.php:34",
+   "lib/CactiNotification.php:36"
+  ]
+ },
+ "stream_args": [
+  [
+   "__ https://idp.exam",
+   4
+  ],
+  [
+   "fopen php://stdin",
+   2
+  ],
+  [
+   "file_get_contents https://docs.cac",
+   1
+  ],
+  [
+   "fopen php://output",
+   1
+  ],
+  [
+   "__ https://cacti.ex",
+   1
+  ],
+  [
+   "fopen php://stdout",
+   1
+  ],
+  [
+   "sprintf https://www.goog",
+   1
+  ],
+  [
+   "openssl_pkey_get_private file://$privkey",
+   1
+  ],
+  [
+   "openssl_pkey_get_public file://$pubkey",
+   1
+  ],
+  [
+   "curl_init https://api.pwne",
+   1
+  ],
+  [
+   "fopen php://input",
+   1
+  ],
+  [
+   "openssl_pkey_get_public file://",
+   1
+  ],
+  [
+   "fopen compress.zlib://",
+   1
+  ],
+  [
+   "str_replace phar://{$tmpfile",
+   1
+  ],
+  [
+   "file_get_contents phar://my.tgz{$p",
+   1
+  ],
+  [
+   "htmle https://dev.mysq",
+   1
+  ]
+ ]
+}

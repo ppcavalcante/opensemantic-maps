@@ -1,0 +1,286 @@
+# T7 hand rules (slice 5, C53(1)): one rule per (item, shape), written in the
+# approved shapes of 03-program-design.md `matching` (C33, C43, C44):
+#   q-*       qualified pattern, one branch per spelling (the id + its aliases=)
+#   ctor-*    `$X.m(...)` inside `$X = C(...)` / `with C(...) as $X:`, plus the
+#             chained `C(...).m(...)`; C = every constructor of the owner and of
+#             its public subclasses (surface returns= / bases=); a method
+#             constructor is `$R.<m>(...)` and carries its module's import guard
+#   typed-*   `$X.m(...)` + metavariable-type with the public FQN
+#   import-*  `$X.m(...)` / `$X.m` + a pattern-inside `import G ...` per guard module
+# Constructors used below, from coverage/python-api-surface.txt:
+#   sqlite3.Connection <- sqlite3.connect (alias sqlite3.dbapi2.connect), the class
+#   sqlite3.Cursor     <- sqlite3.Connection.cursor (method), the class
+#   io.TextIOBase      <- builtins.open (alias open; io.open is a variable), io.TextIOWrapper, io.StringIO
+#   io.BufferedIOBase  <- builtins.open
+#   subprocess.Popen   <- the class
+rules:
+- {id: q-subprocess-run, languages: [python], severity: INFO, message: m, pattern: subprocess.run(...)}
+- id: q-posixpath-join
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern-either:
+  - pattern: posixpath.join(...)
+  - pattern: os.path.join(...)
+- id: q-builtins-eval
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern-either:
+  - pattern: builtins.eval(...)
+  - pattern: eval(...)
+- id: q-builtins-open
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern-either:
+  - pattern: builtins.open(...)
+  - pattern: open(...)
+# NOT an approved shape: the bare-builtin branch with shadow exclusions, probed
+# because the approved `open(...)` branch fires on a local `def open` (T7 D1/D2)
+- id: q-builtins-open-noshadow
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern-either:
+  - pattern: builtins.open(...)
+  - patterns:
+    - pattern: open(...)
+    - pattern-not-inside: |
+        def open(...): ...
+        ...
+    - pattern-not-inside: |
+        from $M import open
+        ...
+- id: q-asyncio-subprocess-create_subprocess_exec
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern-either:
+  - pattern: asyncio.subprocess.create_subprocess_exec(...)
+  - pattern: asyncio.create_subprocess_exec(...)
+- id: q-cse-id-only
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern: asyncio.subprocess.create_subprocess_exec(...)
+- {id: q-os-environ-get, languages: [python], severity: INFO, message: m, pattern: os.environ.get(...)}
+- {id: q-pathlib-Path-home, languages: [python], severity: INFO, message: m, pattern: pathlib.Path.home(...)}
+
+- id: ctor-sqlite3-Connection-execute
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern-either:
+  - patterns:
+    - pattern: $X.execute(...)
+    - pattern-either:
+      - pattern-inside: |
+          $X = sqlite3.connect(...)
+          ...
+      - pattern-inside: |
+          $X = sqlite3.dbapi2.connect(...)
+          ...
+      - pattern-inside: |
+          $X = sqlite3.Connection(...)
+          ...
+      - pattern-inside: |
+          with sqlite3.connect(...) as $X:
+            ...
+      - pattern-inside: |
+          with sqlite3.dbapi2.connect(...) as $X:
+            ...
+      - pattern-inside: |
+          with sqlite3.Connection(...) as $X:
+            ...
+  - pattern: sqlite3.connect(...).execute(...)
+  - pattern: sqlite3.dbapi2.connect(...).execute(...)
+  - pattern: sqlite3.Connection(...).execute(...)
+- id: typed-sqlite3-Connection-execute
+  languages: [python]
+  severity: INFO
+  message: m
+  patterns:
+  - pattern: $X.execute(...)
+  - metavariable-type: {metavariable: $X, type: sqlite3.Connection}
+- id: import-sqlite3-Connection-execute
+  languages: [python]
+  severity: INFO
+  message: m
+  patterns:
+  - pattern: $X.execute(...)
+  - pattern-inside: |
+      import sqlite3
+      ...
+
+- id: ctor-sqlite3-Cursor-execute
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern-either:
+  - patterns:
+    - pattern: $X.execute(...)
+    - pattern-either:
+      - pattern-inside: |
+          $X = sqlite3.Cursor(...)
+          ...
+      - patterns:
+        - pattern-inside: |
+            $X = $R.cursor(...)
+            ...
+        - pattern-inside: |
+            import sqlite3
+            ...
+  - pattern: sqlite3.Cursor(...).execute(...)
+  - patterns:
+    - pattern: $R.cursor(...).execute(...)
+    - pattern-inside: |
+        import sqlite3
+        ...
+
+- id: ctor-io-TextIOBase-read
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern-either:
+  - patterns:
+    - pattern: $X.read(...)
+    - pattern-either:
+      - pattern-inside: |
+          $X = open(...)
+          ...
+      - pattern-inside: |
+          $X = builtins.open(...)
+          ...
+      - pattern-inside: |
+          $X = io.TextIOWrapper(...)
+          ...
+      - pattern-inside: |
+          $X = io.StringIO(...)
+          ...
+      - pattern-inside: |
+          with open(...) as $X:
+            ...
+      - pattern-inside: |
+          with builtins.open(...) as $X:
+            ...
+      - pattern-inside: |
+          with io.TextIOWrapper(...) as $X:
+            ...
+      - pattern-inside: |
+          with io.StringIO(...) as $X:
+            ...
+  - pattern: open(...).read(...)
+  - pattern: builtins.open(...).read(...)
+  - pattern: io.TextIOWrapper(...).read(...)
+  - pattern: io.StringIO(...).read(...)
+- id: ctor-io-BufferedIOBase-read
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern-either:
+  - patterns:
+    - pattern: $X.read(...)
+    - pattern-either:
+      - pattern-inside: |
+          $X = open(...)
+          ...
+      - pattern-inside: |
+          with open(...) as $X:
+            ...
+  - pattern: open(...).read(...)
+  - pattern: builtins.open(...).read(...)
+
+- id: ctor-subprocess-Popen-wait
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern-either:
+  - patterns:
+    - pattern: $X.wait(...)
+    - pattern-either:
+      - pattern-inside: |
+          $X = subprocess.Popen(...)
+          ...
+      - pattern-inside: |
+          with subprocess.Popen(...) as $X:
+            ...
+  - pattern: subprocess.Popen(...).wait(...)
+
+- id: import-socketserver-StreamRequestHandler-rfile
+  languages: [python]
+  severity: INFO
+  message: m
+  patterns:
+  - pattern: $X.rfile
+  - pattern-either:
+    - pattern-inside: |
+        import socketserver
+        ...
+    - pattern-inside: |
+        import http.server
+        ...
+
+# builtins probes (recorded, not asserted): can the ctor/typed shapes reach builtins members?
+- id: typed-builtins-str-split
+  languages: [python]
+  severity: INFO
+  message: m
+  patterns:
+  - pattern: $X.split(...)
+  - metavariable-type: {metavariable: $X, type: builtins.str}
+- id: typed-short-str-split
+  languages: [python]
+  severity: INFO
+  message: m
+  patterns:
+  - pattern: $X.split(...)
+  - metavariable-type: {metavariable: $X, type: str}
+- id: typed-builtins-list-append
+  languages: [python]
+  severity: INFO
+  message: m
+  patterns:
+  - pattern: $X.append(...)
+  - metavariable-type: {metavariable: $X, type: builtins.list}
+- id: typed-short-list-append
+  languages: [python]
+  severity: INFO
+  message: m
+  patterns:
+  - pattern: $X.append(...)
+  - metavariable-type: {metavariable: $X, type: list}
+- id: ctor-builtins-list-append
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern-either:
+  - patterns:
+    - pattern: $X.append(...)
+    - pattern-either:
+      - pattern-inside: |
+          $X = list(...)
+          ...
+      - pattern-inside: |
+          $X = builtins.list(...)
+          ...
+  - pattern: list(...).append(...)
+- id: ctor-builtins-str-split-via-read
+  languages: [python]
+  severity: INFO
+  message: m
+  patterns:
+  - pattern: $X.split(...)
+  - pattern-inside: |
+      $X = $R.read(...)
+      ...
+  - pattern-inside: |
+      import io
+      ...
+# option B probe (not an approved shape): a str method on a string-literal receiver
+- id: literal-builtins-str-join
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern-either:
+  - pattern: '"...".join(...)'

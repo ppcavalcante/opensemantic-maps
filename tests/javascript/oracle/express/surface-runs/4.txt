@@ -1,0 +1,13 @@
+#typings	express4 4444444444444444444444444444444444444444444444444444444444444444
+#package	express
+express.Application	interface	express	bases=events.EventEmitter,express.IRouter;callable
+express.Application.get	property	express	type=express.IRouterMatcher;callback=1+:2=express.Request,express.Response/3=express.Request,express.Response,express.NextFunction;callable
+express.Application.router	property	express	-
+express.Handler	interface	express	bases=express.RequestHandler
+express.Request	interface	express	bases=http.IncomingMessage
+express.Request.body	property	express	-
+express.Request.event:data	event	express	inherited
+express.Request.host	property	express	deprecated
+express.Request.param	method	express	deprecated
+express.Request.url	property	express	inherited
+express.query	function	express	returns=express.Handler

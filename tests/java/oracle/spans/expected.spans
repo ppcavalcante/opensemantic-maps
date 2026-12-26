@@ -1,0 +1,6 @@
+#spans	1
+src/p/S.java	5	20	type	PATH_TRAVERSAL_IN,URLCONNECTION_SSRF_FD	0
+src/p/S.java	7	10	member	PATH_TRAVERSAL_IN	0
+src/p/S.java	12	14	member	-	1
+src/p/S.java	16	17	member	-	0
+src/p/S.java	19	19	member	URL_REWRITING	1

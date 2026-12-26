@@ -1,0 +1,6 @@
+rules:
+- id: one
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: exec(...)

@@ -1,0 +1,53 @@
+{
+ "_generated": "by build/coverage.py from coverage/go-ext-httprouter-api-surface.txt \u2014 do not edit",
+ "lang": "go",
+ "surface": "coverage/go-ext-httprouter-api-surface.txt",
+ "summary": {
+  "symbols": 32,
+  "mapped": 19,
+  "excluded": 13,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 1,
+  "packages_done": 1,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "field": {
+   "excluded": 6,
+   "mapped": 4
+  },
+  "func": {
+   "excluded": 1,
+   "mapped": 2
+  },
+  "method": {
+   "excluded": 2,
+   "mapped": 12
+  },
+  "type": {
+   "excluded": 3,
+   "mapped": 1
+  },
+  "var": {
+   "excluded": 1
+  }
+ },
+ "packages": {
+  "github.com/julienschmidt/httprouter": {
+   "symbols": 32,
+   "mapped": 19,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "entrypoint": 15,
+    "sanitizer": 1,
+    "sink": 1,
+    "source": 2
+   }
+  }
+ }
+}

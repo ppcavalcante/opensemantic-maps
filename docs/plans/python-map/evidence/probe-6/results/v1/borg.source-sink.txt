@@ -1,0 +1,196 @@
+src/borg/__main__.py:1 <module>
+       10  sink       code-eval       sys.path
+       11  source     env             os.environ
+       11  source     env             os.environ
+src/borg/archiver/__init__.py:600 main
+      627  source     cli-arg         sys.argv
+      627  source     env             os.environ
+      627  source     env             os._Environ.get
+      631  sink       log-write       builtins.print
+      634  sink       log-write       builtins.print
+      638  sink       log-write       builtins.print
+      644  sink       log-write       builtins.print
+      645  sink       log-write       builtins.print
+      653  sink       log-write       builtins.print
+      654  sink       log-write       builtins.print
+      655  sink       log-write       builtins.print
+      659  source     cli-arg         sys.argv
+src/borg/archiver/__init__.py:478 run
+      489  sink       reflection      builtins.getattr
+      491  sink       reflection      builtins.getattr
+      494  sink       reflection      builtins.vars
+      499  sink       reflection      builtins.getattr
+      499  sink       reflection      builtins.getattr
+      512  source     env             os.environ
+      512  source     env             os._Environ.get
+      521  sink       file-write      builtins.open
+src/borg/archiver/benchmark_cmd.py:154 do_benchmark_cpu
+      162  sink       reflection      builtins.getattr
+      172  source     env             os.environ
+      532  sink       log-write       builtins.print
+src/borg/archiver/benchmark_cmd.py:22 do_benchmark_crud
+      106  source     env             os.environ
+      129  sink       log-write       builtins.print
+      149  sink       log-write       builtins.print
+      150  sink       log-write       builtins.print
+      151  sink       log-write       builtins.print
+      152  sink       log-write       builtins.print
+src/borg/archiver/completion_cmd.py:977 do_completion
+      991  source     cli-arg         sys.argv
+     1110  sink       log-write       builtins.print
+src/borg/archiver/create_cmd.py:135 create_inner
+      160  sink       process-exec    subprocess.Popen
+      192  sink       process-exec    subprocess.Popen
+      203  source     ipc             sys.stdin
+      250  source     ipc             sys.stdin
+src/borg/archiver/diff_cmd.py:93 do_diff
+      125  source     env             os.environ
+      125  source     env             os._Environ.get
+      217  sink       log-write       builtins.print
+src/borg/archiver/prune_cmd.py:198 do_prune
+      214  sink       reflection      builtins.getattr
+      234  source     env             os.environ
+      234  source     env             os._Environ.get
+      240  sink       log-write       logging.Logger.info
+      241  sink       log-write       logging.Logger.info
+      245  sink       log-write       logging.Logger.info
+      252  sink       log-write       logging.Logger.info
+      302  sink       log-write       logging.Logger.info
+src/borg/archiver/repo_list_cmd.py:21 do_repo_list
+       29  source     env             os.environ
+       29  source     env             os._Environ.get
+       42  sink       file-write      typing.IO.write
+       50  sink       file-write      typing.IO.write
+src/borg/cockpit/runner.py:23 start
+       31  sink       reflection      builtins.getattr
+       36  sink       log-write       logging.Logger.info
+       38  source     env             os.environ
+       38  source     env             os._Environ.copy
+       42  sink       process-exec    asyncio.subprocess.create_subprocess_exec
+src/borg/crypto/key.py:1020 add_key
+     1022  sink       reflection      builtins.hasattr
+     1024  source     env             os.environ
+     1024  source     env             os._Environ.get
+src/borg/crypto/key.py:933 save
+      939  sink       reflection      builtins.getattr
+      943  source     env             os.environ
+      943  source     env             os._Environ.get
+      970  sink       reflection      builtins.getattr
+src/borg/crypto/keymanager.py:192 import_paperkey
+      197  sink       log-write       builtins.print
+      204  source     ipc             builtins.input
+      212  sink       log-write       builtins.print
+      217  sink       log-write       builtins.print
+      220  sink       log-write       builtins.print
+      225  sink       log-write       builtins.print
+      236  source     ipc             builtins.input
+      244  sink       log-write       builtins.print
+      249  sink       log-write       builtins.print
+      252  sink       log-write       builtins.print
+      260  sink       log-write       builtins.print
+      268  sink       log-write       builtins.print
+src/borg/crypto/keymanager.py:102 store_keyblob
+      104  sink       reflection      builtins.getattr
+      111  source     env             os.environ
+      111  source     env             os._Environ.get
+src/borg/helpers/fs.py:499 dash_open
+      502  source     ipc             sys.stdin
+      505  sink       file-write      builtins.open
+src/borg/helpers/misc.py:31 sysinfo
+       32  source     env             os.environ
+       32  source     env             os._Environ.get
+       56  sink       reflection      builtins.getattr
+       71  source     cli-arg         sys.argv
+       72  source     env             os.environ
+       72  source     env             os._Environ.get
+src/borg/helpers/passphrase.py:147 display_debug_info
+      156  source     env             os.environ
+      156  source     env             os._Environ.get
+      174  sink       log-write       builtins.print
+src/borg/helpers/passphrase.py:82 env_passcommand
+       85  source     env             os.environ
+       85  source     env             os._Environ.get
+       90  sink       process-exec    subprocess.check_output
+src/borg/helpers/passphrase.py:106 getpass
+      113  source     ipc             getpass.getpass
+      116  sink       log-write       builtins.print
+      119  source     env             os.environ
+      119  source     env             os._Environ.get
+src/borg/helpers/process.py:324 is_terminal
+      325  sink       reflection      builtins.hasattr
+      325  source     env             os.environ
+src/borg/helpers/process.py:347 prepare_subprocess_env
+      356  source     env             os.environ
+      376  sink       reflection      builtins.getattr
+      376  sink       reflection      builtins.hasattr
+src/borg/legacy/fs.py:22 get_base_dir
+       34  source     env             os.environ
+       34  source     env             os._Environ.get
+       39  source     env             os.environ
+       39  source     env             os._Environ.get
+       44  sink       reflection      builtins.getattr
+       62  source     env             os.environ
+       62  source     env             os._Environ.get
+       69  sink       reflection      builtins.getattr
+src/borg/legacy/remote.py:213 __init__
+      239  sink       process-exec    subprocess.Popen
+      248  sink       process-exec    subprocess.Popen.stdin
+      249  source     ipc             subprocess.Popen.stdout
+      250  source     ipc             subprocess.Popen.stderr
+      285  sink       log-write       logging.Logger.info
+src/borg/logger.py:175 setup_logging
+      193  source     env             os.environ
+      193  source     env             os._Environ.get
+      201  sink       file-write      pathlib.Path.open
+      202  sink       code-eval       logging.config.fileConfig
+      202  sink       file-read       logging.config.fileConfig
+      208  sink       log-write       logging.Logger.debug
+      235  sink       log-write       logging.Logger.warning
+      256  sink       log-write       logging.Logger.warning
+      264  sink       log-write       logging.Logger.warning
+      265  sink       log-write       logging.Logger.debug
+src/borg/repository.py:862 __init__
+      895  source     env             os.environ
+      895  source     env             os._Environ.get
+      906  source     env             os.environ
+      906  source     env             os._Environ.get
+      912  sink       file-write      pathlib.Path.mkdir
+      914  source     env             os.environ
+      914  source     env             os._Environ.get
+src/borg/repository.py:103 rest_serve_command
+      112  sink       reflection      builtins.getattr
+      115  source     env             os.environ
+      115  source     env             os._Environ.get
+src/borg/selftest.py:54 selftest
+       55  source     env             os.environ
+       55  source     env             os._Environ.get
+       62  sink       reflection      sys.modules
+src/borg/webdav.py:445 _guarded
+      451  source     http-request    http.server.BaseHTTPRequestHandler.requestline
+      453  sink       html-render     http.server.BaseHTTPRequestHandler.send_error
+src/borg/webdav.py:530 _handle_propfind
+      536  sink       html-render     http.server.BaseHTTPRequestHandler.send_error
+      538  source     http-request    http.server.BaseHTTPRequestHandler.headers
+      541  sink       html-render     http.server.BaseHTTPRequestHandler.send_error
+      546  sink       html-render     http.server.BaseHTTPRequestHandler.send_error
+      551  sink       html-render     http.server.BaseHTTPRequestHandler.send_error
+      558  sink       html-render     socketserver.StreamRequestHandler.wfile
+src/borg/webdav.py:471 _read_body
+      473  source     http-request    http.server.BaseHTTPRequestHandler.headers
+      474  sink       html-render     http.server.BaseHTTPRequestHandler.send_error
+      478  source     http-request    http.server.BaseHTTPRequestHandler.headers
+      480  sink       html-render     http.server.BaseHTTPRequestHandler.send_error
+      484  sink       html-render     http.server.BaseHTTPRequestHandler.send_error
+      487  source     http-request    socketserver.StreamRequestHandler.rfile
+src/borg/webdav.py:648 _send_file
+      650  source     http-request    http.server.BaseHTTPRequestHandler.headers
+      659  source     http-request    http.server.BaseHTTPRequestHandler.headers
+      661  source     http-request    http.server.BaseHTTPRequestHandler.headers
+      705  sink       html-render     socketserver.StreamRequestHandler.wfile
+src/borg/webdav.py:721 _send_tar
+      778  source     http-request    http.server.BaseHTTPRequestHandler.path
+      788  sink       html-render     socketserver.StreamRequestHandler.wfile
+src/borg/xattr.py:1 <module>
+       27  source     env             os.environ
+       27  source     env             os._Environ.get
+       32  sink       process-exec    subprocess.check_output

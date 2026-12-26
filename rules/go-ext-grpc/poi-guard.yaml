@@ -1,0 +1,26 @@
+# GENERATED from maps/go-ext-grpc.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-guard-authn--google-golang-org_grpc_credentials-CheckSecurityLevel
+  message: 'guard/authn: google.golang.org/grpc/credentials.CheckSecurityLevel'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: google.golang.org/grpc/credentials.CheckSecurityLevel
+    pkg: google.golang.org/grpc/credentials
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 1
+    note: checks the connection's security level
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: credentials.CheckSecurityLevel(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc/credentials"
+      ...

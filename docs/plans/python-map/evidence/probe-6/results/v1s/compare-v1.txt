@@ -1,0 +1,9 @@
+== pip: v1s vs v1 — entries whose found or extra changed
+api                                          role       oracle       found       extra
+pathlib.Path.copy                            sink            0     0->0         1->0    
+pathlib.Path.replace                         sink            0     0->0         6->1    
+-- lost true sites: 0
+== borg: v1s vs v1 — entries whose found or extra changed
+api                                          role       oracle       found       extra
+pathlib.Path.replace                         sink            1     1->1         2->1    
+-- lost true sites: 0

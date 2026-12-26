@@ -1,0 +1,1808 @@
+# GENERATED from maps/go-ext-echo.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-Config-Filesystem
+  message: 'sink/file-read: github.com/labstack/echo/v5.Config.Filesystem'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.Config.Filesystem
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: field
+    since: v5.3.1
+    note: the filesystem Static/File routes serve from
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'echo.Config{..., Filesystem: $V, ...}'
+    - pattern: '($X : *echo.Config).Filesystem = $V'
+    - pattern: '($X : echo.Config).Filesystem = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-Context-Attachment
+  message: 'sink/file-read: github.com/labstack/echo/v5.Context.Attachment'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.Context.Attachment
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).Attachment(...)'
+    - pattern: '($X : echo.Context).Attachment(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.Attachment(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).Attachment(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).Attachment(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).Attachment(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).Attachment(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).Attachment(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).Attachment(...)'
+    - pattern: echo.NewContext(...).Attachment(...)
+    - pattern: echo.NewContext(...).$M1(...).Attachment(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).Attachment(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-html-render--github-com_labstack_echo_v5-Context-Blob
+  message: 'sink/html-render: github.com/labstack/echo/v5.Context.Blob'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: html-render
+    api: github.com/labstack/echo/v5.Context.Blob
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    - 2
+    note: raw bytes with a caller-chosen Content-Type
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).Blob(...)'
+    - pattern: '($X : echo.Context).Blob(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.Blob(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).Blob(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).Blob(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).Blob(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).Blob(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).Blob(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).Blob(...)'
+    - pattern: echo.NewContext(...).Blob(...)
+    - pattern: echo.NewContext(...).$M1(...).Blob(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).Blob(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-Context-File
+  message: 'sink/file-read: github.com/labstack/echo/v5.Context.File'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.Context.File
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: serves a host path
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).File(...)'
+    - pattern: '($X : echo.Context).File(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.File(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).File(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).File(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).File(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).File(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).File(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).File(...)'
+    - pattern: echo.NewContext(...).File(...)
+    - pattern: echo.NewContext(...).$M1(...).File(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).File(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-Context-FileFS
+  message: 'sink/file-read: github.com/labstack/echo/v5.Context.FileFS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.Context.FileFS
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).FileFS(...)'
+    - pattern: '($X : echo.Context).FileFS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.FileFS(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).FileFS(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).FileFS(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).FileFS(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).FileFS(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).FileFS(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).FileFS(...)'
+    - pattern: echo.NewContext(...).FileFS(...)
+    - pattern: echo.NewContext(...).$M1(...).FileFS(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).FileFS(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-html-render--github-com_labstack_echo_v5-Context-HTML
+  message: 'sink/html-render: github.com/labstack/echo/v5.Context.HTML'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: html-render
+    api: github.com/labstack/echo/v5.Context.HTML
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).HTML(...)'
+    - pattern: '($X : echo.Context).HTML(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.HTML(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).HTML(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).HTML(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).HTML(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).HTML(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).HTML(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).HTML(...)'
+    - pattern: echo.NewContext(...).HTML(...)
+    - pattern: echo.NewContext(...).$M1(...).HTML(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).HTML(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-html-render--github-com_labstack_echo_v5-Context-HTMLBlob
+  message: 'sink/html-render: github.com/labstack/echo/v5.Context.HTMLBlob'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: html-render
+    api: github.com/labstack/echo/v5.Context.HTMLBlob
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).HTMLBlob(...)'
+    - pattern: '($X : echo.Context).HTMLBlob(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.HTMLBlob(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).HTMLBlob(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).HTMLBlob(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).HTMLBlob(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).HTMLBlob(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).HTMLBlob(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).HTMLBlob(...)'
+    - pattern: echo.NewContext(...).HTMLBlob(...)
+    - pattern: echo.NewContext(...).$M1(...).HTMLBlob(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).HTMLBlob(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-Context-Inline
+  message: 'sink/file-read: github.com/labstack/echo/v5.Context.Inline'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.Context.Inline
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).Inline(...)'
+    - pattern: '($X : echo.Context).Inline(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.Inline(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).Inline(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).Inline(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).Inline(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).Inline(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).Inline(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).Inline(...)'
+    - pattern: echo.NewContext(...).Inline(...)
+    - pattern: echo.NewContext(...).$M1(...).Inline(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).Inline(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-html-render--github-com_labstack_echo_v5-Context-JSONP
+  message: 'sink/html-render: github.com/labstack/echo/v5.Context.JSONP'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: html-render
+    api: github.com/labstack/echo/v5.Context.JSONP
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    note: 'the callback name is script: injection when it comes from the request'
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).JSONP(...)'
+    - pattern: '($X : echo.Context).JSONP(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.JSONP(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).JSONP(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).JSONP(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).JSONP(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).JSONP(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).JSONP(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).JSONP(...)'
+    - pattern: echo.NewContext(...).JSONP(...)
+    - pattern: echo.NewContext(...).$M1(...).JSONP(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).JSONP(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-html-render--github-com_labstack_echo_v5-Context-JSONPBlob
+  message: 'sink/html-render: github.com/labstack/echo/v5.Context.JSONPBlob'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: html-render
+    api: github.com/labstack/echo/v5.Context.JSONPBlob
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    - 2
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).JSONPBlob(...)'
+    - pattern: '($X : echo.Context).JSONPBlob(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.JSONPBlob(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).JSONPBlob(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).JSONPBlob(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).JSONPBlob(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).JSONPBlob(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).JSONPBlob(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).JSONPBlob(...)'
+    - pattern: echo.NewContext(...).JSONPBlob(...)
+    - pattern: echo.NewContext(...).$M1(...).JSONPBlob(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).JSONPBlob(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-redirect--github-com_labstack_echo_v5-Context-Redirect
+  message: 'sink/redirect: github.com/labstack/echo/v5.Context.Redirect'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: redirect
+    api: github.com/labstack/echo/v5.Context.Redirect
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).Redirect(...)'
+    - pattern: '($X : echo.Context).Redirect(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.Redirect(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).Redirect(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).Redirect(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).Redirect(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).Redirect(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).Redirect(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).Redirect(...)'
+    - pattern: echo.NewContext(...).Redirect(...)
+    - pattern: echo.NewContext(...).$M1(...).Redirect(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).Redirect(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-template-render--github-com_labstack_echo_v5-Context-Render
+  message: 'sink/template-render: github.com/labstack/echo/v5.Context.Render'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: template-render
+    api: github.com/labstack/echo/v5.Context.Render
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    - 2
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).Render(...)'
+    - pattern: '($X : echo.Context).Render(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.Render(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).Render(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).Render(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).Render(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).Render(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).Render(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).Render(...)'
+    - pattern: echo.NewContext(...).Render(...)
+    - pattern: echo.NewContext(...).$M1(...).Render(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).Render(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-html-render--github-com_labstack_echo_v5-Context-Stream
+  message: 'sink/html-render: github.com/labstack/echo/v5.Context.Stream'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: html-render
+    api: github.com/labstack/echo/v5.Context.Stream
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    - 2
+    note: raw bytes with a caller-chosen Content-Type
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).Stream(...)'
+    - pattern: '($X : echo.Context).Stream(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.Stream(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).Stream(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).Stream(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).Stream(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).Stream(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).Stream(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).Stream(...)'
+    - pattern: echo.NewContext(...).Stream(...)
+    - pattern: echo.NewContext(...).$M1(...).Stream(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).Stream(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-Echo-File
+  message: 'sink/file-read: github.com/labstack/echo/v5.Echo.File'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.Echo.File
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).File(...)'
+    - pattern: '($X : echo.Echo).File(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.File(...)
+      - pattern-not: echo.File(...)
+      - pattern-not: middleware.File(...)
+      - pattern-not: '($X : *echo.Context).File(...)'
+      - pattern-not: '($X : echo.Context).File(...)'
+      - pattern-not: '($X : *echo.Group).File(...)'
+      - pattern-not: '($X : echo.Group).File(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.File(...)
+    - pattern: '($Y : *echo.Context).Echo(...).File(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).File(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).File(...)'
+    - pattern: echo.New(...).File(...)
+    - pattern: echo.New(...).$M1(...).File(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).File(...)
+    - pattern: echo.NewVirtualHostHandler(...).File(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).File(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).File(...)
+    - pattern: echo.NewWithConfig(...).File(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).File(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).File(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-Echo-FileFS
+  message: 'sink/file-read: github.com/labstack/echo/v5.Echo.FileFS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.Echo.FileFS
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    - 2
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).FileFS(...)'
+    - pattern: '($X : echo.Echo).FileFS(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.FileFS(...)
+      - pattern-not: echo.FileFS(...)
+      - pattern-not: middleware.FileFS(...)
+      - pattern-not: '($X : *echo.Context).FileFS(...)'
+      - pattern-not: '($X : echo.Context).FileFS(...)'
+      - pattern-not: '($X : *echo.Group).FileFS(...)'
+      - pattern-not: '($X : echo.Group).FileFS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.FileFS(...)
+    - pattern: '($Y : *echo.Context).Echo(...).FileFS(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).FileFS(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).FileFS(...)'
+    - pattern: echo.New(...).FileFS(...)
+    - pattern: echo.New(...).$M1(...).FileFS(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).FileFS(...)
+    - pattern: echo.NewVirtualHostHandler(...).FileFS(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).FileFS(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).FileFS(...)
+    - pattern: echo.NewWithConfig(...).FileFS(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).FileFS(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).FileFS(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-Echo-Filesystem
+  message: 'sink/file-read: github.com/labstack/echo/v5.Echo.Filesystem'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.Echo.Filesystem
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: field
+    since: v5.3.1
+    note: the filesystem Static/File routes serve from
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'echo.Echo{..., Filesystem: $V, ...}'
+    - pattern: '($X : *echo.Echo).Filesystem = $V'
+    - pattern: '($X : echo.Echo).Filesystem = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.Filesystem = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-Echo-Static
+  message: 'sink/file-read: github.com/labstack/echo/v5.Echo.Static'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.Echo.Static
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).Static(...)'
+    - pattern: '($X : echo.Echo).Static(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.Static(...)
+      - pattern-not: echo.Static(...)
+      - pattern-not: middleware.Static(...)
+      - pattern-not: '($X : *echo.Group).Static(...)'
+      - pattern-not: '($X : echo.Group).Static(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.Static(...)
+    - pattern: '($Y : *echo.Context).Echo(...).Static(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).Static(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).Static(...)'
+    - pattern: echo.New(...).Static(...)
+    - pattern: echo.New(...).$M1(...).Static(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).Static(...)
+    - pattern: echo.NewVirtualHostHandler(...).Static(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).Static(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).Static(...)
+    - pattern: echo.NewWithConfig(...).Static(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).Static(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).Static(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-Echo-StaticFS
+  message: 'sink/file-read: github.com/labstack/echo/v5.Echo.StaticFS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.Echo.StaticFS
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).StaticFS(...)'
+    - pattern: '($X : echo.Echo).StaticFS(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.StaticFS(...)
+      - pattern-not: echo.StaticFS(...)
+      - pattern-not: middleware.StaticFS(...)
+      - pattern-not: '($X : *echo.Group).StaticFS(...)'
+      - pattern-not: '($X : echo.Group).StaticFS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.StaticFS(...)
+    - pattern: '($Y : *echo.Context).Echo(...).StaticFS(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: echo.New(...).StaticFS(...)
+    - pattern: echo.New(...).$M1(...).StaticFS(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).StaticFS(...)
+    - pattern: echo.NewVirtualHostHandler(...).StaticFS(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).StaticFS(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).StaticFS(...)
+    - pattern: echo.NewWithConfig(...).StaticFS(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).StaticFS(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).StaticFS(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-Group-File
+  message: 'sink/file-read: github.com/labstack/echo/v5.Group.File'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.Group.File
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).File(...)'
+    - pattern: '($X : echo.Group).File(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.File(...)
+    - pattern: '($Y : *echo.Echo).Group(...).File(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).File(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).File(...)'
+    - pattern: '($Y : *echo.Group).Group(...).File(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).File(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).File(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-Group-FileFS
+  message: 'sink/file-read: github.com/labstack/echo/v5.Group.FileFS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.Group.FileFS
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    - 2
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).FileFS(...)'
+    - pattern: '($X : echo.Group).FileFS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.FileFS(...)
+    - pattern: '($Y : *echo.Echo).Group(...).FileFS(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).FileFS(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).FileFS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).FileFS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).FileFS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).FileFS(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-Group-Static
+  message: 'sink/file-read: github.com/labstack/echo/v5.Group.Static'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.Group.Static
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).Static(...)'
+    - pattern: '($X : echo.Group).Static(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.Static(...)
+    - pattern: '($Y : *echo.Echo).Group(...).Static(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).Static(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *echo.Group).Group(...).Static(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).Static(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).Static(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-Group-StaticFS
+  message: 'sink/file-read: github.com/labstack/echo/v5.Group.StaticFS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.Group.StaticFS
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).StaticFS(...)'
+    - pattern: '($X : echo.Group).StaticFS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.StaticFS(...)
+    - pattern: '($Y : *echo.Echo).Group(...).StaticFS(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).StaticFS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).StaticFS(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-NewDefaultFS
+  message: 'sink/file-read: github.com/labstack/echo/v5.NewDefaultFS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.NewDefaultFS
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    note: an os.DirFS rooted at a host path
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.NewDefaultFS(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-template-render--github-com_labstack_echo_v5-Renderer-Render
+  message: 'sink/template-render: github.com/labstack/echo/v5.Renderer.Render'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: template-render
+    api: github.com/labstack/echo/v5.Renderer.Render
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 2
+    - 3
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Renderer).Render(...)'
+    - pattern: '($X : echo.Renderer).Render(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-html-render--github-com_labstack_echo_v5-Response-Write
+  message: 'sink/html-render: github.com/labstack/echo/v5.Response.Write'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: html-render
+    api: github.com/labstack/echo/v5.Response.Write
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: raw bytes into the response body — as net/http.ResponseWriter.Write
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Response).Write(...)'
+    - pattern: '($X : echo.Response).Write(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := echo.NewResponse(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewResponse(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewResponse(...)
+            ...
+        - pattern-inside: |
+            $X, $E := echo.ResolveResponseStatus(...)
+            ...
+        - pattern-inside: |
+            $X, $E = echo.ResolveResponseStatus(...)
+            ...
+        - pattern-inside: |
+            $X, $E := echo.UnwrapResponse(...)
+            ...
+        - pattern-inside: |
+            $X, $E = echo.UnwrapResponse(...)
+            ...
+      - pattern: $X.Write(...)
+    - pattern: echo.NewResponse(...).Write(...)
+    - pattern: echo.NewResponse(...).$M1(...).Write(...)
+    - pattern: echo.NewResponse(...).$M1(...).$M2(...).Write(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-StaticDirectoryHandler
+  message: 'sink/file-read: github.com/labstack/echo/v5.StaticDirectoryHandler'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.StaticDirectoryHandler
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.StaticDirectoryHandler(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5-StaticFileHandler
+  message: 'sink/file-read: github.com/labstack/echo/v5.StaticFileHandler'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5.StaticFileHandler
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.StaticFileHandler(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-template-render--github-com_labstack_echo_v5-TemplateRenderer-Render
+  message: 'sink/template-render: github.com/labstack/echo/v5.TemplateRenderer.Render'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: template-render
+    api: github.com/labstack/echo/v5.TemplateRenderer.Render
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 2
+    - 3
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.TemplateRenderer).Render(...)'
+    - pattern: '($X : echo.TemplateRenderer).Render(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sink-net-outbound--github-com_labstack_echo_v5_middleware-Proxy
+  message: 'sink/net-outbound: github.com/labstack/echo/v5/middleware.Proxy'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: github.com/labstack/echo/v5/middleware.Proxy
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    note: 'reverse proxy: forwards the request to a target'
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.Proxy(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-sink-net-outbound--github-com_labstack_echo_v5_middleware-ProxyTarget-URL
+  message: 'sink/net-outbound: github.com/labstack/echo/v5/middleware.ProxyTarget.URL'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: github.com/labstack/echo/v5/middleware.ProxyTarget.URL
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    note: where the proxy forwards
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.ProxyTarget{..., URL: $V, ...}'
+    - pattern: '($X : *middleware.ProxyTarget).URL = $V'
+    - pattern: '($X : middleware.ProxyTarget).URL = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-sink-net-outbound--github-com_labstack_echo_v5_middleware-ProxyWithConfig
+  message: 'sink/net-outbound: github.com/labstack/echo/v5/middleware.ProxyWithConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: github.com/labstack/echo/v5/middleware.ProxyWithConfig
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    note: 'reverse proxy: forwards the request to a target'
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.ProxyWithConfig(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5_middleware-Static
+  message: 'sink/file-read: github.com/labstack/echo/v5/middleware.Static'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5/middleware.Static
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    note: serves a host directory
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.Static(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5_middleware-StaticConfig-Filesystem
+  message: 'sink/file-read: github.com/labstack/echo/v5/middleware.StaticConfig.Filesystem'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5/middleware.StaticConfig.Filesystem
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.StaticConfig{..., Filesystem: $V, ...}'
+    - pattern: '($X : *middleware.StaticConfig).Filesystem = $V'
+    - pattern: '($X : middleware.StaticConfig).Filesystem = $V'
+    - pattern: middleware.DefaultStaticConfig.Filesystem = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultStaticConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultStaticConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultStaticConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultStaticConfig
+            ...
+      - pattern: $X.Filesystem = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5_middleware-StaticConfig-Root
+  message: 'sink/file-read: github.com/labstack/echo/v5/middleware.StaticConfig.Root'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5/middleware.StaticConfig.Root
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    note: the directory served
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.StaticConfig{..., Root: $V, ...}'
+    - pattern: '($X : *middleware.StaticConfig).Root = $V'
+    - pattern: '($X : middleware.StaticConfig).Root = $V'
+    - pattern: middleware.DefaultStaticConfig.Root = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultStaticConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultStaticConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultStaticConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultStaticConfig
+            ...
+      - pattern: $X.Root = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-sink-file-read--github-com_labstack_echo_v5_middleware-StaticWithConfig
+  message: 'sink/file-read: github.com/labstack/echo/v5/middleware.StaticWithConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/labstack/echo/v5/middleware.StaticWithConfig
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    note: serves a host directory
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.StaticWithConfig(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...

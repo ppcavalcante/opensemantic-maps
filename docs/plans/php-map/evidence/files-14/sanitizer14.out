@@ -1,0 +1,84 @@
+freshrss +overlay: preg_match points 90 in 58 functions, 16 of them holding a sink; json_validate points 0; sink functions 386; sink-sanitizer 326 as classified, 336 without preg_match's points, 336 without both; cleared only by preg_match 10
+  cleared by preg_match: app/Controllers/importExportController.php:403 importJson: 404 json.json_decode deserialize, 407 standard.fwrite file-write
+  cleared by preg_match: app/Controllers/javascriptController.php:21 actualizeAction: 27 standard.header redirect
+  cleared by preg_match: app/Controllers/subscriptionController.php:96 feedAction: 209 json.json_decode deserialize
+  cleared by preg_match: app/Models/Feed.php:504 faviconDelete: 509 standard.unlink file-write, 510 standard.unlink file-write
+  cleared by preg_match: app/Models/LogDAO.php:13 lines: 15 standard.fopen file-write
+  cleared by preg_match: app/layout/aside_feed.phtml:1 <file>: 189 standard.file_get_contents file-read
+  cleared by preg_match: cli/i18n/I18nFile.php:176 format: 178 standard.var_export html-render
+  cleared by preg_match: cli/i18n/PluralFormsCompiler.php:90 extractPluralFormsFromFile: 91 standard.file_get_contents file-read
+  cleared by preg_match: p/api/greader.php:1096 parse: 1097 standard.header redirect, 1098 standard.header redirect, 1099 standard.header redirect, 1100 standard.header redirect, 1148 standard.file_get_contents file-read
+  cleared by preg_match: p/f.php:1 <file>: 10 standard.header redirect, 14 standard.header redirect, 15 standard.header redirect, 49 standard.file_get_contents file-read, 69 standard.touch file-write, 75 standard.header redirect, 76 standard.header redirect, 78 standard.header redirect, 80 standard.readfile file-read
+freshrss map: preg_match points 90 in 58 functions, 16 of them holding a sink; json_validate points 0; sink functions 317; sink-sanitizer 258 as classified, 268 without preg_match's points, 268 without both; cleared only by preg_match 10
+cacti +overlay: preg_match points 394 in 216 functions, 83 of them holding a sink; json_validate points 1; sink functions 1205; sink-sanitizer 1045 as classified, 1115 without preg_match's points, 1116 without both; cleared only by preg_match 70
+  cleared by preg_match: aggregate_graphs.php:711 form_actions: 755 standard.header redirect, 762 standard.header redirect, 769 standard.header redirect, 782 standard.header redirect, 841 standard.header redirect, 852 standard.header redirect, 878 standard.header redirect, 896 standard.header redirect
+  cleared by preg_match: aggregate_templates.php:284 aggregate_form_actions: 304 standard.header redirect
+  cleared by preg_match: automation_devices.php:87 form_actions: 140 standard.header redirect
+  cleared by preg_match: automation_graph_rules.php:398 automation_graph_rules_form_actions: 440 language.print html-render, 462 standard.header redirect
+  cleared by preg_match: automation_networks.php:364 form_actions: 404 language.print html-render, 434 standard.header redirect
+  cleared by preg_match: automation_snmp.php:343 form_actions: 365 language.print html-render, 387 standard.header redirect
+  cleared by preg_match: automation_templates.php:574 form_actions: 591 language.print html-render, 613 standard.header redirect
+  cleared by preg_match: automation_tree_rules.php:412 automation_tree_rules_form_actions: 447 language.print html-render, 469 standard.header redirect
+  cleared by preg_match: cdef.php:212 form_actions: 250 standard.header redirect
+  cleared by preg_match: changelog.php:47 changelog_view: 81 language.print html-render, 102 standard.file file-read, 198 language.print html-render, 201 language.print html-render, 203 language.print html-render
+  cleared by preg_match: cli/add_graphs.php:1 <file>: 175 language.print html-render, 213 language.print html-render, 248 language.print html-render, 305 language.print html-render, 312 language.print html-render, 324 language.print html-render, 325 language.print html-render, 342 language.print html-render, 343 language.print html-render, 369 language.print html-render, 370 language.print html-render, 386 language.print html-render, 387 language.print html-render, 424 language.print html-render, 425 language.print html-render, 445 language.print html-render, 458 language.print html-render, 464 language.print html-render, 470 language.print html-render, 476 language.print html-render, 486 language.print html-render, 487 language.print html-render, 516 language.print html-render, 517 language.print html-render, 533 language.print html-render, 534 language.print html-render, 548 language.print html-render, 552 language.print html-render, 562 language.print html-render, 563 language.print html-render, 571 language.print html-render, 572 language.print html-render, 586 language.print html-render, 587 language.print html-render, 593 language.print html-render, 638 language.print html-render, 639 language.print html-render, 680 language.print html-render, 719 language.print html-render, 721 language.print html-render, 727 language.print html-render, 812 language.print html-render, 850 language.print html-render, 852 language.print html-render, 873 language.print html-render, 874 language.print html-render, 879 language.print html-render
+  cleared by preg_match: cli/add_site.php:314 mapDevices: 323 language.print html-render, 331 language.print html-render, 349 language.print html-render, 358 language.print html-render, 367 language.print html-render, 376 language.print html-render
+  cleared by preg_match: cli/poller_replicate.php:1 <file>: 30 language.print html-render, 82 language.print html-render, 91 language.print html-render, 100 language.print html-render, 139 language.print html-render
+  cleared by preg_match: color.php:128 form_actions: 145 standard.header redirect
+  cleared by preg_match: color_templates.php:266 form_actions: 293 standard.header redirect
+  cleared by preg_match: data_debug.php:230 form_actions: 256 standard.header redirect, 259 standard.header redirect
+  cleared by preg_match: data_input.php:199 form_actions: 222 standard.header redirect
+  cleared by preg_match: data_queries.php:330 form_actions: 355 standard.header redirect
+  cleared by preg_match: data_queries.php:118 form_save: 154 standard.header redirect, 229 standard.header redirect, 239 standard.header redirect, 246 standard.header redirect, 275 standard.header redirect, 289 standard.header redirect, 296 standard.header redirect, 325 standard.header redirect
+  cleared by preg_match: data_source_profiles.php:696 form_actions: 717 language.print html-render, 739 standard.header redirect
+  cleared by preg_match: data_sources.php:760 data_edit: 842 language.print html-render, 843 language.print html-render, 845 language.print html-render, 846 language.print html-render, 848 language.print html-render, 861 language.print html-render
+  cleared by preg_match: data_sources.php:405 form_actions: 579 standard.copy file-read, 579 standard.copy file-write, 580 standard.unlink file-write, 612 standard.header redirect
+  cleared by preg_match: data_templates.php:382 form_actions: 473 standard.header redirect
+  cleared by preg_match: gprint_presets.php:96 form_actions: 113 standard.header redirect
+  cleared by preg_match: graph_realtime.php:1 <file>: 226 standard.shell_exec process-exec, 239 standard.file_get_contents file-read, 283 standard.file_get_contents file-read, 317 language.print html-render, 324 standard.file_get_contents file-read, 324 language.print html-render, 367 language.print html-render, 377 language.print html-render, 387 language.print html-render, 408 language.print html-render, 417 language.print html-render, 421 standard.printf html-render, 427 language.print html-render, 434 standard.printf html-render, 441 language.print html-render, 445 standard.printf html-render, 449 language.print html-render, 450 language.print html-render, 454 language.print html-render, 457 language.print html-render, 458 language.print html-render, 470 language.print html-render
+  cleared by preg_match: graph_templates.php:1137 form_actions: 1278 standard.header redirect
+  cleared by preg_match: graphs.php:1413 form_actions: 1549 standard.header redirect, 1651 standard.header redirect, 1660 standard.header redirect, 1665 standard.header redirect, 1701 standard.header redirect, 1703 standard.header redirect
+  cleared by preg_match: graphs_new.php:120 form_save: 176 standard.header redirect, 182 standard.header redirect
+  cleared by preg_match: graphs_new.php:195 host_new_graphs_save: 293 language.print html-render
+  cleared by preg_match: host.php:332 form_actions: 403 standard.header redirect
+  cleared by preg_match: host_templates.php:202 form_actions: 239 language.print html-render, 260 standard.header redirect, 278 language.print html-render, 299 standard.header redirect
+  cleared by preg_match: include/global_languages.php:45 __: 106 standard.call_user_func_array reflection
+  cleared by preg_match: install/functions.php:1459 import_colors: 1464 standard.file file-read
+  cleared by preg_match: lib/PackageListFilter.php:103 decodeSelectedIds: 109 json.json_decode deserialize
+  cleared by preg_match: lib/api_aggregate.php:1791 draw_aggregate_graph_items_list: 1974 language.print html-render, 1978 language.print html-render, 1982 language.print html-render, 1985 language.print html-render, 1989 language.print html-render, 1997 language.print html-render, 2000 language.print html-render, 2003 language.print html-render, 2006 language.print html-render, 2009 language.print html-render, 2012 language.print html-render, 2015 language.print html-render, 2016 language.print html-render, 2022 language.print html-render, 2032 language.print html-render, 2037 language.print html-render, 2040 language.print html-render, 2041 language.print html-render, 2042 language.print html-render, 2043 language.print html-render, 2051 language.print html-render
+  cleared by preg_match: lib/data_query.php:1029 query_snmp_host: 1552 standard.unpack deserialize
+  cleared by preg_match: lib/dbparallel.php:189 db_query_parallelize: 243 language.print html-render, 488 language.print html-render, 558 language.print html-render, 559 standard.print_r html-render, 561 language.print html-render, 563 language.print html-render, 564 standard.print_r html-render
+  cleared by preg_match: lib/functions.php:9219 get_installed_rrdtool_version: 9229 standard.shell_exec process-exec, 9231 standard.shell_exec process-exec
+  cleared by preg_match: lib/functions.php:6083 sanitize_unserialize_selected_graphs: 6091 standard.unserialize deserialize
+  cleared by preg_match: lib/functions.php:6043 sanitize_unserialize_selected_items: 6051 standard.unserialize deserialize
+  cleared by preg_match: lib/html.php:1397 draw_graph_items_list: 1483 language.print html-render, 1485 language.print html-render, 1532 language.print html-render, 1535 language.print html-render, 1538 language.print html-render, 1542 language.print html-render, 1549 language.print html-render, 1555 language.print html-render, 1558 language.print html-render, 1565 language.print html-render, 1568 language.print html-render, 1575 language.print html-render, 1578 language.print html-render, 1616 language.print html-render, 1617 language.print html-render, 1624 language.print html-render, 1625 language.print html-render, 1627 language.print html-render, 1635 language.print html-render, 1636 language.print html-render, 1638 language.print html-render, 1643 language.print html-render, 1653 language.print html-render, 1659 language.print html-render, 1664 language.print html-render, 1674 language.print html-render
+  cleared by preg_match: lib/html_form.php:1163 form_callback: 1181 language.print html-render, 1184 language.print html-render, 1204 language.print html-render, 1208 language.print html-render, 1210 language.print html-render
+  cleared by preg_match: lib/html_form.php:1389 form_multi_dropdown: 1452 language.print html-render, 1455 language.print html-render, 1465 language.print html-render
+  cleared by preg_match: lib/html_form_template.php:525 draw_nontemplated_fields_custom_data: 602 language.print html-render, 605 language.print html-render, 607 language.print html-render
+  cleared by preg_match: lib/html_reports.php:438 reports_form_actions: 568 standard.header redirect
+  cleared by preg_match: lib/remote_agent_transport.php:84 remote_graph_json_envelope: 86 json.json_decode deserialize
+  cleared by preg_match: lib/reports.php:38 reports_unserialize_selected_items: 49 standard.unserialize deserialize
+  cleared by preg_match: lib/rrd.php:2420 rrdtool_function_graph: 3771 language.print html-render, 3772 language.print html-render, 3775 language.print html-render
+  cleared by preg_match: lib/snmp.php:1000 cacti_snmp_walk: 1034 snmp.snmprealwalk net-outbound, 1036 snmp.snmp2_real_walk net-outbound
+  cleared by preg_match: links.php:170 form_actions: 199 standard.header redirect
+  cleared by preg_match: login_providers.php:113 form_actions: 144 standard.header redirect
+  cleared by preg_match: poller_boost.php:1 <file>: 123 language.print html-render, 196 standard.touch file-write
+  cleared by preg_match: poller_realtime.php:1 <file>: 90 language.print html-render, 171 standard.shell_exec process-exec
+  cleared by preg_match: pollers.php:513 form_actions: 640 standard.header redirect
+  cleared by preg_match: remote_agent.php:327 get_snmp_data: 354 language.print html-render
+  cleared by preg_match: remote_agent.php:357 get_snmp_data_walk: 385 language.print html-render
+  cleared by preg_match: remote_agent.php:396 poll_for_data: 492 standard.proc_open process-exec, 535 standard.fwrite file-write, 552 language.print html-render
+  cleared by preg_match: scripts/cacti_user_stats.php:1 <file>: 81 standard.opendir file-read, 94 standard.file_get_contents file-read, 161 language.print html-render
+  cleared by preg_match: scripts/query_akcp_temperature.php:1 <file>: 111 language.print html-render, 167 language.print html-render, 172 language.print html-render, 177 language.print html-render, 220 language.print html-render, 224 language.print html-render, 229 language.print html-render
+  cleared by preg_match: scripts/query_baytech_circuits.php:1 <file>: 95 language.print html-render, 149 language.print html-render, 171 language.print html-render, 176 language.print html-render, 189 language.print html-render, 191 language.print html-render
+  cleared by preg_match: scripts/ss_cpoller.php:36 ss_cpoller: 42 language.print html-render, 53 language.print html-render, 61 language.print html-render
+  cleared by preg_match: scripts/ss_net_snmp_disk_bytes.php:83 ss_net_snmp_disk_bytes: 111 standard.mkdir file-write, 128 standard.file_get_contents file-read, 128 json.json_decode deserialize, 132 json.json_decode deserialize, 288 standard.file_put_contents file-write
+  cleared by preg_match: scripts/ss_net_snmp_disk_io.php:82 ss_net_snmp_disk_io: 110 standard.mkdir file-write, 129 standard.file_get_contents file-read, 129 json.json_decode deserialize, 133 json.json_decode deserialize, 289 standard.file_put_contents file-write
+  cleared by preg_match: scripts/ss_netsnmp_lmsensors.php:52 ss_netsnmp_lmsensors: 200 standard.call_user_func_array reflection, 242 standard.call_user_func_array reflection, 310 standard.call_user_func_array reflection, 354 standard.call_user_func_array reflection, 403 language.print html-render, 410 language.print html-render, 414 language.print html-render, 418 language.print html-render
+  cleared by preg_match: sites.php:363 form_actions: 394 standard.header redirect
+  cleared by preg_match: tree.php:683 form_actions: 740 standard.header redirect
+  cleared by preg_match: user_admin.php:107 form_actions: 133 standard.header redirect, 160 standard.header redirect, 187 standard.header redirect, 213 standard.header redirect, 240 standard.header redirect, 353 standard.header redirect
+  cleared by preg_match: user_admin.php:470 form_save: 520 standard.header redirect, 775 standard.header redirect
+  cleared by preg_match: user_group_admin.php:282 form_actions: 308 standard.header redirect, 335 standard.header redirect, 362 standard.header redirect, 389 standard.header redirect, 415 standard.header redirect, 445 standard.header redirect
+  cleared by preg_match: user_group_admin.php:514 form_save: 570 standard.header redirect, 590 standard.header redirect, 614 standard.header redirect, 622 standard.header redirect
+cacti map: preg_match points 394 in 216 functions, 83 of them holding a sink; json_validate points 1; sink functions 1200; sink-sanitizer 1041 as classified, 1112 without preg_match's points, 1113 without both; cleared only by preg_match 71

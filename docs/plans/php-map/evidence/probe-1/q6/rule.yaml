@@ -1,0 +1,19 @@
+rules:
+- {id: eval, languages: [php], severity: INFO, message: x, pattern: eval(...)}
+- {id: include-stmt, languages: [php], severity: INFO, message: x, pattern: include $X;}
+- {id: include-call, languages: [php], severity: INFO, message: x, pattern: include(...)}
+- {id: include-expr, languages: [php], severity: INFO, message: x, pattern: include $X}
+- {id: require-once, languages: [php], severity: INFO, message: x, pattern: require_once $X}
+- {id: require, languages: [php], severity: INFO, message: x, pattern: require $X}
+- {id: include-once, languages: [php], severity: INFO, message: x, pattern: include_once $X}
+- {id: backtick, languages: [php], severity: INFO, message: x, pattern: '`...`'}
+- {id: backtick-mv, languages: [php], severity: INFO, message: x, pattern: '`$X`'}
+- {id: shell-exec, languages: [php], severity: INFO, message: x, pattern: shell_exec(...)}
+- {id: echo, languages: [php], severity: INFO, message: x, pattern: echo $X;}
+- {id: echo-ell, languages: [php], severity: INFO, message: x, pattern: echo ...;}
+- {id: echo-call, languages: [php], severity: INFO, message: x, pattern: echo(...)}
+- {id: print, languages: [php], severity: INFO, message: x, pattern: print $X}
+- {id: print-call, languages: [php], severity: INFO, message: x, pattern: print(...)}
+- {id: exit, languages: [php], severity: INFO, message: x, pattern: exit(...)}
+- {id: exit-bare, languages: [php], severity: INFO, message: x, pattern: exit;}
+- {id: die, languages: [php], severity: INFO, message: x, pattern: die(...)}

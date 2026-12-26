@@ -1,0 +1,2 @@
+cacti lib/functions.php:7673 get_classic_tabimage gd.imagecreatefromgif sink/deserialize gd.imagecreatefromgif sink/file-read gd.imagegif sink/file-write gd.imagettfbbox sink/deserialize gd.imagettfbbox sink/file-read gd.imagettftext sink/deserialize gd.imagettftext sink/file-read
+1 functions

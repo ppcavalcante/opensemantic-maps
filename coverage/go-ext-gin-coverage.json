@@ -1,0 +1,57 @@
+{
+ "_generated": "by build/coverage.py from coverage/go-ext-gin-api-surface.txt \u2014 do not edit",
+ "lang": "go",
+ "surface": "coverage/go-ext-gin-api-surface.txt",
+ "summary": {
+  "symbols": 332,
+  "mapped": 120,
+  "excluded": 212,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 1,
+  "packages_done": 1,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "field": {
+   "excluded": 46,
+   "mapped": 12
+  },
+  "func": {
+   "excluded": 25,
+   "mapped": 4
+  },
+  "imethod": {
+   "excluded": 8,
+   "mapped": 14
+  },
+  "method": {
+   "excluded": 105,
+   "mapped": 89
+  },
+  "type": {
+   "excluded": 24,
+   "mapped": 1
+  },
+  "var": {
+   "excluded": 4
+  }
+ },
+ "packages": {
+  "github.com/gin-gonic/gin": {
+   "symbols": 332,
+   "mapped": 120,
+   "excluded": 212,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 16,
+    "entrypoint": 37,
+    "guard": 3,
+    "sink": 19,
+    "source": 53
+   }
+  }
+ }
+}

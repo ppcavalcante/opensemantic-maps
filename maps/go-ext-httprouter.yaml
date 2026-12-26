@@ -1,0 +1,33 @@
+# Semantic map for github.com/julienschmidt/httprouter v1.3.0 — a Go framework map (design §6.4).
+# Surface pinned in coverage/go-ext.yaml. Policy as the stdlib map (DECISIONS.md D18).
+
+lang: go
+surface: coverage/go-ext-httprouter-api-surface.txt
+
+entries:
+  # ── github.com/julienschmidt/httprouter ─────────────────────────
+  - {api: github.com/julienschmidt/httprouter.CleanPath, role: sanitizer, facet: path-normalize, args: [0]}
+  - {api: github.com/julienschmidt/httprouter.Handle, role: entrypoint, facet: http-handler, note: 'matched as a SIGNATURE: any func/method/literal taking (ResponseWriter, *Request, Params)'}
+  - {api: github.com/julienschmidt/httprouter.Params.ByName, role: source, facet: http-request, returns: [0], note: URL path parameter}
+  - {api: github.com/julienschmidt/httprouter.ParamsFromContext, role: source, facet: http-request, returns: [0], note: URL path parameters}
+  - {api: github.com/julienschmidt/httprouter.Router.DELETE, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/julienschmidt/httprouter.Router.GET, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/julienschmidt/httprouter.Router.GlobalOPTIONS, role: entrypoint, facet: http-handler, note: handler for every OPTIONS request}
+  - {api: github.com/julienschmidt/httprouter.Router.HEAD, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/julienschmidt/httprouter.Router.Handle, role: entrypoint, facet: http-handler, args: [1, 2], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/julienschmidt/httprouter.Router.Handler, role: entrypoint, facet: http-handler, args: [1, 2], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/julienschmidt/httprouter.Router.HandlerFunc, role: entrypoint, facet: http-handler, args: [1, 2], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/julienschmidt/httprouter.Router.MethodNotAllowed, role: entrypoint, facet: http-handler, note: handler for wrong-method requests}
+  - {api: github.com/julienschmidt/httprouter.Router.NotFound, role: entrypoint, facet: http-handler, note: handler for every unmatched path}
+  - {api: github.com/julienschmidt/httprouter.Router.OPTIONS, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/julienschmidt/httprouter.Router.PATCH, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/julienschmidt/httprouter.Router.POST, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/julienschmidt/httprouter.Router.PUT, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/julienschmidt/httprouter.Router.RedirectFixedPath, role: config, facet: header, note: redirects to a cleaned path}
+  - {api: github.com/julienschmidt/httprouter.Router.ServeFiles, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1]}], note: route serving host files, via: [typed, var, ctor, import]}
+
+exclusions:
+  # ── github.com/julienschmidt/httprouter ─────────────────────────
+  - {match: github.com/julienschmidt/httprouter.Param.Value, as_of: v1.3.0, reason: read through the mapped Params.ByName}
+  - {match: github.com/julienschmidt/httprouter.Router.ServeHTTP, as_of: v1.3.0, reason: the http.Handler implementation; entry is its route registrations}
+  - {match: github.com/julienschmidt/httprouter.*, as_of: v1.3.0, reason: 'reviewed at v1.3.0: the rest — constructor, route lookup, the panic handler hook, OPTIONS/405/trailing-slash switches, parameter types'}

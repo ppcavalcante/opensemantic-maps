@@ -1,0 +1,34 @@
+# A generator emits a static field by its qualified name (and simple name for
+# java.lang). An enum constant also as a bare switch label: the selector typed
+# as the enum, by a typed metavariable or a producer whose returns= is the enum
+# (the chain-call shape), with the focus on the label.
+rules:
+  - id: static-field-ref
+    languages: [java]
+    severity: INFO
+    message: static-field-ref
+    pattern-either:
+      - pattern: java.io.File.separator
+      - pattern: java.nio.charset.StandardCharsets.UTF_8
+      - pattern: java.util.concurrent.TimeUnit.SECONDS
+      - pattern: java.util.concurrent.TimeUnit.MINUTES
+      - pattern: java.util.logging.Level.WARNING
+      - pattern: java.lang.System.out
+      - pattern: System.out
+      - patterns:
+          - pattern: |
+              switch ((java.util.concurrent.TimeUnit $X)) { case $L: ... }
+          - metavariable-regex:
+              metavariable: $L
+              regex: ^(SECONDS|MINUTES)$
+          - focus-metavariable: $L
+      - patterns:
+          - pattern-either:
+              - pattern: |
+                  switch ((javax.net.ssl.SSLEngineResult.HandshakeStatus $X)) { case $L: ... }
+              - pattern: |
+                  switch ($E.getHandshakeStatus()) { case $L: ... }
+          - metavariable-regex:
+              metavariable: $L
+              regex: ^(NEED_TASK|FINISHED)$
+          - focus-metavariable: $L

@@ -1,0 +1,48 @@
+php 8.5.12, sqlite 3.54.1
+(1) new SQLite3(path) creates the file; SQLITE3_OPEN_READONLY on a missing file refuses
+  exists before: false
+  exists after: true
+  Exception: Unable to open database: unable to open database file
+(2) exec runs every ;-separated statement; query, its result used, runs the first only, and its result unused, every one
+  rows after exec of three statements: 2
+  rows after $r = query(two inserts): 3
+  rows after query(two inserts), result unused: 5
+(3) querySingle returns the first column's value, or the whole row with entireRow true
+  'one' {"a":"one","rowid":1}
+(4) prepare, bind and execute; getSQL(true) with the bound value; new SQLite3Stmt and new SQLite3Result
+  getSQL(true): SELECT a FROM t WHERE a = 'two'' OR ''1''=''1'
+  rows for a bound injection string: 0
+  SQLite3Stmt::__construct is private
+  SQLite3Result::__construct is private
+  Error: Call to private SQLite3Stmt::__construct() from global scope
+(5) escapeString doubles quotes and adds none
+  it''s
+(6) loadExtension under -n (sqlite3.extension_dir unset)
+  SQLite3Exception: SQLite Extensions are disabled
+(6b) loadExtension with sqlite3.extension_dir set: a missing name, a file inside it, a ../ name of a file outside it, an absolute path (child php)
+  probe_ext:   warning: SQLite3::loadExtension(): Unable to load extension at '<tmp>/ext/probe_ext'
+bool(false)
+  inside_ext:   warning: SQLite3::loadExtension(): dlopen(<tmp>/ext/inside_ext.dylib, 0x000A): tried: (the dyld search list, cut)
+bool(false)
+  ../outside_ext:   warning: SQLite3::loadExtension(): Unable to open extensions outside the defined directory
+bool(false)
+  /nonexistent/probe_ext:   warning: SQLite3::loadExtension(): Unable to load extension at '<tmp>/ext//nonexistent/probe_ext'
+bool(false)
+(7) the SQL function load_extension() is refused
+  SQLite3Exception: not authorized
+(8) openBlob returns a stream over the cell; fread reads its bytes
+  resource (stream) SQLite3 read: ABCD
+(9) setAuthorizer: a callback returning SQLite3::DENY for a read refuses the query
+  SQLite3Exception: access to t.a is prohibited
+(10) createFunction: SQL text calls the PHP callable by the name given
+  php saw one
+(11) SQL text opens and creates other database files: ATTACH and VACUUM INTO
+  attached.db exists: true
+  copy.db exists: true
+(12) backup copies this database into another open connection
+bool(true)
+  rows in the copy: 4
+(13) fetchArray and fetchAll (8.5) return the rows
+  fetchArray: {"a":"one"}
+  fetchAll: [["one"],["two"],["three"],["four"]]
+done

@@ -1,0 +1,45 @@
+rules:
+- id: echo-mvp
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: echo ..., $X, ...;
+  - metavariable-pattern:
+      metavariable: $X
+      patterns:
+      - pattern-not: '"..."'
+- id: print-mvp
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: print $X
+  - metavariable-pattern:
+      metavariable: $X
+      patterns:
+      - pattern-not: '"..."'
+- id: echo-mvp-nocp
+  languages: [php]
+  severity: INFO
+  message: x
+  options:
+    constant_propagation: false
+  patterns:
+  - pattern: echo ..., $X, ...;
+  - metavariable-pattern:
+      metavariable: $X
+      patterns:
+      - pattern-not: '"..."'
+- id: print-mvp-nocp
+  languages: [php]
+  severity: INFO
+  message: x
+  options:
+    constant_propagation: false
+  patterns:
+  - pattern: print $X
+  - metavariable-pattern:
+      metavariable: $X
+      patterns:
+      - pattern-not: '"..."'

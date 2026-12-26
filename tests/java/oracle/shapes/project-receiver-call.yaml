@@ -1,0 +1,16 @@
+# A generator knows JDK types only; it emits the id's own type and its JDK
+# subtypes (03 Index.receivers), and Object's final methods by name.
+rules:
+  - id: project-receiver-call
+    languages: [java]
+    severity: INFO
+    message: project-receiver-call
+    pattern-either:
+      - pattern: (java.io.FileInputStream $X).read(...)
+      - pattern: (java.lang.Enum $X).compareTo(...)
+      - pattern: (java.lang.Enum<$A> $X).compareTo(...)
+      - pattern: (Enum $X).compareTo(...)
+      - pattern: (Enum<$A> $X).compareTo(...)
+      - pattern: (java.lang.Thread $X).start(...)
+      - pattern: (Thread $X).start(...)
+      - pattern: $X.getClass()

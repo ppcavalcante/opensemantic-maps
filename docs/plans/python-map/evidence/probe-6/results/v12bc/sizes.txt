@@ -1,0 +1,1 @@
+== v12bc rules bytes: 3568338 (poi-config=79659 poi-crypto=5456 poi-entrypoint=3371 poi-guard=663 poi-propagator=576532 poi-sanitizer=325041 poi-sink=1496263 poi-source=1081353 )

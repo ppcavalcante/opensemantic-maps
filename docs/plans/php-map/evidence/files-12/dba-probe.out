@@ -1,0 +1,20 @@
+(1) the handlers this build has
+  ndbm cdb cdb_make inifile flatfile
+(2) dba_open(path, 'c') creates the file; insert, fetch, firstkey and nextkey read the stored keys and values
+  handler flatfile; exists before: false
+  exists after: true; Dba\Connection
+  fetch k1: stored one
+  key: k1
+  key: k2
+  file content holds the values: true
+(3) the inifile handler opens any ini file read-only, keys as [section]name
+  [db]password: hunter2
+(4) dba_key_split splits an inifile key
+  ["db","password"]
+(5) dba_list lists this request's open handles by path
+  {"3":"<tmp>/b.db"}
+(6) dba_insert writes the value to the file before close; dba_delete then removes the key from what the file returns
+  after insert, before close, the file holds k1's value: true
+  reopened, fetch k1: false; fetch k2: 'stored two'
+  after delete, the file holds k1's value: true; k2's: true
+done

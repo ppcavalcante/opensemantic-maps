@@ -1,0 +1,14 @@
+# FIXTURE surface for tests/javascript/oracle/qualifiers (js-map slice 7, C99 (2)(d), C101, T76):
+# the rows of coverage/javascript-api-surface.txt for the ids the two files give.
+# node-runtime: v26.7.0
+# typings: 6.0.3/26.6.4
+child_process.ChildProcessWithoutNullStreams.stdout	property	node22	-	type=stream.Readable
+child_process.spawn	function	node22	-	returns=child_process.ChildProcess,child_process.ChildProcessByStdio,child_process.ChildProcessWithoutNullStreams
+globalThis.Array.slice	method	node22	-	-
+globalThis.Buffer	variable	node22	-	bases=globalThis.Uint8Array;constructible;aliases=buffer.Buffer
+globalThis.Buffer.from	method	node22	-	returns=globalThis.Buffer
+globalThis.JSON	variable	node22	-	-
+globalThis.NodeJS.Process.argv	property	node22	-	aliases=process.argv
+globalThis.process	variable	node22	-	type=globalThis.NodeJS.Process
+stream.Readable.event:data	event	node22	-	-
+stream.Readable.on	method	node22	-	returns=stream.Readable

@@ -1,0 +1,15 @@
+rules:
+- id: incdec
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $_SESSION
+  - pattern-not-inside:
+      patterns:
+      - pattern-either:
+        - pattern: $L++
+        - pattern: $L--
+        - pattern: ++$L
+        - pattern: --$L
+      - focus-metavariable: $L

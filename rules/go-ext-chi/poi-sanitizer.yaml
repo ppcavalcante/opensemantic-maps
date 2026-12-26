@@ -1,0 +1,44 @@
+# GENERATED from maps/go-ext-chi.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-sanitizer-allowlist--github-com_go-chi_chi_v5_middleware-AllowContentType
+  message: 'sanitizer/allowlist: github.com/go-chi/chi/v5/middleware.AllowContentType'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: github.com/go-chi/chi/v5/middleware.AllowContentType
+    pkg: github.com/go-chi/chi/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern: middleware.AllowContentType(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5/middleware"
+      ...
+- id: poi-go-sanitizer-path-normalize--github-com_go-chi_chi_v5_middleware-CleanPath
+  message: 'sanitizer/path-normalize: github.com/go-chi/chi/v5/middleware.CleanPath'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: github.com/go-chi/chi/v5/middleware.CleanPath
+    pkg: github.com/go-chi/chi/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern: middleware.CleanPath(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5/middleware"
+      ...

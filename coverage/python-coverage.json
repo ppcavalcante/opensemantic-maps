@@ -1,0 +1,6140 @@
+{
+ "_generated": "by build/coverage.py from coverage/python-api-surface.txt \u2014 do not edit",
+ "lang": "python",
+ "surface": "coverage/python-api-surface.txt",
+ "summary": {
+  "symbols": 23134,
+  "mapped": 2266,
+  "excluded": 20868,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 656,
+  "packages_done": 656,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "alias": {
+   "excluded": 172,
+   "mapped": 13
+  },
+  "attribute": {
+   "excluded": 4514,
+   "mapped": 123
+  },
+  "class": {
+   "excluded": 2569,
+   "mapped": 154
+  },
+  "function": {
+   "excluded": 2098,
+   "mapped": 653
+  },
+  "method": {
+   "excluded": 6227,
+   "mapped": 1208
+  },
+  "property": {
+   "excluded": 787,
+   "mapped": 53
+  },
+  "variable": {
+   "excluded": 4501,
+   "mapped": 62
+  }
+ },
+ "packages": {
+  "_codecs": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "_collections_abc": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "_csv": {
+   "symbols": 16,
+   "mapped": 2,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2
+   }
+  },
+  "_ctypes": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "_dbm": {
+   "symbols": 6,
+   "mapped": 3,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 3
+   }
+  },
+  "_gdbm": {
+   "symbols": 10,
+   "mapped": 5,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 5
+   }
+  },
+  "_hashlib": {
+   "symbols": 16,
+   "mapped": 0,
+   "excluded": 16,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "_msi": {
+   "symbols": 24,
+   "mapped": 4,
+   "excluded": 20,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "_multibytecodec": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "_pickle": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "_sitebuiltins": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "_tkinter": {
+   "symbols": 38,
+   "mapped": 9,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 2,
+    "sink": 7
+   }
+  },
+  "_typeshed": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "_typeshed.importlib": {
+   "symbols": 6,
+   "mapped": 1,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "_typeshed.wsgi": {
+   "symbols": 8,
+   "mapped": 5,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "_typeshed.xml": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "abc": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "aifc": {
+   "symbols": 50,
+   "mapped": 11,
+   "excluded": 39,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 8,
+    "source": 5
+   }
+  },
+  "annotationlib": {
+   "symbols": 13,
+   "mapped": 1,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "antigravity": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "argparse": {
+   "symbols": 102,
+   "mapped": 6,
+   "excluded": 96,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 4
+   }
+  },
+  "array": {
+   "symbols": 22,
+   "mapped": 3,
+   "excluded": 19,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 2
+   }
+  },
+  "ast": {
+   "symbols": 517,
+   "mapped": 1,
+   "excluded": 516,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "asynchat": {
+   "symbols": 14,
+   "mapped": 0,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio": {
+   "symbols": 49,
+   "mapped": 0,
+   "excluded": 49,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.base_events": {
+   "symbols": 63,
+   "mapped": 17,
+   "excluded": 46,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "entrypoint": 5,
+    "sink": 8,
+    "source": 4
+   }
+  },
+  "asyncio.base_futures": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.base_subprocess": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.base_tasks": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.constants": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.coroutines": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.events": {
+   "symbols": 84,
+   "mapped": 19,
+   "excluded": 65,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "entrypoint": 6,
+    "sink": 9,
+    "source": 4
+   }
+  },
+  "asyncio.exceptions": {
+   "symbols": 9,
+   "mapped": 1,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 1
+   }
+  },
+  "asyncio.format_helpers": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.futures": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.graph": {
+   "symbols": 9,
+   "mapped": 1,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1
+   }
+  },
+  "asyncio.locks": {
+   "symbols": 29,
+   "mapped": 0,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.log": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.mixins": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.proactor_events": {
+   "symbols": 2,
+   "mapped": 1,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 1
+   }
+  },
+  "asyncio.protocols": {
+   "symbols": 20,
+   "mapped": 0,
+   "excluded": 20,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.queues": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.runners": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.selector_events": {
+   "symbols": 2,
+   "mapped": 1,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 1
+   }
+  },
+  "asyncio.sslproto": {
+   "symbols": 23,
+   "mapped": 0,
+   "excluded": 23,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.staggered": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.streams": {
+   "symbols": 29,
+   "mapped": 10,
+   "excluded": 19,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "entrypoint": 2,
+    "sink": 2,
+    "source": 5
+   }
+  },
+  "asyncio.subprocess": {
+   "symbols": 21,
+   "mapped": 6,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4,
+    "source": 3
+   }
+  },
+  "asyncio.taskgroups": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.tasks": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.threads": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.timeouts": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.tools": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "asyncio.transports": {
+   "symbols": 30,
+   "mapped": 2,
+   "excluded": 28,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "asyncio.trsock": {
+   "symbols": 39,
+   "mapped": 13,
+   "excluded": 26,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 1,
+    "entrypoint": 1,
+    "sink": 4,
+    "source": 7
+   }
+  },
+  "asyncio.unix_events": {
+   "symbols": 36,
+   "mapped": 1,
+   "excluded": 35,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1
+   }
+  },
+  "asyncio.windows_events": {
+   "symbols": 33,
+   "mapped": 9,
+   "excluded": 24,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "sink": 4,
+    "source": 4
+   }
+  },
+  "asyncio.windows_utils": {
+   "symbols": 12,
+   "mapped": 4,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "asyncore": {
+   "symbols": 59,
+   "mapped": 10,
+   "excluded": 49,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "propagator": 1,
+    "sink": 5,
+    "source": 3
+   }
+  },
+  "atexit": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "audioop": {
+   "symbols": 27,
+   "mapped": 0,
+   "excluded": 27,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "base64": {
+   "symbols": 22,
+   "mapped": 7,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 7
+   }
+  },
+  "bdb": {
+   "symbols": 83,
+   "mapped": 4,
+   "excluded": 79,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4
+   }
+  },
+  "binascii": {
+   "symbols": 34,
+   "mapped": 7,
+   "excluded": 27,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 7
+   }
+  },
+  "binhex": {
+   "symbols": 25,
+   "mapped": 8,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 8,
+    "source": 2
+   }
+  },
+  "bisect": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "builtins": {
+   "symbols": 446,
+   "mapped": 24,
+   "excluded": 422,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 8,
+    "sanitizer": 3,
+    "sink": 12,
+    "source": 1
+   }
+  },
+  "bz2": {
+   "symbols": 21,
+   "mapped": 12,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 4,
+    "sink": 4,
+    "source": 6
+   }
+  },
+  "cProfile": {
+   "symbols": 16,
+   "mapped": 6,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 8
+   }
+  },
+  "calendar": {
+   "symbols": 122,
+   "mapped": 1,
+   "excluded": 121,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "cgi": {
+   "symbols": 49,
+   "mapped": 24,
+   "excluded": 25,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4,
+    "source": 20
+   }
+  },
+  "cgitb": {
+   "symbols": 12,
+   "mapped": 5,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2,
+    "sink": 3
+   }
+  },
+  "chunk": {
+   "symbols": 17,
+   "mapped": 3,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 3
+   }
+  },
+  "cmath": {
+   "symbols": 30,
+   "mapped": 0,
+   "excluded": 30,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "cmd": {
+   "symbols": 37,
+   "mapped": 4,
+   "excluded": 33,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "sink": 1,
+    "source": 2
+   }
+  },
+  "code": {
+   "symbols": 17,
+   "mapped": 6,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 5,
+    "source": 1
+   }
+  },
+  "codecs": {
+   "symbols": 138,
+   "mapped": 19,
+   "excluded": 119,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 9,
+    "source": 9
+   }
+  },
+  "codeop": {
+   "symbols": 5,
+   "mapped": 3,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "collections": {
+   "symbols": 118,
+   "mapped": 2,
+   "excluded": 116,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2
+   }
+  },
+  "colorsys": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "compileall": {
+   "symbols": 3,
+   "mapped": 3,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "compression.zstd": {
+   "symbols": 81,
+   "mapped": 11,
+   "excluded": 70,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 4,
+    "sink": 3,
+    "source": 6
+   }
+  },
+  "concurrent.futures": {
+   "symbols": 23,
+   "mapped": 0,
+   "excluded": 23,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "concurrent.futures._base": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "concurrent.futures.interpreter": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "concurrent.futures.process": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "concurrent.futures.thread": {
+   "symbols": 14,
+   "mapped": 0,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "concurrent.interpreters": {
+   "symbols": 33,
+   "mapped": 1,
+   "excluded": 32,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "concurrent.interpreters._crossinterp": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "configparser": {
+   "symbols": 92,
+   "mapped": 1,
+   "excluded": 91,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "contextlib": {
+   "symbols": 40,
+   "mapped": 0,
+   "excluded": 40,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "contextvars": {
+   "symbols": 14,
+   "mapped": 1,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1
+   }
+  },
+  "copy": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "copyreg": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "crypt": {
+   "symbols": 13,
+   "mapped": 2,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 2
+   }
+  },
+  "csv": {
+   "symbols": 45,
+   "mapped": 5,
+   "excluded": 40,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "propagator": 2,
+    "source": 2
+   }
+  },
+  "ctypes": {
+   "symbols": 143,
+   "mapped": 23,
+   "excluded": 120,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 23
+   }
+  },
+  "ctypes.macholib.dyld": {
+   "symbols": 2,
+   "mapped": 2,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "ctypes.macholib.dylib": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "ctypes.macholib.framework": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "ctypes.util": {
+   "symbols": 4,
+   "mapped": 1,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "ctypes.wintypes": {
+   "symbols": 208,
+   "mapped": 9,
+   "excluded": 199,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 9
+   }
+  },
+  "curses": {
+   "symbols": 430,
+   "mapped": 6,
+   "excluded": 424,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1,
+    "source": 5
+   }
+  },
+  "curses.ascii": {
+   "symbols": 56,
+   "mapped": 0,
+   "excluded": 56,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "curses.has_key": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "curses.panel": {
+   "symbols": 19,
+   "mapped": 0,
+   "excluded": 19,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "curses.textpad": {
+   "symbols": 6,
+   "mapped": 1,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 1
+   }
+  },
+  "dataclasses": {
+   "symbols": 28,
+   "mapped": 0,
+   "excluded": 28,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "datetime": {
+   "symbols": 95,
+   "mapped": 0,
+   "excluded": 95,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "dbm": {
+   "symbols": 5,
+   "mapped": 1,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "dbm.dumb": {
+   "symbols": 7,
+   "mapped": 2,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "dbm.gnu": {
+   "symbols": 3,
+   "mapped": 1,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "dbm.ndbm": {
+   "symbols": 3,
+   "mapped": 1,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "dbm.sqlite3": {
+   "symbols": 13,
+   "mapped": 2,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "decimal": {
+   "symbols": 176,
+   "mapped": 2,
+   "excluded": 174,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 2
+   }
+  },
+  "difflib": {
+   "symbols": 28,
+   "mapped": 0,
+   "excluded": 28,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "dis": {
+   "symbols": 45,
+   "mapped": 0,
+   "excluded": 45,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.archive_util": {
+   "symbols": 3,
+   "mapped": 3,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 6
+   }
+  },
+  "distutils.bcppcompiler": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.ccompiler": {
+   "symbols": 53,
+   "mapped": 14,
+   "excluded": 39,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 14
+   }
+  },
+  "distutils.cmd": {
+   "symbols": 30,
+   "mapped": 9,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 12
+   }
+  },
+  "distutils.command.bdist": {
+   "symbols": 20,
+   "mapped": 0,
+   "excluded": 20,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.bdist_dumb": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.bdist_msi": {
+   "symbols": 33,
+   "mapped": 0,
+   "excluded": 33,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.bdist_rpm": {
+   "symbols": 48,
+   "mapped": 0,
+   "excluded": 48,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.build": {
+   "symbols": 26,
+   "mapped": 0,
+   "excluded": 26,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.build_clib": {
+   "symbols": 22,
+   "mapped": 0,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.build_ext": {
+   "symbols": 44,
+   "mapped": 0,
+   "excluded": 44,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.build_py": {
+   "symbols": 38,
+   "mapped": 0,
+   "excluded": 38,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.build_scripts": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.check": {
+   "symbols": 17,
+   "mapped": 1,
+   "excluded": 16,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "distutils.command.clean": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.config": {
+   "symbols": 24,
+   "mapped": 1,
+   "excluded": 23,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "distutils.command.install": {
+   "symbols": 58,
+   "mapped": 0,
+   "excluded": 58,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.install_data": {
+   "symbols": 15,
+   "mapped": 0,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.install_egg_info": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.install_headers": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.install_lib": {
+   "symbols": 20,
+   "mapped": 0,
+   "excluded": 20,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.install_scripts": {
+   "symbols": 14,
+   "mapped": 0,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.register": {
+   "symbols": 14,
+   "mapped": 0,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.sdist": {
+   "symbols": 37,
+   "mapped": 0,
+   "excluded": 37,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.command.upload": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.config": {
+   "symbols": 11,
+   "mapped": 0,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.core": {
+   "symbols": 6,
+   "mapped": 1,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "distutils.cygwinccompiler": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.debug": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.dep_util": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.dir_util": {
+   "symbols": 4,
+   "mapped": 4,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 5
+   }
+  },
+  "distutils.dist": {
+   "symbols": 146,
+   "mapped": 4,
+   "excluded": 142,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4
+   }
+  },
+  "distutils.errors": {
+   "symbols": 19,
+   "mapped": 0,
+   "excluded": 19,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.extension": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.fancy_getopt": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.file_util": {
+   "symbols": 3,
+   "mapped": 3,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4
+   }
+  },
+  "distutils.filelist": {
+   "symbols": 16,
+   "mapped": 3,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "distutils.log": {
+   "symbols": 20,
+   "mapped": 12,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 12
+   }
+  },
+  "distutils.msvccompiler": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.spawn": {
+   "symbols": 2,
+   "mapped": 2,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "distutils.sysconfig": {
+   "symbols": 14,
+   "mapped": 0,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.text_file": {
+   "symbols": 7,
+   "mapped": 5,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 2
+   }
+  },
+  "distutils.unixccompiler": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "distutils.util": {
+   "symbols": 18,
+   "mapped": 6,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 1,
+    "sink": 5,
+    "source": 1
+   }
+  },
+  "distutils.version": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "doctest": {
+   "symbols": 88,
+   "mapped": 10,
+   "excluded": 78,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 13
+   }
+  },
+  "email": {
+   "symbols": 4,
+   "mapped": 4,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4
+   }
+  },
+  "email._header_value_parser": {
+   "symbols": 116,
+   "mapped": 0,
+   "excluded": 116,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email._policybase": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.base64mime": {
+   "symbols": 6,
+   "mapped": 3,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3
+   }
+  },
+  "email.charset": {
+   "symbols": 25,
+   "mapped": 0,
+   "excluded": 25,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.contentmanager": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.encoders": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.errors": {
+   "symbols": 28,
+   "mapped": 0,
+   "excluded": 28,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.feedparser": {
+   "symbols": 5,
+   "mapped": 2,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "email.generator": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.header": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.headerregistry": {
+   "symbols": 81,
+   "mapped": 0,
+   "excluded": 81,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.iterators": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.message": {
+   "symbols": 59,
+   "mapped": 0,
+   "excluded": 59,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.mime.application": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.mime.audio": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.mime.base": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.mime.image": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.mime.message": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.mime.multipart": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.mime.nonmultipart": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.mime.text": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.parser": {
+   "symbols": 13,
+   "mapped": 8,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 8
+   }
+  },
+  "email.policy": {
+   "symbols": 40,
+   "mapped": 0,
+   "excluded": 40,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.quoprimime": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "email.utils": {
+   "symbols": 17,
+   "mapped": 2,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 2
+   }
+  },
+  "encodings": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.aliases": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.ascii": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.base64_codec": {
+   "symbols": 14,
+   "mapped": 3,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3
+   }
+  },
+  "encodings.big5": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.big5hkscs": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.bz2_codec": {
+   "symbols": 14,
+   "mapped": 3,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3
+   }
+  },
+  "encodings.charmap": {
+   "symbols": 16,
+   "mapped": 0,
+   "excluded": 16,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp037": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp1006": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp1026": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp1125": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp1140": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp1250": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp1251": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp1252": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp1253": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp1254": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp1255": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp1256": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp1257": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp1258": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp273": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp424": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp437": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp500": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp720": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp737": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp775": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp850": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp852": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp855": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp856": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp857": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp858": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp860": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp861": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp862": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp863": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp864": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp865": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp866": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp869": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp874": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp875": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.cp932": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.cp949": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.cp950": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.euc_jis_2004": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.euc_jisx0213": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.euc_jp": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.euc_kr": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.gb18030": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.gb2312": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.gbk": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.hex_codec": {
+   "symbols": 14,
+   "mapped": 3,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3
+   }
+  },
+  "encodings.hp_roman8": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.hz": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.idna": {
+   "symbols": 14,
+   "mapped": 2,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2
+   }
+  },
+  "encodings.iso2022_jp": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.iso2022_jp_1": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.iso2022_jp_2": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.iso2022_jp_2004": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.iso2022_jp_3": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.iso2022_jp_ext": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.iso2022_kr": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.iso8859_1": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.iso8859_10": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.iso8859_11": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.iso8859_13": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.iso8859_14": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.iso8859_15": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.iso8859_16": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.iso8859_2": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.iso8859_3": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.iso8859_4": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.iso8859_5": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.iso8859_6": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.iso8859_7": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.iso8859_8": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.iso8859_9": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.johab": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.koi8_r": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.koi8_t": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.koi8_u": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.kz1048": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.latin_1": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.mac_arabic": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.mac_croatian": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.mac_cyrillic": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.mac_farsi": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.mac_greek": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.mac_iceland": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.mac_latin2": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.mac_roman": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.mac_romanian": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.mac_turkish": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.mbcs": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.oem": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.palmos": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.ptcp154": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.punycode": {
+   "symbols": 23,
+   "mapped": 3,
+   "excluded": 20,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3
+   }
+  },
+  "encodings.quopri_codec": {
+   "symbols": 14,
+   "mapped": 0,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.raw_unicode_escape": {
+   "symbols": 10,
+   "mapped": 2,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2
+   }
+  },
+  "encodings.rot_13": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.shift_jis": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.shift_jis_2004": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.shift_jisx0213": {
+   "symbols": 34,
+   "mapped": 5,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encodings.tis_620": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.undefined": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.unicode_escape": {
+   "symbols": 10,
+   "mapped": 2,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2
+   }
+  },
+  "encodings.utf_16": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.utf_16_be": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.utf_16_le": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.utf_32": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.utf_32_be": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.utf_32_le": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.utf_7": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.utf_8": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.utf_8_sig": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encodings.uu_codec": {
+   "symbols": 14,
+   "mapped": 3,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3
+   }
+  },
+  "encodings.zlib_codec": {
+   "symbols": 14,
+   "mapped": 3,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3
+   }
+  },
+  "ensurepip": {
+   "symbols": 2,
+   "mapped": 1,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "enum": {
+   "symbols": 54,
+   "mapped": 0,
+   "excluded": 54,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "errno": {
+   "symbols": 202,
+   "mapped": 0,
+   "excluded": 202,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "faulthandler": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "fcntl": {
+   "symbols": 109,
+   "mapped": 1,
+   "excluded": 108,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "filecmp": {
+   "symbols": 32,
+   "mapped": 3,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "fileinput": {
+   "symbols": 21,
+   "mapped": 4,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 3
+   }
+  },
+  "fnmatch": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "fractions": {
+   "symbols": 12,
+   "mapped": 1,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 1
+   }
+  },
+  "ftplib": {
+   "symbols": 79,
+   "mapped": 33,
+   "excluded": 46,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 7,
+    "sink": 20,
+    "source": 9
+   }
+  },
+  "functools": {
+   "symbols": 43,
+   "mapped": 0,
+   "excluded": 43,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "gc": {
+   "symbols": 25,
+   "mapped": 0,
+   "excluded": 25,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "genericpath": {
+   "symbols": 19,
+   "mapped": 1,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 1
+   }
+  },
+  "getopt": {
+   "symbols": 6,
+   "mapped": 2,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 2
+   }
+  },
+  "getpass": {
+   "symbols": 3,
+   "mapped": 2,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 2
+   }
+  },
+  "gettext": {
+   "symbols": 38,
+   "mapped": 3,
+   "excluded": 35,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "glob": {
+   "symbols": 7,
+   "mapped": 4,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4
+   }
+  },
+  "graphlib": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "grp": {
+   "symbols": 11,
+   "mapped": 0,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "gzip": {
+   "symbols": 38,
+   "mapped": 10,
+   "excluded": 28,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3,
+    "sink": 3,
+    "source": 6
+   }
+  },
+  "hashlib": {
+   "symbols": 42,
+   "mapped": 18,
+   "excluded": 24,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 18
+   }
+  },
+  "heapq": {
+   "symbols": 14,
+   "mapped": 0,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "hmac": {
+   "symbols": 14,
+   "mapped": 4,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 3,
+    "guard": 1
+   }
+  },
+  "html": {
+   "symbols": 3,
+   "mapped": 2,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 1
+   }
+  },
+  "html.entities": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "html.parser": {
+   "symbols": 38,
+   "mapped": 2,
+   "excluded": 36,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "http": {
+   "symbols": 85,
+   "mapped": 0,
+   "excluded": 85,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "http.client": {
+   "symbols": 140,
+   "mapped": 21,
+   "excluded": 119,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 5,
+    "source": 16
+   }
+  },
+  "http.cookiejar": {
+   "symbols": 86,
+   "mapped": 3,
+   "excluded": 83,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 2
+   }
+  },
+  "http.cookies": {
+   "symbols": 21,
+   "mapped": 7,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 7
+   }
+  },
+  "http.server": {
+   "symbols": 69,
+   "mapped": 31,
+   "excluded": 38,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 4,
+    "entrypoint": 5,
+    "propagator": 1,
+    "sanitizer": 1,
+    "sink": 13,
+    "source": 7
+   }
+  },
+  "imaplib": {
+   "symbols": 96,
+   "mapped": 28,
+   "excluded": 68,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 2,
+    "sink": 20,
+    "source": 8
+   }
+  },
+  "imghdr": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "imp": {
+   "symbols": 35,
+   "mapped": 7,
+   "excluded": 28,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 7
+   }
+  },
+  "importlib": {
+   "symbols": 4,
+   "mapped": 2,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "importlib.abc": {
+   "symbols": 43,
+   "mapped": 11,
+   "excluded": 32,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 11,
+    "source": 2
+   }
+  },
+  "importlib.machinery": {
+   "symbols": 75,
+   "mapped": 6,
+   "excluded": 69,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 6,
+    "source": 1
+   }
+  },
+  "importlib.metadata": {
+   "symbols": 76,
+   "mapped": 22,
+   "excluded": 54,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2,
+    "sink": 5,
+    "source": 17
+   }
+  },
+  "importlib.metadata._meta": {
+   "symbols": 6,
+   "mapped": 3,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "importlib.metadata.diagnose": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "importlib.readers": {
+   "symbols": 24,
+   "mapped": 3,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "importlib.resources": {
+   "symbols": 12,
+   "mapped": 6,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 5,
+    "source": 2
+   }
+  },
+  "importlib.resources.abc": {
+   "symbols": 20,
+   "mapped": 7,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 6,
+    "source": 2
+   }
+  },
+  "importlib.resources.readers": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "importlib.resources.simple": {
+   "symbols": 21,
+   "mapped": 4,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 3
+   }
+  },
+  "importlib.util": {
+   "symbols": 16,
+   "mapped": 1,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "inspect": {
+   "symbols": 207,
+   "mapped": 6,
+   "excluded": 201,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 5
+   }
+  },
+  "io": {
+   "symbols": 105,
+   "mapped": 33,
+   "excluded": 72,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 15,
+    "source": 18
+   }
+  },
+  "ipaddress": {
+   "symbols": 152,
+   "mapped": 46,
+   "excluded": 106,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 46
+   }
+  },
+  "itertools": {
+   "symbols": 21,
+   "mapped": 0,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "json": {
+   "symbols": 5,
+   "mapped": 4,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2,
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "json.decoder": {
+   "symbols": 16,
+   "mapped": 2,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "json.encoder": {
+   "symbols": 21,
+   "mapped": 6,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 6
+   }
+  },
+  "json.scanner": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "json.tool": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "keyword": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.btm_matcher": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixer_base": {
+   "symbols": 30,
+   "mapped": 0,
+   "excluded": 30,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_apply": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_asserts": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_basestring": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_buffer": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_dict": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_except": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_exec": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_execfile": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_exitfunc": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_filter": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_funcattrs": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_future": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_getcwdu": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_has_key": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_idioms": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_import": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_imports": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_imports2": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_input": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_intern": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_isinstance": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_itertools": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_itertools_imports": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_long": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_map": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_metaclass": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_methodattrs": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_ne": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_next": {
+   "symbols": 11,
+   "mapped": 0,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_nonzero": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_numliterals": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_operator": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_paren": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_print": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_raise": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_raw_input": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_reduce": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_reload": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_renames": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_repr": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_set_literal": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_standarderror": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_sys_exc": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_throw": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_tuple_params": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_types": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_unicode": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_urllib": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_ws_comma": {
+   "symbols": 7,
+   "mapped": 0,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_xrange": {
+   "symbols": 14,
+   "mapped": 0,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_xreadlines": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.fixes.fix_zip": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.main": {
+   "symbols": 9,
+   "mapped": 6,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 7
+   }
+  },
+  "lib2to3.pgen2.driver": {
+   "symbols": 10,
+   "mapped": 2,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 1
+   }
+  },
+  "lib2to3.pgen2.grammar": {
+   "symbols": 16,
+   "mapped": 2,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "lib2to3.pgen2.literals": {
+   "symbols": 4,
+   "mapped": 1,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1
+   }
+  },
+  "lib2to3.pgen2.parse": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.pgen2.pgen": {
+   "symbols": 33,
+   "mapped": 2,
+   "excluded": 31,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "lib2to3.pgen2.token": {
+   "symbols": 66,
+   "mapped": 0,
+   "excluded": 66,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.pgen2.tokenize": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.pygram": {
+   "symbols": 108,
+   "mapped": 0,
+   "excluded": 108,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.pytree": {
+   "symbols": 56,
+   "mapped": 0,
+   "excluded": 56,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "lib2to3.refactor": {
+   "symbols": 49,
+   "mapped": 12,
+   "excluded": 37,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 12
+   }
+  },
+  "linecache": {
+   "symbols": 7,
+   "mapped": 3,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 3
+   }
+  },
+  "locale": {
+   "symbols": 30,
+   "mapped": 5,
+   "excluded": 25,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2,
+    "sanitizer": 2,
+    "source": 1
+   }
+  },
+  "logging": {
+   "symbols": 199,
+   "mapped": 29,
+   "excluded": 170,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 29
+   }
+  },
+  "logging.config": {
+   "symbols": 43,
+   "mapped": 5,
+   "excluded": 38,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "sink": 6
+   }
+  },
+  "logging.handlers": {
+   "symbols": 147,
+   "mapped": 11,
+   "excluded": 136,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 10
+   }
+  },
+  "lzma": {
+   "symbols": 49,
+   "mapped": 9,
+   "excluded": 40,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 4,
+    "sink": 3,
+    "source": 4
+   }
+  },
+  "mailbox": {
+   "symbols": 185,
+   "mapped": 61,
+   "excluded": 124,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 33,
+    "source": 30
+   }
+  },
+  "mailcap": {
+   "symbols": 2,
+   "mapped": 2,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "marshal": {
+   "symbols": 5,
+   "mapped": 4,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2,
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "math": {
+   "symbols": 67,
+   "mapped": 0,
+   "excluded": 67,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "math.integer": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "mimetypes": {
+   "symbols": 26,
+   "mapped": 4,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4,
+    "source": 1
+   }
+  },
+  "mmap": {
+   "symbols": 68,
+   "mapped": 8,
+   "excluded": 60,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4,
+    "source": 4
+   }
+  },
+  "modulefinder": {
+   "symbols": 42,
+   "mapped": 4,
+   "excluded": 38,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4
+   }
+  },
+  "msilib": {
+   "symbols": 124,
+   "mapped": 14,
+   "excluded": 110,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 2,
+    "sink": 14
+   }
+  },
+  "msilib.schema": {
+   "symbols": 87,
+   "mapped": 0,
+   "excluded": 87,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "msilib.sequence": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "msilib.text": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "msvcrt": {
+   "symbols": 26,
+   "mapped": 4,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 4
+   }
+  },
+  "multiprocessing": {
+   "symbols": 24,
+   "mapped": 2,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "multiprocessing.connection": {
+   "symbols": 34,
+   "mapped": 10,
+   "excluded": 24,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 1,
+    "entrypoint": 1,
+    "guard": 1,
+    "sink": 3,
+    "source": 6
+   }
+  },
+  "multiprocessing.context": {
+   "symbols": 59,
+   "mapped": 2,
+   "excluded": 57,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "multiprocessing.dummy": {
+   "symbols": 14,
+   "mapped": 0,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "multiprocessing.dummy.connection": {
+   "symbols": 14,
+   "mapped": 0,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "multiprocessing.forkserver": {
+   "symbols": 15,
+   "mapped": 3,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "multiprocessing.heap": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "multiprocessing.managers": {
+   "symbols": 103,
+   "mapped": 10,
+   "excluded": 93,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 9,
+    "sink": 1
+   }
+  },
+  "multiprocessing.pool": {
+   "symbols": 28,
+   "mapped": 0,
+   "excluded": 28,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "multiprocessing.popen_fork": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "multiprocessing.popen_forkserver": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "multiprocessing.popen_spawn_posix": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "multiprocessing.popen_spawn_win32": {
+   "symbols": 16,
+   "mapped": 0,
+   "excluded": 16,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "multiprocessing.process": {
+   "symbols": 19,
+   "mapped": 1,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1
+   }
+  },
+  "multiprocessing.queues": {
+   "symbols": 19,
+   "mapped": 3,
+   "excluded": 16,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 3
+   }
+  },
+  "multiprocessing.reduction": {
+   "symbols": 39,
+   "mapped": 5,
+   "excluded": 34,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 4,
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "multiprocessing.resource_sharer": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "multiprocessing.resource_tracker": {
+   "symbols": 11,
+   "mapped": 0,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "multiprocessing.shared_memory": {
+   "symbols": 11,
+   "mapped": 4,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 2
+   }
+  },
+  "multiprocessing.sharedctypes": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "multiprocessing.spawn": {
+   "symbols": 13,
+   "mapped": 5,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 5
+   }
+  },
+  "multiprocessing.synchronize": {
+   "symbols": 22,
+   "mapped": 0,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "multiprocessing.util": {
+   "symbols": 30,
+   "mapped": 6,
+   "excluded": 24,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 6
+   }
+  },
+  "netrc": {
+   "symbols": 8,
+   "mapped": 4,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1,
+    "source": 3
+   }
+  },
+  "nis": {
+   "symbols": 5,
+   "mapped": 3,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "nntplib": {
+   "symbols": 64,
+   "mapped": 17,
+   "excluded": 47,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 3,
+    "sink": 4,
+    "source": 11
+   }
+  },
+  "nt": {
+   "symbols": 1,
+   "mapped": 1,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 1
+   }
+  },
+  "ntpath": {
+   "symbols": 4,
+   "mapped": 2,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 1
+   }
+  },
+  "nturl2path": {
+   "symbols": 2,
+   "mapped": 2,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 1
+   }
+  },
+  "numbers": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "opcode": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "operator": {
+   "symbols": 57,
+   "mapped": 2,
+   "excluded": 55,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "optparse": {
+   "symbols": 139,
+   "mapped": 6,
+   "excluded": 133,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 4
+   }
+  },
+  "os": {
+   "symbols": 575,
+   "mapped": 100,
+   "excluded": 475,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 22,
+    "crypto": 2,
+    "propagator": 3,
+    "sink": 56,
+    "source": 18
+   }
+  },
+  "ossaudiodev": {
+   "symbols": 118,
+   "mapped": 2,
+   "excluded": 116,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "pathlib": {
+   "symbols": 79,
+   "mapped": 32,
+   "excluded": 47,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 2,
+    "propagator": 2,
+    "sanitizer": 5,
+    "sink": 25,
+    "source": 2
+   }
+  },
+  "pathlib.types": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "pdb": {
+   "symbols": 136,
+   "mapped": 13,
+   "excluded": 123,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 13
+   }
+  },
+  "pickle": {
+   "symbols": 99,
+   "mapped": 7,
+   "excluded": 92,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3,
+    "sink": 4,
+    "source": 3
+   }
+  },
+  "pickletools": {
+   "symbols": 91,
+   "mapped": 3,
+   "excluded": 88,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 2,
+    "source": 1
+   }
+  },
+  "pipes": {
+   "symbols": 9,
+   "mapped": 4,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 6
+   }
+  },
+  "pkgutil": {
+   "symbols": 16,
+   "mapped": 5,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 5,
+    "source": 2
+   }
+  },
+  "platform": {
+   "symbols": 46,
+   "mapped": 2,
+   "excluded": 44,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "plistlib": {
+   "symbols": 12,
+   "mapped": 4,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2,
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "poplib": {
+   "symbols": 38,
+   "mapped": 7,
+   "excluded": 31,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 2,
+    "sink": 3,
+    "source": 3
+   }
+  },
+  "posix": {
+   "symbols": 1,
+   "mapped": 1,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 1
+   }
+  },
+  "posixpath": {
+   "symbols": 29,
+   "mapped": 8,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 6,
+    "source": 1
+   }
+  },
+  "pprint": {
+   "symbols": 12,
+   "mapped": 6,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3,
+    "sink": 3
+   }
+  },
+  "profile": {
+   "symbols": 16,
+   "mapped": 6,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 8
+   }
+  },
+  "profiling.sampling.collector": {
+   "symbols": 9,
+   "mapped": 1,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "profiling.sampling.gecko_collector": {
+   "symbols": 66,
+   "mapped": 1,
+   "excluded": 65,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "profiling.sampling.heatmap_collector": {
+   "symbols": 6,
+   "mapped": 1,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "profiling.sampling.jsonl_collector": {
+   "symbols": 4,
+   "mapped": 1,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "profiling.sampling.pstats_collector": {
+   "symbols": 5,
+   "mapped": 1,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "profiling.sampling.stack_collector": {
+   "symbols": 12,
+   "mapped": 3,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "profiling.sampling.string_table": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "profiling.tracing": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "pstats": {
+   "symbols": 44,
+   "mapped": 5,
+   "excluded": 39,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 9
+   }
+  },
+  "pty": {
+   "symbols": 9,
+   "mapped": 2,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "pwd": {
+   "symbols": 14,
+   "mapped": 0,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "py_compile": {
+   "symbols": 12,
+   "mapped": 1,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "pyclbr": {
+   "symbols": 21,
+   "mapped": 2,
+   "excluded": 19,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "pydoc": {
+   "symbols": 131,
+   "mapped": 29,
+   "excluded": 102,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "sanitizer": 2,
+    "sink": 29,
+    "source": 3
+   }
+  },
+  "pydoc_data.module_docs": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "pydoc_data.topics": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "pyexpat": {
+   "symbols": 62,
+   "mapped": 6,
+   "excluded": 56,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 4,
+    "sink": 2
+   }
+  },
+  "pyexpat.errors": {
+   "symbols": 46,
+   "mapped": 0,
+   "excluded": 46,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "pyexpat.model": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "queue": {
+   "symbols": 33,
+   "mapped": 0,
+   "excluded": 33,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "quopri": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "random": {
+   "symbols": 55,
+   "mapped": 49,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 49
+   }
+  },
+  "re": {
+   "symbols": 86,
+   "mapped": 8,
+   "excluded": 78,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 8
+   }
+  },
+  "readline": {
+   "symbols": 28,
+   "mapped": 6,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4,
+    "source": 2
+   }
+  },
+  "reprlib": {
+   "symbols": 29,
+   "mapped": 2,
+   "excluded": 27,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2
+   }
+  },
+  "resource": {
+   "symbols": 48,
+   "mapped": 2,
+   "excluded": 46,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 2
+   }
+  },
+  "rlcompleter": {
+   "symbols": 4,
+   "mapped": 2,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "runpy": {
+   "symbols": 2,
+   "mapped": 2,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "sched": {
+   "symbols": 16,
+   "mapped": 0,
+   "excluded": 16,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "secrets": {
+   "symbols": 7,
+   "mapped": 6,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 6
+   }
+  },
+  "select": {
+   "symbols": 91,
+   "mapped": 0,
+   "excluded": 91,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "selectors": {
+   "symbols": 48,
+   "mapped": 0,
+   "excluded": 48,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "shelve": {
+   "symbols": 14,
+   "mapped": 8,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 10,
+    "source": 6
+   }
+  },
+  "shlex": {
+   "symbols": 31,
+   "mapped": 1,
+   "excluded": 30,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "shutil": {
+   "symbols": 34,
+   "mapped": 13,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 3,
+    "propagator": 1,
+    "sink": 15
+   }
+  },
+  "signal": {
+   "symbols": 130,
+   "mapped": 4,
+   "excluded": 126,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 4
+   }
+  },
+  "site": {
+   "symbols": 30,
+   "mapped": 5,
+   "excluded": 25,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 5
+   }
+  },
+  "smtpd": {
+   "symbols": 44,
+   "mapped": 16,
+   "excluded": 28,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 3,
+    "entrypoint": 4,
+    "sink": 2,
+    "source": 7
+   }
+  },
+  "smtplib": {
+   "symbols": 76,
+   "mapped": 15,
+   "excluded": 61,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 3,
+    "sink": 12,
+    "source": 1
+   }
+  },
+  "sndhdr": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "socket": {
+   "symbols": 641,
+   "mapped": 25,
+   "excluded": 616,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 1,
+    "entrypoint": 2,
+    "sink": 13,
+    "source": 9
+   }
+  },
+  "socketserver": {
+   "symbols": 80,
+   "mapped": 26,
+   "excluded": 54,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "entrypoint": 17,
+    "sink": 1,
+    "source": 7
+   }
+  },
+  "spwd": {
+   "symbols": 17,
+   "mapped": 2,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 2
+   }
+  },
+  "sqlite3": {
+   "symbols": 261,
+   "mapped": 18,
+   "excluded": 243,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 2,
+    "guard": 1,
+    "sink": 11,
+    "source": 4
+   }
+  },
+  "sqlite3.dbapi2": {
+   "symbols": 14,
+   "mapped": 0,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "sre_compile": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "sre_constants": {
+   "symbols": 105,
+   "mapped": 0,
+   "excluded": 105,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "sre_parse": {
+   "symbols": 51,
+   "mapped": 0,
+   "excluded": 51,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "ssl": {
+   "symbols": 352,
+   "mapped": 53,
+   "excluded": 299,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 31,
+    "crypto": 7,
+    "guard": 1,
+    "sink": 7,
+    "source": 13
+   }
+  },
+  "stat": {
+   "symbols": 103,
+   "mapped": 0,
+   "excluded": 103,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "statistics": {
+   "symbols": 38,
+   "mapped": 2,
+   "excluded": 36,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 2
+   }
+  },
+  "string": {
+   "symbols": 30,
+   "mapped": 4,
+   "excluded": 26,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 4
+   }
+  },
+  "string.templatelib": {
+   "symbols": 10,
+   "mapped": 1,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1
+   }
+  },
+  "stringprep": {
+   "symbols": 26,
+   "mapped": 0,
+   "excluded": 26,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "struct": {
+   "symbols": 15,
+   "mapped": 6,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 6,
+    "source": 6
+   }
+  },
+  "subprocess": {
+   "symbols": 73,
+   "mapped": 19,
+   "excluded": 54,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 9,
+    "source": 14
+   }
+  },
+  "sunau": {
+   "symbols": 57,
+   "mapped": 6,
+   "excluded": 51,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 7,
+    "source": 1
+   }
+  },
+  "symtable": {
+   "symbols": 52,
+   "mapped": 0,
+   "excluded": 52,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "sys": {
+   "symbols": 220,
+   "mapped": 11,
+   "excluded": 209,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "sink": 7,
+    "source": 3
+   }
+  },
+  "sysconfig": {
+   "symbols": 15,
+   "mapped": 0,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "syslog": {
+   "symbols": 45,
+   "mapped": 1,
+   "excluded": 44,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "tabnanny": {
+   "symbols": 8,
+   "mapped": 1,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "tarfile": {
+   "symbols": 146,
+   "mapped": 44,
+   "excluded": 102,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 4,
+    "sanitizer": 8,
+    "sink": 29,
+    "source": 11
+   }
+  },
+  "telnetlib": {
+   "symbols": 101,
+   "mapped": 12,
+   "excluded": 89,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 9
+   }
+  },
+  "tempfile": {
+   "symbols": 59,
+   "mapped": 22,
+   "excluded": 37,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 13,
+    "source": 9
+   }
+  },
+  "termios": {
+   "symbols": 265,
+   "mapped": 0,
+   "excluded": 265,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "textwrap": {
+   "symbols": 27,
+   "mapped": 0,
+   "excluded": 27,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "this": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "threading": {
+   "symbols": 85,
+   "mapped": 0,
+   "excluded": 85,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "time": {
+   "symbols": 60,
+   "mapped": 0,
+   "excluded": 60,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "timeit": {
+   "symbols": 9,
+   "mapped": 7,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 7
+   }
+  },
+  "tkinter": {
+   "symbols": 725,
+   "mapped": 26,
+   "excluded": 699,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 4,
+    "sink": 14,
+    "source": 8
+   }
+  },
+  "tkinter.colorchooser": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "tkinter.commondialog": {
+   "symbols": 5,
+   "mapped": 1,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 1
+   }
+  },
+  "tkinter.constants": {
+   "symbols": 77,
+   "mapped": 0,
+   "excluded": 77,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "tkinter.dialog": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "tkinter.dnd": {
+   "symbols": 7,
+   "mapped": 0,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "tkinter.filedialog": {
+   "symbols": 52,
+   "mapped": 9,
+   "excluded": 43,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 9
+   }
+  },
+  "tkinter.font": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "tkinter.messagebox": {
+   "symbols": 26,
+   "mapped": 0,
+   "excluded": 26,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "tkinter.scrolledtext": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "tkinter.simpledialog": {
+   "symbols": 15,
+   "mapped": 3,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 3
+   }
+  },
+  "tkinter.tix": {
+   "symbols": 218,
+   "mapped": 3,
+   "excluded": 215,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "tkinter.ttk": {
+   "symbols": 142,
+   "mapped": 2,
+   "excluded": 140,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "token": {
+   "symbols": 78,
+   "mapped": 0,
+   "excluded": 78,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "tokenize": {
+   "symbols": 63,
+   "mapped": 1,
+   "excluded": 62,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "tomllib": {
+   "symbols": 8,
+   "mapped": 2,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "trace": {
+   "symbols": 35,
+   "mapped": 7,
+   "excluded": 28,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 9
+   }
+  },
+  "traceback": {
+   "symbols": 47,
+   "mapped": 10,
+   "excluded": 37,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 10
+   }
+  },
+  "tracemalloc": {
+   "symbols": 47,
+   "mapped": 2,
+   "excluded": 45,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 1
+   }
+  },
+  "tty": {
+   "symbols": 11,
+   "mapped": 0,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "turtle": {
+   "symbols": 272,
+   "mapped": 13,
+   "excluded": 259,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 9,
+    "source": 4
+   }
+  },
+  "types": {
+   "symbols": 119,
+   "mapped": 5,
+   "excluded": 114,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 5
+   }
+  },
+  "typing": {
+   "symbols": 175,
+   "mapped": 7,
+   "excluded": 168,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4,
+    "source": 3
+   }
+  },
+  "typing_extensions": {
+   "symbols": 27,
+   "mapped": 0,
+   "excluded": 27,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unicodedata": {
+   "symbols": 37,
+   "mapped": 0,
+   "excluded": 37,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unittest": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unittest._log": {
+   "symbols": 7,
+   "mapped": 0,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unittest.async_case": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unittest.case": {
+   "symbols": 111,
+   "mapped": 0,
+   "excluded": 111,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unittest.loader": {
+   "symbols": 17,
+   "mapped": 3,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "unittest.main": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unittest.mock": {
+   "symbols": 123,
+   "mapped": 0,
+   "excluded": 123,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unittest.result": {
+   "symbols": 30,
+   "mapped": 0,
+   "excluded": 30,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unittest.runner": {
+   "symbols": 26,
+   "mapped": 0,
+   "excluded": 26,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unittest.signals": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unittest.suite": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unittest.util": {
+   "symbols": 15,
+   "mapped": 0,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "urllib.error": {
+   "symbols": 12,
+   "mapped": 5,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 5
+   }
+  },
+  "urllib.parse": {
+   "symbols": 88,
+   "mapped": 8,
+   "excluded": 80,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 4,
+    "sanitizer": 4
+   }
+  },
+  "urllib.request": {
+   "symbols": 177,
+   "mapped": 27,
+   "excluded": 150,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "propagator": 1,
+    "sanitizer": 1,
+    "sink": 21,
+    "source": 8
+   }
+  },
+  "urllib.response": {
+   "symbols": 34,
+   "mapped": 9,
+   "excluded": 25,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 9
+   }
+  },
+  "urllib.robotparser": {
+   "symbols": 13,
+   "mapped": 2,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "uu": {
+   "symbols": 3,
+   "mapped": 2,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4
+   }
+  },
+  "uuid": {
+   "symbols": 41,
+   "mapped": 7,
+   "excluded": 34,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 7
+   }
+  },
+  "venv": {
+   "symbols": 23,
+   "mapped": 13,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 14
+   }
+  },
+  "warnings": {
+   "symbols": 22,
+   "mapped": 3,
+   "excluded": 19,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "wave": {
+   "symbols": 52,
+   "mapped": 6,
+   "excluded": 46,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 7,
+    "source": 1
+   }
+  },
+  "weakref": {
+   "symbols": 53,
+   "mapped": 0,
+   "excluded": 53,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "webbrowser": {
+   "symbols": 41,
+   "mapped": 27,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 27
+   }
+  },
+  "winreg": {
+   "symbols": 79,
+   "mapped": 18,
+   "excluded": 61,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 15,
+    "source": 5
+   }
+  },
+  "winsound": {
+   "symbols": 25,
+   "mapped": 1,
+   "excluded": 24,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "wsgiref.handlers": {
+   "symbols": 49,
+   "mapped": 10,
+   "excluded": 39,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "entrypoint": 1,
+    "sink": 3,
+    "source": 5
+   }
+  },
+  "wsgiref.headers": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "wsgiref.simple_server": {
+   "symbols": 17,
+   "mapped": 4,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 3,
+    "source": 1
+   }
+  },
+  "wsgiref.types": {
+   "symbols": 12,
+   "mapped": 5,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "wsgiref.util": {
+   "symbols": 10,
+   "mapped": 3,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 3
+   }
+  },
+  "wsgiref.validate": {
+   "symbols": 24,
+   "mapped": 5,
+   "excluded": 19,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "xdrlib": {
+   "symbols": 45,
+   "mapped": 16,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 16,
+    "source": 16
+   }
+  },
+  "xml.dom": {
+   "symbols": 73,
+   "mapped": 0,
+   "excluded": 73,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "xml.dom.NodeFilter": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "xml.dom.domreg": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "xml.dom.expatbuilder": {
+   "symbols": 83,
+   "mapped": 11,
+   "excluded": 72,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 12,
+    "source": 9
+   }
+  },
+  "xml.dom.minicompat": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "xml.dom.minidom": {
+   "symbols": 353,
+   "mapped": 11,
+   "excluded": 342,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 9,
+    "sink": 3,
+    "source": 2
+   }
+  },
+  "xml.dom.pulldom": {
+   "symbols": 53,
+   "mapped": 4,
+   "excluded": 49,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 4
+   }
+  },
+  "xml.dom.xmlbuilder": {
+   "symbols": 65,
+   "mapped": 4,
+   "excluded": 61,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 5,
+    "source": 3
+   }
+  },
+  "xml.etree.ElementInclude": {
+   "symbols": 8,
+   "mapped": 2,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "xml.etree.ElementPath": {
+   "symbols": 14,
+   "mapped": 0,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "xml.etree.ElementTree": {
+   "symbols": 87,
+   "mapped": 17,
+   "excluded": 70,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2,
+    "sink": 17,
+    "source": 9
+   }
+  },
+  "xml.parsers.expat": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "xml.sax": {
+   "symbols": 19,
+   "mapped": 2,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4
+   }
+  },
+  "xml.sax.expatreader": {
+   "symbols": 38,
+   "mapped": 2,
+   "excluded": 36,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4
+   }
+  },
+  "xml.sax.handler": {
+   "symbols": 67,
+   "mapped": 0,
+   "excluded": 67,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "xml.sax.saxutils": {
+   "symbols": 44,
+   "mapped": 5,
+   "excluded": 39,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 2,
+    "sink": 5
+   }
+  },
+  "xml.sax.xmlreader": {
+   "symbols": 59,
+   "mapped": 3,
+   "excluded": 56,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 7
+   }
+  },
+  "xml.utils": {
+   "symbols": 2,
+   "mapped": 2,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 2
+   }
+  },
+  "xmlrpc.client": {
+   "symbols": 119,
+   "mapped": 17,
+   "excluded": 102,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "propagator": 4,
+    "sanitizer": 1,
+    "sink": 8,
+    "source": 7
+   }
+  },
+  "xmlrpc.server": {
+   "symbols": 49,
+   "mapped": 14,
+   "excluded": 35,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 12,
+    "propagator": 1,
+    "sink": 1
+   }
+  },
+  "xxlimited": {
+   "symbols": 7,
+   "mapped": 0,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "zipapp": {
+   "symbols": 3,
+   "mapped": 2,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 1
+   }
+  },
+  "zipfile": {
+   "symbols": 107,
+   "mapped": 24,
+   "excluded": 83,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 12,
+    "source": 16
+   }
+  },
+  "zipfile._path": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "zipimport": {
+   "symbols": 17,
+   "mapped": 4,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 1
+   }
+  },
+  "zlib": {
+   "symbols": 43,
+   "mapped": 2,
+   "excluded": 41,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2
+   }
+  },
+  "zoneinfo": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  }
+ }
+}

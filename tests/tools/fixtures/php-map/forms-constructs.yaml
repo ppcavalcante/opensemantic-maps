@@ -1,0 +1,11 @@
+# php-map slice 2 (P28): eval, backtick, exit and the include constructs without skip_literal
+lang: php
+surface: coverage/php-api-surface.txt
+entries:
+  - {api: language.eval, role: sink, facet: code-eval}
+  - {api: language.backtick, role: sink, facet: process-exec}
+  - {api: language.exit, role: sink, facet: process-exec}
+  - {api: language.include, role: sink, facet: code-eval}
+  - {api: language.include_once, role: sink, facet: code-eval}
+  - {api: language.require, role: sink, facet: code-eval}
+  - {api: language.require_once, role: sink, facet: code-eval}

@@ -1,0 +1,84 @@
+freshrss +overlay: points: gd writers 0, with no path 0; strict in_array/array_search 124; ctype 55; cb OTHER 0; mb_ereg_replace family 0, with a fourth argument 0
+  sink-sanitizer: as classified 324; gd-path 324; strict 307; ctype 315; cb-other 324
+  source-sink: as classified 34; gd-path 34; strict 34; ctype 34; cb-other 34
+  strict: sink-sanitizer drops app/Controllers/extensionController.php:47 getAvailableExtensionList
+  strict: sink-sanitizer drops app/Controllers/userController.php:366 createUser
+  strict: sink-sanitizer drops app/Models/EntryDAO.php:1797 listByIds
+  strict: sink-sanitizer drops app/Models/EntryDAO.php:1665 listWhereRaw
+  strict: sink-sanitizer drops app/Models/EntryDAO.php:883 selectAll
+  strict: sink-sanitizer drops app/Models/SimplePieFetch.php:52 on_http_response
+  strict: sink-sanitizer drops app/install.php:201 saveStep3
+  strict: sink-sanitizer drops app/layout/aside_subscription.phtml:1 <file>
+  strict: sink-sanitizer drops app/views/configure/display.phtml:1 <file>
+  strict: sink-sanitizer drops app/views/helpers/index/article.phtml:1 <file>
+  strict: sink-sanitizer drops app/views/index/normal.phtml:1 <file>
+  strict: sink-sanitizer drops cli/_cli.php:68 performRequirementCheck
+  strict: sink-sanitizer drops cli/do-install.php:1 <file>
+  strict: sink-sanitizer drops cli/list-users.php:1 <file>
+  strict: sink-sanitizer drops cli/reconfigure.php:1 <file>
+  strict: sink-sanitizer drops lib/Minz/ModelPdo.php:37 dbConnect
+  strict: sink-sanitizer drops p/api/query.php:1 <file>
+  ctype: sink-sanitizer drops app/Models/Feed.php:1461 pubSubHubbubPrepare
+  ctype: sink-sanitizer drops app/Models/FormAuth.php:137 deleteCookie
+  ctype: sink-sanitizer drops app/Models/FormAuth.php:89 getCredentialsFromCookie
+  ctype: sink-sanitizer drops app/Models/TagDAO.php:331 tagEntries
+  ctype: sink-sanitizer drops app/Utils/feverUtil.php:64 deleteKey
+  ctype: sink-sanitizer drops app/Utils/httpUtil.php:74 setRetryAfter
+  ctype: sink-sanitizer drops cli/user-info.php:1 <file>
+  ctype: sink-sanitizer drops p/api/fever.php:169 authenticate
+  ctype: sink-sanitizer drops p/api/query.php:1 <file>
+freshrss map: points: gd writers 0, with no path 0; strict in_array/array_search 124; ctype 55; cb OTHER 0; mb_ereg_replace family 0, with a fourth argument 0
+  sink-sanitizer: as classified 256; gd-path 256; strict 242; ctype 248; cb-other 256
+  source-sink: as classified 34; gd-path 34; strict 34; ctype 34; cb-other 34
+cacti +overlay: points: gd writers 5, with no path 5; strict in_array/array_search 203; ctype 30; cb OTHER 0; mb_ereg_replace family 0, with a fourth argument 0
+  sink-sanitizer: as classified 987; gd-path 987; strict 945; ctype 983; cb-other 987
+  source-sink: as classified 248; gd-path 248; strict 248; ctype 248; cb-other 248
+  strict: sink-sanitizer drops cli/audit_database.php:487 report_audit_results
+  strict: sink-sanitizer drops cli/audit_graph_template_inputs.php:1 <file>
+  strict: sink-sanitizer drops cli/convert_tables.php:1 <file>
+  strict: sink-sanitizer drops cli/push_out_hosts.php:1 <file>
+  strict: sink-sanitizer drops cli/rrdresize.php:1010 dirToArrayOne
+  strict: sink-sanitizer drops cli/sqltable_to_php.php:90 sqltable_to_php
+  strict: sink-sanitizer drops cmd.php:1 <file>
+  strict: sink-sanitizer drops data_debug.php:1 <file>
+  strict: sink-sanitizer drops data_input.php:372 field_edit
+  strict: sink-sanitizer drops graphs_new.php:460 graphs
+  strict: sink-sanitizer drops host.php:1 <file>
+  strict: sink-sanitizer drops include/global.php:1 <file>
+  strict: sink-sanitizer drops include/themes/midwinter/update_hash.php:28 file_search
+  strict: sink-sanitizer drops lib/Auth/OpenIdLoginProvider.php:203 verifyIdToken
+  strict: sink-sanitizer drops lib/api_automation.php:925 display_new_graphs
+  strict: sink-sanitizer drops lib/api_device.php:2588 api_clone_device_template
+  strict: sink-sanitizer drops lib/api_device.php:1976 api_clone_device_template_check_for_errors
+  strict: sink-sanitizer drops lib/api_device.php:3221 api_device_template_download
+  strict: sink-sanitizer drops lib/cacti_dispatch.php:49 cacti_dispatch
+  strict: sink-sanitizer drops lib/database.php:46 db_connect_real
+  strict: sink-sanitizer drops lib/database.php:1308 db_index_exists
+  strict: sink-sanitizer drops lib/database.php:1343 db_index_matches
+  strict: sink-sanitizer drops lib/functions.php:58 cacti_http
+  strict: sink-sanitizer drops lib/installer.php:4647 disableInvalidPlugins
+  strict: sink-sanitizer drops lib/ldap.php:986 IsActiveDirectory
+  strict: sink-sanitizer drops lib/mib_parser.php:200 parse_simple_token
+  strict: sink-sanitizer drops lib/plugins.php:47 api_plugin_hook
+  strict: sink-sanitizer drops lib/plugins.php:113 api_plugin_hook_function
+  strict: sink-sanitizer drops lib/poller.php:1835 md5sum_path
+  strict: sink-sanitizer drops lib/rrd.php:3965 rrdtool_function_theme_font_options
+  strict: sink-sanitizer drops lib/rrd.php:199 rrdtool_proxy_connect
+  strict: sink-sanitizer drops lib/snmpagent.php:537 snmpagent_get_pluginslist
+  strict: sink-sanitizer drops managers.php:685 form_save
+  strict: sink-sanitizer drops plugins.php:1 <file>
+  strict: sink-sanitizer drops plugins.php:439 plugins_load_temp_table
+  strict: sink-sanitizer drops reports.php:1 <file>
+  strict: sink-sanitizer drops scripts/ss_mikrotik_wireless_reg.php:34 ss_mikrotik_wireless_reg
+  strict: sink-sanitizer drops settings.php:55 display_settings
+  strict: sink-sanitizer drops tree.php:1 <file>
+  strict: sink-sanitizer drops user_admin.php:2212 user
+  strict: sink-sanitizer drops utilities.php:1 <file>
+  strict: sink-sanitizer drops utilities.php:1584 snmpagent_utilities_run_cache
+  ctype: sink-sanitizer drops lib/api_device.php:2588 api_clone_device_template
+  ctype: sink-sanitizer drops lib/api_device.php:3221 api_device_template_download
+  ctype: sink-sanitizer drops lib/html_graph.php:1257 html_graph_list_view
+  ctype: sink-sanitizer drops lib/html_graph.php:866 html_graph_preview_view
+cacti map: points: gd writers 5, with no path 5; strict in_array/array_search 203; ctype 30; cb OTHER 0; mb_ereg_replace family 0, with a fourth argument 0
+  sink-sanitizer: as classified 983; gd-path 983; strict 941; ctype 979; cb-other 983
+  source-sink: as classified 248; gd-path 248; strict 248; ctype 248; cb-other 248

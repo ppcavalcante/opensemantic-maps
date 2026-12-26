@@ -1,0 +1,5 @@
+{
+ "name": "php-map/canary",
+ "config": {"vendor-dir": "include/vendor", "platform": {"php": "7.0"}},
+ "autoload": {"files": ["canary-autoload-files.php"], "psr-4": {"Canary\\": "src/"}}
+}

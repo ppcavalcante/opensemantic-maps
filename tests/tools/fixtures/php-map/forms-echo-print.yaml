@@ -1,0 +1,6 @@
+# php-map slice 2 (P23): the echo and print construct forms, over the pinned surface
+lang: php
+surface: coverage/php-api-surface.txt
+entries:
+  - {api: language.echo, role: sink, facet: html-render}
+  - {api: language.print, role: sink, facet: html-render}

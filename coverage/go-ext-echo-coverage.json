@@ -1,0 +1,69 @@
+{
+ "_generated": "by build/coverage.py from coverage/go-ext-echo-api-surface.txt \u2014 do not edit",
+ "lang": "go",
+ "surface": "coverage/go-ext-echo-api-surface.txt",
+ "summary": {
+  "symbols": 717,
+  "mapped": 169,
+  "excluded": 548,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 2,
+  "packages_done": 2,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "field": {
+   "excluded": 183,
+   "mapped": 35
+  },
+  "func": {
+   "excluded": 57,
+   "mapped": 53
+  },
+  "imethod": {
+   "excluded": 14,
+   "mapped": 3
+  },
+  "method": {
+   "excluded": 178,
+   "mapped": 77
+  },
+  "type": {
+   "excluded": 77,
+   "mapped": 1
+  },
+  "var": {
+   "excluded": 39
+  }
+ },
+ "packages": {
+  "github.com/labstack/echo/v5": {
+   "symbols": 415,
+   "mapped": 117,
+   "excluded": 298,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 15,
+    "entrypoint": 42,
+    "sanitizer": 2,
+    "sink": 28,
+    "source": 38
+   }
+  },
+  "github.com/labstack/echo/v5/middleware": {
+   "symbols": 302,
+   "mapped": 52,
+   "excluded": 250,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 35,
+    "guard": 10,
+    "sink": 7
+   }
+  }
+ }
+}

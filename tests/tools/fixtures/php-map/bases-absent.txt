@@ -1,0 +1,6 @@
+# PHP fixture surface (php-map slice 2, P7: a bases= target that is no surface id), in build/surface_php.py's row format
+# split: module
+# package SPL SPL
+# package standard standard
+standard.exec	function	php7.4	-	-
+SPL.SplFileObject	class	php7.4	-	bases=SPL.NoSuchBase_q7

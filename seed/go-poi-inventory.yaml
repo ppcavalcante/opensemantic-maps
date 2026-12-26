@@ -1,0 +1,83 @@
+# Points-of-interest inventory for Go.
+# These rules deliberately assert NO defect. They enumerate the places a deeper
+# analysis should anchor on: trust boundaries, dangerous operations, and the
+# validators that sit between them. High recall by design; severity INFO.
+rules:
+  - id: poi-untrusted-input
+    message: "Untrusted input enters here."
+    languages: [go]
+    severity: INFO
+    metadata: {category: security, subcategory: [audit], poi: source, confidence: HIGH}
+    pattern-either:
+      - pattern: $R.URL.Query().Get(...)
+      - pattern: $R.URL.Query()
+      - pattern: $R.FormValue(...)
+      - pattern: $R.PostFormValue(...)
+      - pattern: $R.Header.Get(...)
+      - pattern: $R.Cookie(...)
+      - pattern: $R.ParseMultipartForm(...)
+      - pattern: io.ReadAll($R.Body)
+      - pattern: mux.Vars($R)
+
+  - id: poi-process-exec
+    message: "Process execution happens here."
+    languages: [go]
+    severity: INFO
+    metadata: {category: security, subcategory: [audit], poi: sink, confidence: HIGH}
+    pattern-either:
+      - pattern: exec.Command(...)
+      - pattern: exec.CommandContext(...)
+      - pattern: syscall.Exec(...)
+
+  - id: poi-filesystem-write
+    message: "Filesystem write happens here."
+    languages: [go]
+    severity: INFO
+    metadata: {category: security, subcategory: [audit], poi: sink, confidence: HIGH}
+    pattern-either:
+      - pattern: os.WriteFile(...)
+      - pattern: os.Create(...)
+      - pattern: os.OpenFile(...)
+      - pattern: os.Remove(...)
+      - pattern: os.RemoveAll(...)
+      - pattern: os.Rename(...)
+
+  - id: poi-outbound-request
+    message: "Outbound network request originates here."
+    languages: [go]
+    severity: INFO
+    metadata: {category: security, subcategory: [audit], poi: sink, confidence: HIGH}
+    pattern-either:
+      - pattern: http.Get(...)
+      - pattern: http.Post(...)
+      - pattern: http.NewRequest(...)
+      - pattern: $C.Do($REQ)
+      - pattern: net.Dial(...)
+
+  - id: poi-trust-boundary
+    message: "Validation or normalisation happens here — a candidate trust boundary."
+    languages: [go]
+    severity: INFO
+    metadata: {category: security, subcategory: [audit], poi: sanitizer, confidence: MEDIUM}
+    pattern-either:
+      - pattern: filepath.Clean(...)
+      - pattern: path.Clean(...)
+      - pattern: strconv.Atoi(...)
+      - pattern: strconv.ParseInt(...)
+      - pattern: url.Parse(...)
+      - pattern: url.QueryEscape(...)
+      - pattern: html.EscapeString(...)
+      - pattern: template.HTMLEscapeString(...)
+
+  - id: poi-crypto-material
+    message: "Cryptographic material is handled here."
+    languages: [go]
+    severity: INFO
+    metadata: {category: security, subcategory: [audit], poi: crypto, confidence: HIGH}
+    pattern-either:
+      - pattern: tls.Config{...}
+      - pattern: rand.Read(...)
+      - pattern: $X.Sign(...)
+      - pattern: $X.Verify(...)
+      - pattern: hmac.New(...)
+      - pattern: aes.NewCipher(...)

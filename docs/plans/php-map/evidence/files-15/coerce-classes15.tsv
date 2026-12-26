@@ -1,0 +1,66 @@
+# php-map slice 15 fix round 1 (MAJOR 3): each function the coercions alone clear from sink - sanitizer
+# (cleared15.out's `coerce` blocks), read and classed: reaches (the coerced value, or a value computed from
+# it, is in a labelled argument of a sink of the function), call-only (it is an argument of a sink call, not
+# a labelled one), none (it reaches no sink of the function: a condition, a project call, a query parameter,
+# the return value, or a sink's own output). corpus, function, class, reason
+freshrss	app/views/auth/reauth.phtml:1	<file>	reaches	intval($reauth_time / 60) is an operand of the <?= at 23 (html-render)
+freshrss	app/views/configure/archiving.phtml:1	<file>	reaches	intval(ttl_default) is in the echoed option at 29-30 (html-render)
+cacti	auth_2fa.php:1	<file>	none	$tfaMins (42) goes to the time window and hash_hmac (48, 61, 90); no print or header holds it
+cacti	automation_devices.php:644	export_discovery_results	reaches	$days and $hours (669-670) make $uptime, printed in the CSV row at 676
+cacti	cli/add_device.php:1	<file>	reaches	$template_id and $snmp_ver (53, 55) are printed in the messages at 362, 508, 552-557
+cacti	cli/add_group.php:1	<file>	reaches	$groupId (65) is printed at 140 and 190
+cacti	cli/add_group_perms.php:1	<file>	reaches	$groupId and $itemId (71, 88) are printed at 199, 227-254; $hostId (92) goes to a prepared query only
+cacti	cli/add_perms.php:1	<file>	reaches	$userId and $itemId (69, 85) are printed at 201, 230-257; $hostId (89) goes to a prepared query only
+cacti	cli/add_tree.php:1	<file>	reaches	$treeId, $parentNode, $graphId, $siteId, $hostId (90-110) are printed in the messages at 249-336
+cacti	cli/audit_database.php:190	audit_database_defaults_file	reaches	intval($port) (220) is in $contents, file_put_contents' data at 223 (file-write args [0, 1])
+cacti	cli/batchgapfix.php:1	<file>	none	$child (112) goes to conditions and unregister_process (219, 399); the exec at 325 passes $i, not $child
+cacti	cli/change_device.php:1	<file>	reaches	$device_id (77) is printed at 328, 496, 519; $overrides['disabled'] (126) is 'on' or '' by the coercion's comparison
+cacti	cli/clone_device_template.php:1	<file>	none	$list_device and $template_id (101, 105) go to project functions (180, 228, 296); no sink of the file holds them
+cacti	cli/float_rrdfiles.php:341	float_rrdfile	reaches	$timestamp (417) is formatted by date() into the sprintf fwrite writes to the log stream at 431-434 (fwrite args [1])
+cacti	cli/import_template.php:1	<file>	reaches	$profile_id (80) is printed at 110
+cacti	cli/migrate_poller.php:1	<file>	none	$source_poller and $dest_poller (73, 77) go to conditions and project functions (112-147); no print holds them
+cacti	cli/poller_reindex_hosts.php:1	<file>	none	$host_id and $query_id (96, 108) go to prepared-query parameters and reindex_master_handler (188-233)
+cacti	cli/rebuild_poller_cache.php:1	<file>	none	the three ids (83-103) go to $rp_type, a process-name suffix (171-179, 203), and prepared-query parameters
+cacti	cli/remove_broken_graphs.php:1	<file>	reaches	$local_graph_id (168) is printf's argument at 172 (printf args [0, 1])
+cacti	cli/rrdresize.php:1	<file>	none	$local_data_id (306) goes to in_array, f_notify and boost_process_poller_output (308-388); no sink of the file holds it
+cacti	cli/structure_rra_paths.php:1	<file>	none	$maxdirs (134) goes into SQL text (153-176), which is not a mapped sink here; no print or file call holds it
+cacti	data_source_profiles.php:1	<file>	reaches	intval(grv('rows')) is get_size's $rows inside the print at 96, and get_size returns a size computed from it (1279-1285)
+cacti	graph_xport.php:1	<file>	reaches	$row_data (332), floatval of a column, is rounded and formatted and printed at 346
+cacti	include/global_session.php:1	<file>	reaches	intval(select2_search_rows) is the printed operand at 138
+cacti	install/cli_test.php:1	<file>	reaches	$value (32) is printed at 33
+cacti	lib/api_automation.php:4314	automation_get_dns_from_ip	none	intval(floor($timeout / 1000)) (4365) is stream_set_timeout's argument, not a mapped sink's
+cacti	lib/api_automation.php:4437	ping_netbios_name	none	the stream timeout (4441) and hexdec of response bytes (4467, 4473) go to conditions; the host returned is built from the raw bytes
+cacti	lib/api_scheduler.php:174	api_scheduler_javascript	reaches	intval(ceil(time() / 300)) is in the printed date at 233
+cacti	lib/dsstats.php:1329	dsstats_rrdtool_execute	none	intval(storage_location) (1332) decides $use_proxy, a condition
+cacti	lib/functions.php:10900	detect_cpu_cores	none	intval(trim($cpu_cores)) (10926) is the return value; it coerces the exec output, after the exec
+cacti	lib/functions.php:7174	email_test	none	$smtp_port and $smtp_timeout (7199, 7203) go to the mailer settings; no print holds them
+cacti	lib/functions.php:7673	get_classic_tabimage	call-only	intval($line[3]) and intval($line[4]) (7829) are imagettftext's x and y; its labelled argument is the font path (args [6]); 7831 is imagestring, not a sink
+cacti	lib/functions.php:7269	get_dns_from_ip	none	intval(floor($timeout / 1000)) (7317) is stream_set_timeout's argument, not a mapped sink's
+cacti	lib/html_graph.php:1743	html_graph_get_reports	none	intval($item) (1756) is reports_add_graphs' argument; the redirect is elsewhere
+cacti	lib/html_tree.php:1189	grow_right_pane_tree	none	$data_query_id (1305, 1313) is not printed; 1312's htmle($name) line holds no coercion of the printed text
+cacti	lib/installer.php:140	__construct	none	$this->eula and $this->cronInterval (230-231) are not what var_export dumps at 245-246 (stepError, stepCurrent)
+cacti	lib/installer.php:3986	installServer	none	$profile_id (3989) is a prepared-query parameter and log text; var_export at 3996 dumps $profile, the fetched row
+cacti	lib/rrd.php:5669	rrdtool_create_error_image	call-only	intval($ypos) (5817) is imagettftext's y (labelled argument: the font path, args [6]); $maxstring (5787) is a wordwrap width; 5826 is imagestring, not a sink
+cacti	lib/rrd.php:1502	rrdtool_function_create	none	$speed (1602) goes to the rrdtool command; the function's sink is the mkdir at 1677
+cacti	lib/utility.php:1543	utilities_get_mysql_recommendations	none	$value (1920) is only compared (1922); the printed $value_display comes from $variables (1919)
+cacti	lib/utility.php:2231	utilities_get_system_memory	none	every coercion parses the exec or file_get_contents output after the call (2235-2298); none reaches a sink
+cacti	package_import.php:1544	package_import	none	$package_location (1592) goes to get_import_form; json_decode at 1690 reads get_repo_manifest_file($id), $id from gfrv (1688)
+cacti	poller_commands.php:1	<file>	none	$threads, $device_id, $data_query_id (59-232) go to conditions and project functions; the one print (116) holds $arg
+cacti	poller_dsstats.php:1	<file>	none	$timeout (162) is a time limit; the print at 116 holds $parameter
+cacti	poller_maintenance.php:1	<file>	none	$timeout (101) is a time limit; the print at 89 holds $parameter
+cacti	poller_reports.php:1	<file>	none	the ids and $timeout (62-221) go to project functions and time limits; the print at 93 holds $parameter
+cacti	poller_rrdcheck.php:1	<file>	none	$timeout (131) is a time limit; the print at 104 holds $parameter
+cacti	poller_spikekill.php:1	<file>	none	$timeout (87) is a time limit; the prints hold $parameter, $template or constants
+cacti	poller_spikekill.php:214	purge_spike_backups	none	$retention (216) is an age compared with each file's mtime; scandir and unlink take the directory and file paths
+cacti	scripts/aruba_instant_wlan_client.php:1	<file>	none	$host_id (21) is a prepared-query parameter; $query_index (30) is part of an OID passed to cacti_snmp_get, whose response is printed (160-192)
+cacti	scripts/query_akcp_airflow.php:1	<file>	none	the SNMP settings (26-49) are cacti_snmp_get's arguments; the print at 154 writes the SNMP response, not them
+cacti	scripts/query_akcp_fourtwenty.php:1	<file>	none	the SNMP settings (26-29) are cacti_snmp_get's arguments; the print at 154 writes the SNMP response, not them
+cacti	scripts/query_akcp_humidity.php:1	<file>	none	the SNMP settings (26-49) are cacti_snmp_get's arguments; the print at 154 writes the SNMP response, not them
+cacti	scripts/query_host_cpu.php:1	<file>	none	$host_id and the SNMP settings (36-46) go to a prepared query and SNMP calls; the prints write the walked values
+cacti	scripts/query_host_partitions.php:1	<file>	none	the SNMP settings (46-50) are cacti_snmp_get's arguments; the prints at 110, 112 write the SNMP response, not them
+cacti	scripts/ss_aruba_oscx_6x00.php:15	ss_aruba_oscx_6x00	none	intval($return_val) (269) is the return value
+cacti	scripts/ss_host_cpu.php:39	ss_host_cpu	none	the SNMP settings (41-45) are SNMP calls' arguments; the prints write the walked values
+cacti	scripts/ss_host_disk.php:39	ss_host_disk	none	$sau and $snmp_data (141, 148) make the return value
+cacti	scripts/ss_netsnmp_lmsensors.php:37	ss_netsnmp_lmsensors_is_vhost	none	intval coerces shell_exec's output (39), after the command ran; the command is a literal
+cacti	scripts/ss_nimble_alletra_volumes.php:15	ss_nimble_alletra_volumes	reaches	bindec($long) is printed at 166 and 168; the intval and bindec at 224-230 make the return value
+cacti	utilities.php:1028	boost_display_run_status	reaches	$avg_row_length (1151) is printed at 1294

@@ -1,0 +1,6 @@
+(1) 31 stream rows; rows that are a prefix of another: []
+(2) SPL.SplFileInfo.getRealPath: ['SPL.SplFileInfo', 'Phar.Phar', 'Phar.PharData', 'Phar.PharFileInfo', 'SPL.DirectoryIterator', 'SPL.FilesystemIterator', 'SPL.GlobIterator', 'SPL.RecursiveDirectoryIterator', 'SPL.SplFileObject', 'SPL.SplTempFileObject']
+(2) SPL.SplFileInfo.getBasename: ['SPL.SplFileInfo', 'Phar.Phar', 'Phar.PharData', 'Phar.PharFileInfo', 'SPL.DirectoryIterator', 'SPL.FilesystemIterator', 'SPL.GlobIterator', 'SPL.RecursiveDirectoryIterator', 'SPL.SplFileObject', 'SPL.SplTempFileObject']
+(2) SPL.SplFileInfo.getFilename: ['SPL.SplFileInfo', 'Phar.Phar', 'Phar.PharData', 'Phar.PharFileInfo', 'SPL.DirectoryIterator', 'SPL.FilesystemIterator', 'SPL.GlobIterator', 'SPL.RecursiveDirectoryIterator', 'SPL.SplFileObject', 'SPL.SplTempFileObject']
+(2) SPL.SplFileInfo.getLinkTarget: ['SPL.SplFileInfo', 'Phar.Phar', 'Phar.PharData', 'Phar.PharFileInfo', 'SPL.DirectoryIterator', 'SPL.FilesystemIterator', 'SPL.GlobIterator', 'SPL.RecursiveDirectoryIterator', 'SPL.SplFileObject', 'SPL.SplTempFileObject']
+(2) SPL.SplFileInfo.openFile: ['SPL.SplFileInfo', 'Phar.Phar', 'Phar.PharData', 'Phar.PharFileInfo', 'SPL.DirectoryIterator', 'SPL.FilesystemIterator', 'SPL.GlobIterator', 'SPL.RecursiveDirectoryIterator', 'SPL.SplFileObject', 'SPL.SplTempFileObject']

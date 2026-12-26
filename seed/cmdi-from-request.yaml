@@ -1,0 +1,33 @@
+rules:
+  - id: cmdi-from-http-request
+    mode: taint
+    message: >-
+      HTTP request data reaches an OS command without passing an allowlist
+      validator. Validate against a fixed set of permitted values, or pass the
+      value as a separate argv element rather than into a shell string.
+    languages: [go]
+    severity: ERROR
+    metadata:
+      category: security
+      confidence: HIGH
+      likelihood: HIGH
+      impact: HIGH
+      cwe: "CWE-78: Improper Neutralization of Special Elements used in an OS Command"
+      owner: ppcavalcante
+      note: >-
+        Cross-function flows need --taint-intrafile; cross-file flows need
+        --taint-interfile --taint-interfile-depth>=5. Default mode catches only
+        same-function flows.
+    pattern-sources:
+      - pattern-either:
+          - pattern: $R.URL.Query().Get(...)
+          - pattern: $R.FormValue(...)
+          - pattern: $R.Header.Get(...)
+          - pattern: $R.PostFormValue(...)
+    pattern-sanitizers:
+      - pattern: allowlist(...)
+      - pattern: strconv.Atoi(...)
+    pattern-sinks:
+      - pattern-either:
+          - pattern: exec.Command($PROG, ...)
+          - pattern: exec.CommandContext($C, $PROG, ...)

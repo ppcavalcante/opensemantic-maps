@@ -1,0 +1,5949 @@
+# GENERATED from maps/python.yaml by build/generate.py — do not edit
+rules:
+- id: poi-python-config-tls--asyncio-base_events-BaseEventLoop-start_tls
+  message: 'config/tls: asyncio.base_events.BaseEventLoop.start_tls'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: asyncio.base_events.BaseEventLoop.start_tls
+    pkg: asyncio.base_events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'upgrades an existing transport to TLS: sslcontext sets verification, server_hostname is the
+      SNI and the checked name, server_side picks the role (crypto/tls.Config.ServerName, go.yaml L204;
+      ssl.SSLContext.wrap_socket precedent); the connect is the sink'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.base_events.BaseEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.base_events.BaseEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.BaseEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.BaseEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.proactor_events.BaseProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.proactor_events.BaseProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.selector_events.BaseSelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.selector_events.BaseSelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.unix_events.EventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.unix_events.EventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.EventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.EventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.SelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.unix_events.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.unix_events.SelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.windows_events.ProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.windows_events.ProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.ProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.ProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.windows_events.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.windows_events.SelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.SelectorEventLoop(...) as $X:
+              ...
+  - pattern: asyncio.base_events.BaseEventLoop(...).start_tls(...)
+  - pattern: asyncio.BaseEventLoop(...).start_tls(...)
+  - pattern: asyncio.proactor_events.BaseProactorEventLoop(...).start_tls(...)
+  - pattern: asyncio.selector_events.BaseSelectorEventLoop(...).start_tls(...)
+  - pattern: asyncio.unix_events.EventLoop(...).start_tls(...)
+  - pattern: asyncio.EventLoop(...).start_tls(...)
+  - pattern: asyncio.SelectorEventLoop(...).start_tls(...)
+  - pattern: asyncio.unix_events.SelectorEventLoop(...).start_tls(...)
+  - pattern: asyncio.windows_events.ProactorEventLoop(...).start_tls(...)
+  - pattern: asyncio.ProactorEventLoop(...).start_tls(...)
+  - pattern: asyncio.windows_events.SelectorEventLoop(...).start_tls(...)
+  - pattern: asyncio.SelectorEventLoop(...).start_tls(...)
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.base_events.BaseEventLoop
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.proactor_events.BaseProactorEventLoop
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.selector_events.BaseSelectorEventLoop
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.unix_events.EventLoop
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.windows_events.ProactorEventLoop
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.windows_events.SelectorEventLoop
+  - pattern: asyncio.base_events.BaseEventLoop.start_tls(...)
+  - pattern: asyncio.BaseEventLoop.start_tls(...)
+- id: poi-python-config-tls--asyncio-events-AbstractEventLoop-start_tls
+  message: 'config/tls: asyncio.events.AbstractEventLoop.start_tls'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: asyncio.events.AbstractEventLoop.start_tls
+    pkg: asyncio.events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'upgrades an existing transport to TLS: sslcontext sets verification, server_hostname is the
+      SNI and the checked name, server_side picks the role (crypto/tls.Config.ServerName, go.yaml L204;
+      ssl.SSLContext.wrap_socket precedent); the connect is the sink'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.AbstractEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.AbstractEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.AbstractEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.AbstractEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.new_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.new_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio.get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.get_running_loop(...) as $X:
+              ...
+  - pattern: asyncio._get_running_loop(...).start_tls(...)
+  - pattern: _asyncio._get_running_loop(...).start_tls(...)
+  - pattern: asyncio.events._get_running_loop(...).start_tls(...)
+  - pattern: asyncio.events.AbstractEventLoop(...).start_tls(...)
+  - pattern: asyncio.AbstractEventLoop(...).start_tls(...)
+  - pattern: asyncio.events.new_event_loop(...).start_tls(...)
+  - pattern: asyncio.new_event_loop(...).start_tls(...)
+  - pattern: asyncio.get_event_loop(...).start_tls(...)
+  - pattern: _asyncio.get_event_loop(...).start_tls(...)
+  - pattern: asyncio.events.get_event_loop(...).start_tls(...)
+  - pattern: asyncio.get_running_loop(...).start_tls(...)
+  - pattern: _asyncio.get_running_loop(...).start_tls(...)
+  - pattern: asyncio.events.get_running_loop(...).start_tls(...)
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.new_event_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_event_loop(...)
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-not-inside: $X = $R.new_event_loop(...)
+    - pattern-inside: |-
+        import asyncio
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.get_event_loop(...).start_tls(...)
+      - pattern: $R.get_loop(...).start_tls(...)
+      - pattern: $R.new_event_loop(...).start_tls(...)
+    - pattern-inside: |-
+        import asyncio
+        ...
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-inside: |-
+        import asyncio.base_events
+        ...
+  - patterns:
+    - pattern: $R.get_loop(...).start_tls(...)
+    - pattern-inside: |-
+        import asyncio.base_events
+        ...
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.new_event_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_event_loop(...)
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-not-inside: $X = $R.new_event_loop(...)
+    - pattern-inside: |-
+        import asyncio.events
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.get_event_loop(...).start_tls(...)
+      - pattern: $R.get_loop(...).start_tls(...)
+      - pattern: $R.new_event_loop(...).start_tls(...)
+    - pattern-inside: |-
+        import asyncio.events
+        ...
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-inside: |-
+        import asyncio.runners
+        ...
+  - patterns:
+    - pattern: $R.get_loop(...).start_tls(...)
+    - pattern-inside: |-
+        import asyncio.runners
+        ...
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.events.AbstractEventLoop
+  - pattern: asyncio.events.AbstractEventLoop.start_tls(...)
+  - pattern: asyncio.AbstractEventLoop.start_tls(...)
+- id: poi-python-config-tls--asyncio-streams-StreamWriter-start_tls
+  message: 'config/tls: asyncio.streams.StreamWriter.start_tls'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: asyncio.streams.StreamWriter.start_tls
+    pkg: asyncio.streams
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'turns TLS on for an already-open stream: sslcontext decides verification, server_hostname is
+      the SNI and the name check_hostname verifies (ssl.SSLContext.wrap_socket precedent; crypto/tls.Config.ServerName,
+      go.yaml L204); the connect is the sink (tls.Client/Server in the remainder, go.yaml L1286)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.streams.StreamWriter(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.streams.StreamWriter(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.StreamWriter(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.StreamWriter(...) as $X:
+              ...
+  - pattern: asyncio.streams.StreamWriter(...).start_tls(...)
+  - pattern: asyncio.StreamWriter(...).start_tls(...)
+  - patterns:
+    - pattern: $X.start_tls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.streams.StreamWriter
+  - pattern: asyncio.subprocess.Process.stdin.start_tls(...)
+  - pattern: asyncio.subprocess.SubprocessStreamProtocol.stdin.start_tls(...)
+  - pattern: asyncio.streams.StreamWriter.start_tls(...)
+  - pattern: asyncio.StreamWriter.start_tls(...)
+- id: poi-python-config-header--csv-field_size_limit
+  message: 'config/header: csv.field_size_limit'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: csv.field_size_limit
+    pkg: csv
+    symbol_kind: function
+    since: mypy2.3.1
+    note: the maximum field size the parser accepts (default 128 KiB); raising it (commonly to sys.maxsize)
+      removes the bound on memory per field of untrusted CSV; with no argument it only reads (net/http.MaxBytesReader,
+      go.yaml L733; sys.set_int_max_str_digits precedent)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: csv.field_size_limit(...)
+  - pattern: _csv.field_size_limit(...)
+- id: poi-python-config-tls--ftplib-FTP_TLS
+  message: 'config/tls: ftplib.FTP_TLS'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ftplib.FTP_TLS
+    pkg: ftplib
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'without context= it uses ssl._create_stdlib_context(): server certificate and hostname NOT
+      verified; the data channel stays cleartext until prot_p() (crypto/tls.Config.InsecureSkipVerify,
+      go.yaml L195)'
+    map: maps/python.yaml
+  pattern: ftplib.FTP_TLS(...)
+- id: poi-python-config-tls--ftplib-FTP_TLS-auth
+  message: 'config/tls: ftplib.FTP_TLS.auth'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ftplib.FTP_TLS.auth
+    pkg: ftplib
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'AUTH TLS: upgrades the control channel; without context= it uses ssl._create_stdlib_context():
+      server certificate and hostname NOT verified (net/smtp.Client.StartTLS, go.yaml L873)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.auth(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = ftplib.FTP_TLS(...)
+          ...
+      - pattern-inside: |-
+          with ftplib.FTP_TLS(...) as $X:
+              ...
+  - pattern: ftplib.FTP_TLS(...).auth(...)
+  - patterns:
+    - pattern: $X.auth(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ftplib.FTP_TLS
+  - pattern: ftplib.FTP_TLS.auth(...)
+- id: poi-python-config-tls--ftplib-FTP_TLS-ccc
+  message: 'config/tls: ftplib.FTP_TLS.ccc'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ftplib.FTP_TLS.ccc
+    pkg: ftplib
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'CCC: reverts the control channel to cleartext, a downgrade (crypto/tls.Config, go.yaml L186)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.ccc(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = ftplib.FTP_TLS(...)
+          ...
+      - pattern-inside: |-
+          with ftplib.FTP_TLS(...) as $X:
+              ...
+  - pattern: ftplib.FTP_TLS(...).ccc(...)
+  - patterns:
+    - pattern: $X.ccc(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ftplib.FTP_TLS
+  - pattern: ftplib.FTP_TLS.ccc(...)
+- id: poi-python-config-tls--ftplib-FTP_TLS-context
+  message: 'config/tls: ftplib.FTP_TLS.context'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ftplib.FTP_TLS.context
+    pkg: ftplib
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: 'the SSLContext used for AUTH TLS and PROT P: its settings decide verification; assigning it
+      replaces them (crypto/tls.Config, go.yaml L186)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.context
+    - pattern-either:
+      - pattern-inside: |-
+          $X = ftplib.FTP_TLS(...)
+          ...
+      - pattern-inside: |-
+          with ftplib.FTP_TLS(...) as $X:
+              ...
+  - pattern: ftplib.FTP_TLS(...).context
+  - patterns:
+    - pattern: $X.context
+    - metavariable-type:
+        metavariable: $X
+        type: ftplib.FTP_TLS
+  - pattern: ftplib.FTP_TLS.context
+- id: poi-python-config-tls--ftplib-FTP_TLS-prot_c
+  message: 'config/tls: ftplib.FTP_TLS.prot_c'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ftplib.FTP_TLS.prot_c
+    pkg: ftplib
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'PROT C: switches the data channel back to cleartext, a downgrade (crypto/tls.Config, go.yaml
+      L186)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.prot_c(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = ftplib.FTP_TLS(...)
+          ...
+      - pattern-inside: |-
+          with ftplib.FTP_TLS(...) as $X:
+              ...
+  - pattern: ftplib.FTP_TLS(...).prot_c(...)
+  - patterns:
+    - pattern: $X.prot_c(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ftplib.FTP_TLS
+  - pattern: ftplib.FTP_TLS.prot_c(...)
+- id: poi-python-config-tls--ftplib-FTP_TLS-prot_p
+  message: 'config/tls: ftplib.FTP_TLS.prot_p'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ftplib.FTP_TLS.prot_p
+    pkg: ftplib
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'PROT P: turns on TLS for the data channel; without it file contents travel in clear (net/smtp.Client.StartTLS,
+      go.yaml L873)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.prot_p(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = ftplib.FTP_TLS(...)
+          ...
+      - pattern-inside: |-
+          with ftplib.FTP_TLS(...) as $X:
+              ...
+  - pattern: ftplib.FTP_TLS(...).prot_p(...)
+  - patterns:
+    - pattern: $X.prot_p(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ftplib.FTP_TLS
+  - pattern: ftplib.FTP_TLS.prot_p(...)
+- id: poi-python-config-tls--ftplib-FTP_TLS-ssl_version
+  message: 'config/tls: ftplib.FTP_TLS.ssl_version'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ftplib.FTP_TLS.ssl_version
+    pkg: ftplib
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: 'removed in 3.12: the protocol constant the default context is built with, and whether auth()
+      sends AUTH TLS or AUTH SSL; assigning it on the class changes both (verified 3.11.6 ftplib.py L716-L752)
+      (as ftplib.FTP_TLS.context; crypto/tls.Config.MinVersion, go.yaml L198)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.ssl_version
+    - pattern-either:
+      - pattern-inside: |-
+          $X = ftplib.FTP_TLS(...)
+          ...
+      - pattern-inside: |-
+          with ftplib.FTP_TLS(...) as $X:
+              ...
+  - pattern: ftplib.FTP_TLS(...).ssl_version
+  - patterns:
+    - pattern: $X.ssl_version
+    - metavariable-type:
+        metavariable: $X
+        type: ftplib.FTP_TLS
+  - pattern: ftplib.FTP_TLS.ssl_version
+- id: poi-python-config-cookie--http-cookies-BaseCookie-js_output
+  message: 'config/cookie: http.cookies.BaseCookie.js_output'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: http.cookies.BaseCookie.js_output
+    pkg: http.cookies
+    symbol_kind: method
+    since: mypy2.3.1
+    note: renders a script that sets document.cookie — such a cookie cannot be HttpOnly (net/http.SetCookie,
+      go.yaml L796)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.js_output(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = http.cookies.BaseCookie(...)
+          ...
+      - pattern-inside: |-
+          with http.cookies.BaseCookie(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.cookies.SimpleCookie(...)
+          ...
+      - pattern-inside: |-
+          with http.cookies.SimpleCookie(...) as $X:
+              ...
+  - pattern: http.cookies.BaseCookie(...).js_output(...)
+  - pattern: http.cookies.SimpleCookie(...).js_output(...)
+  - patterns:
+    - pattern: $X.js_output(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.cookies.BaseCookie
+  - patterns:
+    - pattern: $X.js_output(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.cookies.SimpleCookie
+  - pattern: http.cookies.BaseCookie.js_output(...)
+- id: poi-python-config-cookie--http-cookies-BaseCookie-output
+  message: 'config/cookie: http.cookies.BaseCookie.output'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: http.cookies.BaseCookie.output
+    pkg: http.cookies
+    symbol_kind: method
+    since: mypy2.3.1
+    note: renders the Set-Cookie header lines with each morsel's attributes — an ABSENT secure/httponly/samesite
+      is as interesting as a present one (net/http.SetCookie, go.yaml L796)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.output(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = http.cookies.BaseCookie(...)
+          ...
+      - pattern-inside: |-
+          with http.cookies.BaseCookie(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.cookies.SimpleCookie(...)
+          ...
+      - pattern-inside: |-
+          with http.cookies.SimpleCookie(...) as $X:
+              ...
+  - pattern: http.cookies.BaseCookie(...).output(...)
+  - pattern: http.cookies.SimpleCookie(...).output(...)
+  - patterns:
+    - pattern: $X.output(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.cookies.BaseCookie
+  - patterns:
+    - pattern: $X.output(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.cookies.SimpleCookie
+  - pattern: http.cookies.BaseCookie.output(...)
+- id: poi-python-config-cookie--http-cookies-Morsel-OutputString
+  message: 'config/cookie: http.cookies.Morsel.OutputString'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: http.cookies.Morsel.OutputString
+    pkg: http.cookies
+    symbol_kind: method
+    since: mypy2.3.1
+    note: the Set-Cookie value with its attributes (net/http.SetCookie, go.yaml L796)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.OutputString(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = http.cookies.Morsel(...)
+          ...
+      - pattern-inside: |-
+          with http.cookies.Morsel(...) as $X:
+              ...
+  - pattern: http.cookies.Morsel(...).OutputString(...)
+  - patterns:
+    - pattern: $X.OutputString(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.cookies.Morsel
+  - pattern: http.cookies.Morsel.OutputString(...)
+- id: poi-python-config-cookie--http-cookies-Morsel-js_output
+  message: 'config/cookie: http.cookies.Morsel.js_output'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: http.cookies.Morsel.js_output
+    pkg: http.cookies
+    symbol_kind: method
+    since: mypy2.3.1
+    note: renders a script that sets document.cookie — such a cookie cannot be HttpOnly (net/http.SetCookie,
+      go.yaml L796)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.js_output(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = http.cookies.Morsel(...)
+          ...
+      - pattern-inside: |-
+          with http.cookies.Morsel(...) as $X:
+              ...
+  - pattern: http.cookies.Morsel(...).js_output(...)
+  - patterns:
+    - pattern: $X.js_output(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.cookies.Morsel
+  - pattern: http.cookies.Morsel.js_output(...)
+- id: poi-python-config-cookie--http-cookies-Morsel-output
+  message: 'config/cookie: http.cookies.Morsel.output'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: http.cookies.Morsel.output
+    pkg: http.cookies
+    symbol_kind: method
+    since: mypy2.3.1
+    note: renders the Set-Cookie header line with its attributes (net/http.SetCookie, go.yaml L796)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.output(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = http.cookies.Morsel(...)
+          ...
+      - pattern-inside: |-
+          with http.cookies.Morsel(...) as $X:
+              ...
+  - pattern: http.cookies.Morsel(...).output(...)
+  - patterns:
+    - pattern: $X.output(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.cookies.Morsel
+  - pattern: http.cookies.Morsel.output(...)
+- id: poi-python-config-cookie--http-cookies-Morsel-setdefault
+  message: 'config/cookie: http.cookies.Morsel.setdefault'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: http.cookies.Morsel.setdefault
+    pkg: http.cookies
+    symbol_kind: method
+    since: mypy2.3.1
+    note: sets a cookie attribute when unset (net/http.Cookie attribute fields, go.yaml L706-L713)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.setdefault(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = http.cookies.Morsel(...)
+          ...
+      - pattern-inside: |-
+          with http.cookies.Morsel(...) as $X:
+              ...
+  - pattern: http.cookies.Morsel(...).setdefault(...)
+  - patterns:
+    - pattern: $X.setdefault(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.cookies.Morsel
+  - pattern: http.cookies.Morsel.setdefault(...)
+- id: poi-python-config-cookie--http-cookies-Morsel-update
+  message: 'config/cookie: http.cookies.Morsel.update'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: http.cookies.Morsel.update
+    pkg: http.cookies
+    symbol_kind: method
+    since: mypy2.3.1
+    note: sets cookie attributes (secure, httponly, samesite, domain, path, expires) from a mapping (net/http.Cookie.Secure/HttpOnly/SameSite,
+      go.yaml L708, L712, L713)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.update(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = http.cookies.Morsel(...)
+          ...
+      - pattern-inside: |-
+          with http.cookies.Morsel(...) as $X:
+              ...
+  - pattern: http.cookies.Morsel(...).update(...)
+  - patterns:
+    - pattern: $X.update(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.cookies.Morsel
+  - pattern: http.cookies.Morsel.update(...)
+- id: poi-python-config-header--http-server-BaseHTTPRequestHandler-send_header
+  message: 'config/header: http.server.BaseHTTPRequestHandler.send_header'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: http.server.BaseHTTPRequestHandler.send_header
+    pkg: http.server
+    symbol_kind: method
+    since: mypy2.3.1
+    note: sets a response header — CORS, CSP, cookies; values are not checked for CRLF (net/http.ResponseWriter.Header,
+      go.yaml L775)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.send_header(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = http.server.BaseHTTPRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with http.server.BaseHTTPRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.server.CGIHTTPRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with http.server.CGIHTTPRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.server.SimpleHTTPRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with http.server.SimpleHTTPRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.simple_server.WSGIRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.simple_server.WSGIRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocXMLRPCRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.SimpleXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.SimpleXMLRPCRequestHandler(...) as $X:
+              ...
+  - pattern: http.server.BaseHTTPRequestHandler(...).send_header(...)
+  - pattern: http.server.CGIHTTPRequestHandler(...).send_header(...)
+  - pattern: http.server.SimpleHTTPRequestHandler(...).send_header(...)
+  - pattern: wsgiref.simple_server.WSGIRequestHandler(...).send_header(...)
+  - pattern: xmlrpc.server.DocXMLRPCRequestHandler(...).send_header(...)
+  - pattern: xmlrpc.server.SimpleXMLRPCRequestHandler(...).send_header(...)
+  - patterns:
+    - pattern: $X.send_header(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.BaseHTTPRequestHandler
+  - patterns:
+    - pattern: $X.send_header(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.CGIHTTPRequestHandler
+  - patterns:
+    - pattern: $X.send_header(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.SimpleHTTPRequestHandler
+  - patterns:
+    - pattern: $X.send_header(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.simple_server.WSGIRequestHandler
+  - patterns:
+    - pattern: $X.send_header(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocXMLRPCRequestHandler
+  - patterns:
+    - pattern: $X.send_header(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.SimpleXMLRPCRequestHandler
+  - pattern: http.server.BaseHTTPRequestHandler.send_header(...)
+  - patterns:
+    - pattern: $X.send_header(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import http.server
+          ...
+      - pattern-inside: |-
+          import wsgiref.simple_server
+          ...
+      - pattern-inside: |-
+          import xmlrpc.server
+          ...
+- id: poi-python-config-tls--http-server-HTTPSServer-certfile
+  message: 'config/tls: http.server.HTTPSServer.certfile'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: http.server.HTTPSServer.certfile
+    pkg: http.server
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: the server certificate path (crypto/tls.Config.Certificates, go.yaml L187; LoadX509KeyPair L220)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.certfile
+    - pattern-either:
+      - pattern-inside: |-
+          $X = http.server.HTTPSServer(...)
+          ...
+      - pattern-inside: |-
+          with http.server.HTTPSServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.server.ThreadingHTTPSServer(...)
+          ...
+      - pattern-inside: |-
+          with http.server.ThreadingHTTPSServer(...) as $X:
+              ...
+  - pattern: http.server.HTTPSServer(...).certfile
+  - pattern: http.server.ThreadingHTTPSServer(...).certfile
+  - patterns:
+    - pattern: $X.certfile
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.HTTPSServer
+  - patterns:
+    - pattern: $X.certfile
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.ThreadingHTTPSServer
+  - pattern: http.server.HTTPSServer.certfile
+- id: poi-python-config-tls--http-server-HTTPSServer-keyfile
+  message: 'config/tls: http.server.HTTPSServer.keyfile'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: http.server.HTTPSServer.keyfile
+    pkg: http.server
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: the private key path (crypto/tls.Config.Certificates, go.yaml L187; LoadX509KeyPair L220)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.keyfile
+    - pattern-either:
+      - pattern-inside: |-
+          $X = http.server.HTTPSServer(...)
+          ...
+      - pattern-inside: |-
+          with http.server.HTTPSServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.server.ThreadingHTTPSServer(...)
+          ...
+      - pattern-inside: |-
+          with http.server.ThreadingHTTPSServer(...) as $X:
+              ...
+  - pattern: http.server.HTTPSServer(...).keyfile
+  - pattern: http.server.ThreadingHTTPSServer(...).keyfile
+  - patterns:
+    - pattern: $X.keyfile
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.HTTPSServer
+  - patterns:
+    - pattern: $X.keyfile
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.ThreadingHTTPSServer
+  - pattern: http.server.HTTPSServer.keyfile
+- id: poi-python-config-tls--http-server-HTTPSServer-password
+  message: 'config/tls: http.server.HTTPSServer.password'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: http.server.HTTPSServer.password
+    pkg: http.server
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: the private key's passphrase — a secret in code when literal (crypto/tls.Config.Certificates,
+      go.yaml L187)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.password
+    - pattern-either:
+      - pattern-inside: |-
+          $X = http.server.HTTPSServer(...)
+          ...
+      - pattern-inside: |-
+          with http.server.HTTPSServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.server.ThreadingHTTPSServer(...)
+          ...
+      - pattern-inside: |-
+          with http.server.ThreadingHTTPSServer(...) as $X:
+              ...
+  - pattern: http.server.HTTPSServer(...).password
+  - pattern: http.server.ThreadingHTTPSServer(...).password
+  - patterns:
+    - pattern: $X.password
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.HTTPSServer
+  - patterns:
+    - pattern: $X.password
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.ThreadingHTTPSServer
+  - pattern: http.server.HTTPSServer.password
+- id: poi-python-config-tls--imaplib-IMAP4-starttls
+  message: 'config/tls: imaplib.IMAP4.starttls'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: imaplib.IMAP4.starttls
+    pkg: imaplib
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'STARTTLS: upgrades the connection; without ssl_context= it uses ssl._create_stdlib_context():
+      server certificate and hostname NOT verified (net/smtp.Client.StartTLS, go.yaml L873)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.starttls(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = imaplib.IMAP4(...)
+          ...
+      - pattern-inside: |-
+          with imaplib.IMAP4(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = imaplib.IMAP4_SSL(...)
+          ...
+      - pattern-inside: |-
+          with imaplib.IMAP4_SSL(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = imaplib.IMAP4_stream(...)
+          ...
+      - pattern-inside: |-
+          with imaplib.IMAP4_stream(...) as $X:
+              ...
+  - pattern: imaplib.IMAP4(...).starttls(...)
+  - pattern: imaplib.IMAP4_SSL(...).starttls(...)
+  - pattern: imaplib.IMAP4_stream(...).starttls(...)
+  - patterns:
+    - pattern: $X.starttls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: imaplib.IMAP4
+  - patterns:
+    - pattern: $X.starttls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: imaplib.IMAP4_SSL
+  - patterns:
+    - pattern: $X.starttls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: imaplib.IMAP4_stream
+  - pattern: imaplib.IMAP4.starttls(...)
+- id: poi-python-config-tls--imaplib-IMAP4_SSL
+  message: 'config/tls: imaplib.IMAP4_SSL'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: imaplib.IMAP4_SSL
+    pkg: imaplib
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'without ssl_context= it uses ssl._create_stdlib_context(): server certificate and hostname
+      NOT verified (crypto/tls.Config.InsecureSkipVerify, go.yaml L195)'
+    map: maps/python.yaml
+  pattern: imaplib.IMAP4_SSL(...)
+- id: poi-python-config-permission--multiprocessing-process-BaseProcess-authkey
+  message: 'config/permission: multiprocessing.process.BaseProcess.authkey'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: multiprocessing.process.BaseProcess.authkey
+    pkg: multiprocessing.process
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: 'the process''s authentication key for Listener/Client/Manager connections (HMAC challenge;
+      default os.urandom(32), inherited by children): a hardcoded or leaked value lets a peer authenticate
+      and send pickles (os/exec.Cmd.SysProcAttr credentials, go.yaml L981)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.authkey
+    - pattern-either:
+      - pattern-inside: |-
+          $X = multiprocessing.context.ForkProcess(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.context.ForkProcess(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.context.ForkServerProcess(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.context.ForkServerProcess(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.context.Process(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.context.Process(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.Process(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.Process(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.context.SpawnProcess(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.context.SpawnProcess(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.process.BaseProcess(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.process.BaseProcess(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.process.current_process(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.process.current_process(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.current_process(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.current_process(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.process.parent_process(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.process.parent_process(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.parent_process(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.parent_process(...) as $X:
+              ...
+  - pattern: multiprocessing.context.ForkProcess(...).authkey
+  - pattern: multiprocessing.context.ForkServerProcess(...).authkey
+  - pattern: multiprocessing.context.Process(...).authkey
+  - pattern: multiprocessing.Process(...).authkey
+  - pattern: multiprocessing.context.SpawnProcess(...).authkey
+  - pattern: multiprocessing.process.BaseProcess(...).authkey
+  - pattern: multiprocessing.process.current_process(...).authkey
+  - pattern: multiprocessing.current_process(...).authkey
+  - pattern: multiprocessing.process.parent_process(...).authkey
+  - pattern: multiprocessing.parent_process(...).authkey
+  - patterns:
+    - pattern: $X.authkey
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.current_process(...)
+          ...
+      - pattern-inside: |-
+          with $R.current_process(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.parent_process(...)
+          ...
+      - pattern-inside: |-
+          with $R.parent_process(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.current_process(...)
+    - pattern-not-inside: $X = $R.parent_process(...)
+    - pattern-inside: |-
+        import multiprocessing.context
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.current_process(...).authkey
+      - pattern: $R.parent_process(...).authkey
+    - pattern-inside: |-
+        import multiprocessing.context
+        ...
+  - patterns:
+    - pattern: $X.authkey
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.Process(...)
+          ...
+      - pattern-inside: |-
+          with $R.Process(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.Process(...)
+    - pattern-inside: |-
+        import multiprocessing.pool
+        ...
+  - patterns:
+    - pattern: $R.Process(...).authkey
+    - pattern-inside: |-
+        import multiprocessing.pool
+        ...
+  - patterns:
+    - pattern: $X.authkey
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.context.ForkProcess
+  - patterns:
+    - pattern: $X.authkey
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.context.ForkServerProcess
+  - patterns:
+    - pattern: $X.authkey
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.context.Process
+  - patterns:
+    - pattern: $X.authkey
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.context.SpawnProcess
+  - patterns:
+    - pattern: $X.authkey
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.process.BaseProcess
+  - pattern: multiprocessing.process.BaseProcess.authkey
+- id: poi-python-config-tls--nntplib-NNTP-starttls
+  message: 'config/tls: nntplib.NNTP.starttls'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: nntplib.NNTP.starttls
+    pkg: nntplib
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'STARTTLS: upgrades the connection; without context= it uses ssl._create_stdlib_context(): server
+      certificate and hostname NOT verified (net/smtp.Client.StartTLS, go.yaml L873)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.starttls(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = nntplib.NNTP(...)
+          ...
+      - pattern-inside: |-
+          with nntplib.NNTP(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = nntplib.NNTP_SSL(...)
+          ...
+      - pattern-inside: |-
+          with nntplib.NNTP_SSL(...) as $X:
+              ...
+  - pattern: nntplib.NNTP(...).starttls(...)
+  - pattern: nntplib.NNTP_SSL(...).starttls(...)
+  - patterns:
+    - pattern: $X.starttls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: nntplib.NNTP
+  - patterns:
+    - pattern: $X.starttls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: nntplib.NNTP_SSL
+  - pattern: nntplib.NNTP.starttls(...)
+- id: poi-python-config-tls--nntplib-NNTP_SSL
+  message: 'config/tls: nntplib.NNTP_SSL'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: nntplib.NNTP_SSL
+    pkg: nntplib
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'without ssl_context= it uses ssl._create_stdlib_context(): server certificate and hostname
+      NOT verified (crypto/tls.Config.InsecureSkipVerify, go.yaml L195)'
+    map: maps/python.yaml
+  pattern: nntplib.NNTP_SSL(...)
+- id: poi-python-config-tls--nntplib-NNTP_SSL-ssl_context
+  message: 'config/tls: nntplib.NNTP_SSL.ssl_context'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: nntplib.NNTP_SSL.ssl_context
+    pkg: nntplib
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: 'the SSLContext of the connection: its settings decide verification (crypto/tls.Config, go.yaml
+      L186)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.ssl_context
+    - pattern-either:
+      - pattern-inside: |-
+          $X = nntplib.NNTP_SSL(...)
+          ...
+      - pattern-inside: |-
+          with nntplib.NNTP_SSL(...) as $X:
+              ...
+  - pattern: nntplib.NNTP_SSL(...).ssl_context
+  - patterns:
+    - pattern: $X.ssl_context
+    - metavariable-type:
+        metavariable: $X
+        type: nntplib.NNTP_SSL
+  - pattern: nntplib.NNTP_SSL.ssl_context
+- id: poi-python-config-permission--os-chflags
+  message: 'config/permission: os.chflags'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.chflags
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: file flags (immutable, append-only) (syscall.Chflags, go.yaml L1056)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.chflags(...)
+  - pattern: posix.chflags(...)
+- id: poi-python-config-permission--os-chmod
+  message: 'config/permission: os.chmod'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.chmod
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: os.Chmod, go.yaml L911
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.chmod(...)
+  - pattern: nt.chmod(...)
+  - pattern: posix.chmod(...)
+- id: poi-python-config-permission--os-chown
+  message: 'config/permission: os.chown'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.chown
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: os.Chown, go.yaml L912
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.chown(...)
+  - pattern: posix.chown(...)
+- id: poi-python-config-permission--os-chroot
+  message: 'config/permission: os.chroot'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.chroot
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: process privilege or isolation (syscall.Chroot, go.yaml L1059)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.chroot(...)
+  - pattern: posix.chroot(...)
+- id: poi-python-config-permission--os-fchmod
+  message: 'config/permission: os.fchmod'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.fchmod
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: os.File.Chmod, go.yaml L920
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.fchmod(...)
+  - pattern: nt.fchmod(...)
+  - pattern: posix.fchmod(...)
+- id: poi-python-config-permission--os-fchown
+  message: 'config/permission: os.fchown'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.fchown
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: os.File.Chown, go.yaml L921
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.fchown(...)
+  - pattern: posix.fchown(...)
+- id: poi-python-config-permission--os-initgroups
+  message: 'config/permission: os.initgroups'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.initgroups
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: sets the supplementary groups from the group database (syscall.Setgroups, go.yaml L1153)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.initgroups(...)
+  - pattern: posix.initgroups(...)
+- id: poi-python-config-permission--os-lchflags
+  message: 'config/permission: os.lchflags'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.lchflags
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: file flags on the link itself (syscall.Chflags, go.yaml L1056)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.lchflags(...)
+  - pattern: posix.lchflags(...)
+- id: poi-python-config-permission--os-lchmod
+  message: 'config/permission: os.lchmod'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.lchmod
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: mode bits on the link itself (os.Chmod, go.yaml L911)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.lchmod(...)
+  - pattern: nt.lchmod(...)
+  - pattern: posix.lchmod(...)
+- id: poi-python-config-permission--os-lchown
+  message: 'config/permission: os.lchown'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.lchown
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: os.Lchown, go.yaml L931
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.lchown(...)
+  - pattern: posix.lchown(...)
+- id: poi-python-config-permission--os-setegid
+  message: 'config/permission: os.setegid'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.setegid
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: process privilege or isolation (syscall.Setegid, go.yaml L1148)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.setegid(...)
+  - pattern: posix.setegid(...)
+- id: poi-python-config-permission--os-seteuid
+  message: 'config/permission: os.seteuid'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.seteuid
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: process privilege or isolation (syscall.Seteuid, go.yaml L1149)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.seteuid(...)
+  - pattern: posix.seteuid(...)
+- id: poi-python-config-permission--os-setgid
+  message: 'config/permission: os.setgid'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.setgid
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: process privilege or isolation (syscall.Setgid, go.yaml L1152)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.setgid(...)
+  - pattern: posix.setgid(...)
+- id: poi-python-config-permission--os-setgroups
+  message: 'config/permission: os.setgroups'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.setgroups
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: process privilege or isolation (syscall.Setgroups, go.yaml L1153)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.setgroups(...)
+  - pattern: posix.setgroups(...)
+- id: poi-python-config-permission--os-setns
+  message: 'config/permission: os.setns'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.setns
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'joins a namespace: process privilege or isolation (syscall.Unshare, go.yaml L1191)'
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.setns(...)
+  - pattern: posix.setns(...)
+- id: poi-python-config-permission--os-setregid
+  message: 'config/permission: os.setregid'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.setregid
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: process privilege or isolation (syscall.Setregid, go.yaml L1155)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.setregid(...)
+  - pattern: posix.setregid(...)
+- id: poi-python-config-permission--os-setresgid
+  message: 'config/permission: os.setresgid'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.setresgid
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: process privilege or isolation (syscall.Setresgid, go.yaml L1156)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.setresgid(...)
+  - pattern: posix.setresgid(...)
+- id: poi-python-config-permission--os-setresuid
+  message: 'config/permission: os.setresuid'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.setresuid
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: process privilege or isolation (syscall.Setresuid, go.yaml L1157)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.setresuid(...)
+  - pattern: posix.setresuid(...)
+- id: poi-python-config-permission--os-setreuid
+  message: 'config/permission: os.setreuid'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.setreuid
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: process privilege or isolation (syscall.Setreuid, go.yaml L1158)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.setreuid(...)
+  - pattern: posix.setreuid(...)
+- id: poi-python-config-permission--os-setuid
+  message: 'config/permission: os.setuid'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.setuid
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: process privilege or isolation (syscall.Setuid, go.yaml L1160)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.setuid(...)
+  - pattern: posix.setuid(...)
+- id: poi-python-config-permission--os-umask
+  message: 'config/permission: os.umask'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.umask
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: syscall.Umask, go.yaml L1186
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.umask(...)
+  - pattern: nt.umask(...)
+  - pattern: posix.umask(...)
+- id: poi-python-config-permission--os-unshare
+  message: 'config/permission: os.unshare'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.unshare
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: process privilege or isolation (syscall.Unshare, go.yaml L1191)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.unshare(...)
+  - pattern: posix.unshare(...)
+- id: poi-python-config-permission--pathlib-Path-chmod
+  message: 'config/permission: pathlib.Path.chmod'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: pathlib.Path.chmod
+    pkg: pathlib
+    symbol_kind: method
+    since: mypy2.3.1
+    note: os.Chmod, go.yaml L911
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.chmod(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = pathlib.Path(...)
+          ...
+      - pattern-inside: |-
+          with pathlib.Path(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = pathlib.PosixPath(...)
+          ...
+      - pattern-inside: |-
+          with pathlib.PosixPath(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = pathlib.WindowsPath(...)
+          ...
+      - pattern-inside: |-
+          with pathlib.WindowsPath(...) as $X:
+              ...
+  - pattern: pathlib.Path(...).chmod(...)
+  - pattern: pathlib.PosixPath(...).chmod(...)
+  - pattern: pathlib.WindowsPath(...).chmod(...)
+  - patterns:
+    - pattern: $X.chmod(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.files(...)
+          ...
+      - pattern-inside: |-
+          with $R.files(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.files(...)
+    - pattern-inside: |-
+        import importlib.readers
+        ...
+  - patterns:
+    - pattern: $R.files(...).chmod(...)
+    - pattern-inside: |-
+        import importlib.readers
+        ...
+  - patterns:
+    - pattern: $X.chmod(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.absolute(...)
+          ...
+      - pattern-inside: |-
+          with $R.absolute(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.copy(...)
+          ...
+      - pattern-inside: |-
+          with $R.copy(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.copy_into(...)
+          ...
+      - pattern-inside: |-
+          with $R.copy_into(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.cwd(...)
+          ...
+      - pattern-inside: |-
+          with $R.cwd(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.expanduser(...)
+          ...
+      - pattern-inside: |-
+          with $R.expanduser(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.from_uri(...)
+          ...
+      - pattern-inside: |-
+          with $R.from_uri(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.home(...)
+          ...
+      - pattern-inside: |-
+          with $R.home(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.move(...)
+          ...
+      - pattern-inside: |-
+          with $R.move(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.move_into(...)
+          ...
+      - pattern-inside: |-
+          with $R.move_into(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.readlink(...)
+          ...
+      - pattern-inside: |-
+          with $R.readlink(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.rename(...)
+          ...
+      - pattern-inside: |-
+          with $R.rename(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.replace(...)
+          ...
+      - pattern-inside: |-
+          with $R.replace(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.resolve(...)
+          ...
+      - pattern-inside: |-
+          with $R.resolve(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.absolute(...)
+    - pattern-not-inside: $X = $R.copy(...)
+    - pattern-not-inside: $X = $R.copy_into(...)
+    - pattern-not-inside: $X = $R.cwd(...)
+    - pattern-not-inside: $X = $R.expanduser(...)
+    - pattern-not-inside: $X = $R.from_uri(...)
+    - pattern-not-inside: $X = $R.home(...)
+    - pattern-not-inside: $X = $R.move(...)
+    - pattern-not-inside: $X = $R.move_into(...)
+    - pattern-not-inside: $X = $R.readlink(...)
+    - pattern-not-inside: $X = $R.rename(...)
+    - pattern-not-inside: $X = $R.replace(...)
+    - pattern-not-inside: $X = $R.resolve(...)
+    - pattern-inside: |-
+        import pathlib
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.absolute(...).chmod(...)
+      - pattern: $R.copy(...).chmod(...)
+      - pattern: $R.copy_into(...).chmod(...)
+      - pattern: $R.cwd(...).chmod(...)
+      - pattern: $R.expanduser(...).chmod(...)
+      - pattern: $R.from_uri(...).chmod(...)
+      - pattern: $R.home(...).chmod(...)
+      - pattern: $R.move(...).chmod(...)
+      - pattern: $R.move_into(...).chmod(...)
+      - pattern: $R.readlink(...).chmod(...)
+      - pattern: $R.rename(...).chmod(...)
+      - pattern: $R.replace(...).chmod(...)
+      - pattern: $R.resolve(...).chmod(...)
+    - pattern-inside: |-
+        import pathlib
+        ...
+  - patterns:
+    - pattern: $X.chmod(...)
+    - metavariable-type:
+        metavariable: $X
+        type: pathlib.Path
+  - patterns:
+    - pattern: $X.chmod(...)
+    - metavariable-type:
+        metavariable: $X
+        type: pathlib.PosixPath
+  - patterns:
+    - pattern: $X.chmod(...)
+    - metavariable-type:
+        metavariable: $X
+        type: pathlib.WindowsPath
+  - pattern: importlib.readers.FileReader.path.chmod(...)
+  - pattern: importlib.resources.readers.FileReader.path.chmod(...)
+  - pattern: pathlib.Path.chmod(...)
+- id: poi-python-config-permission--pathlib-Path-lchmod
+  message: 'config/permission: pathlib.Path.lchmod'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: pathlib.Path.lchmod
+    pkg: pathlib
+    symbol_kind: method
+    since: mypy2.3.1
+    note: mode bits on the link itself (os.Chmod, go.yaml L911)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.lchmod(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = pathlib.Path(...)
+          ...
+      - pattern-inside: |-
+          with pathlib.Path(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = pathlib.PosixPath(...)
+          ...
+      - pattern-inside: |-
+          with pathlib.PosixPath(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = pathlib.WindowsPath(...)
+          ...
+      - pattern-inside: |-
+          with pathlib.WindowsPath(...) as $X:
+              ...
+  - pattern: pathlib.Path(...).lchmod(...)
+  - pattern: pathlib.PosixPath(...).lchmod(...)
+  - pattern: pathlib.WindowsPath(...).lchmod(...)
+  - patterns:
+    - pattern: $X.lchmod(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.files(...)
+          ...
+      - pattern-inside: |-
+          with $R.files(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.files(...)
+    - pattern-inside: |-
+        import importlib.readers
+        ...
+  - patterns:
+    - pattern: $R.files(...).lchmod(...)
+    - pattern-inside: |-
+        import importlib.readers
+        ...
+  - patterns:
+    - pattern: $X.lchmod(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.absolute(...)
+          ...
+      - pattern-inside: |-
+          with $R.absolute(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.copy(...)
+          ...
+      - pattern-inside: |-
+          with $R.copy(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.copy_into(...)
+          ...
+      - pattern-inside: |-
+          with $R.copy_into(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.cwd(...)
+          ...
+      - pattern-inside: |-
+          with $R.cwd(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.expanduser(...)
+          ...
+      - pattern-inside: |-
+          with $R.expanduser(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.from_uri(...)
+          ...
+      - pattern-inside: |-
+          with $R.from_uri(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.home(...)
+          ...
+      - pattern-inside: |-
+          with $R.home(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.move(...)
+          ...
+      - pattern-inside: |-
+          with $R.move(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.move_into(...)
+          ...
+      - pattern-inside: |-
+          with $R.move_into(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.readlink(...)
+          ...
+      - pattern-inside: |-
+          with $R.readlink(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.rename(...)
+          ...
+      - pattern-inside: |-
+          with $R.rename(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.replace(...)
+          ...
+      - pattern-inside: |-
+          with $R.replace(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.resolve(...)
+          ...
+      - pattern-inside: |-
+          with $R.resolve(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.absolute(...)
+    - pattern-not-inside: $X = $R.copy(...)
+    - pattern-not-inside: $X = $R.copy_into(...)
+    - pattern-not-inside: $X = $R.cwd(...)
+    - pattern-not-inside: $X = $R.expanduser(...)
+    - pattern-not-inside: $X = $R.from_uri(...)
+    - pattern-not-inside: $X = $R.home(...)
+    - pattern-not-inside: $X = $R.move(...)
+    - pattern-not-inside: $X = $R.move_into(...)
+    - pattern-not-inside: $X = $R.readlink(...)
+    - pattern-not-inside: $X = $R.rename(...)
+    - pattern-not-inside: $X = $R.replace(...)
+    - pattern-not-inside: $X = $R.resolve(...)
+    - pattern-inside: |-
+        import pathlib
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.absolute(...).lchmod(...)
+      - pattern: $R.copy(...).lchmod(...)
+      - pattern: $R.copy_into(...).lchmod(...)
+      - pattern: $R.cwd(...).lchmod(...)
+      - pattern: $R.expanduser(...).lchmod(...)
+      - pattern: $R.from_uri(...).lchmod(...)
+      - pattern: $R.home(...).lchmod(...)
+      - pattern: $R.move(...).lchmod(...)
+      - pattern: $R.move_into(...).lchmod(...)
+      - pattern: $R.readlink(...).lchmod(...)
+      - pattern: $R.rename(...).lchmod(...)
+      - pattern: $R.replace(...).lchmod(...)
+      - pattern: $R.resolve(...).lchmod(...)
+    - pattern-inside: |-
+        import pathlib
+        ...
+  - patterns:
+    - pattern: $X.lchmod(...)
+    - metavariable-type:
+        metavariable: $X
+        type: pathlib.Path
+  - patterns:
+    - pattern: $X.lchmod(...)
+    - metavariable-type:
+        metavariable: $X
+        type: pathlib.PosixPath
+  - patterns:
+    - pattern: $X.lchmod(...)
+    - metavariable-type:
+        metavariable: $X
+        type: pathlib.WindowsPath
+  - pattern: importlib.readers.FileReader.path.lchmod(...)
+  - pattern: importlib.resources.readers.FileReader.path.lchmod(...)
+  - pattern: pathlib.Path.lchmod(...)
+- id: poi-python-config-tls--poplib-POP3-stls
+  message: 'config/tls: poplib.POP3.stls'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: poplib.POP3.stls
+    pkg: poplib
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'STLS: upgrades the connection; without context= it uses ssl._create_stdlib_context(): server
+      certificate and hostname NOT verified (net/smtp.Client.StartTLS, go.yaml L873)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.stls(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = poplib.POP3(...)
+          ...
+      - pattern-inside: |-
+          with poplib.POP3(...) as $X:
+              ...
+  - pattern: poplib.POP3(...).stls(...)
+  - patterns:
+    - pattern: $X.stls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: poplib.POP3
+  - pattern: poplib.POP3.stls(...)
+- id: poi-python-config-tls--poplib-POP3_SSL
+  message: 'config/tls: poplib.POP3_SSL'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: poplib.POP3_SSL
+    pkg: poplib
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'without context= it uses ssl._create_stdlib_context(): server certificate and hostname NOT
+      verified (crypto/tls.Config.InsecureSkipVerify, go.yaml L195)'
+    map: maps/python.yaml
+  pattern: poplib.POP3_SSL(...)
+- id: poi-python-config-header--pyexpat-XMLParserType-SetAllocTrackerActivationThreshold
+  message: 'config/header: pyexpat.XMLParserType.SetAllocTrackerActivationThreshold'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: pyexpat.XMLParserType.SetAllocTrackerActivationThreshold
+    pkg: pyexpat
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'the allocation size at which the allocation amplification check starts: a parser resource limit
+      on attacker input, raised or lowered here (net/http.MaxBytesReader, go.yaml L733; smtpd.SMTPChannel.data_size_limit
+      precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.SetAllocTrackerActivationThreshold(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = pyexpat.ParserCreate(...)
+          ...
+      - pattern-inside: |-
+          with pyexpat.ParserCreate(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xml.parsers.expat.ParserCreate(...)
+          ...
+      - pattern-inside: |-
+          with xml.parsers.expat.ParserCreate(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = pyexpat.XMLParserType(...)
+          ...
+      - pattern-inside: |-
+          with pyexpat.XMLParserType(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xml.parsers.expat.XMLParserType(...)
+          ...
+      - pattern-inside: |-
+          with xml.parsers.expat.XMLParserType(...) as $X:
+              ...
+  - pattern: pyexpat.ParserCreate(...).SetAllocTrackerActivationThreshold(...)
+  - pattern: xml.parsers.expat.ParserCreate(...).SetAllocTrackerActivationThreshold(...)
+  - pattern: pyexpat.XMLParserType(...).SetAllocTrackerActivationThreshold(...)
+  - pattern: xml.parsers.expat.XMLParserType(...).SetAllocTrackerActivationThreshold(...)
+  - patterns:
+    - pattern: $X.SetAllocTrackerActivationThreshold(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.ExternalEntityParserCreate(...)
+          ...
+      - pattern-inside: |-
+          with $R.ExternalEntityParserCreate(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.ExternalEntityParserCreate(...)
+    - pattern-inside: |-
+        import pyexpat
+        ...
+  - patterns:
+    - pattern: $R.ExternalEntityParserCreate(...).SetAllocTrackerActivationThreshold(...)
+    - pattern-inside: |-
+        import pyexpat
+        ...
+  - patterns:
+    - pattern: $X.SetAllocTrackerActivationThreshold(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.createParser(...)
+          ...
+      - pattern-inside: |-
+          with $R.createParser(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.getParser(...)
+          ...
+      - pattern-inside: |-
+          with $R.getParser(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.createParser(...)
+    - pattern-not-inside: $X = $R.getParser(...)
+    - pattern-inside: |-
+        import xml.dom.expatbuilder
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.createParser(...).SetAllocTrackerActivationThreshold(...)
+      - pattern: $R.getParser(...).SetAllocTrackerActivationThreshold(...)
+    - pattern-inside: |-
+        import xml.dom.expatbuilder
+        ...
+  - patterns:
+    - pattern: $X.SetAllocTrackerActivationThreshold(...)
+    - metavariable-type:
+        metavariable: $X
+        type: pyexpat.XMLParserType
+  - pattern: xml.etree.ElementTree.XMLParser.parser.SetAllocTrackerActivationThreshold(...)
+  - pattern: xml.etree.cElementTree.XMLParser.parser.SetAllocTrackerActivationThreshold(...)
+  - pattern: pyexpat.XMLParserType.SetAllocTrackerActivationThreshold(...)
+  - pattern: xml.parsers.expat.XMLParserType.SetAllocTrackerActivationThreshold(...)
+- id: poi-python-config-header--pyexpat-XMLParserType-SetAllocTrackerMaximumAmplification
+  message: 'config/header: pyexpat.XMLParserType.SetAllocTrackerMaximumAmplification'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: pyexpat.XMLParserType.SetAllocTrackerMaximumAmplification
+    pkg: pyexpat
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'the allocation amplification factor above which parsing fails: a parser resource limit on attacker
+      input, raised or lowered here (net/http.MaxBytesReader, go.yaml L733; smtpd.SMTPChannel.data_size_limit
+      precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.SetAllocTrackerMaximumAmplification(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = pyexpat.ParserCreate(...)
+          ...
+      - pattern-inside: |-
+          with pyexpat.ParserCreate(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xml.parsers.expat.ParserCreate(...)
+          ...
+      - pattern-inside: |-
+          with xml.parsers.expat.ParserCreate(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = pyexpat.XMLParserType(...)
+          ...
+      - pattern-inside: |-
+          with pyexpat.XMLParserType(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xml.parsers.expat.XMLParserType(...)
+          ...
+      - pattern-inside: |-
+          with xml.parsers.expat.XMLParserType(...) as $X:
+              ...
+  - pattern: pyexpat.ParserCreate(...).SetAllocTrackerMaximumAmplification(...)
+  - pattern: xml.parsers.expat.ParserCreate(...).SetAllocTrackerMaximumAmplification(...)
+  - pattern: pyexpat.XMLParserType(...).SetAllocTrackerMaximumAmplification(...)
+  - pattern: xml.parsers.expat.XMLParserType(...).SetAllocTrackerMaximumAmplification(...)
+  - patterns:
+    - pattern: $X.SetAllocTrackerMaximumAmplification(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.ExternalEntityParserCreate(...)
+          ...
+      - pattern-inside: |-
+          with $R.ExternalEntityParserCreate(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.ExternalEntityParserCreate(...)
+    - pattern-inside: |-
+        import pyexpat
+        ...
+  - patterns:
+    - pattern: $R.ExternalEntityParserCreate(...).SetAllocTrackerMaximumAmplification(...)
+    - pattern-inside: |-
+        import pyexpat
+        ...
+  - patterns:
+    - pattern: $X.SetAllocTrackerMaximumAmplification(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.createParser(...)
+          ...
+      - pattern-inside: |-
+          with $R.createParser(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.getParser(...)
+          ...
+      - pattern-inside: |-
+          with $R.getParser(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.createParser(...)
+    - pattern-not-inside: $X = $R.getParser(...)
+    - pattern-inside: |-
+        import xml.dom.expatbuilder
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.createParser(...).SetAllocTrackerMaximumAmplification(...)
+      - pattern: $R.getParser(...).SetAllocTrackerMaximumAmplification(...)
+    - pattern-inside: |-
+        import xml.dom.expatbuilder
+        ...
+  - patterns:
+    - pattern: $X.SetAllocTrackerMaximumAmplification(...)
+    - metavariable-type:
+        metavariable: $X
+        type: pyexpat.XMLParserType
+  - pattern: xml.etree.ElementTree.XMLParser.parser.SetAllocTrackerMaximumAmplification(...)
+  - pattern: xml.etree.cElementTree.XMLParser.parser.SetAllocTrackerMaximumAmplification(...)
+  - pattern: pyexpat.XMLParserType.SetAllocTrackerMaximumAmplification(...)
+  - pattern: xml.parsers.expat.XMLParserType.SetAllocTrackerMaximumAmplification(...)
+- id: poi-python-config-header--pyexpat-XMLParserType-SetBillionLaughsAttackProtectionActivationThreshold
+  message: 'config/header: pyexpat.XMLParserType.SetBillionLaughsAttackProtectionActivationThreshold'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: pyexpat.XMLParserType.SetBillionLaughsAttackProtectionActivationThreshold
+    pkg: pyexpat
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'the output size at which the entity-expansion amplification check starts (billion laughs):
+      a parser resource limit on attacker input, raised or lowered here (net/http.MaxBytesReader, go.yaml
+      L733; smtpd.SMTPChannel.data_size_limit precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.SetBillionLaughsAttackProtectionActivationThreshold(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = pyexpat.ParserCreate(...)
+          ...
+      - pattern-inside: |-
+          with pyexpat.ParserCreate(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xml.parsers.expat.ParserCreate(...)
+          ...
+      - pattern-inside: |-
+          with xml.parsers.expat.ParserCreate(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = pyexpat.XMLParserType(...)
+          ...
+      - pattern-inside: |-
+          with pyexpat.XMLParserType(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xml.parsers.expat.XMLParserType(...)
+          ...
+      - pattern-inside: |-
+          with xml.parsers.expat.XMLParserType(...) as $X:
+              ...
+  - pattern: pyexpat.ParserCreate(...).SetBillionLaughsAttackProtectionActivationThreshold(...)
+  - pattern: xml.parsers.expat.ParserCreate(...).SetBillionLaughsAttackProtectionActivationThreshold(...)
+  - pattern: pyexpat.XMLParserType(...).SetBillionLaughsAttackProtectionActivationThreshold(...)
+  - pattern: xml.parsers.expat.XMLParserType(...).SetBillionLaughsAttackProtectionActivationThreshold(...)
+  - patterns:
+    - pattern: $X.SetBillionLaughsAttackProtectionActivationThreshold(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.ExternalEntityParserCreate(...)
+          ...
+      - pattern-inside: |-
+          with $R.ExternalEntityParserCreate(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.ExternalEntityParserCreate(...)
+    - pattern-inside: |-
+        import pyexpat
+        ...
+  - patterns:
+    - pattern: $R.ExternalEntityParserCreate(...).SetBillionLaughsAttackProtectionActivationThreshold(...)
+    - pattern-inside: |-
+        import pyexpat
+        ...
+  - patterns:
+    - pattern: $X.SetBillionLaughsAttackProtectionActivationThreshold(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.createParser(...)
+          ...
+      - pattern-inside: |-
+          with $R.createParser(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.getParser(...)
+          ...
+      - pattern-inside: |-
+          with $R.getParser(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.createParser(...)
+    - pattern-not-inside: $X = $R.getParser(...)
+    - pattern-inside: |-
+        import xml.dom.expatbuilder
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.createParser(...).SetBillionLaughsAttackProtectionActivationThreshold(...)
+      - pattern: $R.getParser(...).SetBillionLaughsAttackProtectionActivationThreshold(...)
+    - pattern-inside: |-
+        import xml.dom.expatbuilder
+        ...
+  - patterns:
+    - pattern: $X.SetBillionLaughsAttackProtectionActivationThreshold(...)
+    - metavariable-type:
+        metavariable: $X
+        type: pyexpat.XMLParserType
+  - pattern: xml.etree.ElementTree.XMLParser.parser.SetBillionLaughsAttackProtectionActivationThreshold(...)
+  - pattern: xml.etree.cElementTree.XMLParser.parser.SetBillionLaughsAttackProtectionActivationThreshold(...)
+  - pattern: pyexpat.XMLParserType.SetBillionLaughsAttackProtectionActivationThreshold(...)
+  - pattern: xml.parsers.expat.XMLParserType.SetBillionLaughsAttackProtectionActivationThreshold(...)
+- id: poi-python-config-header--pyexpat-XMLParserType-SetBillionLaughsAttackProtectionMaximumAmplification
+  message: 'config/header: pyexpat.XMLParserType.SetBillionLaughsAttackProtectionMaximumAmplification'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: pyexpat.XMLParserType.SetBillionLaughsAttackProtectionMaximumAmplification
+    pkg: pyexpat
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'the entity-expansion amplification factor above which parsing fails (billion laughs): a parser
+      resource limit on attacker input, raised or lowered here (net/http.MaxBytesReader, go.yaml L733;
+      smtpd.SMTPChannel.data_size_limit precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.SetBillionLaughsAttackProtectionMaximumAmplification(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = pyexpat.ParserCreate(...)
+          ...
+      - pattern-inside: |-
+          with pyexpat.ParserCreate(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xml.parsers.expat.ParserCreate(...)
+          ...
+      - pattern-inside: |-
+          with xml.parsers.expat.ParserCreate(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = pyexpat.XMLParserType(...)
+          ...
+      - pattern-inside: |-
+          with pyexpat.XMLParserType(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xml.parsers.expat.XMLParserType(...)
+          ...
+      - pattern-inside: |-
+          with xml.parsers.expat.XMLParserType(...) as $X:
+              ...
+  - pattern: pyexpat.ParserCreate(...).SetBillionLaughsAttackProtectionMaximumAmplification(...)
+  - pattern: xml.parsers.expat.ParserCreate(...).SetBillionLaughsAttackProtectionMaximumAmplification(...)
+  - pattern: pyexpat.XMLParserType(...).SetBillionLaughsAttackProtectionMaximumAmplification(...)
+  - pattern: xml.parsers.expat.XMLParserType(...).SetBillionLaughsAttackProtectionMaximumAmplification(...)
+  - patterns:
+    - pattern: $X.SetBillionLaughsAttackProtectionMaximumAmplification(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.ExternalEntityParserCreate(...)
+          ...
+      - pattern-inside: |-
+          with $R.ExternalEntityParserCreate(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.ExternalEntityParserCreate(...)
+    - pattern-inside: |-
+        import pyexpat
+        ...
+  - patterns:
+    - pattern: $R.ExternalEntityParserCreate(...).SetBillionLaughsAttackProtectionMaximumAmplification(...)
+    - pattern-inside: |-
+        import pyexpat
+        ...
+  - patterns:
+    - pattern: $X.SetBillionLaughsAttackProtectionMaximumAmplification(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.createParser(...)
+          ...
+      - pattern-inside: |-
+          with $R.createParser(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.getParser(...)
+          ...
+      - pattern-inside: |-
+          with $R.getParser(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.createParser(...)
+    - pattern-not-inside: $X = $R.getParser(...)
+    - pattern-inside: |-
+        import xml.dom.expatbuilder
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.createParser(...).SetBillionLaughsAttackProtectionMaximumAmplification(...)
+      - pattern: $R.getParser(...).SetBillionLaughsAttackProtectionMaximumAmplification(...)
+    - pattern-inside: |-
+        import xml.dom.expatbuilder
+        ...
+  - patterns:
+    - pattern: $X.SetBillionLaughsAttackProtectionMaximumAmplification(...)
+    - metavariable-type:
+        metavariable: $X
+        type: pyexpat.XMLParserType
+  - pattern: xml.etree.ElementTree.XMLParser.parser.SetBillionLaughsAttackProtectionMaximumAmplification(...)
+  - pattern: xml.etree.cElementTree.XMLParser.parser.SetBillionLaughsAttackProtectionMaximumAmplification(...)
+  - pattern: pyexpat.XMLParserType.SetBillionLaughsAttackProtectionMaximumAmplification(...)
+  - pattern: xml.parsers.expat.XMLParserType.SetBillionLaughsAttackProtectionMaximumAmplification(...)
+- id: poi-python-config-permission--resource-prlimit
+  message: 'config/permission: resource.prlimit'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: resource.prlimit
+    pkg: resource
+    symbol_kind: function
+    since: mypy2.3.1
+    note: sets resource limits of any process by pid when given limits; with two arguments it only reads
+      (syscall.Setrlimit, go.yaml L1159)
+    map: maps/python.yaml
+  pattern: resource.prlimit(...)
+- id: poi-python-config-permission--resource-setrlimit
+  message: 'config/permission: resource.setrlimit'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: resource.setrlimit
+    pkg: resource
+    symbol_kind: function
+    since: mypy2.3.1
+    note: process resource limits (syscall.Setrlimit, go.yaml L1159)
+    map: maps/python.yaml
+  pattern: resource.setrlimit(...)
+- id: poi-python-config-permission--shutil-chown
+  message: 'config/permission: shutil.chown'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: shutil.chown
+    pkg: shutil
+    symbol_kind: function
+    since: mypy2.3.1
+    note: os.Chown, go.yaml L912
+    map: maps/python.yaml
+  pattern: shutil.chown(...)
+- id: poi-python-config-permission--shutil-copymode
+  message: 'config/permission: shutil.copymode'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: shutil.copymode
+    pkg: shutil
+    symbol_kind: function
+    since: mypy2.3.1
+    note: copies permission bits onto the destination path (os.Chmod, go.yaml L911)
+    map: maps/python.yaml
+  pattern: shutil.copymode(...)
+- id: poi-python-config-permission--shutil-copystat
+  message: 'config/permission: shutil.copystat'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: shutil.copystat
+    pkg: shutil
+    symbol_kind: function
+    since: mypy2.3.1
+    note: copies permission bits, times and flags onto the destination path (os.Chmod, go.yaml L911)
+    map: maps/python.yaml
+  pattern: shutil.copystat(...)
+- id: poi-python-config-header--smtpd-SMTPChannel-command_size_limit
+  message: 'config/header: smtpd.SMTPChannel.command_size_limit'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: smtpd.SMTPChannel.command_size_limit
+    pkg: smtpd
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: maximum command line length before a 500 error (net/http.Server.MaxHeaderBytes, go.yaml L789)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.command_size_limit
+    - pattern-either:
+      - pattern-inside: |-
+          $X = smtpd.SMTPChannel(...)
+          ...
+      - pattern-inside: |-
+          with smtpd.SMTPChannel(...) as $X:
+              ...
+  - pattern: smtpd.SMTPChannel(...).command_size_limit
+  - patterns:
+    - pattern: $X.command_size_limit
+    - metavariable-type:
+        metavariable: $X
+        type: smtpd.SMTPChannel
+  - pattern: smtpd.SMTPChannel.command_size_limit
+- id: poi-python-config-header--smtpd-SMTPChannel-data_size_limit
+  message: 'config/header: smtpd.SMTPChannel.data_size_limit'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: smtpd.SMTPChannel.data_size_limit
+    pkg: smtpd
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: maximum accepted DATA size (default 32 MiB; 0 or None disables the limit) (net/http.MaxBytesReader,
+      go.yaml L733)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.data_size_limit
+    - pattern-either:
+      - pattern-inside: |-
+          $X = smtpd.SMTPChannel(...)
+          ...
+      - pattern-inside: |-
+          with smtpd.SMTPChannel(...) as $X:
+              ...
+  - pattern: smtpd.SMTPChannel(...).data_size_limit
+  - patterns:
+    - pattern: $X.data_size_limit
+    - metavariable-type:
+        metavariable: $X
+        type: smtpd.SMTPChannel
+  - pattern: smtpd.SMTPChannel.data_size_limit
+- id: poi-python-config-header--smtpd-SMTPServer-data_size_limit
+  message: 'config/header: smtpd.SMTPServer.data_size_limit'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: smtpd.SMTPServer.data_size_limit
+    pkg: smtpd
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: maximum accepted DATA size (default 32 MiB; 0 or None disables the limit) (net/http.MaxBytesReader,
+      go.yaml L733)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.data_size_limit
+    - pattern-either:
+      - pattern-inside: |-
+          $X = smtpd.DebuggingServer(...)
+          ...
+      - pattern-inside: |-
+          with smtpd.DebuggingServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = smtpd.MailmanProxy(...)
+          ...
+      - pattern-inside: |-
+          with smtpd.MailmanProxy(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = smtpd.PureProxy(...)
+          ...
+      - pattern-inside: |-
+          with smtpd.PureProxy(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = smtpd.SMTPServer(...)
+          ...
+      - pattern-inside: |-
+          with smtpd.SMTPServer(...) as $X:
+              ...
+  - pattern: smtpd.DebuggingServer(...).data_size_limit
+  - pattern: smtpd.MailmanProxy(...).data_size_limit
+  - pattern: smtpd.PureProxy(...).data_size_limit
+  - pattern: smtpd.SMTPServer(...).data_size_limit
+  - patterns:
+    - pattern: $X.data_size_limit
+    - metavariable-type:
+        metavariable: $X
+        type: smtpd.DebuggingServer
+  - patterns:
+    - pattern: $X.data_size_limit
+    - metavariable-type:
+        metavariable: $X
+        type: smtpd.MailmanProxy
+  - patterns:
+    - pattern: $X.data_size_limit
+    - metavariable-type:
+        metavariable: $X
+        type: smtpd.PureProxy
+  - patterns:
+    - pattern: $X.data_size_limit
+    - metavariable-type:
+        metavariable: $X
+        type: smtpd.SMTPServer
+  - pattern: smtpd.SMTPChannel.smtp_server.data_size_limit
+  - pattern: smtpd.SMTPServer.data_size_limit
+- id: poi-python-config-tls--smtplib-SMTP-starttls
+  message: 'config/tls: smtplib.SMTP.starttls'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: smtplib.SMTP.starttls
+    pkg: smtplib
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'STARTTLS: upgrades the connection; without context= it uses ssl._create_stdlib_context(): server
+      certificate and hostname NOT verified (net/smtp.Client.StartTLS, go.yaml L873)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.starttls(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = smtplib.LMTP(...)
+          ...
+      - pattern-inside: |-
+          with smtplib.LMTP(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = smtplib.SMTP(...)
+          ...
+      - pattern-inside: |-
+          with smtplib.SMTP(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = smtplib.SMTP_SSL(...)
+          ...
+      - pattern-inside: |-
+          with smtplib.SMTP_SSL(...) as $X:
+              ...
+  - pattern: smtplib.LMTP(...).starttls(...)
+  - pattern: smtplib.SMTP(...).starttls(...)
+  - pattern: smtplib.SMTP_SSL(...).starttls(...)
+  - patterns:
+    - pattern: $X.starttls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: smtplib.LMTP
+  - patterns:
+    - pattern: $X.starttls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: smtplib.SMTP
+  - patterns:
+    - pattern: $X.starttls(...)
+    - metavariable-type:
+        metavariable: $X
+        type: smtplib.SMTP_SSL
+  - pattern: smtplib.SMTP.starttls(...)
+- id: poi-python-config-tls--smtplib-SMTP_SSL
+  message: 'config/tls: smtplib.SMTP_SSL'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: smtplib.SMTP_SSL
+    pkg: smtplib
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'without context= it uses ssl._create_stdlib_context(): server certificate and hostname NOT
+      verified (crypto/tls.Config.InsecureSkipVerify, go.yaml L195)'
+    map: maps/python.yaml
+  pattern: smtplib.SMTP_SSL(...)
+- id: poi-python-config-tls--smtplib-SMTP_SSL-context
+  message: 'config/tls: smtplib.SMTP_SSL.context'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: smtplib.SMTP_SSL.context
+    pkg: smtplib
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: 'the SSLContext of the connection: its settings decide verification; assigning it replaces them
+      (crypto/tls.Config, go.yaml L186)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.context
+    - pattern-either:
+      - pattern-inside: |-
+          $X = smtplib.SMTP_SSL(...)
+          ...
+      - pattern-inside: |-
+          with smtplib.SMTP_SSL(...) as $X:
+              ...
+  - pattern: smtplib.SMTP_SSL(...).context
+  - patterns:
+    - pattern: $X.context
+    - metavariable-type:
+        metavariable: $X
+        type: smtplib.SMTP_SSL
+  - pattern: smtplib.SMTP_SSL.context
+- id: poi-python-config-header--socketserver-StreamRequestHandler-timeout
+  message: 'config/header: socketserver.StreamRequestHandler.timeout'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: socketserver.StreamRequestHandler.timeout
+    pkg: socketserver
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: per-connection socket timeout; None, the default, lets a slow client hold a handler (net/http.Server.ReadTimeout,
+      go.yaml L791)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.timeout
+    - pattern-either:
+      - pattern-inside: |-
+          $X = http.server.BaseHTTPRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with http.server.BaseHTTPRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.server.CGIHTTPRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with http.server.CGIHTTPRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.server.SimpleHTTPRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with http.server.SimpleHTTPRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.StreamRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.StreamRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.simple_server.WSGIRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.simple_server.WSGIRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocXMLRPCRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.SimpleXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.SimpleXMLRPCRequestHandler(...) as $X:
+              ...
+  - pattern: http.server.BaseHTTPRequestHandler(...).timeout
+  - pattern: http.server.CGIHTTPRequestHandler(...).timeout
+  - pattern: http.server.SimpleHTTPRequestHandler(...).timeout
+  - pattern: socketserver.StreamRequestHandler(...).timeout
+  - pattern: wsgiref.simple_server.WSGIRequestHandler(...).timeout
+  - pattern: xmlrpc.server.DocXMLRPCRequestHandler(...).timeout
+  - pattern: xmlrpc.server.SimpleXMLRPCRequestHandler(...).timeout
+  - patterns:
+    - pattern: $X.timeout
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.BaseHTTPRequestHandler
+  - patterns:
+    - pattern: $X.timeout
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.CGIHTTPRequestHandler
+  - patterns:
+    - pattern: $X.timeout
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.SimpleHTTPRequestHandler
+  - patterns:
+    - pattern: $X.timeout
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.StreamRequestHandler
+  - patterns:
+    - pattern: $X.timeout
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.simple_server.WSGIRequestHandler
+  - patterns:
+    - pattern: $X.timeout
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocXMLRPCRequestHandler
+  - patterns:
+    - pattern: $X.timeout
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.SimpleXMLRPCRequestHandler
+  - pattern: socketserver.StreamRequestHandler.timeout
+- id: poi-python-config-permission--sqlite3-Connection-setconfig
+  message: 'config/permission: sqlite3.Connection.setconfig'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: sqlite3.Connection.setconfig
+    pkg: sqlite3
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'switches connection capabilities that change what SQL and a database file may do: SQLITE_DBCONFIG_DEFENSIVE,
+      TRUSTED_SCHEMA, WRITABLE_SCHEMA, ENABLE_LOAD_EXTENSION (C-API loader), ENABLE_TRIGGER/VIEW (syscall.Setrlimit,
+      go.yaml L1159; multiprocessing authkey precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.setconfig(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = sqlite3.Connection(...)
+          ...
+      - pattern-inside: |-
+          with sqlite3.Connection(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = sqlite3.dbapi2.Connection(...)
+          ...
+      - pattern-inside: |-
+          with sqlite3.dbapi2.Connection(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = sqlite3.connect(...)
+          ...
+      - pattern-inside: |-
+          with sqlite3.connect(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _sqlite3.connect(...)
+          ...
+      - pattern-inside: |-
+          with _sqlite3.connect(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = sqlite3.dbapi2.connect(...)
+          ...
+      - pattern-inside: |-
+          with sqlite3.dbapi2.connect(...) as $X:
+              ...
+  - pattern: sqlite3.Connection(...).setconfig(...)
+  - pattern: sqlite3.dbapi2.Connection(...).setconfig(...)
+  - pattern: sqlite3.connect(...).setconfig(...)
+  - pattern: _sqlite3.connect(...).setconfig(...)
+  - pattern: sqlite3.dbapi2.connect(...).setconfig(...)
+  - patterns:
+    - pattern: $X.setconfig(...)
+    - metavariable-type:
+        metavariable: $X
+        type: sqlite3.Connection
+  - pattern: sqlite3.Cursor.connection.setconfig(...)
+  - pattern: sqlite3.dbapi2.Cursor.connection.setconfig(...)
+  - pattern: sqlite3.Connection.setconfig(...)
+  - pattern: sqlite3.dbapi2.Connection.setconfig(...)
+- id: poi-python-config-header--sqlite3-Connection-setlimit
+  message: 'config/header: sqlite3.Connection.setlimit'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: sqlite3.Connection.setlimit
+    pkg: sqlite3
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'run-time limits for this connection (SQLITE_LIMIT_LENGTH, SQL_LENGTH, ATTACHED, EXPR_DEPTH,
+      …): the size and complexity bounds that contain untrusted SQL or data (net/http.MaxBytesReader,
+      go.yaml L733; sys.set_int_max_str_digits precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.setlimit(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = sqlite3.Connection(...)
+          ...
+      - pattern-inside: |-
+          with sqlite3.Connection(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = sqlite3.dbapi2.Connection(...)
+          ...
+      - pattern-inside: |-
+          with sqlite3.dbapi2.Connection(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = sqlite3.connect(...)
+          ...
+      - pattern-inside: |-
+          with sqlite3.connect(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _sqlite3.connect(...)
+          ...
+      - pattern-inside: |-
+          with _sqlite3.connect(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = sqlite3.dbapi2.connect(...)
+          ...
+      - pattern-inside: |-
+          with sqlite3.dbapi2.connect(...) as $X:
+              ...
+  - pattern: sqlite3.Connection(...).setlimit(...)
+  - pattern: sqlite3.dbapi2.Connection(...).setlimit(...)
+  - pattern: sqlite3.connect(...).setlimit(...)
+  - pattern: _sqlite3.connect(...).setlimit(...)
+  - pattern: sqlite3.dbapi2.connect(...).setlimit(...)
+  - patterns:
+    - pattern: $X.setlimit(...)
+    - metavariable-type:
+        metavariable: $X
+        type: sqlite3.Connection
+  - pattern: sqlite3.Cursor.connection.setlimit(...)
+  - pattern: sqlite3.dbapi2.Cursor.connection.setlimit(...)
+  - pattern: sqlite3.Connection.setlimit(...)
+  - pattern: sqlite3.dbapi2.Connection.setlimit(...)
+- id: poi-python-config-tls--ssl-CERT_NONE
+  message: 'config/tls: ssl.CERT_NONE'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.CERT_NONE
+    pkg: ssl
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'the no-verification value: assigned to verify_mode or passed as cert_reqs it turns certificate
+      verification off (crypto/tls.Config.InsecureSkipVerify, go.yaml L195)'
+    map: maps/python.yaml
+  pattern: ssl.CERT_NONE
+- id: poi-python-config-tls--ssl-SSLContext
+  message: 'config/tls: ssl.SSLContext'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext
+    pkg: ssl
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'the context literal: its protocol argument sets the defaults — PROTOCOL_TLS_CLIENT verifies
+      certificates and hostnames, PROTOCOL_TLS_SERVER and the legacy constants verify nothing (crypto/tls.Config,
+      go.yaml L186)'
+    map: maps/python.yaml
+  pattern: ssl.SSLContext(...)
+- id: poi-python-config-tls--ssl-SSLContext-check_hostname
+  message: 'config/tls: ssl.SSLContext.check_hostname'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.check_hostname
+    pkg: ssl
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: False turns hostname verification off (crypto/tls.Config.InsecureSkipVerify, go.yaml L195)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.check_hostname
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).check_hostname
+  - pattern: ssl.SSLContext(...).check_hostname
+  - pattern: ssl._create_unverified_context(...).check_hostname
+  - pattern: ssl.create_default_context(...).check_hostname
+  - patterns:
+    - pattern: $X.check_hostname
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).check_hostname
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.check_hostname
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.check_hostname
+  - pattern: logging.handlers.HTTPHandler.context.check_hostname
+  - pattern: nntplib.NNTP_SSL.ssl_context.check_hostname
+  - pattern: smtplib.SMTP_SSL.context.check_hostname
+  - pattern: ssl.SSLObject.context.check_hostname
+  - pattern: ssl.SSLSocket.context.check_hostname
+  - pattern: ssl.SSLContext.check_hostname
+- id: poi-python-config-tls--ssl-SSLContext-hostname_checks_common_name
+  message: 'config/tls: ssl.SSLContext.hostname_checks_common_name'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.hostname_checks_common_name
+    pkg: ssl
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: True accepts the legacy subject CN as the hostname when a certificate has no SAN (crypto/x509.VerifyOptions.DNSName,
+      go.yaml L265)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.hostname_checks_common_name
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).hostname_checks_common_name
+  - pattern: ssl.SSLContext(...).hostname_checks_common_name
+  - pattern: ssl._create_unverified_context(...).hostname_checks_common_name
+  - pattern: ssl.create_default_context(...).hostname_checks_common_name
+  - patterns:
+    - pattern: $X.hostname_checks_common_name
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).hostname_checks_common_name
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.hostname_checks_common_name
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.hostname_checks_common_name
+  - pattern: logging.handlers.HTTPHandler.context.hostname_checks_common_name
+  - pattern: nntplib.NNTP_SSL.ssl_context.hostname_checks_common_name
+  - pattern: smtplib.SMTP_SSL.context.hostname_checks_common_name
+  - pattern: ssl.SSLObject.context.hostname_checks_common_name
+  - pattern: ssl.SSLSocket.context.hostname_checks_common_name
+  - pattern: ssl.SSLContext.hostname_checks_common_name
+- id: poi-python-config-tls--ssl-SSLContext-keylog_filename
+  message: 'config/tls: ssl.SSLContext.keylog_filename'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.keylog_filename
+    pkg: ssl
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: writes session secrets in NSS key-log format to this path — traffic becomes decryptable (crypto/tls.Config.KeyLogWriter,
+      go.yaml L196)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.keylog_filename
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).keylog_filename
+  - pattern: ssl.SSLContext(...).keylog_filename
+  - pattern: ssl._create_unverified_context(...).keylog_filename
+  - pattern: ssl.create_default_context(...).keylog_filename
+  - patterns:
+    - pattern: $X.keylog_filename
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).keylog_filename
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.keylog_filename
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.keylog_filename
+  - pattern: logging.handlers.HTTPHandler.context.keylog_filename
+  - pattern: nntplib.NNTP_SSL.ssl_context.keylog_filename
+  - pattern: smtplib.SMTP_SSL.context.keylog_filename
+  - pattern: ssl.SSLObject.context.keylog_filename
+  - pattern: ssl.SSLSocket.context.keylog_filename
+  - pattern: ssl.SSLContext.keylog_filename
+- id: poi-python-config-tls--ssl-SSLContext-load_dh_params
+  message: 'config/tls: ssl.SSLContext.load_dh_params'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.load_dh_params
+    pkg: ssl
+    symbol_kind: method
+    since: mypy2.3.1
+    note: Diffie-Hellman key-exchange parameters (crypto/tls.Config.CurvePreferences, go.yaml L191)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.load_dh_params(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).load_dh_params(...)
+  - pattern: ssl.SSLContext(...).load_dh_params(...)
+  - pattern: ssl._create_unverified_context(...).load_dh_params(...)
+  - pattern: ssl.create_default_context(...).load_dh_params(...)
+  - patterns:
+    - pattern: $X.load_dh_params(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).load_dh_params(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.load_dh_params(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.load_dh_params(...)
+  - pattern: logging.handlers.HTTPHandler.context.load_dh_params(...)
+  - pattern: nntplib.NNTP_SSL.ssl_context.load_dh_params(...)
+  - pattern: smtplib.SMTP_SSL.context.load_dh_params(...)
+  - pattern: ssl.SSLObject.context.load_dh_params(...)
+  - pattern: ssl.SSLSocket.context.load_dh_params(...)
+  - pattern: ssl.SSLContext.load_dh_params(...)
+- id: poi-python-config-tls--ssl-SSLContext-load_verify_locations
+  message: 'config/tls: ssl.SSLContext.load_verify_locations'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.load_verify_locations
+    pkg: ssl
+    symbol_kind: method
+    since: mypy2.3.1
+    note: adds trust anchors from cafile, capath or cadata (crypto/x509.CertPool.AppendCertsFromPEM, go.yaml
+      L225)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.load_verify_locations(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).load_verify_locations(...)
+  - pattern: ssl.SSLContext(...).load_verify_locations(...)
+  - pattern: ssl._create_unverified_context(...).load_verify_locations(...)
+  - pattern: ssl.create_default_context(...).load_verify_locations(...)
+  - patterns:
+    - pattern: $X.load_verify_locations(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).load_verify_locations(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.load_verify_locations(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.load_verify_locations(...)
+  - pattern: logging.handlers.HTTPHandler.context.load_verify_locations(...)
+  - pattern: nntplib.NNTP_SSL.ssl_context.load_verify_locations(...)
+  - pattern: smtplib.SMTP_SSL.context.load_verify_locations(...)
+  - pattern: ssl.SSLObject.context.load_verify_locations(...)
+  - pattern: ssl.SSLSocket.context.load_verify_locations(...)
+  - pattern: ssl.SSLContext.load_verify_locations(...)
+- id: poi-python-config-tls--ssl-SSLContext-maximum_version
+  message: 'config/tls: ssl.SSLContext.maximum_version'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.maximum_version
+    pkg: ssl
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: the highest TLS version offered (crypto/tls.Config.MaxVersion, go.yaml L197)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.maximum_version
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).maximum_version
+  - pattern: ssl.SSLContext(...).maximum_version
+  - pattern: ssl._create_unverified_context(...).maximum_version
+  - pattern: ssl.create_default_context(...).maximum_version
+  - patterns:
+    - pattern: $X.maximum_version
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).maximum_version
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.maximum_version
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.maximum_version
+  - pattern: logging.handlers.HTTPHandler.context.maximum_version
+  - pattern: nntplib.NNTP_SSL.ssl_context.maximum_version
+  - pattern: smtplib.SMTP_SSL.context.maximum_version
+  - pattern: ssl.SSLObject.context.maximum_version
+  - pattern: ssl.SSLSocket.context.maximum_version
+  - pattern: ssl.SSLContext.maximum_version
+- id: poi-python-config-tls--ssl-SSLContext-minimum_version
+  message: 'config/tls: ssl.SSLContext.minimum_version'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.minimum_version
+    pkg: ssl
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: the lowest TLS version accepted (crypto/tls.Config.MinVersion, go.yaml L198)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.minimum_version
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).minimum_version
+  - pattern: ssl.SSLContext(...).minimum_version
+  - pattern: ssl._create_unverified_context(...).minimum_version
+  - pattern: ssl.create_default_context(...).minimum_version
+  - patterns:
+    - pattern: $X.minimum_version
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).minimum_version
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.minimum_version
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.minimum_version
+  - pattern: logging.handlers.HTTPHandler.context.minimum_version
+  - pattern: nntplib.NNTP_SSL.ssl_context.minimum_version
+  - pattern: smtplib.SMTP_SSL.context.minimum_version
+  - pattern: ssl.SSLObject.context.minimum_version
+  - pattern: ssl.SSLSocket.context.minimum_version
+  - pattern: ssl.SSLContext.minimum_version
+- id: poi-python-config-tls--ssl-SSLContext-num_tickets
+  message: 'config/tls: ssl.SSLContext.num_tickets'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.num_tickets
+    pkg: ssl
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: how many TLS 1.3 session tickets a server issues; 0 disables resumption (crypto/tls.Config.SessionTicketsDisabled,
+      go.yaml L206)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.num_tickets
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).num_tickets
+  - pattern: ssl.SSLContext(...).num_tickets
+  - pattern: ssl._create_unverified_context(...).num_tickets
+  - pattern: ssl.create_default_context(...).num_tickets
+  - patterns:
+    - pattern: $X.num_tickets
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).num_tickets
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.num_tickets
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.num_tickets
+  - pattern: logging.handlers.HTTPHandler.context.num_tickets
+  - pattern: nntplib.NNTP_SSL.ssl_context.num_tickets
+  - pattern: smtplib.SMTP_SSL.context.num_tickets
+  - pattern: ssl.SSLObject.context.num_tickets
+  - pattern: ssl.SSLSocket.context.num_tickets
+  - pattern: ssl.SSLContext.num_tickets
+- id: poi-python-config-tls--ssl-SSLContext-options
+  message: 'config/tls: ssl.SSLContext.options'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.options
+    pkg: ssl
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: 'OP_NO_TLSv1*, OP_LEGACY_SERVER_CONNECT, OP_NO_RENEGOTIATION, OP_NO_COMPRESSION: protocol and
+      renegotiation policy (crypto/tls.Config.MinVersion L198, Renegotiation L202, go.yaml)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.options
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).options
+  - pattern: ssl.SSLContext(...).options
+  - pattern: ssl._create_unverified_context(...).options
+  - pattern: ssl.create_default_context(...).options
+  - patterns:
+    - pattern: $X.options
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).options
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.options
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.options
+  - pattern: logging.handlers.HTTPHandler.context.options
+  - pattern: nntplib.NNTP_SSL.ssl_context.options
+  - pattern: smtplib.SMTP_SSL.context.options
+  - pattern: ssl.SSLObject.context.options
+  - pattern: ssl.SSLSocket.context.options
+  - pattern: ssl.SSLContext.options
+- id: poi-python-config-tls--ssl-SSLContext-post_handshake_auth
+  message: 'config/tls: ssl.SSLContext.post_handshake_auth'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.post_handshake_auth
+    pkg: ssl
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: enables TLS 1.3 post-handshake client authentication (crypto/tls.Config.ClientAuth, go.yaml
+      L189)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.post_handshake_auth
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).post_handshake_auth
+  - pattern: ssl.SSLContext(...).post_handshake_auth
+  - pattern: ssl._create_unverified_context(...).post_handshake_auth
+  - pattern: ssl.create_default_context(...).post_handshake_auth
+  - patterns:
+    - pattern: $X.post_handshake_auth
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).post_handshake_auth
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.post_handshake_auth
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.post_handshake_auth
+  - pattern: logging.handlers.HTTPHandler.context.post_handshake_auth
+  - pattern: nntplib.NNTP_SSL.ssl_context.post_handshake_auth
+  - pattern: smtplib.SMTP_SSL.context.post_handshake_auth
+  - pattern: ssl.SSLObject.context.post_handshake_auth
+  - pattern: ssl.SSLSocket.context.post_handshake_auth
+  - pattern: ssl.SSLContext.post_handshake_auth
+- id: poi-python-config-tls--ssl-SSLContext-set_ciphers
+  message: 'config/tls: ssl.SSLContext.set_ciphers'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.set_ciphers
+    pkg: ssl
+    symbol_kind: method
+    since: mypy2.3.1
+    note: the OpenSSL cipher list, including @SECLEVEL (crypto/tls.Config.CipherSuites, go.yaml L188)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.set_ciphers(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).set_ciphers(...)
+  - pattern: ssl.SSLContext(...).set_ciphers(...)
+  - pattern: ssl._create_unverified_context(...).set_ciphers(...)
+  - pattern: ssl.create_default_context(...).set_ciphers(...)
+  - patterns:
+    - pattern: $X.set_ciphers(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).set_ciphers(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.set_ciphers(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.set_ciphers(...)
+  - pattern: logging.handlers.HTTPHandler.context.set_ciphers(...)
+  - pattern: nntplib.NNTP_SSL.ssl_context.set_ciphers(...)
+  - pattern: smtplib.SMTP_SSL.context.set_ciphers(...)
+  - pattern: ssl.SSLObject.context.set_ciphers(...)
+  - pattern: ssl.SSLSocket.context.set_ciphers(...)
+  - pattern: ssl.SSLContext.set_ciphers(...)
+- id: poi-python-config-tls--ssl-SSLContext-set_ciphersuites
+  message: 'config/tls: ssl.SSLContext.set_ciphersuites'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.set_ciphersuites
+    pkg: ssl
+    symbol_kind: method
+    since: mypy2.3.1
+    note: the TLS 1.3 cipher suites (3.15) (as ssl.SSLContext.set_ciphers; crypto/tls.Config.CipherSuites,
+      go.yaml L188)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.set_ciphersuites(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).set_ciphersuites(...)
+  - pattern: ssl.SSLContext(...).set_ciphersuites(...)
+  - pattern: ssl._create_unverified_context(...).set_ciphersuites(...)
+  - pattern: ssl.create_default_context(...).set_ciphersuites(...)
+  - patterns:
+    - pattern: $X.set_ciphersuites(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).set_ciphersuites(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.set_ciphersuites(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.set_ciphersuites(...)
+  - pattern: logging.handlers.HTTPHandler.context.set_ciphersuites(...)
+  - pattern: nntplib.NNTP_SSL.ssl_context.set_ciphersuites(...)
+  - pattern: smtplib.SMTP_SSL.context.set_ciphersuites(...)
+  - pattern: ssl.SSLObject.context.set_ciphersuites(...)
+  - pattern: ssl.SSLSocket.context.set_ciphersuites(...)
+  - pattern: ssl.SSLContext.set_ciphersuites(...)
+- id: poi-python-config-tls--ssl-SSLContext-set_client_sigalgs
+  message: 'config/tls: ssl.SSLContext.set_client_sigalgs'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.set_client_sigalgs
+    pkg: ssl
+    symbol_kind: method
+    since: mypy2.3.1
+    note: the signature algorithms accepted for client authentication (3.15) (as ssl.SSLContext.set_ciphers;
+      crypto/tls.Config, go.yaml L186)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.set_client_sigalgs(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).set_client_sigalgs(...)
+  - pattern: ssl.SSLContext(...).set_client_sigalgs(...)
+  - pattern: ssl._create_unverified_context(...).set_client_sigalgs(...)
+  - pattern: ssl.create_default_context(...).set_client_sigalgs(...)
+  - patterns:
+    - pattern: $X.set_client_sigalgs(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).set_client_sigalgs(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.set_client_sigalgs(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.set_client_sigalgs(...)
+  - pattern: logging.handlers.HTTPHandler.context.set_client_sigalgs(...)
+  - pattern: nntplib.NNTP_SSL.ssl_context.set_client_sigalgs(...)
+  - pattern: smtplib.SMTP_SSL.context.set_client_sigalgs(...)
+  - pattern: ssl.SSLObject.context.set_client_sigalgs(...)
+  - pattern: ssl.SSLSocket.context.set_client_sigalgs(...)
+  - pattern: ssl.SSLContext.set_client_sigalgs(...)
+- id: poi-python-config-tls--ssl-SSLContext-set_ecdh_curve
+  message: 'config/tls: ssl.SSLContext.set_ecdh_curve'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.set_ecdh_curve
+    pkg: ssl
+    symbol_kind: method
+    since: mypy2.3.1
+    note: the ECDH key-exchange curve (crypto/tls.Config.CurvePreferences, go.yaml L191)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.set_ecdh_curve(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).set_ecdh_curve(...)
+  - pattern: ssl.SSLContext(...).set_ecdh_curve(...)
+  - pattern: ssl._create_unverified_context(...).set_ecdh_curve(...)
+  - pattern: ssl.create_default_context(...).set_ecdh_curve(...)
+  - patterns:
+    - pattern: $X.set_ecdh_curve(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).set_ecdh_curve(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.set_ecdh_curve(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.set_ecdh_curve(...)
+  - pattern: logging.handlers.HTTPHandler.context.set_ecdh_curve(...)
+  - pattern: nntplib.NNTP_SSL.ssl_context.set_ecdh_curve(...)
+  - pattern: smtplib.SMTP_SSL.context.set_ecdh_curve(...)
+  - pattern: ssl.SSLObject.context.set_ecdh_curve(...)
+  - pattern: ssl.SSLSocket.context.set_ecdh_curve(...)
+  - pattern: ssl.SSLContext.set_ecdh_curve(...)
+- id: poi-python-config-tls--ssl-SSLContext-set_groups
+  message: 'config/tls: ssl.SSLContext.set_groups'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.set_groups
+    pkg: ssl
+    symbol_kind: method
+    since: mypy2.3.1
+    note: the key-exchange groups offered (3.15) (as ssl.SSLContext.set_ecdh_curve; crypto/tls.Config.CurvePreferences,
+      go.yaml L191)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.set_groups(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).set_groups(...)
+  - pattern: ssl.SSLContext(...).set_groups(...)
+  - pattern: ssl._create_unverified_context(...).set_groups(...)
+  - pattern: ssl.create_default_context(...).set_groups(...)
+  - patterns:
+    - pattern: $X.set_groups(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).set_groups(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.set_groups(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.set_groups(...)
+  - pattern: logging.handlers.HTTPHandler.context.set_groups(...)
+  - pattern: nntplib.NNTP_SSL.ssl_context.set_groups(...)
+  - pattern: smtplib.SMTP_SSL.context.set_groups(...)
+  - pattern: ssl.SSLObject.context.set_groups(...)
+  - pattern: ssl.SSLSocket.context.set_groups(...)
+  - pattern: ssl.SSLContext.set_groups(...)
+- id: poi-python-config-tls--ssl-SSLContext-set_psk_client_callback
+  message: 'config/tls: ssl.SSLContext.set_psk_client_callback'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.set_psk_client_callback
+    pkg: ssl
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'supplies the client pre-shared key and identity: the PSK is the authentication (crypto/tls.Config.GetClientCertificate,
+      go.yaml L193)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.set_psk_client_callback(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).set_psk_client_callback(...)
+  - pattern: ssl.SSLContext(...).set_psk_client_callback(...)
+  - pattern: ssl._create_unverified_context(...).set_psk_client_callback(...)
+  - pattern: ssl.create_default_context(...).set_psk_client_callback(...)
+  - patterns:
+    - pattern: $X.set_psk_client_callback(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).set_psk_client_callback(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.set_psk_client_callback(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.set_psk_client_callback(...)
+  - pattern: logging.handlers.HTTPHandler.context.set_psk_client_callback(...)
+  - pattern: nntplib.NNTP_SSL.ssl_context.set_psk_client_callback(...)
+  - pattern: smtplib.SMTP_SSL.context.set_psk_client_callback(...)
+  - pattern: ssl.SSLObject.context.set_psk_client_callback(...)
+  - pattern: ssl.SSLSocket.context.set_psk_client_callback(...)
+  - pattern: ssl.SSLContext.set_psk_client_callback(...)
+- id: poi-python-config-tls--ssl-SSLContext-set_psk_server_callback
+  message: 'config/tls: ssl.SSLContext.set_psk_server_callback'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.set_psk_server_callback
+    pkg: ssl
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'looks up the pre-shared key for a client identity: the PSK is the authentication (crypto/tls.Config.GetCertificate,
+      go.yaml L192)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.set_psk_server_callback(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).set_psk_server_callback(...)
+  - pattern: ssl.SSLContext(...).set_psk_server_callback(...)
+  - pattern: ssl._create_unverified_context(...).set_psk_server_callback(...)
+  - pattern: ssl.create_default_context(...).set_psk_server_callback(...)
+  - patterns:
+    - pattern: $X.set_psk_server_callback(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).set_psk_server_callback(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.set_psk_server_callback(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.set_psk_server_callback(...)
+  - pattern: logging.handlers.HTTPHandler.context.set_psk_server_callback(...)
+  - pattern: nntplib.NNTP_SSL.ssl_context.set_psk_server_callback(...)
+  - pattern: smtplib.SMTP_SSL.context.set_psk_server_callback(...)
+  - pattern: ssl.SSLObject.context.set_psk_server_callback(...)
+  - pattern: ssl.SSLSocket.context.set_psk_server_callback(...)
+  - pattern: ssl.SSLContext.set_psk_server_callback(...)
+- id: poi-python-config-tls--ssl-SSLContext-set_server_sigalgs
+  message: 'config/tls: ssl.SSLContext.set_server_sigalgs'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.set_server_sigalgs
+    pkg: ssl
+    symbol_kind: method
+    since: mypy2.3.1
+    note: the signature algorithms accepted for server authentication (3.15) (as ssl.SSLContext.set_ciphers;
+      crypto/tls.Config, go.yaml L186)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.set_server_sigalgs(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).set_server_sigalgs(...)
+  - pattern: ssl.SSLContext(...).set_server_sigalgs(...)
+  - pattern: ssl._create_unverified_context(...).set_server_sigalgs(...)
+  - pattern: ssl.create_default_context(...).set_server_sigalgs(...)
+  - patterns:
+    - pattern: $X.set_server_sigalgs(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).set_server_sigalgs(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.set_server_sigalgs(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.set_server_sigalgs(...)
+  - pattern: logging.handlers.HTTPHandler.context.set_server_sigalgs(...)
+  - pattern: nntplib.NNTP_SSL.ssl_context.set_server_sigalgs(...)
+  - pattern: smtplib.SMTP_SSL.context.set_server_sigalgs(...)
+  - pattern: ssl.SSLObject.context.set_server_sigalgs(...)
+  - pattern: ssl.SSLSocket.context.set_server_sigalgs(...)
+  - pattern: ssl.SSLContext.set_server_sigalgs(...)
+- id: poi-python-config-tls--ssl-SSLContext-set_servername_callback
+  message: 'config/tls: ssl.SSLContext.set_servername_callback'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.set_servername_callback
+    pkg: ssl
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'installs the SNI hook: may swap the context, and its verification, per client (crypto/tls.Config.GetConfigForClient,
+      go.yaml L194)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.set_servername_callback(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).set_servername_callback(...)
+  - pattern: ssl.SSLContext(...).set_servername_callback(...)
+  - pattern: ssl._create_unverified_context(...).set_servername_callback(...)
+  - pattern: ssl.create_default_context(...).set_servername_callback(...)
+  - patterns:
+    - pattern: $X.set_servername_callback(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).set_servername_callback(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.set_servername_callback(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.set_servername_callback(...)
+  - pattern: logging.handlers.HTTPHandler.context.set_servername_callback(...)
+  - pattern: nntplib.NNTP_SSL.ssl_context.set_servername_callback(...)
+  - pattern: smtplib.SMTP_SSL.context.set_servername_callback(...)
+  - pattern: ssl.SSLObject.context.set_servername_callback(...)
+  - pattern: ssl.SSLSocket.context.set_servername_callback(...)
+  - pattern: ssl.SSLContext.set_servername_callback(...)
+- id: poi-python-config-tls--ssl-SSLContext-sni_callback
+  message: 'config/tls: ssl.SSLContext.sni_callback'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.sni_callback
+    pkg: ssl
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: 'per-SNI server hook: may swap the context, and its verification, per client (crypto/tls.Config.GetConfigForClient,
+      go.yaml L194)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.sni_callback
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).sni_callback
+  - pattern: ssl.SSLContext(...).sni_callback
+  - pattern: ssl._create_unverified_context(...).sni_callback
+  - pattern: ssl.create_default_context(...).sni_callback
+  - patterns:
+    - pattern: $X.sni_callback
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).sni_callback
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.sni_callback
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.sni_callback
+  - pattern: logging.handlers.HTTPHandler.context.sni_callback
+  - pattern: nntplib.NNTP_SSL.ssl_context.sni_callback
+  - pattern: smtplib.SMTP_SSL.context.sni_callback
+  - pattern: ssl.SSLObject.context.sni_callback
+  - pattern: ssl.SSLSocket.context.sni_callback
+  - pattern: ssl.SSLContext.sni_callback
+- id: poi-python-config-tls--ssl-SSLContext-verify_flags
+  message: 'config/tls: ssl.SSLContext.verify_flags'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.verify_flags
+    pkg: ssl
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: 'chain-verification policy: CRL checks, X509_STRICT, PARTIAL_CHAIN, proxy certificates (crypto/x509.VerifyOptions,
+      go.yaml L263)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.verify_flags
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).verify_flags
+  - pattern: ssl.SSLContext(...).verify_flags
+  - pattern: ssl._create_unverified_context(...).verify_flags
+  - pattern: ssl.create_default_context(...).verify_flags
+  - patterns:
+    - pattern: $X.verify_flags
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).verify_flags
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.verify_flags
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.verify_flags
+  - pattern: logging.handlers.HTTPHandler.context.verify_flags
+  - pattern: nntplib.NNTP_SSL.ssl_context.verify_flags
+  - pattern: smtplib.SMTP_SSL.context.verify_flags
+  - pattern: ssl.SSLObject.context.verify_flags
+  - pattern: ssl.SSLSocket.context.verify_flags
+  - pattern: ssl.SSLContext.verify_flags
+- id: poi-python-config-tls--ssl-SSLContext-verify_mode
+  message: 'config/tls: ssl.SSLContext.verify_mode'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.verify_mode
+    pkg: ssl
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: CERT_NONE turns certificate verification off; on a server CERT_REQUIRED demands client certificates
+      (crypto/tls.Config.InsecureSkipVerify L195, ClientAuth L189, go.yaml)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.verify_mode
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).verify_mode
+  - pattern: ssl.SSLContext(...).verify_mode
+  - pattern: ssl._create_unverified_context(...).verify_mode
+  - pattern: ssl.create_default_context(...).verify_mode
+  - patterns:
+    - pattern: $X.verify_mode
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).verify_mode
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.verify_mode
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.verify_mode
+  - pattern: logging.handlers.HTTPHandler.context.verify_mode
+  - pattern: nntplib.NNTP_SSL.ssl_context.verify_mode
+  - pattern: smtplib.SMTP_SSL.context.verify_mode
+  - pattern: ssl.SSLObject.context.verify_mode
+  - pattern: ssl.SSLSocket.context.verify_mode
+  - pattern: ssl.SSLContext.verify_mode
+- id: poi-python-config-tls--ssl-SSLContext-wrap_bio
+  message: 'config/tls: ssl.SSLContext.wrap_bio'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.wrap_bio
+    pkg: ssl
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'turns TLS on over memory BIOs: server_hostname is the SNI and the name check_hostname verifies,
+      server_side picks the role (crypto/tls.Config.ServerName, go.yaml L204); the transport is the sink
+      (go.yaml L1286)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.wrap_bio(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).wrap_bio(...)
+  - pattern: ssl.SSLContext(...).wrap_bio(...)
+  - pattern: ssl._create_unverified_context(...).wrap_bio(...)
+  - pattern: ssl.create_default_context(...).wrap_bio(...)
+  - patterns:
+    - pattern: $X.wrap_bio(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).wrap_bio(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.wrap_bio(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.wrap_bio(...)
+  - pattern: logging.handlers.HTTPHandler.context.wrap_bio(...)
+  - pattern: nntplib.NNTP_SSL.ssl_context.wrap_bio(...)
+  - pattern: smtplib.SMTP_SSL.context.wrap_bio(...)
+  - pattern: ssl.SSLObject.context.wrap_bio(...)
+  - pattern: ssl.SSLSocket.context.wrap_bio(...)
+  - pattern: ssl.SSLContext.wrap_bio(...)
+- id: poi-python-config-tls--ssl-SSLContext-wrap_socket
+  message: 'config/tls: ssl.SSLContext.wrap_socket'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.SSLContext.wrap_socket
+    pkg: ssl
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'turns TLS on for a socket: server_hostname is the SNI and the name check_hostname verifies,
+      server_side picks the role (crypto/tls.Config.ServerName, go.yaml L204); the connect is the sink
+      (tls.Client/Server are in the remainder, go.yaml L1286)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.wrap_socket(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).wrap_socket(...)
+  - pattern: ssl.SSLContext(...).wrap_socket(...)
+  - pattern: ssl._create_unverified_context(...).wrap_socket(...)
+  - pattern: ssl.create_default_context(...).wrap_socket(...)
+  - patterns:
+    - pattern: $X.wrap_socket(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).wrap_socket(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.wrap_socket(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.wrap_socket(...)
+  - pattern: logging.handlers.HTTPHandler.context.wrap_socket(...)
+  - pattern: nntplib.NNTP_SSL.ssl_context.wrap_socket(...)
+  - pattern: smtplib.SMTP_SSL.context.wrap_socket(...)
+  - pattern: ssl.SSLObject.context.wrap_socket(...)
+  - pattern: ssl.SSLSocket.context.wrap_socket(...)
+  - pattern: ssl.SSLContext.wrap_socket(...)
+- id: poi-python-config-tls--ssl-VerifyMode-CERT_NONE
+  message: 'config/tls: ssl.VerifyMode.CERT_NONE'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.VerifyMode.CERT_NONE
+    pkg: ssl
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: 'the no-verification value: assigned to verify_mode or passed as cert_reqs it turns certificate
+      verification off (crypto/tls.Config.InsecureSkipVerify, go.yaml L195)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.CERT_NONE
+    - pattern-either:
+      - pattern-inside: |-
+          $X = ssl.VerifyMode(...)
+          ...
+      - pattern-inside: |-
+          with ssl.VerifyMode(...) as $X:
+              ...
+  - pattern: ssl.VerifyMode(...).CERT_NONE
+  - patterns:
+    - pattern: $X.CERT_NONE
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.VerifyMode
+  - pattern: ssl.CERT_NONE.CERT_NONE
+  - pattern: ssl.CERT_OPTIONAL.CERT_NONE
+  - pattern: ssl.CERT_REQUIRED.CERT_NONE
+  - pattern: ssl.SSLContext.verify_mode.CERT_NONE
+  - pattern: ssl.VerifyMode.CERT_NONE
+- id: poi-python-config-tls--ssl-_create_default_https_context
+  message: 'config/tls: ssl._create_default_https_context'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl._create_default_https_context
+    pkg: ssl
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'the hook http.client.HTTPSConnection calls when no context is passed (http/client.py L848;
+      ssl.py L785 binds it to create_default_context, CPython 3.14.7), so urllib and http.client use it:
+      assigning it (commonly = ssl._create_unverified_context) sets verification for every later default
+      HTTPS request (crypto/tls.Config.InsecureSkipVerify, go.yaml L195; as ssl.create_default_context)'
+    map: maps/python.yaml
+  pattern: ssl._create_default_https_context
+- id: poi-python-config-tls--ssl-_create_unverified_context
+  message: 'config/tls: ssl._create_unverified_context'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl._create_unverified_context
+    pkg: ssl
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'the context literal with verification OFF: defaults cert_reqs=CERT_NONE and check_hostname=False
+      (ssl.py L730-L736, L757-L762, CPython 3.14.7); the stdlib''s own "less restrict" factory, and the
+      value programs assign to ssl._create_default_https_context to turn verification off (crypto/tls.Config.InsecureSkipVerify,
+      go.yaml L195; as ssl.create_default_context)'
+    map: maps/python.yaml
+  pattern: ssl._create_unverified_context(...)
+- id: poi-python-config-tls--ssl-create_default_context
+  message: 'config/tls: ssl.create_default_context'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.create_default_context
+    pkg: ssl
+    symbol_kind: function
+    since: mypy2.3.1
+    note: the secure-defaults context literal; Purpose.CLIENT_AUTH builds a server context, cafile/capath/cadata
+      add trust anchors (crypto/tls.Config, go.yaml L186; AppendCertsFromPEM L225)
+    map: maps/python.yaml
+  pattern: ssl.create_default_context(...)
+- id: poi-python-config-tls--ssl-wrap_socket
+  message: 'config/tls: ssl.wrap_socket'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ssl.wrap_socket
+    pkg: ssl
+    symbol_kind: function
+    since: mypy2.3.1
+    deprecated: 'yes'
+    note: 'removed in 3.12: builds a new SSLContext whose verify_mode is cert_reqs, default CERT_NONE
+      — the peer certificate is NOT verified and no hostname is checked — then wraps the socket; ssl_version,
+      ciphers and server_side are its other settings (as ssl.SSLContext.wrap_socket and ssl.SSLContext.verify_mode;
+      crypto/tls.Config.InsecureSkipVerify, go.yaml L195)'
+    map: maps/python.yaml
+  pattern: ssl.wrap_socket(...)
+- id: poi-python-config-header--sys-set_int_max_str_digits
+  message: 'config/header: sys.set_int_max_str_digits'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: sys.set_int_max_str_digits
+    pkg: sys
+    symbol_kind: function
+    since: mypy2.3.1
+    note: the int<->str digit limit guarding against quadratic-time conversion of huge numeric input (CVE-2020-10735);
+      0 disables it (net/http.MaxBytesReader size limit, go.yaml L733)
+    map: maps/python.yaml
+  pattern: sys.set_int_max_str_digits(...)
+- id: poi-python-config-permission--tarfile-TarFile-chmod
+  message: 'config/permission: tarfile.TarFile.chmod'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: tarfile.TarFile.chmod
+    pkg: tarfile
+    symbol_kind: method
+    since: mypy2.3.1
+    note: applies the archive-carried mode (setuid bits unless filtered) to an extracted path (os.Chmod,
+      go.yaml L911; tarfile.TarFile.utime precedent)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.chmod(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = tarfile.TarFile(...)
+          ...
+      - pattern-inside: |-
+          with tarfile.TarFile(...) as $X:
+              ...
+  - pattern: tarfile.TarFile(...).chmod(...)
+  - patterns:
+    - pattern: $X.chmod(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.bz2open(...)
+          ...
+      - pattern-inside: |-
+          with $R.bz2open(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.gzopen(...)
+          ...
+      - pattern-inside: |-
+          with $R.gzopen(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.open(...)
+          ...
+      - pattern-inside: |-
+          with $R.open(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.taropen(...)
+          ...
+      - pattern-inside: |-
+          with $R.taropen(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.xzopen(...)
+          ...
+      - pattern-inside: |-
+          with $R.xzopen(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.zstopen(...)
+          ...
+      - pattern-inside: |-
+          with $R.zstopen(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.bz2open(...)
+    - pattern-not-inside: $X = $R.gzopen(...)
+    - pattern-not-inside: $X = $R.open(...)
+    - pattern-not-inside: $X = $R.taropen(...)
+    - pattern-not-inside: $X = $R.xzopen(...)
+    - pattern-not-inside: $X = $R.zstopen(...)
+    - pattern-inside: |-
+        import tarfile
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.bz2open(...).chmod(...)
+      - pattern: $R.gzopen(...).chmod(...)
+      - pattern: $R.open(...).chmod(...)
+      - pattern: $R.taropen(...).chmod(...)
+      - pattern: $R.xzopen(...).chmod(...)
+      - pattern: $R.zstopen(...).chmod(...)
+    - pattern-inside: |-
+        import tarfile
+        ...
+  - patterns:
+    - pattern: $X.chmod(...)
+    - metavariable-type:
+        metavariable: $X
+        type: tarfile.TarFile
+  - pattern: tarfile.TarInfo.tarfile.chmod(...)
+  - pattern: tarfile.TarFile.chmod(...)
+- id: poi-python-config-permission--tarfile-TarFile-chown
+  message: 'config/permission: tarfile.TarFile.chown'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: tarfile.TarFile.chown
+    pkg: tarfile
+    symbol_kind: method
+    since: mypy2.3.1
+    note: applies the archive-carried owner to an extracted path (os.Chown, go.yaml L912; shutil.chown
+      precedent)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.chown(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = tarfile.TarFile(...)
+          ...
+      - pattern-inside: |-
+          with tarfile.TarFile(...) as $X:
+              ...
+  - pattern: tarfile.TarFile(...).chown(...)
+  - patterns:
+    - pattern: $X.chown(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.bz2open(...)
+          ...
+      - pattern-inside: |-
+          with $R.bz2open(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.gzopen(...)
+          ...
+      - pattern-inside: |-
+          with $R.gzopen(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.open(...)
+          ...
+      - pattern-inside: |-
+          with $R.open(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.taropen(...)
+          ...
+      - pattern-inside: |-
+          with $R.taropen(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.xzopen(...)
+          ...
+      - pattern-inside: |-
+          with $R.xzopen(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.zstopen(...)
+          ...
+      - pattern-inside: |-
+          with $R.zstopen(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.bz2open(...)
+    - pattern-not-inside: $X = $R.gzopen(...)
+    - pattern-not-inside: $X = $R.open(...)
+    - pattern-not-inside: $X = $R.taropen(...)
+    - pattern-not-inside: $X = $R.xzopen(...)
+    - pattern-not-inside: $X = $R.zstopen(...)
+    - pattern-inside: |-
+        import tarfile
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.bz2open(...).chown(...)
+      - pattern: $R.gzopen(...).chown(...)
+      - pattern: $R.open(...).chown(...)
+      - pattern: $R.taropen(...).chown(...)
+      - pattern: $R.xzopen(...).chown(...)
+      - pattern: $R.zstopen(...).chown(...)
+    - pattern-inside: |-
+        import tarfile
+        ...
+  - patterns:
+    - pattern: $X.chown(...)
+    - metavariable-type:
+        metavariable: $X
+        type: tarfile.TarFile
+  - pattern: tarfile.TarInfo.tarfile.chown(...)
+  - pattern: tarfile.TarFile.chown(...)
+- id: poi-python-config-permission--tarfile-TarFile-extraction_filter
+  message: 'config/permission: tarfile.TarFile.extraction_filter'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: tarfile.TarFile.extraction_filter
+    pkg: tarfile
+    symbol_kind: attribute
+    since: mypy2.3.1
+    note: 'the extraction policy: fully_trusted keeps absolute paths, outside links and setuid bits; data_filter
+      refuses them'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.extraction_filter
+    - pattern-either:
+      - pattern-inside: |-
+          $X = tarfile.TarFile(...)
+          ...
+      - pattern-inside: |-
+          with tarfile.TarFile(...) as $X:
+              ...
+  - pattern: tarfile.TarFile(...).extraction_filter
+  - patterns:
+    - pattern: $X.extraction_filter
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.bz2open(...)
+          ...
+      - pattern-inside: |-
+          with $R.bz2open(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.gzopen(...)
+          ...
+      - pattern-inside: |-
+          with $R.gzopen(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.open(...)
+          ...
+      - pattern-inside: |-
+          with $R.open(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.taropen(...)
+          ...
+      - pattern-inside: |-
+          with $R.taropen(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.xzopen(...)
+          ...
+      - pattern-inside: |-
+          with $R.xzopen(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.zstopen(...)
+          ...
+      - pattern-inside: |-
+          with $R.zstopen(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.bz2open(...)
+    - pattern-not-inside: $X = $R.gzopen(...)
+    - pattern-not-inside: $X = $R.open(...)
+    - pattern-not-inside: $X = $R.taropen(...)
+    - pattern-not-inside: $X = $R.xzopen(...)
+    - pattern-not-inside: $X = $R.zstopen(...)
+    - pattern-inside: |-
+        import tarfile
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.bz2open(...).extraction_filter
+      - pattern: $R.gzopen(...).extraction_filter
+      - pattern: $R.open(...).extraction_filter
+      - pattern: $R.taropen(...).extraction_filter
+      - pattern: $R.xzopen(...).extraction_filter
+      - pattern: $R.zstopen(...).extraction_filter
+    - pattern-inside: |-
+        import tarfile
+        ...
+  - patterns:
+    - pattern: $X.extraction_filter
+    - metavariable-type:
+        metavariable: $X
+        type: tarfile.TarFile
+  - pattern: tarfile.TarInfo.tarfile.extraction_filter
+  - pattern: tarfile.TarFile.extraction_filter
+  - patterns:
+    - pattern: $X.extraction_filter
+    - pattern-inside: |-
+        import tarfile
+        ...
+- id: poi-python-config-permission--tarfile-fully_trusted_filter
+  message: 'config/permission: tarfile.fully_trusted_filter'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: tarfile.fully_trusted_filter
+    pkg: tarfile
+    symbol_kind: function
+    since: mypy2.3.1
+    note: the insecure extraction policy; accepts every member unchanged — neither neutralizes nor validates
+      (the pre-3.12 behaviour)
+    map: maps/python.yaml
+  pattern: tarfile.fully_trusted_filter(...)
+- id: poi-python-config-tls--urllib-request-HTTPSHandler
+  message: 'config/tls: urllib.request.HTTPSHandler'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: urllib.request.HTTPSHandler
+    pkg: urllib.request
+    symbol_kind: class
+    since: mypy2.3.1
+    note: the context and check_hostname arguments decide certificate and hostname verification for every
+      https request through the opener (net/http.Transport.TLSClientConfig, go.yaml L799)
+    map: maps/python.yaml
+  pattern: urllib.request.HTTPSHandler(...)
+- id: poi-python-config-header--wsgiref-handlers-BaseHandler-start_response
+  message: 'config/header: wsgiref.handlers.BaseHandler.start_response'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: wsgiref.handlers.BaseHandler.start_response
+    pkg: wsgiref.handlers
+    symbol_kind: method
+    since: mypy2.3.1
+    note: sets the status and the response headers — CORS, CSP, cookies (net/http.ResponseWriter.Header,
+      go.yaml L775; send_header precedent)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.start_response(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = wsgiref.handlers.BaseCGIHandler(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.handlers.BaseCGIHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.handlers.BaseHandler(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.handlers.BaseHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.handlers.CGIHandler(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.handlers.CGIHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.handlers.IISCGIHandler(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.handlers.IISCGIHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.handlers.SimpleHandler(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.handlers.SimpleHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.simple_server.ServerHandler(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.simple_server.ServerHandler(...) as $X:
+              ...
+  - pattern: wsgiref.handlers.BaseCGIHandler(...).start_response(...)
+  - pattern: wsgiref.handlers.BaseHandler(...).start_response(...)
+  - pattern: wsgiref.handlers.CGIHandler(...).start_response(...)
+  - pattern: wsgiref.handlers.IISCGIHandler(...).start_response(...)
+  - pattern: wsgiref.handlers.SimpleHandler(...).start_response(...)
+  - pattern: wsgiref.simple_server.ServerHandler(...).start_response(...)
+  - patterns:
+    - pattern: $X.start_response(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.handlers.BaseCGIHandler
+  - patterns:
+    - pattern: $X.start_response(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.handlers.BaseHandler
+  - patterns:
+    - pattern: $X.start_response(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.handlers.CGIHandler
+  - patterns:
+    - pattern: $X.start_response(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.handlers.IISCGIHandler
+  - patterns:
+    - pattern: $X.start_response(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.handlers.SimpleHandler
+  - patterns:
+    - pattern: $X.start_response(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.simple_server.ServerHandler
+  - pattern: wsgiref.handlers.BaseHandler.start_response(...)
+- id: poi-python-config-tls--xmlrpc-client-SafeTransport
+  message: 'config/tls: xmlrpc.client.SafeTransport'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: xmlrpc.client.SafeTransport
+    pkg: xmlrpc.client
+    symbol_kind: class
+    since: mypy2.3.1
+    note: the context argument decides certificate verification for every https call through it (net/http.Transport.TLSClientConfig,
+      go.yaml L799)
+    map: maps/python.yaml
+  pattern: xmlrpc.client.SafeTransport(...)

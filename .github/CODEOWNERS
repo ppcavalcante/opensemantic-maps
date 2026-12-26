@@ -1,0 +1,8 @@
+# Review ownership (release C24, C29 (3)): a pull request that touches the files
+# an agent or a build reads as instructions, or the review rules themselves, needs
+# the code owner's review under the ruleset on main.
+/CLAUDE.md @ppcavalcante
+/Makefile  @ppcavalcante
+/tools/    @ppcavalcante
+/build/    @ppcavalcante
+/.github/  @ppcavalcante

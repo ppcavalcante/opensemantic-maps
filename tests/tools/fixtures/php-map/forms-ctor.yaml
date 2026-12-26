@@ -1,0 +1,5 @@
+# php-map slice 2 (C24 (3)): PDO::query with via [ctor] only, over the pinned surface
+lang: php
+surface: coverage/php-api-surface.txt
+entries:
+  - {api: PDO.PDO.query, role: sink, facet: sql, via: [ctor]}

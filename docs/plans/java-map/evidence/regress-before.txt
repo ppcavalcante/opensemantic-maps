@@ -1,0 +1,38 @@
+    map      TOTAL oracle sites 2403, found 2257 -> recall 93.9%; points 2280, over-match 0 -> precision 100.0%; function values (invisible to patterns) 5
+    +overlay TOTAL oracle sites 2403, found 2345 -> recall 97.6%; points 2369, over-match 0 -> precision 100.0%; function values (invisible to patterns) 5
+    map      TOTAL oracle sites 36, found 36 -> recall 100.0%; points 37, over-match 1 -> precision 97.3%; function values (invisible to patterns) 0
+    +overlay TOTAL oracle sites 36, found 36 -> recall 100.0%; points 37, over-match 1 -> precision 97.3%; function values (invisible to patterns) 0
+    map      TOTAL oracle sites 3, found 3 -> recall 100.0%; points 3, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0
+    +overlay TOTAL oracle sites 3, found 3 -> recall 100.0%; points 3, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0
+    map      TOTAL oracle sites 5, found 4 -> recall 80.0%; points 4, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0
+    +overlay TOTAL oracle sites 5, found 4 -> recall 80.0%; points 4, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0
+    map      TOTAL oracle sites 499, found 497 -> recall 99.6%; points 500, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0
+    +overlay TOTAL oracle sites 499, found 499 -> recall 100.0%; points 502, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0
+    map      TOTAL oracle sites 158, found 158 -> recall 100.0%; points 158, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0; 0 sites in 5 files the scan did not read
+    +overlay TOTAL oracle sites 158, found 158 -> recall 100.0%; points 158, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0; 0 sites in 5 files the scan did not read
+    map      TOTAL oracle sites 5, found 5 -> recall 100.0%; points 5, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0; 0 sites in 5 files the scan did not read
+    +overlay TOTAL oracle sites 5, found 5 -> recall 100.0%; points 5, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0; 0 sites in 5 files the scan did not read
+    map      TOTAL oracle sites 106, found 106 -> recall 100.0%; points 106, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0; 0 sites in 5 files the scan did not read
+    +overlay TOTAL oracle sites 106, found 106 -> recall 100.0%; points 106, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0; 0 sites in 5 files the scan did not read
+    map      TOTAL oracle sites 197, found 176 -> recall 89.3%; points 178, over-match 2 -> precision 98.9%; function values (invisible to patterns) 2; 15 sites in 5 files the scan did not read
+    +overlay TOTAL oracle sites 197, found 197 -> recall 100.0%; points 201, over-match 3 -> precision 98.5%; function values (invisible to patterns) 2; 15 sites in 5 files the scan did not read
+    map      TOTAL oracle sites 37, found 36 -> recall 97.3%; points 43, over-match 1 -> precision 97.7%; function values (invisible to patterns) 0; 0 sites in 3 files the scan did not read
+    +overlay TOTAL oracle sites 37, found 36 -> recall 97.3%; points 43, over-match 1 -> precision 97.7%; function values (invisible to patterns) 0; 0 sites in 3 files the scan did not read
+    map      TOTAL oracle sites 114, found 114 -> recall 100.0%; points 114, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0; 0 sites in 3 files the scan did not read
+    +overlay TOTAL oracle sites 114, found 114 -> recall 100.0%; points 114, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0; 0 sites in 3 files the scan did not read
+    map      TOTAL oracle sites 12, found 12 -> recall 100.0%; points 12, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0; 0 sites in 3 files the scan did not read
+    +overlay TOTAL oracle sites 12, found 12 -> recall 100.0%; points 12, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0; 0 sites in 3 files the scan did not read
+    map      TOTAL oracle sites 1681, found 1239 -> recall 73.7%; points 1240, over-match 0 -> precision 100.0%; function values (invisible to patterns) 3; 18 sites in 3 files the scan did not read
+    +overlay TOTAL oracle sites 1681, found 1639 -> recall 97.5%; points 1640, over-match 0 -> precision 100.0%; function values (invisible to patterns) 3; 18 sites in 3 files the scan did not read
+    map      TOTAL oracle sites 12, found 12 -> recall 100.0%; points 12, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0
+    +overlay TOTAL oracle sites 12, found 12 -> recall 100.0%; points 12, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0
+    map      TOTAL oracle sites 4, found 4 -> recall 100.0%; points 4, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0
+    +overlay TOTAL oracle sites 4, found 4 -> recall 100.0%; points 4, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0
+    map      TOTAL oracle sites 98, found 48 -> recall 49.0%; points 48, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0
+    +overlay TOTAL oracle sites 98, found 98 -> recall 100.0%; points 98, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0
+    map      TOTAL oracle sites 783, found 647 -> recall 82.6%; points 649, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0
+    +overlay TOTAL oracle sites 783, found 779 -> recall 99.5%; points 781, over-match 0 -> precision 100.0%; function values (invisible to patterns) 0
+regress-go exit=0
+    map      TOTAL oracle sites 1339, found 1236 -> recall 92.3%; points 1357, over-match 92 -> precision 93.2%; function values (invisible to patterns) 16; counted any=740 unchecked=0 not-in-surface=0 shadowed=0 removed-module=17 dunder=64 private-name=12 ambiguous=0 refused-path=0
+    map      TOTAL oracle sites 1358, found 1268 -> recall 93.4%; points 1420, over-match 123 -> precision 91.3%; function values (invisible to patterns) 6; counted any=2743 unchecked=0 not-in-surface=0 shadowed=0 removed-module=0 dunder=37 private-name=0 ambiguous=0 refused-path=0
+regress-python exit=0

@@ -1,0 +1,58 @@
+#node	v26.7.0	-	0
+#typings	6.0.3/26.6.4	-	0
+#count	qualifier-read	src/a.ts	10
+#fact	receiver	src/a.ts	c	child_process.ChildProcessWithoutNullStreams
+#fact	receiver	src/a.ts	c.stdout	stream.Readable
+#fact	receiver	src/a.ts	req	http.IncomingMessage,stream.Readable
+#fact	receiver	src/a.ts	res	http.ServerResponse,stream.Writable
+#fact	receiver	src/b.js	req	http.IncomingMessage,stream.Readable
+#fact	receiver	src/b.js	res	http.ServerResponse,stream.Writable
+#file	-	src/a.ts	1
+#file	-	src/b.js	1
+#framework	http.IncomingMessage.event:data	src/a.ts	4
+#framework	http.IncomingMessage.headers	src/a.ts	6
+#framework	http.IncomingMessage.on	src/a.ts	4
+#framework	http.ServerResponse.write	src/a.ts	5
+#literal	child_process.exec	src/b.js	5	0
+#literal	child_process.execSync	src/b.js	6	0
+#literal	child_process.spawn	src/a.ts	8	0
+#literal	fs.WriteStream.write	src/b.js	4	0
+#literal	fs.createWriteStream	src/b.js	4	0
+#literal	fs/promises.readFile	src/b.js	7	0
+#literal	globalThis.NodeJS.Process.on	src/a.ts	10	0
+#literal	globalThis.require	src/a.ts	11	0
+#literal	globalThis.require	src/b.js	1	0
+#literal	globalThis.require	src/b.js	2	0
+#literal	globalThis.require	src/b.js	3	0
+#literal	globalThis.require	src/b.js	8	0
+#literal	http.IncomingMessage.on	src/a.ts	4	0
+#literal	http.IncomingMessage.on	src/b.js	9	0
+#literal	http.ServerResponse.write	src/a.ts	5	0
+#literal	stream.Readable.on	src/a.ts	9	0
+child_process.ChildProcessWithoutNullStreams.stdout	read	src/a.ts	9
+child_process.exec	call	src/b.js	5
+child_process.execSync	call	src/b.js	6
+child_process.spawn	call	src/a.ts	8
+fs.WriteStream.write	call	src/b.js	4
+fs.createWriteStream	call	src/b.js	4
+fs/promises.readFile	call	src/b.js	7
+globalThis.Buffer.toString	call	src/b.js	6
+globalThis.NodeJS.Process.event:SIGINT	event	src/a.ts	10
+globalThis.NodeJS.Process.on	call	src/a.ts	10
+globalThis.require	call	src/a.ts	11
+globalThis.require	call	src/b.js	1
+globalThis.require	call	src/b.js	2
+globalThis.require	call	src/b.js	3
+globalThis.require	call	src/b.js	8
+http.IncomingMessage.event:data	event	src/a.ts	4
+http.IncomingMessage.event:end	event	src/b.js	9
+http.IncomingMessage.headers	read	src/a.ts	6
+http.IncomingMessage.on	call	src/a.ts	4
+http.IncomingMessage.on	call	src/b.js	9
+http.IncomingMessage.url	read	src/b.js	9
+http.Server.listen	call	src/b.js	9
+http.ServerResponse.end	call	src/b.js	9
+http.ServerResponse.write	call	src/a.ts	5
+http.createServer	call	src/b.js	9
+stream.Readable.event:data	event	src/a.ts	9
+stream.Readable.on	call	src/a.ts	9

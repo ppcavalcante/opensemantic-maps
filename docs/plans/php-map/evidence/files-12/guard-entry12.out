@@ -1,0 +1,54 @@
+freshrss +overlay: ldap guard points 0 in 0 functions; entrypoint functions 0; holding both 0; entrypoint-guard 0 as classified, 0 without the ldap guard points
+freshrss map: ldap guard points 0 in 0 functions; entrypoint functions 0; holding both 0; entrypoint-guard 0 as classified, 0 without the ldap guard points
+cacti +overlay: ldap guard points 5 in 4 functions; entrypoint functions 16; holding both 0; entrypoint-guard 16 as classified, 16 without the ldap guard points
+  bind lib/ldap.php:752 ldap.ldap_bind
+  bind lib/ldap.php:901 ldap.ldap_bind
+  bind lib/ldap.php:903 ldap.ldap_bind
+  bind lib/ldap.php:1199 ldap.ldap_bind
+  bind lib/ldap.php:1322 ldap.ldap_bind
+  bind function lib/ldap.php:701 Authenticate
+  bind function lib/ldap.php:1259 Getcn
+  bind function lib/ldap.php:872 ResolveGroupMemberships
+  bind function lib/ldap.php:1139 Search
+  entrypoint function cactid.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function cli/batchgapfix.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function cli/float_rrdfiles.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function cli/poller_reindex_hosts.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function cli/rebuild_poller_cache.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function cmd.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function lib/Console/Command/LegacyScriptCommand.php:36 __construct: pcntl.pcntl_signal
+  entrypoint function poller.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function poller_automation.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function poller_boost.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function poller_commands.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function poller_dsstats.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function poller_recovery.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function poller_reports.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function poller_rrdcheck.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function script_server.php:1 <file>: pcntl.pcntl_signal
+cacti map: ldap guard points 5 in 4 functions; entrypoint functions 16; holding both 0; entrypoint-guard 16 as classified, 16 without the ldap guard points
+  bind lib/ldap.php:752 ldap.ldap_bind
+  bind lib/ldap.php:901 ldap.ldap_bind
+  bind lib/ldap.php:903 ldap.ldap_bind
+  bind lib/ldap.php:1199 ldap.ldap_bind
+  bind lib/ldap.php:1322 ldap.ldap_bind
+  bind function lib/ldap.php:701 Authenticate
+  bind function lib/ldap.php:1259 Getcn
+  bind function lib/ldap.php:872 ResolveGroupMemberships
+  bind function lib/ldap.php:1139 Search
+  entrypoint function cactid.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function cli/batchgapfix.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function cli/float_rrdfiles.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function cli/poller_reindex_hosts.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function cli/rebuild_poller_cache.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function cmd.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function lib/Console/Command/LegacyScriptCommand.php:36 __construct: pcntl.pcntl_signal
+  entrypoint function poller.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function poller_automation.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function poller_boost.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function poller_commands.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function poller_dsstats.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function poller_recovery.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function poller_reports.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function poller_rrdcheck.php:1 <file>: pcntl.pcntl_signal
+  entrypoint function script_server.php:1 <file>: pcntl.pcntl_signal

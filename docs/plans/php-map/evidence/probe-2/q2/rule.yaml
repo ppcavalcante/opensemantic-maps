@@ -1,0 +1,32 @@
+rules:
+- id: bare
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: $_SESSION
+# A: probe-1's form: not-inside the whole write statement
+- id: a-not-inside-write
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $_SESSION
+  - pattern-not-inside: $_SESSION[...] = $V;
+  - pattern-not-inside: $_SESSION = $V;
+# C: exclude a match inside an assignment's left-hand side, via focus-metavariable
+- id: c-focus-lhs
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $_SESSION
+  - pattern-not-inside:
+      patterns:
+      - pattern-either:
+        - pattern: $L = $R
+        - pattern: $L .= $R
+        - pattern: $L += $R
+        - pattern: $L ??= $R
+        - pattern: '[..., $L, ...] = $R'
+      - focus-metavariable: $L
+  - pattern-not-inside: unset(...);

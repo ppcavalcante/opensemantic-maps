@@ -1,0 +1,61 @@
+(1) ArrayObject::serialize writes its storage in PHP's serialized form
+    serialize: 'x:i:0;a:1:{s:1:"k";s:1:"v";};m:a:0:{}'
+(2) ArrayObject::unserialize decodes the bytes given: an object of the class the bytes name is built and its __wakeup runs, __destruct when freed
+    [Hook::__wakeup ran, cmd=rm -rf]
+    element 0: Hook
+    [Hook::__destruct ran, cmd=rm -rf]
+    (freed)
+(3) ArrayIterator::unserialize: the same
+    [Hook::__wakeup ran, cmd=rm -rf]
+    element 0: Hook
+    [Hook::__destruct ran, cmd=rm -rf]
+    (freed)
+(4) SplDoublyLinkedList::unserialize (and SplQueue, SplStack): the same
+    serialize: 'i:0;'
+    [Hook::__wakeup ran, cmd=rm -rf]
+    element 0: Hook
+    [Hook::__destruct ran, cmd=rm -rf]
+    (freed)
+(5) SplObjectStorage::unserialize: the same, the stored objects and their data
+    serialize: 'x:i:1;O:8:"stdClass":0:{},s:1:"d";;m:a:0:{}'
+    [Hook::__wakeup ran, cmd=rm -rf]
+    count: 1
+    [Hook::__destruct ran, cmd=rm -rf]
+    (freed)
+(6) an unknown class in the bytes runs the autoloaders
+    [autoloader ran for Unknown15]
+    element 0: __PHP_Incomplete_Class
+(7) __unserialize takes an array already decoded, not bytes; __serialize returns one
+    k: 'v'
+    __serialize: array (   0 => 0,   1 =>    array (     'k' => 'v',   ),   2 =>    array (   ),   3 => NULL, )
+(8) ArrayObject and SplObjectStorage implement Serializable, whose unserialize these are
+    ArrayObject implements Serializable: true
+    SplObjectStorage implements Serializable: true
+(9) RegexIterator filters, matches, splits or replaces with preg's patterns; REPLACE mode uses preg_replace's replacement
+    MATCH ^[0-9]+$: array (   3 => '33', )
+    GET_MATCH: array (   0 =>    array (     0 => '1',     1 => '1',   ),   1 =>    array (     0 => '2',     1 => '2',   ),   2 =>    array (     0 => '1',     1 => '1',   ),   3 =>    array (     0 => '3',     1 => '3',   ), )
+    REPLACE: array (   0 => 'a#',   1 => 'b#',   2 => '## x',   3 => '##', )
+    InvalidArgumentException: RegexIterator::__construct(): Unknown modifier 'e'
+(10) CallbackFilterIterator calls the callable by name with (current, key, iterator): a user function named by input runs; system() refuses three arguments
+    [probe_cmd ran with "x"]
+    CallbackFilterIterator probe_cmd: array (   0 => 'x', )
+    warning: system(): Argument #2 ($result_code) must be passed by reference, value given
+    ArgumentCountError: system() expects at most 2 arguments, 3 given
+(10b) iterator_apply calls the callable by name with the arguments array given, once per element
+ran-through-iterator_apply
+    iterator_apply: 1
+(11) class_implements, class_parents and class_uses run the autoloaders on an unknown name (autoload defaults to true)
+    [autoloader ran for Unknown15b]
+    warning: class_implements(): Class Unknown15b does not exist and could not be loaded
+    class_implements: false
+    [autoloader ran for Unknown15c]
+    warning: class_parents(): Class Unknown15c does not exist and could not be loaded
+    class_parents: false
+    [autoloader ran for Unknown15d]
+    warning: class_uses(): Class Unknown15d does not exist and could not be loaded
+    class_uses: false
+    warning: class_implements(): Class Unknown15e does not exist
+    class_implements, autoload false: false
+(12) spl_object_id and spl_object_hash identify an object the program holds
+    spl_object_id: 'integer'
+    spl_object_hash length: 32

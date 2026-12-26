@@ -1,0 +1,5 @@
+# php-map slice 2 (C124): a merged method row, over the pinned surface
+lang: php
+surface: coverage/php-api-surface.txt
+entries:
+  - {api: mysqli.mysqli.stat, role: source, facet: database}

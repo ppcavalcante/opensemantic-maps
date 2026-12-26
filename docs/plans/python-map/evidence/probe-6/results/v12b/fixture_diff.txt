@@ -1,0 +1,26 @@
+== poi-propagator.py (errors 0)
+== poi-sink.prefix.py (errors 0)
+== poi-sink.py (errors 0)
+== poi-source.guard.py (errors 0)
+== poi-source.py (errors 0)
+  L19: return open(p).read()
+      missing    poi-python-source-file-read--io-IOBase-read
+      missing    poi-python-source-file-read--io-RawIOBase-read
+  L25: return fh.read()
+      missing    poi-python-source-file-read--io-IOBase-read
+      missing    poi-python-source-file-read--io-RawIOBase-read
+  L31: return fh.read()
+      missing    poi-python-source-file-read--io-IOBase-read
+      missing    poi-python-source-file-read--io-RawIOBase-read
+  L36: return open(p, "rb").read()
+      missing    poi-python-source-file-read--io-IOBase-read
+      missing    poi-python-source-file-read--io-RawIOBase-read
+  L44: return x.read()
+      missing    poi-python-source-file-read--io-IOBase-read
+      missing    poi-python-source-file-read--typing-IO-read
+  L52: return r.open(n).read()
+      missing    poi-python-source-file-read--io-FileIO-read
+      missing    poi-python-source-file-read--io-IOBase-read
+      missing    poi-python-source-file-read--io-RawIOBase-read
+      missing    poi-python-source-file-read--io-TextIOBase-read
+      missing    poi-python-source-file-read--typing-IO-read

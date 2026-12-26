@@ -1,0 +1,66 @@
+{
+ "_generated": "by build/coverage.py from coverage/go-ext-chi-api-surface.txt \u2014 do not edit",
+ "lang": "go",
+ "surface": "coverage/go-ext-chi-api-surface.txt",
+ "summary": {
+  "symbols": 182,
+  "mapped": 46,
+  "excluded": 136,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 2,
+  "packages_done": 2,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "field": {
+   "excluded": 22
+  },
+  "func": {
+   "excluded": 39,
+   "mapped": 17
+  },
+  "imethod": {
+   "excluded": 20,
+   "mapped": 14
+  },
+  "method": {
+   "excluded": 29,
+   "mapped": 15
+  },
+  "type": {
+   "excluded": 20
+  },
+  "var": {
+   "excluded": 6
+  }
+ },
+ "packages": {
+  "github.com/go-chi/chi/v5": {
+   "symbols": 91,
+   "mapped": 31,
+   "excluded": 60,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 28,
+    "source": 3
+   }
+  },
+  "github.com/go-chi/chi/v5/middleware": {
+   "symbols": 91,
+   "mapped": 15,
+   "excluded": 76,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 7,
+    "entrypoint": 1,
+    "guard": 4,
+    "sanitizer": 2,
+    "sink": 1
+   }
+  }
+ }
+}

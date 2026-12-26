@@ -1,0 +1,13 @@
+freshrss	cli/_cli.php:53	done
+freshrss	lib/Minz/Log.php:39	record
+freshrss	lib/Minz/Request.php:568	initJSON
+freshrss	lib/lib_install.php:24	checkRequirements
+freshrss	p/api/fever.php:169	authenticate
+cacti	data_source_profiles.php:428	profile_validate_upload
+cacti	install/functions.php:942	install_setup_get_templates
+cacti	lib/api_automation.php:5475	automation_validate_upload
+cacti	lib/auth.php:378	get_basic_auth_username
+cacti	lib/package.php:550	package_template
+cacti	lib/poller.php:1706	resource_cache_out
+cacti	lib/spikekill.php:378	remove_spikes
+cacti	scripts/cacti_user_stats.php:169	get_session_save_path

@@ -1,0 +1,34 @@
+# Express names the @types typings lack (express-map C3, C28, C53, C88), read from the express
+# release sources below; build/surface_express.py refuses a source hash other than its SOURCES.
+# - the 17 `removedMiddlewares` exports of express@4.22.3 lib/express.js (lines 89-116), each a
+#   getter that throws "Most middleware (like <name>) is no longer bundled with Express"; 5.3.0's
+#   lib/express.js has none of them (`query`, line 79, is in @types/express 4.17.25, so not here);
+# - express.Application.del: express@4.22.3 lib/application.js:529, `app.del =
+#   deprecate.function(app.delete, ...)`; 5.x has no `del`;
+# - express.Route: `exports.Route` in both majors' lib/express.js (4.22.3 line 71, 5.3.0 line 70).
+# Tarball integrity, checked against the registry's dist.integrity on 2026-10-23:
+# express-4.22.3.tgz sha512-Bdcs4+3qlpVlx2NRn6fgX2Ue2/gGRaPeawebgclM0ERSCqDpA+owF1fdPwjJUTAJWMTuAaxjDf+hzb0/4eKvvw==
+# express-5.3.0.tgz sha512-qCqy1xSoaugxOD4IVHb1ZWdkvCF2W3aE2okKouWj8VwJ+ztskSiXoBnCSJqfKT+cVPJhuJqe9YLbY425+Zh00g==
+# source express@4.22.3/lib/express.js sha256 2f25585c03c3050779c8f5f00597f8653f4fb8a97448ef8ef8cb21e65ba4d15d https://registry.npmjs.org/express/-/express-4.22.3.tgz
+# source express@4.22.3/lib/application.js sha256 5901b32f609ba349351bf7406dbdc0c4c57b77ce6f7215ea67ccca5ac2a28e88 https://registry.npmjs.org/express/-/express-4.22.3.tgz
+# source express@5.3.0/lib/express.js sha256 4f35e8273a5e78c35e778d14e4a8c80a81ca3e1fc8047dc87d2077b860404572 https://registry.npmjs.org/express/-/express-5.3.0.tgz
+# symbol	kind	sources
+express.Application.del	method	express@4.22.3/lib/application.js
+express.Route	class	express@4.22.3/lib/express.js,express@5.3.0/lib/express.js
+express.bodyParser	variable	express@4.22.3/lib/express.js
+express.compress	variable	express@4.22.3/lib/express.js
+express.cookieParser	variable	express@4.22.3/lib/express.js
+express.cookieSession	variable	express@4.22.3/lib/express.js
+express.csrf	variable	express@4.22.3/lib/express.js
+express.directory	variable	express@4.22.3/lib/express.js
+express.errorHandler	variable	express@4.22.3/lib/express.js
+express.favicon	variable	express@4.22.3/lib/express.js
+express.limit	variable	express@4.22.3/lib/express.js
+express.logger	variable	express@4.22.3/lib/express.js
+express.methodOverride	variable	express@4.22.3/lib/express.js
+express.multipart	variable	express@4.22.3/lib/express.js
+express.responseTime	variable	express@4.22.3/lib/express.js
+express.session	variable	express@4.22.3/lib/express.js
+express.staticCache	variable	express@4.22.3/lib/express.js
+express.timeout	variable	express@4.22.3/lib/express.js
+express.vhost	variable	express@4.22.3/lib/express.js

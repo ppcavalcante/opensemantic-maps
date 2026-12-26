@@ -1,0 +1,5 @@
+# php-map slice 2 (P33b): SplFileObject::fgets over a fixture surface where SplTempFileObject redeclares it
+lang: php
+surface: tests/tools/fixtures/php-map/spl-surface.txt
+entries:
+  - {api: SPL.SplFileObject.fgets, role: source, facet: file-read}

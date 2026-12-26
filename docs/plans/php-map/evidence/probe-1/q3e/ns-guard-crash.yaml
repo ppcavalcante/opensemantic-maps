@@ -1,0 +1,11 @@
+rules:
+- {id: exec, languages: [php], severity: INFO, message: x, pattern: exec(...)}
+- id: g
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: exec(...)
+  - pattern-not-inside: |
+      namespace $N;
+      ...

@@ -1,0 +1,37 @@
+# php-map slice 11: hand-written measurement rules, never generated into rules/ (curl-forms.sh).
+# (a) the generator's function form (FORMS function "literal", build/lang/php.py item 1) as it
+# would be written for curl_setopt and curl_setopt_array, were they mapped; (b) a form that reads
+# the option constant and its value, which no generator form writes; (c) the D18.8 alternative of
+# judgement call 2 (a `tricky: true` entry's `match:`): any call setting a TLS option, whatever
+# the value (fix round 1).
+rules:
+  - id: function-form-curl-setopt
+    languages: [php]
+    severity: INFO
+    message: function form
+    pattern-either:
+      - pattern: curl_setopt(...)
+      - pattern: \curl_setopt(...)
+      - pattern: curl_setopt_array(...)
+      - pattern: \curl_setopt_array(...)
+  - id: constant-form-verifypeer-off
+    languages: [php]
+    severity: INFO
+    message: constant form
+    pattern-either:
+      - pattern: curl_setopt($H, CURLOPT_SSL_VERIFYPEER, false)
+      - pattern: curl_setopt($H, CURLOPT_SSL_VERIFYHOST, 0)
+      - pattern: 'curl_setopt_array($H, [..., CURLOPT_SSL_VERIFYPEER => false, ...])'
+  - id: d18-tls-options
+    languages: [php]
+    severity: INFO
+    message: D18.8 TLS-option form
+    patterns:
+      - pattern-either:
+          - pattern: curl_setopt($H, $O, ...)
+          - pattern: \curl_setopt($H, $O, ...)
+          - pattern: 'curl_setopt_array($H, [..., $O => $V, ...])'
+          - pattern: '\curl_setopt_array($H, [..., $O => $V, ...])'
+      - metavariable-regex:
+          metavariable: $O
+          regex: '^\\?(CURLOPT_SSL_VERIFYPEER|CURLOPT_SSL_VERIFYHOST|CURLOPT_SSLVERSION|CURLOPT_SSL_CIPHER_LIST|CURLOPT_PROXY_SSL_VERIFYPEER|CURLOPT_PROXY_SSL_VERIFYHOST)$'

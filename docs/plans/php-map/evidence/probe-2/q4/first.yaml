@@ -1,0 +1,67 @@
+rules:
+- id: a-bind
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$P->query(...)
+- id: a2-private
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C { ... private PDO $P; ... }
+  - pattern: $this->$P->query(...)
+- id: b-promoted
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C { ... function __construct(..., PDO $P, ...) { ... } ... }
+  - pattern: $this->$P->query(...)
+- id: c-nullable
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C { ... ?PDO $P; ... }
+  - pattern: $this->$P->query(...)
+- id: d-mvtype
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $this->$P->query(...)
+  - metavariable-type:
+      metavariable: $P
+      type: PDO
+- id: d2-mvtype-recv
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $R->query(...)
+  - metavariable-type:
+      metavariable: $R
+      type: PDO
+- id: e-unlinked
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+- id: h-written
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $db; ... }
+  - pattern: $this->db->query(...)

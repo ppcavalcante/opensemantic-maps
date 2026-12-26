@@ -1,0 +1,7 @@
+2	lib/functions.php cacti_oid_numeric_format:7851	 snmp.snmp_set_oid_numeric_print snmp.snmp_set_oid_output_format
+5	lib/snmp.php cacti_snmp_get:305	 snmp.snmp2_get snmp.snmp3_get snmp.snmp_set_enum_print snmp.snmp_set_quick_print snmp.snmpget
+5	lib/snmp.php cacti_snmp_get_multi:1983	 snmp.snmp2_get snmp.snmp3_get snmp.snmp_set_enum_print snmp.snmp_set_quick_print snmp.snmpget
+5	lib/snmp.php cacti_snmp_get_raw:408	 snmp.snmp2_get snmp.snmp3_get snmp.snmp_set_enum_print snmp.snmp_set_quick_print snmp.snmpget
+4	lib/snmp.php cacti_snmp_getnext:511	 snmp.snmp2_getnext snmp.snmp3_getnext snmp.snmp_set_quick_print snmp.snmpgetnext
+7	lib/snmp.php cacti_snmp_session:208	 snmp.SNMP snmp.SNMP.max_oids snmp.SNMP.oid_increasing_check snmp.SNMP.oid_output_format snmp.SNMP.quick_print snmp.SNMP.setSecurity snmp.SNMP.valueretrieval
+3	lib/snmp.php cacti_snmp_walk:1000	 snmp.snmp2_real_walk snmp.snmp_set_quick_print snmp.snmprealwalk

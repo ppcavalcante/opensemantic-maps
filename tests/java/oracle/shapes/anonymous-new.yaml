@@ -1,0 +1,17 @@
+# A generator emits `new T(...) { ... }`, raw, diamond and parameterised.
+rules:
+  - id: anonymous-new
+    languages: [java]
+    severity: INFO
+    message: anonymous-new
+    pattern-either:
+      - pattern: new java.io.InputStream(...) { ... }
+      - pattern: new java.lang.Runnable(...) { ... }
+      - pattern: new Runnable(...) { ... }
+      - pattern: new java.util.concurrent.Callable(...) { ... }
+      - pattern: new java.util.concurrent.Callable<$A>(...) { ... }
+      - pattern: new java.util.Comparator(...) { ... }
+      - pattern: new java.util.Comparator<>(...) { ... }
+      - pattern: new java.util.Comparator<$A>(...) { ... }
+      - pattern: new java.lang.Thread(...) { ... }
+      - pattern: new Thread(...) { ... }

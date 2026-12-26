@@ -1,0 +1,12 @@
+# Red team 4: the Gate 4 update after slice 6's STOP
+
+sf-red-team, 2026-10-10, on 04-slices.md at a4666e0 (C96–C99, rows 6–9, T74–T82, the slice 7–9 witness blocks), with threat-model-3.md. Verdict: NEEDS REVISION. Evidence Manual tier (SMTC UNHEALTHY; native reads of the committed `scan-results/js-map/feasibility/` outputs; no corpus, engine or test runs).
+
+1. BLOCKER — C99 (2)(d) dropped real source sites: every read qualifying a surface member, so `process.argv` in `process.argv.slice(2)` (pm2: 29 argv and 31 stdin read sites) and `c.stdout` in `c.stdout.on('data', …)` (`basic/src/a.ts:9`). It also amended Gate 2 C36 (2) silently. Resolved: user answer Q20 → C101 (only a bare global head); T76 negatives.
+2. BLOCKER — slice 7 could not pass its own `make js-test`: T15d/T50 literals include `globalThis.JSON read 4`, a qualifier (d) removes (`test_feasibility_javascript.py:34-38, 136, 148-154`), and neither that file nor `feasibility-js.py` was in row 7. Resolved: both in row 7 (C99 (2)(e)).
+3. MAJOR — slice 7 witness lines passed on no work: `tools/corpus.py files` requires `--refused` (argparse exits 2, `grep -c` prints the expected 0); T82 missing from row 9's witness; TJS18 and TJS23 had no check. Resolved: `--refused` and exit checks; T82 in the regress row; an 8-line count grep; a `comm` one-for-one check.
+4. MAJOR — the built-in predicate was ambiguous (`@types/node` augments `ErrorConstructor`, `ImportMeta`, and in 22 `Array`, `String`); one reading moves hundreds of sites. Resolved: user answer Q21 → C102; T80 cases.
+5. MAJOR — TJS22 partly landed: no clean-tree check, no comparison of the run's built-in id list with the committed one, `-S` finds only the newest hash commit, inputs list too narrow. Resolved: C99 (4) and the slice 9 witness (one hash commit, clean tree, id-list diff, widened inputs).
+6. MAJOR — a second STOP on verdaccio is near certain: cut scope, deciding denominator about 883, about 573 hits (64.9%); GO needs about 222 of about 225 remaining misses. The main agent's own count from the diagnostic run: 618/843 = 73.3% before the `import.meta` sites move in. Resolved: user answer Q19 → C100 (widen the fix slices to every measured miss class).
+
+Also: C99 should state that its GO condition replaces C82's for the round-2 slice, and record (2)(c) as a refinement of C63 and 03's oracle Returns (done in C99 (1) and (2)(c)). 00-status.md's checklist must list the new slices (done through `save-status`).

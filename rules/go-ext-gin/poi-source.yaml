@@ -1,0 +1,3085 @@
+# GENERATED from maps/go-ext-gin.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-Bind
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.Bind'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.Bind
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).Bind(...)'
+    - pattern: '($X : gin.Context).Bind(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.Bind(...)
+    - pattern: '($Y : *gin.Context).Copy(...).Bind(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).Bind(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).Bind(...)'
+    - pattern: gin.CreateTestContextOnly(...).Bind(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).Bind(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).Bind(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-BindHeader
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.BindHeader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.BindHeader
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).BindHeader(...)'
+    - pattern: '($X : gin.Context).BindHeader(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.BindHeader(...)
+    - pattern: '($Y : *gin.Context).Copy(...).BindHeader(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).BindHeader(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).BindHeader(...)'
+    - pattern: gin.CreateTestContextOnly(...).BindHeader(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).BindHeader(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).BindHeader(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-BindJSON
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.BindJSON'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.BindJSON
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).BindJSON(...)'
+    - pattern: '($X : gin.Context).BindJSON(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.BindJSON(...)
+    - pattern: '($Y : *gin.Context).Copy(...).BindJSON(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).BindJSON(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).BindJSON(...)'
+    - pattern: gin.CreateTestContextOnly(...).BindJSON(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).BindJSON(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).BindJSON(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-BindPlain
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.BindPlain'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.BindPlain
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).BindPlain(...)'
+    - pattern: '($X : gin.Context).BindPlain(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.BindPlain(...)
+    - pattern: '($Y : *gin.Context).Copy(...).BindPlain(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).BindPlain(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).BindPlain(...)'
+    - pattern: gin.CreateTestContextOnly(...).BindPlain(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).BindPlain(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).BindPlain(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-BindQuery
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.BindQuery'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.BindQuery
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).BindQuery(...)'
+    - pattern: '($X : gin.Context).BindQuery(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.BindQuery(...)
+    - pattern: '($Y : *gin.Context).Copy(...).BindQuery(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).BindQuery(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).BindQuery(...)'
+    - pattern: gin.CreateTestContextOnly(...).BindQuery(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).BindQuery(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).BindQuery(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-BindTOML
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.BindTOML'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.BindTOML
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).BindTOML(...)'
+    - pattern: '($X : gin.Context).BindTOML(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.BindTOML(...)
+    - pattern: '($Y : *gin.Context).Copy(...).BindTOML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).BindTOML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).BindTOML(...)'
+    - pattern: gin.CreateTestContextOnly(...).BindTOML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).BindTOML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).BindTOML(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-BindUri
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.BindUri'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.BindUri
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).BindUri(...)'
+    - pattern: '($X : gin.Context).BindUri(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.BindUri(...)
+    - pattern: '($Y : *gin.Context).Copy(...).BindUri(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).BindUri(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).BindUri(...)'
+    - pattern: gin.CreateTestContextOnly(...).BindUri(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).BindUri(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).BindUri(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-BindWith
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.BindWith'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.BindWith
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    deprecated: v1.12.0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).BindWith(...)'
+    - pattern: '($X : gin.Context).BindWith(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.BindWith(...)
+    - pattern: '($Y : *gin.Context).Copy(...).BindWith(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).BindWith(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).BindWith(...)'
+    - pattern: gin.CreateTestContextOnly(...).BindWith(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).BindWith(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).BindWith(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-BindXML
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.BindXML'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.BindXML
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).BindXML(...)'
+    - pattern: '($X : gin.Context).BindXML(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.BindXML(...)
+    - pattern: '($Y : *gin.Context).Copy(...).BindXML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).BindXML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).BindXML(...)'
+    - pattern: gin.CreateTestContextOnly(...).BindXML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).BindXML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).BindXML(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-BindYAML
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.BindYAML'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.BindYAML
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).BindYAML(...)'
+    - pattern: '($X : gin.Context).BindYAML(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.BindYAML(...)
+    - pattern: '($Y : *gin.Context).Copy(...).BindYAML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).BindYAML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).BindYAML(...)'
+    - pattern: gin.CreateTestContextOnly(...).BindYAML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).BindYAML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).BindYAML(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ClientIP
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ClientIP'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ClientIP
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    note: 'from X-Forwarded-For / X-Real-IP when the engine trusts proxies: client-controlled'
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ClientIP(...)'
+    - pattern: '($X : gin.Context).ClientIP(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ClientIP(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ClientIP(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ClientIP(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ClientIP(...)'
+    - pattern: gin.CreateTestContextOnly(...).ClientIP(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ClientIP(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ClientIP(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ContentType
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ContentType'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ContentType
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ContentType(...)'
+    - pattern: '($X : gin.Context).ContentType(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ContentType(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ContentType(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ContentType(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ContentType(...)'
+    - pattern: gin.CreateTestContextOnly(...).ContentType(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ContentType(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ContentType(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-Cookie
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.Cookie'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.Cookie
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).Cookie(...)'
+    - pattern: '($X : gin.Context).Cookie(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.Cookie(...)
+    - pattern: '($Y : *gin.Context).Copy(...).Cookie(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).Cookie(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).Cookie(...)'
+    - pattern: gin.CreateTestContextOnly(...).Cookie(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).Cookie(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).Cookie(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-DefaultPostForm
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.DefaultPostForm'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.DefaultPostForm
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).DefaultPostForm(...)'
+    - pattern: '($X : gin.Context).DefaultPostForm(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.DefaultPostForm(...)
+    - pattern: '($Y : *gin.Context).Copy(...).DefaultPostForm(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).DefaultPostForm(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).DefaultPostForm(...)'
+    - pattern: gin.CreateTestContextOnly(...).DefaultPostForm(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).DefaultPostForm(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).DefaultPostForm(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-DefaultQuery
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.DefaultQuery'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.DefaultQuery
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).DefaultQuery(...)'
+    - pattern: '($X : gin.Context).DefaultQuery(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.DefaultQuery(...)
+    - pattern: '($Y : *gin.Context).Copy(...).DefaultQuery(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).DefaultQuery(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).DefaultQuery(...)'
+    - pattern: gin.CreateTestContextOnly(...).DefaultQuery(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).DefaultQuery(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).DefaultQuery(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-FormFile
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.FormFile'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.FormFile
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).FormFile(...)'
+    - pattern: '($X : gin.Context).FormFile(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.FormFile(...)
+    - pattern: '($Y : *gin.Context).Copy(...).FormFile(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).FormFile(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).FormFile(...)'
+    - pattern: gin.CreateTestContextOnly(...).FormFile(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).FormFile(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).FormFile(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-GetHeader
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.GetHeader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.GetHeader
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).GetHeader(...)'
+    - pattern: '($X : gin.Context).GetHeader(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.GetHeader(...)
+    - pattern: '($Y : *gin.Context).Copy(...).GetHeader(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).GetHeader(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).GetHeader(...)'
+    - pattern: gin.CreateTestContextOnly(...).GetHeader(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).GetHeader(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).GetHeader(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-GetPostForm
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.GetPostForm'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.GetPostForm
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).GetPostForm(...)'
+    - pattern: '($X : gin.Context).GetPostForm(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.GetPostForm(...)
+    - pattern: '($Y : *gin.Context).Copy(...).GetPostForm(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).GetPostForm(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).GetPostForm(...)'
+    - pattern: gin.CreateTestContextOnly(...).GetPostForm(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).GetPostForm(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).GetPostForm(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-GetPostFormArray
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.GetPostFormArray'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.GetPostFormArray
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).GetPostFormArray(...)'
+    - pattern: '($X : gin.Context).GetPostFormArray(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.GetPostFormArray(...)
+    - pattern: '($Y : *gin.Context).Copy(...).GetPostFormArray(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).GetPostFormArray(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).GetPostFormArray(...)'
+    - pattern: gin.CreateTestContextOnly(...).GetPostFormArray(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).GetPostFormArray(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).GetPostFormArray(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-GetPostFormMap
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.GetPostFormMap'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.GetPostFormMap
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).GetPostFormMap(...)'
+    - pattern: '($X : gin.Context).GetPostFormMap(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.GetPostFormMap(...)
+    - pattern: '($Y : *gin.Context).Copy(...).GetPostFormMap(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).GetPostFormMap(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).GetPostFormMap(...)'
+    - pattern: gin.CreateTestContextOnly(...).GetPostFormMap(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).GetPostFormMap(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).GetPostFormMap(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-GetQuery
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.GetQuery'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.GetQuery
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).GetQuery(...)'
+    - pattern: '($X : gin.Context).GetQuery(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.GetQuery(...)
+    - pattern: '($Y : *gin.Context).Copy(...).GetQuery(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).GetQuery(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).GetQuery(...)'
+    - pattern: gin.CreateTestContextOnly(...).GetQuery(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).GetQuery(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).GetQuery(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-GetQueryArray
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.GetQueryArray'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.GetQueryArray
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).GetQueryArray(...)'
+    - pattern: '($X : gin.Context).GetQueryArray(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.GetQueryArray(...)
+    - pattern: '($Y : *gin.Context).Copy(...).GetQueryArray(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).GetQueryArray(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).GetQueryArray(...)'
+    - pattern: gin.CreateTestContextOnly(...).GetQueryArray(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).GetQueryArray(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).GetQueryArray(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-GetQueryMap
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.GetQueryMap'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.GetQueryMap
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).GetQueryMap(...)'
+    - pattern: '($X : gin.Context).GetQueryMap(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.GetQueryMap(...)
+    - pattern: '($Y : *gin.Context).Copy(...).GetQueryMap(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).GetQueryMap(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).GetQueryMap(...)'
+    - pattern: gin.CreateTestContextOnly(...).GetQueryMap(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).GetQueryMap(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).GetQueryMap(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-GetRawData
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.GetRawData'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.GetRawData
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).GetRawData(...)'
+    - pattern: '($X : gin.Context).GetRawData(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.GetRawData(...)
+    - pattern: '($Y : *gin.Context).Copy(...).GetRawData(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).GetRawData(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).GetRawData(...)'
+    - pattern: gin.CreateTestContextOnly(...).GetRawData(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).GetRawData(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).GetRawData(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-MultipartForm
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.MultipartForm'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.MultipartForm
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).MultipartForm(...)'
+    - pattern: '($X : gin.Context).MultipartForm(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.MultipartForm(...)
+    - pattern: '($Y : *gin.Context).Copy(...).MultipartForm(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).MultipartForm(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).MultipartForm(...)'
+    - pattern: gin.CreateTestContextOnly(...).MultipartForm(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).MultipartForm(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).MultipartForm(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-MustBindWith
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.MustBindWith'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.MustBindWith
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).MustBindWith(...)'
+    - pattern: '($X : gin.Context).MustBindWith(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.MustBindWith(...)
+    - pattern: '($Y : *gin.Context).Copy(...).MustBindWith(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).MustBindWith(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).MustBindWith(...)'
+    - pattern: gin.CreateTestContextOnly(...).MustBindWith(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).MustBindWith(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).MustBindWith(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-Param
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.Param'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.Param
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).Param(...)'
+    - pattern: '($X : gin.Context).Param(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.Param(...)
+    - pattern: '($Y : *gin.Context).Copy(...).Param(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).Param(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).Param(...)'
+    - pattern: gin.CreateTestContextOnly(...).Param(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).Param(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).Param(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-Params
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.Params'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.Params
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: field
+    since: v1.12.0
+    note: URL path parameters
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern-either:
+        - pattern: '($X : *gin.Context).Params'
+        - pattern: '($X : gin.Context).Params'
+        - patterns:
+          - pattern-either:
+            - pattern-inside: |
+                $X := ($Y : *gin.Context).Copy(...)
+                ...
+            - pattern-inside: |
+                $X = ($Y : *gin.Context).Copy(...)
+                ...
+            - pattern-inside: |
+                var $X = ($Y : *gin.Context).Copy(...)
+                ...
+            - pattern-inside: |
+                $X, $E := gin.CreateTestContext(...)
+                ...
+            - pattern-inside: |
+                $X, $E = gin.CreateTestContext(...)
+                ...
+            - pattern-inside: |
+                $X := gin.CreateTestContextOnly(...)
+                ...
+            - pattern-inside: |
+                $X = gin.CreateTestContextOnly(...)
+                ...
+            - pattern-inside: |
+                var $X = gin.CreateTestContextOnly(...)
+                ...
+          - pattern: $X.Params
+        - pattern: '($Y : *gin.Context).Copy(...).Params'
+        - pattern: '($Y : *gin.Context).Copy(...).$M1(...).Params'
+        - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).Params'
+        - pattern: gin.CreateTestContextOnly(...).Params
+        - pattern: gin.CreateTestContextOnly(...).$M1(...).Params
+        - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).Params
+      - pattern-not-inside: $GX.Params = $GV
+    - patterns:
+      - pattern: $Y.Params = $R
+      - metavariable-pattern:
+          metavariable: $R
+          pattern-either:
+          - pattern: '($X : *gin.Context).Params'
+          - pattern: '($X : gin.Context).Params'
+          - patterns:
+            - pattern-either:
+              - pattern-inside: |
+                  $X := ($Y : *gin.Context).Copy(...)
+                  ...
+              - pattern-inside: |
+                  $X = ($Y : *gin.Context).Copy(...)
+                  ...
+              - pattern-inside: |
+                  var $X = ($Y : *gin.Context).Copy(...)
+                  ...
+              - pattern-inside: |
+                  $X, $E := gin.CreateTestContext(...)
+                  ...
+              - pattern-inside: |
+                  $X, $E = gin.CreateTestContext(...)
+                  ...
+              - pattern-inside: |
+                  $X := gin.CreateTestContextOnly(...)
+                  ...
+              - pattern-inside: |
+                  $X = gin.CreateTestContextOnly(...)
+                  ...
+              - pattern-inside: |
+                  var $X = gin.CreateTestContextOnly(...)
+                  ...
+            - pattern: $X.Params
+          - pattern: '($Y : *gin.Context).Copy(...).Params'
+          - pattern: '($Y : *gin.Context).Copy(...).$M1(...).Params'
+          - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).Params'
+          - pattern: gin.CreateTestContextOnly(...).Params
+          - pattern: gin.CreateTestContextOnly(...).$M1(...).Params
+          - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).Params
+      - focus-metavariable: $R
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-PostForm
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.PostForm'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.PostForm
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).PostForm(...)'
+    - pattern: '($X : gin.Context).PostForm(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.PostForm(...)
+    - pattern: '($Y : *gin.Context).Copy(...).PostForm(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).PostForm(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).PostForm(...)'
+    - pattern: gin.CreateTestContextOnly(...).PostForm(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).PostForm(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).PostForm(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-PostFormArray
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.PostFormArray'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.PostFormArray
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).PostFormArray(...)'
+    - pattern: '($X : gin.Context).PostFormArray(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.PostFormArray(...)
+    - pattern: '($Y : *gin.Context).Copy(...).PostFormArray(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).PostFormArray(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).PostFormArray(...)'
+    - pattern: gin.CreateTestContextOnly(...).PostFormArray(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).PostFormArray(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).PostFormArray(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-PostFormMap
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.PostFormMap'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.PostFormMap
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).PostFormMap(...)'
+    - pattern: '($X : gin.Context).PostFormMap(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.PostFormMap(...)
+    - pattern: '($Y : *gin.Context).Copy(...).PostFormMap(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).PostFormMap(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).PostFormMap(...)'
+    - pattern: gin.CreateTestContextOnly(...).PostFormMap(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).PostFormMap(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).PostFormMap(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-Query
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.Query'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.Query
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).Query(...)'
+    - pattern: '($X : gin.Context).Query(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.Query(...)
+    - pattern: '($Y : *gin.Context).Copy(...).Query(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).Query(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).Query(...)'
+    - pattern: gin.CreateTestContextOnly(...).Query(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).Query(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).Query(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-QueryArray
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.QueryArray'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.QueryArray
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).QueryArray(...)'
+    - pattern: '($X : gin.Context).QueryArray(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.QueryArray(...)
+    - pattern: '($Y : *gin.Context).Copy(...).QueryArray(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).QueryArray(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).QueryArray(...)'
+    - pattern: gin.CreateTestContextOnly(...).QueryArray(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).QueryArray(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).QueryArray(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-QueryMap
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.QueryMap'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.QueryMap
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).QueryMap(...)'
+    - pattern: '($X : gin.Context).QueryMap(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.QueryMap(...)
+    - pattern: '($Y : *gin.Context).Copy(...).QueryMap(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).QueryMap(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).QueryMap(...)'
+    - pattern: gin.CreateTestContextOnly(...).QueryMap(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).QueryMap(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).QueryMap(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-RemoteIP
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.RemoteIP'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.RemoteIP
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    note: the peer address (as net/http.Request.RemoteAddr)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).RemoteIP(...)'
+    - pattern: '($X : gin.Context).RemoteIP(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.RemoteIP(...)
+    - pattern: '($Y : *gin.Context).Copy(...).RemoteIP(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).RemoteIP(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).RemoteIP(...)'
+    - pattern: gin.CreateTestContextOnly(...).RemoteIP(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).RemoteIP(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).RemoteIP(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBind
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBind'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBind
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBind(...)'
+    - pattern: '($X : gin.Context).ShouldBind(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBind(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBind(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBind(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBind(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBind(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBind(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBind(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindBodyWith
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindBodyWith'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindBodyWith
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindBodyWith(...)'
+    - pattern: '($X : gin.Context).ShouldBindBodyWith(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindBodyWith(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindBodyWith(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindBodyWith(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindBodyWith(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindBodyWith(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindBodyWith(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindBodyWith(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindBodyWithJSON
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindBodyWithJSON'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindBodyWithJSON
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindBodyWithJSON(...)'
+    - pattern: '($X : gin.Context).ShouldBindBodyWithJSON(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindBodyWithJSON(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindBodyWithJSON(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindBodyWithJSON(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindBodyWithJSON(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindBodyWithJSON(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindBodyWithJSON(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindBodyWithJSON(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindBodyWithPlain
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindBodyWithPlain'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindBodyWithPlain
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindBodyWithPlain(...)'
+    - pattern: '($X : gin.Context).ShouldBindBodyWithPlain(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindBodyWithPlain(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindBodyWithPlain(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindBodyWithPlain(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindBodyWithPlain(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindBodyWithPlain(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindBodyWithPlain(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindBodyWithPlain(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindBodyWithTOML
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindBodyWithTOML'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindBodyWithTOML
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindBodyWithTOML(...)'
+    - pattern: '($X : gin.Context).ShouldBindBodyWithTOML(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindBodyWithTOML(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindBodyWithTOML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindBodyWithTOML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindBodyWithTOML(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindBodyWithTOML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindBodyWithTOML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindBodyWithTOML(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindBodyWithXML
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindBodyWithXML'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindBodyWithXML
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindBodyWithXML(...)'
+    - pattern: '($X : gin.Context).ShouldBindBodyWithXML(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindBodyWithXML(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindBodyWithXML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindBodyWithXML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindBodyWithXML(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindBodyWithXML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindBodyWithXML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindBodyWithXML(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindBodyWithYAML
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindBodyWithYAML'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindBodyWithYAML
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindBodyWithYAML(...)'
+    - pattern: '($X : gin.Context).ShouldBindBodyWithYAML(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindBodyWithYAML(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindBodyWithYAML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindBodyWithYAML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindBodyWithYAML(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindBodyWithYAML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindBodyWithYAML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindBodyWithYAML(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindHeader
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindHeader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindHeader
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindHeader(...)'
+    - pattern: '($X : gin.Context).ShouldBindHeader(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindHeader(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindHeader(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindHeader(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindHeader(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindHeader(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindHeader(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindHeader(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindJSON
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindJSON'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindJSON
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindJSON(...)'
+    - pattern: '($X : gin.Context).ShouldBindJSON(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindJSON(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindJSON(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindJSON(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindJSON(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindJSON(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindJSON(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindJSON(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindPlain
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindPlain'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindPlain
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindPlain(...)'
+    - pattern: '($X : gin.Context).ShouldBindPlain(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindPlain(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindPlain(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindPlain(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindPlain(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindPlain(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindPlain(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindPlain(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindQuery
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindQuery'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindQuery
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindQuery(...)'
+    - pattern: '($X : gin.Context).ShouldBindQuery(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindQuery(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindQuery(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindQuery(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindQuery(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindQuery(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindQuery(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindQuery(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindTOML
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindTOML'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindTOML
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindTOML(...)'
+    - pattern: '($X : gin.Context).ShouldBindTOML(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindTOML(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindTOML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindTOML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindTOML(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindTOML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindTOML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindTOML(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindUri
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindUri'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindUri
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindUri(...)'
+    - pattern: '($X : gin.Context).ShouldBindUri(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindUri(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindUri(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindUri(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindUri(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindUri(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindUri(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindUri(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindWith
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindWith'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindWith
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindWith(...)'
+    - pattern: '($X : gin.Context).ShouldBindWith(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindWith(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindWith(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindWith(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindWith(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindWith(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindWith(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindWith(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindXML
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindXML'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindXML
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindXML(...)'
+    - pattern: '($X : gin.Context).ShouldBindXML(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindXML(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindXML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindXML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindXML(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindXML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindXML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindXML(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Context-ShouldBindYAML
+  message: 'source/http-request: github.com/gin-gonic/gin.Context.ShouldBindYAML'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Context.ShouldBindYAML
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).ShouldBindYAML(...)'
+    - pattern: '($X : gin.Context).ShouldBindYAML(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.ShouldBindYAML(...)
+    - pattern: '($Y : *gin.Context).Copy(...).ShouldBindYAML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).ShouldBindYAML(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).ShouldBindYAML(...)'
+    - pattern: gin.CreateTestContextOnly(...).ShouldBindYAML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).ShouldBindYAML(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).ShouldBindYAML(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Params-ByName
+  message: 'source/http-request: github.com/gin-gonic/gin.Params.ByName'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Params.ByName
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    note: URL path parameter
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Params).ByName(...)'
+    - pattern: '($X : gin.Params).ByName(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-source-http-request--github-com_gin-gonic_gin-Params-Get
+  message: 'source/http-request: github.com/gin-gonic/gin.Params.Get'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gin-gonic/gin.Params.Get
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    returns:
+    - 0
+    note: URL path parameter
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Params).Get(...)'
+    - pattern: '($X : gin.Params).Get(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...

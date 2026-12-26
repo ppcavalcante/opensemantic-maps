@@ -1,0 +1,85 @@
+# sha256 bb8e92ddcb5c862283ba75f6e1305a6bf2f1e0a3411bd999d2939fce87d47043
+# The arguments that take a stream URL (php-map C18, C45, C49): `<surface id>\t<0-based argument indexes>`, read
+# into the row's path= detail. A function, method or constructor is listed when it opens that argument through
+# PHP's stream layer (its stub's parameter is a filename, URL or address). A first list for review with the
+# files-and-streams classification slice (C97 (2)). Every id must be a surface id (build/surface_php.py refuses
+# another).
+# Reviewed data: after an edit, the first line is `# sha256 ` and the sha256 of every byte after that line
+# (`tail -n +2 <file> | shasum -a 256`); build/surface_php.py and the oracle refuse a mismatch (C93).
+Phar.Phar.__construct	0
+Phar.PharData.__construct	0
+SPL.DirectoryIterator.__construct	0
+SPL.FilesystemIterator.__construct	0
+SPL.GlobIterator.__construct	0
+SPL.RecursiveDirectoryIterator.__construct	0
+SPL.SplFileObject.__construct	0
+SimpleXML.simplexml_load_file	0
+bz2.bzopen	0
+dom.DOMDocument.load	0
+dom.DOMDocument.loadHTMLFile	0
+dom.Dom\HTMLDocument.createFromFile	0
+dom.Dom\XMLDocument.createFromFile	0
+exif.exif_imagetype	0
+exif.exif_read_data	0
+exif.exif_thumbnail	0
+fileinfo.finfo.file	0
+fileinfo.finfo_file	1
+hash.hash_file	1
+hash.hash_hmac_file	1
+hash.hash_update_file	1
+standard.chgrp	0
+standard.chmod	0
+standard.chown	0
+standard.copy	0,1
+standard.dir	0
+standard.file	0
+standard.file_exists	0
+standard.file_get_contents	0
+standard.file_put_contents	0
+standard.fileatime	0
+standard.filectime	0
+standard.filegroup	0
+standard.fileinode	0
+standard.filemtime	0
+standard.fileowner	0
+standard.fileperms	0
+standard.filesize	0
+standard.filetype	0
+standard.fopen	0
+standard.fsockopen	0
+standard.get_headers	0
+standard.get_meta_tags	0
+standard.getimagesize	0
+standard.highlight_file	0
+standard.is_dir	0
+standard.is_executable	0
+standard.is_file	0
+standard.is_link	0
+standard.is_readable	0
+standard.is_writable	0
+standard.is_writeable	0
+standard.lstat	0
+standard.md5_file	0
+standard.mkdir	0
+standard.opendir	0
+standard.parse_ini_file	0
+standard.pfsockopen	0
+standard.php_strip_whitespace	0
+standard.readfile	0
+standard.rename	0,1
+standard.rmdir	0
+standard.scandir	0
+standard.sha1_file	0
+standard.show_source	0
+standard.stat	0
+standard.stream_socket_client	0
+standard.stream_socket_server	0
+standard.touch	0
+standard.unlink	0
+xmlreader.XMLReader.open	0
+xmlwriter.XMLWriter.openUri	0
+xmlwriter.xmlwriter_open_uri	0
+zip.ZipArchive.open	0
+zlib.gzfile	0
+zlib.gzopen	0
+zlib.readgzfile	0

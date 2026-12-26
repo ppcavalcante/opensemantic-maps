@@ -1,0 +1,7 @@
+# Pinned Opengrep build. The engine is a dependency, never edited from here.
+# Regression counts in coverage/ must pass before this pin moves — upstream
+# behaviour has been observed to shift silently between builds.
+opengrep:
+  bin: ../opengrep/bin/opengrep     # override with $OPENGREP_BIN
+  version: "1.30.0"
+  commit: "43622ac0bd991ed85b0de359f0b626241194c26f"

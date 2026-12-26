@@ -1,0 +1,43 @@
+# GENERATED from maps/go-ext-jwt.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-sink-deserialize--github-com_golang-jwt_jwt_v5-Parser-ParseUnverified
+  message: 'sink/deserialize: github.com/golang-jwt/jwt/v5.Parser.ParseUnverified'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: deserialize
+    api: github.com/golang-jwt/jwt/v5.Parser.ParseUnverified
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: decodes a token WITHOUT verifying its signature
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *jwt.Parser).ParseUnverified(...)'
+    - pattern: '($X : jwt.Parser).ParseUnverified(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := jwt.NewParser(...)
+            ...
+        - pattern-inside: |
+            $X = jwt.NewParser(...)
+            ...
+        - pattern-inside: |
+            var $X = jwt.NewParser(...)
+            ...
+      - pattern: $X.ParseUnverified(...)
+    - pattern: jwt.NewParser(...).ParseUnverified(...)
+    - pattern: jwt.NewParser(...).$M1(...).ParseUnverified(...)
+    - pattern: jwt.NewParser(...).$M1(...).$M2(...).ParseUnverified(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...

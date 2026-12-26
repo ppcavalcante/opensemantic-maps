@@ -1,0 +1,3 @@
+{"where":{"file":"main.go","line":9,"end_line":9,"test":false},"labels":{"api":"os/exec.Command","role":"sink"}}
+{"where":{"file":"main.go","line":11,"end_line":11,"test":false},"labels":{"api":"os.Open","role":"sink"}}
+{"where":{"file":"util/util.go","line":5,"end_line":5,"test":false},"labels":{"api":"crypto/md5.Sum","role":"sink"}}

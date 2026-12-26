@@ -1,0 +1,5 @@
+#fact	call	src/x.ts	$FN	fs/promises.unlink
+#fact	call	src/x.ts	$X	fs/promises.unlink
+#fact	receiver	src/a.ts	$a	globalThis.NodeJS.WriteStream,tty.WriteStream,net.Socket,stream.Duplex,stream.Stream,stream.Readable,stream.Writable,events.EventEmitter,globalThis.NodeJS.EventEmitter
+#file	-	src/a.ts	1
+#file	-	src/x.ts	1

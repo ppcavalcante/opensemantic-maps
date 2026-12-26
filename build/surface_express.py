@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""
+The Express 4.x and 5.x API surface (express-map C2, C3, C28, C46, C53, C61 (d), C67),
+from `jsmap.js surface --express N` run once per major on the pinned tool package,
+merged with the committed supplement:
+
+    make surface-express
+    build/surface_express.py --tool DIR --node FILE --base FILE --supplement FILE --out FILE
+
+--node is the pinned node binary (the Makefile's $(NODE_BIN)/node); it must report
+v26.7.0. Every node run goes through js-map C27's launcher: it refuses to start
+(exit 3, node never run) when NODE_OPTIONS, NODE_PATH, any npm_config_*,
+NODE_TLS_REJECT_UNAUTHORIZED or NODE_EXTRA_CA_CERTS is set here, and gives node an
+environment built from an allowlist (PATH=<node's directory>:/usr/bin:/bin, a
+scratch HOME, LANG=C.UTF-8), the repository root as cwd, under tools/limit.py
+--seconds $SURFACE_SECONDS (default 600). --base is the Node surface: each run
+checks its `bases=`, `callback=`, `returns=` and `type=` ids against it.
+
+Merge: an id of either run is an item. `since` is express4 when the 4.x run has
+it, else express5; an id only the 4.x run has gets `removed=express5`. Its kind,
+`bases=`, `callback=` and `inherited` must be the same in both runs, and so must the
+rest of its detail, except for the ids MERGED lists with their exact per-major
+details (C87: `express.Application.router`, a string in 4.x and a Router in 5.x;
+`express.Request.host`, deprecated in 4.x only); exit 3 otherwise, a listed id whose
+runs no longer print its listed details included. A listed id's `returns=`, `type=`,
+`callable` and `constructible` are the union of the two runs, and it is named on
+stderr. `deprecated` is the first major whose row is deprecated, else `-`.
+
+The supplement (C28, C53, C88) holds the names the typings lack, read from the
+express release sources SOURCES lists: a `# source <express@version/path> sha256
+<hex> <tarball url>` line per source, each hash equal to SOURCES's, then
+`<id>\t<kind>\t<source>[,<source>…]` per name. Each id full-matches SUPPLEMENT_ID,
+is in neither run, is listed once and names recorded sources only; its majors are
+its sources' (`express.Route`: 4 and 5). Each becomes a row `since=express<first>`,
+`source=supplement` (with `removed=` the major after its last when that is not 5),
+with no `bases=`, `callback=`, `returns=` or `type=`.
+
+Output (written to --out, replaced only after every check): a title line,
+`# node-runtime:` copied from --base, `# typings: express4 <digest>` and
+`# typings: express5 <digest>` (the runs' `#typings` lines, which the oracle's
+`#typings express<N>` line repeats), `# base: <--base relative to --out's
+directory> <its sha256>`, `# split: module`, `# package express express`, `# symbol
+kind since deprecated detail`, one TSV line per item sorted by id.
+
+Exit 3 with --out untouched on any refusal: a run that fails or prints a malformed
+line, a fact that differs, a supplement check, a node other than v26.7.0, a base
+with no `# node-runtime:` header, or no item.
+"""
+import argparse, hashlib, os, pathlib, re, subprocess, sys, tempfile
+
+BUILD = pathlib.Path(__file__).resolve().parent
+ROOT = BUILD.parent
+sys.path.insert(0, str(BUILD))
+from lang.javascript import KINDS, format_detail  # noqa: E402
+from surface_javascript import Refused, parse_line  # noqa: E402
+
+JSMAP = ROOT / "tools" / "oracle" / "javascript" / "jsmap.js"
+LIMIT = ROOT / "tools" / "limit.py"
+MAJORS = (4, 5)
+NODE_VERSION = "v26.7.0"
+# C53, C88: every express source file the supplement reads, by `express@<version>/<path>`,
+# and its sha256; the supplement must record exactly these (registry tarballs
+# express-4.22.3.tgz sha512-Bdcs4+3qlpVlx2NRn6fgX2Ue2/gG… and express-5.3.0.tgz
+# sha512-qCqy1xSoaugxOD4IVHb1ZWdkvCF2W3aE…, each checked against the registry's
+# dist.integrity, 2026-10-23). 5.3.0 is the latest 5.x release (research-1 Q1), the
+# release whose `lib/express.js` research-1 Q4 read
+SOURCES = {
+    "express@4.22.3/lib/express.js": "2f25585c03c3050779c8f5f00597f8653f4fb8a97448ef8ef8cb21e65ba4d15d",
+    "express@4.22.3/lib/application.js": "5901b32f609ba349351bf7406dbdc0c4c57b77ce6f7215ea67ccca5ac2a28e88",
+    "express@5.3.0/lib/express.js": "4f35e8273a5e78c35e778d14e4a8c80a81ca3e1fc8047dc87d2077b860404572",
+}
+# C87: the only ids whose facts may differ between the majors, each with its 4.x and 5.x
+# detail exactly as the runs print it; any other difference, or a listed id whose runs no
+# longer print these, refuses the build
+MERGED = {
+    "express.Application.router": ("-", "type=express.Router;callable"),    # `string` in 4.19.9, `Router` in 5.1.3
+    "express.Request.host": ("deprecated", "-"),                            # @deprecated in 4.19.9 only
+}
+SUPPLEMENT_ID = re.compile(r"express(\.[A-Za-z_$][A-Za-z0-9_$]*)+")
+TITLE = ("# Express API surface: 4.x and 5.x (@types/express 4.17.25, 5.0.6; @types/express-serve-static-core"
+         " 4.19.9, 5.1.3) - GENERATED by build/surface_express.py, do not edit")
+SAME = ("bases", "callback")                   # values both majors must agree on
+UNION = ("returns", "type")
+
+
+def log(msg):
+    print(f"surface_express: {msg}", file=sys.stderr)
+
+
+# js-map C27: a variable that would reach node's startup refuses the launch here
+POLLUTING = ("NODE_OPTIONS", "NODE_PATH", "NODE_TLS_REJECT_UNAUTHORIZED", "NODE_EXTRA_CA_CERTS")
+
+
+def run_node(node, *args):
+    """`node <args>` with the allowlisted environment, cwd the repository root, under
+    tools/limit.py -> (exit code, stdout); stderr passes through. Refused before node
+    runs when this process's environment holds a POLLUTING or npm_config_* variable"""
+    bad = sorted(k for k in os.environ if k in POLLUTING or k.lower().startswith("npm_config_"))
+    if bad:
+        raise Refused(f"refusing to run node: {', '.join(bad)} set (js-map C27)")
+    seconds = os.environ.get("SURFACE_SECONDS", "600")
+    node = pathlib.Path(node)
+    with tempfile.TemporaryDirectory(prefix="surface-ex-") as home:
+        env = {"PATH": f"{node.parent}:/usr/bin:/bin", "HOME": home, "LANG": "C.UTF-8"}
+        p = subprocess.run([sys.executable, str(LIMIT), "--seconds", seconds, "--", str(node), *args],
+                           env=env, cwd=ROOT, stdout=subprocess.PIPE, encoding="utf-8")
+    return p.returncode, p.stdout
+
+
+def read_supplement(path):
+    """the supplement -> [(id, kind, majors)]: each `# source <key> sha256 <hex> <url>` line
+    must give SOURCES[key], every key of SOURCES must have one, and each row
+    `<id>\\t<kind>\\t<key>[,<key>…]` names recorded sources only; its majors are theirs.
+    Refused on any other line"""
+    rows, seen = [], {}
+    for n, line in enumerate(pathlib.Path(path).read_text(encoding="utf-8").splitlines(), 1):
+        m = re.fullmatch(r"# source (\S+) sha256 ([0-9a-f]{64}) (https://\S+)", line)
+        if m:
+            key, sha = m.group(1), m.group(2)
+            if key not in SOURCES or key in seen:
+                raise Refused(f"{path}:{n}: source {key} is not one of {sorted(SOURCES)}, or is listed twice")
+            if sha != SOURCES[key]:                # C53: pinned here, never compared with the file itself
+                raise Refused(f"{path}:{n}: {key} sha256 {sha}, want {SOURCES[key]}")
+            seen[key] = sha
+            continue
+        if not line or line.startswith("#"):
+            continue
+        f = line.split("\t")
+        if len(f) != 3 or not SUPPLEMENT_ID.fullmatch(f[0]) or f[1] not in KINDS:
+            raise Refused(f"{path}:{n}: not `<id>\\t<kind>\\t<sources>` with an id matching {SUPPLEMENT_ID.pattern}: {line!r}")
+        sid, kind, keys = f[0], f[1], f[2].split(",")
+        if any(k not in seen for k in keys):
+            raise Refused(f"{path}:{n}: {sid} names a source with no `# source` line above it: {f[2]}")
+        if sid in {r[0] for r in rows}:
+            raise Refused(f"{path}:{n}: {sid} is listed twice")
+        majors = sorted({int(re.match(r"express@(\d+)\.", k).group(1)) for k in keys})
+        if any(x not in MAJORS for x in majors):
+            raise Refused(f"{path}:{n}: {sid}: a source of no surface major")
+        rows.append((sid, kind, majors))
+    missing = sorted(set(SOURCES) - set(seen))
+    if missing:
+        raise Refused(f"{path}: no sha256 recorded for {', '.join(missing)}")
+    if not rows:                                   # zero work is a failure
+        raise Refused(f"{path}: no supplement row")
+    return rows
+
+
+def merge(runs, supplement):
+    """{major: Line} and the supplement's rows -> items sorted by id, each
+    (id, kind, since, deprecated, detail)"""
+    items = []
+    for sid in sorted(set().union(*(runs[m].rows for m in MAJORS))):
+        obs = [(m, runs[m].rows[sid]) for m in MAJORS if sid in runs[m].rows]
+        first, newest = obs[0], obs[-1][1]
+        if len(obs) > 1:
+            (_, a), (_, b) = obs
+            if a.kind != b.kind or any(a.values.get(k) != b.values.get(k) for k in SAME) \
+                    or ("inherited" in a.flags) != ("inherited" in b.flags):
+                raise Refused(f"{sid}: express4 {a.kind} {a.detail} and express5 {b.kind} {b.detail} differ "
+                              "beyond returns=, type= and flags")
+            if (a.detail, b.detail) != MERGED.get(sid, (a.detail, a.detail)):     # C87: the listed ids, as listed
+                raise Refused(f"{sid}: express4 {a.detail} and express5 {b.detail}; only "
+                              f"{', '.join(f'{k} {v}' for k, v in MERGED.items())} may differ (C87)")
+            if a.detail != b.detail:
+                log(f"facts merged: {sid}: express4 {a.detail}; express5 {b.detail}")
+        elif sid in MERGED:
+            raise Refused(f"{sid}: listed in MERGED (C87) but in one major only")
+        values = {k: newest.values[k] for k in SAME if k in newest.values}
+        for k in UNION:
+            spelled = sorted({v for _, r in obs for v in r.values.get(k, ())})
+            if spelled:
+                values[k] = spelled
+        flags = set()
+        for _, r in obs:
+            flags |= r.flags & {"callable", "constructible", "inherited"}
+        if obs[-1][0] != MAJORS[-1]:
+            values["removed"] = [f"express{MAJORS[-1]}"]
+        deprecated = next((f"express{m}" for m, r in obs if "deprecated" in r.flags), "-")
+        items.append((sid, newest.kind, f"express{first[0]}", deprecated, format_detail(values, flags)))
+    for sid, kind, majors in supplement:
+        values = {"source": ["supplement"]}
+        if majors[-1] != MAJORS[-1]:
+            values["removed"] = [f"express{MAJORS[MAJORS.index(majors[-1]) + 1]}"]   # the major after its last
+        items.append((sid, kind, f"express{majors[0]}", "-", format_detail(values, set())))
+    return sorted(items)
+
+
+def base_runtime(path):
+    """the `# node-runtime:` header of the base surface"""
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if not line.startswith("#"):
+                break
+            if line.startswith("# node-runtime: "):
+                return line.rstrip("\n")
+    raise Refused(f"{path}: no `# node-runtime:` header")
+
+
+def build(args):
+    """the surface text, or Refused"""
+    runtime = base_runtime(args.base)
+    code, version = run_node(args.node, "--version")
+    if code != 0 or version.strip() != NODE_VERSION:
+        raise Refused(f"{args.node} is not node {NODE_VERSION}")
+    runs = {}
+    for m in MAJORS:
+        code, out = run_node(args.node, str(JSMAP), "surface", "--tool", args.tool, "--express", str(m), "--base", args.base)
+        if code != 0:
+            raise Refused(f"jsmap.js surface --express {m} exited {code}")
+        runs[m] = parse_line(f"express{m}", out)
+        if runs[m].packages != {"express"} or not runs[m].typings.startswith(f"express{m} "):
+            raise Refused(f"express {m}: not one express run (#typings {runs[m].typings}, #package {sorted(runs[m].packages)})")
+    supplement = read_supplement(args.supplement)
+    typed = set().union(*(runs[m].rows for m in MAJORS))
+    clash = sorted(sid for sid, _, _ in supplement if sid in typed)
+    if clash:                                      # C53: the typings own their ids
+        raise Refused(f"{args.supplement}: {', '.join(clash)} also produced by a typings run")
+    items = merge(runs, supplement)
+    if not items:
+        raise Refused("no items")
+    base = pathlib.Path(args.base)
+    rel = os.path.relpath(base.resolve(), pathlib.Path(args.out).resolve().parent)
+    out = [TITLE, runtime] + [f"# typings: {runs[m].typings}" for m in MAJORS]
+    out += [f"# base: {rel} {hashlib.sha256(base.read_bytes()).hexdigest()}", "# split: module",
+            "# package express express", "# symbol\tkind\tsince\tdeprecated\tdetail"]
+    out += ["\t".join(it) for it in items]
+    log(f"{len(items)} items ({len(supplement)} from the supplement)")
+    return "\n".join(out) + "\n"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
+    ap.add_argument("--tool", required=True, help="the tool package (tools/oracle/javascript)")
+    ap.add_argument("--node", required=True, help="the pinned node binary (the Makefile's $(NODE_BIN)/node)")
+    ap.add_argument("--base", required=True, help="the Node surface (coverage/javascript-api-surface.txt)")
+    ap.add_argument("--supplement", required=True, help="the 4.x supplement (coverage/express-4x-supplement.txt)")
+    ap.add_argument("--out", required=True, help="the surface file, replaced only on success")
+    args = ap.parse_args(argv)
+    try:
+        text = build(args)
+    except (Refused, OSError, ValueError) as e:
+        log(str(e))
+        return 3
+    tmp = pathlib.Path(f"{args.out}.tmp")
+    try:
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, args.out)
+    except OSError as e:
+        tmp.unlink(missing_ok=True)
+        log(str(e))
+        return 3
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

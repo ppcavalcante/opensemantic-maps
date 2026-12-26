@@ -1,0 +1,21 @@
+class_exists                   autoload P1
+interface_exists               autoload P2
+trait_exists                   autoload P3
+enum_exists                    autoload P4
+method_exists                  autoload P5
+property_exists                autoload P6
+is_a(allow_string)             autoload P7
+is_a(no allow_string)          no autoload
+is_subclass_of                 autoload P8
+get_class_methods              autoload P9
+get_parent_class               autoload P10
+get_class_vars                 autoload P11
+class_alias                    autoload P12
+defined(Class::C)              autoload P13
+get_object_vars                no autoload
+new ReflectionClass            autoload P14
+new ReflectionEnum             autoload P15
+new ReflectionEnumUnitCase     autoload P16
+new ReflectionEnumBackedCase   autoload P17
+new ReflectionParameter        autoload P18
+new ReflectionObject           no autoload

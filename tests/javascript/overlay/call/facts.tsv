@@ -1,0 +1,6 @@
+#fact	call	src/a.ts	unlinkPromise	fs/promises.unlink
+#file	-	src/a.ts	1
+#file	-	src/b.ts	1
+#file	-	src/c.ts	1
+fs/promises.unlink	call	src/a.ts	2
+fs/promises.unlink	call	src/c.ts	3

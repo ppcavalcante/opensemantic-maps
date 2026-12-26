@@ -1,0 +1,147 @@
+# Semantic map for github.com/gin-gonic/gin v1.12.0 — a Go framework map (design §6.4).
+# Surface pinned in coverage/go-ext.yaml. Policy as the stdlib map (DECISIONS.md D18).
+
+lang: go
+surface: coverage/go-ext-gin-api-surface.txt
+
+entries:
+  # ── github.com/gin-gonic/gin ────────────────────────────────────
+  - {api: github.com/gin-gonic/gin.BasicAuth, role: guard, facet: authn, args: [0]}
+  - {api: github.com/gin-gonic/gin.BasicAuthForProxy, role: guard, facet: authn, args: [0]}
+  - {api: github.com/gin-gonic/gin.BasicAuthForRealm, role: guard, facet: authn, args: [0]}
+  - {api: github.com/gin-gonic/gin.Context.Bind, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.BindHeader, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.BindJSON, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.BindPlain, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.BindQuery, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.BindTOML, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.BindUri, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.BindWith, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.BindXML, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.BindYAML, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ClientIP, role: source, facet: http-request, returns: [0], note: 'from X-Forwarded-For / X-Real-IP when the engine trusts proxies: client-controlled'}
+  - {api: github.com/gin-gonic/gin.Context.ContentType, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.Cookie, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.Data, role: sink, facet: html-render, args: [1, 2], note: raw bytes with a caller-chosen Content-Type}
+  - {api: github.com/gin-gonic/gin.Context.DataFromReader, role: sink, facet: html-render, args: [2, 3], note: raw bytes with a caller-chosen Content-Type}
+  - {api: github.com/gin-gonic/gin.Context.DefaultPostForm, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.DefaultQuery, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.File, role: sink, facet: file-read, args: [0], note: serves a host path; no traversal check on the argument}
+  - {api: github.com/gin-gonic/gin.Context.FileAttachment, role: sink, facet: file-read, args: [0]}
+  - {api: github.com/gin-gonic/gin.Context.FileFromFS, role: sink, facet: file-read, args: [0, 1]}
+  - {api: github.com/gin-gonic/gin.Context.FormFile, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.GetHeader, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.GetPostForm, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.GetPostFormArray, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.GetPostFormMap, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.GetQuery, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.GetQueryArray, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.GetQueryMap, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.GetRawData, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.HTML, role: sink, facet: template-render, args: [1, 2]}
+  - {api: github.com/gin-gonic/gin.Context.Header, role: config, facet: header, args: [0, 1]}
+  - {api: github.com/gin-gonic/gin.Context.JSONP, role: sink, facet: html-render, args: [1], note: 'the callback name comes from the ?callback= query: script injection'}
+  - {api: github.com/gin-gonic/gin.Context.MultipartForm, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.MustBindWith, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.Param, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.Params, role: source, facet: http-request, note: URL path parameters}
+  - {api: github.com/gin-gonic/gin.Context.PostForm, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.PostFormArray, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.PostFormMap, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.Query, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.QueryArray, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.QueryMap, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/gin-gonic/gin.Context.Redirect, role: sink, facet: redirect, args: [1]}
+  - {api: github.com/gin-gonic/gin.Context.RemoteIP, role: source, facet: http-request, returns: [0], note: the peer address (as net/http.Request.RemoteAddr)}
+  - {api: github.com/gin-gonic/gin.Context.Render, role: sink, facet: html-render, args: [1]}
+  - {api: github.com/gin-gonic/gin.Context.SaveUploadedFile, role: sink, facet: file-write, args: [1], note: writes an uploaded file to a host path}
+  - {api: github.com/gin-gonic/gin.Context.SetCookie, role: config, facet: cookie, args: [0, 1, 5, 6], note: 'value, Secure and HttpOnly are arguments'}
+  - {api: github.com/gin-gonic/gin.Context.SetCookieData, role: config, facet: cookie, args: [0]}
+  - {api: github.com/gin-gonic/gin.Context.SetSameSite, role: config, facet: cookie, args: [0]}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBind, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindBodyWith, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindBodyWithJSON, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindBodyWithPlain, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindBodyWithTOML, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindBodyWithXML, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindBodyWithYAML, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindHeader, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindJSON, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindPlain, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindQuery, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindTOML, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindUri, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindWith, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindXML, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Context.ShouldBindYAML, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/gin-gonic/gin.Dir, role: sink, facet: file-read, args: [0], note: roots a file server at a host path}
+  - {api: github.com/gin-gonic/gin.Engine.AppEngine, role: config, facet: header, note: trusts X-Appengine-Remote-Addr for ClientIP}
+  - {api: github.com/gin-gonic/gin.Engine.ForwardedByClientIP, role: config, facet: header, note: ClientIP trusts X-Forwarded-For / X-Real-IP}
+  - {api: github.com/gin-gonic/gin.Engine.MaxMultipartMemory, role: config, facet: header, note: multipart memory limit}
+  - {api: github.com/gin-gonic/gin.Engine.NoMethod, role: entrypoint, facet: http-handler, args: [0], via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.Engine.NoRoute, role: entrypoint, facet: http-handler, args: [0], note: handler for every unmatched path, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.Engine.RedirectFixedPath, role: config, facet: header, note: redirects to a cleaned path}
+  - {api: github.com/gin-gonic/gin.Engine.RemoteIPHeaders, role: config, facet: header, note: headers ClientIP reads the client address from}
+  - {api: github.com/gin-gonic/gin.Engine.RemoveExtraSlash, role: config, facet: header, note: path cleaning before routing}
+  - {api: github.com/gin-gonic/gin.Engine.Run, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: github.com/gin-gonic/gin.Engine.RunFd, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: github.com/gin-gonic/gin.Engine.RunListener, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: github.com/gin-gonic/gin.Engine.RunQUIC, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: github.com/gin-gonic/gin.Engine.RunTLS, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: github.com/gin-gonic/gin.Engine.RunUnix, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: github.com/gin-gonic/gin.Engine.SetTrustedProxies, role: config, facet: header, args: [0], note: whose X-Forwarded-For ClientIP believes}
+  - {api: github.com/gin-gonic/gin.Engine.TrustedPlatform, role: config, facet: header, note: 'trusts a platform header (CF-Connecting-IP, ...) for ClientIP'}
+  - {api: github.com/gin-gonic/gin.Engine.UnescapePathValues, role: config, facet: header, note: path parameters are unescaped}
+  - {api: github.com/gin-gonic/gin.Engine.UseEscapedPath, role: config, facet: header, note: routes on the ENCODED path}
+  - {api: github.com/gin-gonic/gin.Engine.UseH2C, role: config, facet: tls, note: serves HTTP/2 over cleartext}
+  - {api: github.com/gin-gonic/gin.Engine.UseRawPath, role: config, facet: header, note: 'routes on the ENCODED path: %2F no longer separates segments'}
+  - {api: github.com/gin-gonic/gin.HandlerFunc, role: entrypoint, facet: http-handler, note: 'matched as a SIGNATURE: any func/method/literal taking (*gin.Context)'}
+  - {api: github.com/gin-gonic/gin.IRoutes.Any, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.IRoutes.DELETE, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.IRoutes.GET, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.IRoutes.HEAD, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.IRoutes.Handle, role: entrypoint, facet: http-handler, args: [1, 2], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.IRoutes.Match, role: entrypoint, facet: http-handler, args: [1, 2], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.IRoutes.OPTIONS, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.IRoutes.PATCH, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.IRoutes.POST, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.IRoutes.PUT, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.IRoutes.Static, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.IRoutes.StaticFS, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.IRoutes.StaticFile, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.IRoutes.StaticFileFS, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1, 2]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.Params.ByName, role: source, facet: http-request, returns: [0], note: URL path parameter}
+  - {api: github.com/gin-gonic/gin.Params.Get, role: source, facet: http-request, returns: [0], note: URL path parameter}
+  - {api: github.com/gin-gonic/gin.RouterGroup.Any, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.RouterGroup.DELETE, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.RouterGroup.GET, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.RouterGroup.HEAD, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.RouterGroup.Handle, role: entrypoint, facet: http-handler, args: [1, 2], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.RouterGroup.Match, role: entrypoint, facet: http-handler, args: [1, 2], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.RouterGroup.OPTIONS, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.RouterGroup.PATCH, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.RouterGroup.POST, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.RouterGroup.PUT, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.RouterGroup.Static, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.RouterGroup.StaticFS, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.RouterGroup.StaticFile, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/gin-gonic/gin.RouterGroup.StaticFileFS, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1, 2]}], note: route serving host files, via: [typed, var, ctor, import]}
+
+exclusions:
+  # ── github.com/gin-gonic/gin ────────────────────────────────────
+  - {match: github.com/gin-gonic/gin.Context.FullPath, as_of: v1.12.0, reason: 'the matched route TEMPLATE, not the request path'}
+  - {match: github.com/gin-gonic/gin.Context.Keys, as_of: v1.12.0, reason: values set by middleware in-process}
+  - {match: github.com/gin-gonic/gin.Context.MustGet, as_of: v1.12.0, reason: values set by middleware in-process}
+  - {match: github.com/gin-gonic/gin.Context.Request, as_of: v1.12.0, reason: 'the *http.Request it holds is mapped at net/http.Request (c.Request.Body etc.; a chained field is reached via the per-project overlay, D21)'}
+  - {match: github.com/gin-gonic/gin.Context.String, as_of: v1.12.0, reason: 'text/plain response: not markup'}
+  - {match: github.com/gin-gonic/gin.Context.Value, as_of: v1.12.0, reason: context.Context lookup of in-process values}
+  - {match: github.com/gin-gonic/gin.Context.Writer, as_of: v1.12.0, reason: the ResponseWriter; writes through it are mapped at net/http.ResponseWriter}
+  - {match: github.com/gin-gonic/gin.Engine.HandleContext, as_of: v1.12.0, reason: re-dispatches an in-flight request internally}
+  - {match: github.com/gin-gonic/gin.Engine.ServeHTTP, as_of: v1.12.0, reason: the http.Handler implementation; entry is its route registrations}
+  - {match: github.com/gin-gonic/gin.Engine.Use, as_of: v1.12.0, reason: middleware registration}
+  - {match: github.com/gin-gonic/gin.IRoutes.Use, as_of: v1.12.0, reason: middleware registration}
+  - {match: github.com/gin-gonic/gin.Param.Value, as_of: v1.12.0, reason: 'reached through Params.ByName/Get and Context.Param, mapped'}
+  - {match: github.com/gin-gonic/gin.RouterGroup.Use, as_of: v1.12.0, reason: 'middleware registration: the middleware''s own role (guard, ...) is what matters'}
+  - {match: github.com/gin-gonic/gin.*, as_of: v1.12.0, reason: 'reviewed at v1.12.0: the rest — JSON/XML/YAML/protobuf response writers (encoded, not markup), abort/status/flow control, error and log plumbing, recovery and logger middleware, test helpers, option types and mode switches'}
+  - {match: github.com/gin-gonic/gin.Context.Get*, as_of: v1.12.0, reason: 'values set by middleware in-process (c.Set), not request data'}
+  - {match: github.com/gin-gonic/gin.Engine.LoadHTML*, as_of: v1.12.0, reason: loads templates from program-chosen paths at startup}

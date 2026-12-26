@@ -1,0 +1,189 @@
+hash.hash	crypto/hash	1=$data	the digest of the data given with the algorithm named, md5, sha1 and crc32b among the 60 (files-13/hash-probe.
+hash.hash_equals	guard/authn	0=$known_string 1=$user_string	constant-time string comparison: absence where hashes, MACs or tokens are compared with == is the concern (fil
+hash.hash_file	crypto/hash	1=$filename	the digest of the file at the path given, with the algorithm named (files-13/hash-probe.out (2)) (hashlib.file
+hash.hash_file	sink/file-read	1=$filename	opens the path given through PHP's stream layer, a php://filter URL included (files-13/hash-probe.out (2)) (os
+hash.hash_hkdf	crypto/kdf	1=$key 3=$info 4=$salt	HKDF: derives a key of the length given from the input key, info and salt given (files-13/hash-probe.out (5)) 
+hash.hash_hmac	crypto/hash	1=$data 2=$key	the HMAC of the data given under the key given, with the algorithm named (files-13/hash-probe.out (5)) (crypto
+hash.hash_hmac_file	crypto/hash	1=$filename 2=$key	the HMAC of the file at the path given under the key given (files-13/hash-probe.out (2)) (crypto/hmac.New, go.
+hash.hash_hmac_file	sink/file-read	1=$filename	opens the path given through PHP's stream layer (files-13/hash-probe.out (2)) (os.ReadFile, go.yaml L942; stan
+hash.hash_init	crypto/hash	2=$key	starts an incremental digest, or with HASH_HMAC an HMAC under the key given, which must not be empty (files-13
+hash.hash_pbkdf2	crypto/kdf	1=$password 2=$salt	PBKDF2 over the password and salt given: the algorithm and iteration count decide the strength (files-13/hash-
+hash.hash_update_file	sink/file-read	1=$filename	feeds the file at the path given into an incremental digest; hash_init is the digest's point (files-13/hash-pr
+hash.mhash	crypto/hash	1=$data 2=$key	the digest of the data given, or with a key its HMAC, with the MHASH_* algorithm given (deprecated in 8.1; fil
+hash.mhash_keygen_s2k	crypto/kdf	1=$password 2=$salt	OpenPGP's salted S2K: a key of the length given from the password and salt given, one hash pass (deprecated in
+openssl.Openssl\Psk	crypto/key-material	0=$psk	a TLS pre-shared key and its identity (8.6, absent from the pinned 8.5.12 (files-13/exists13.out): labelled fr
+openssl.openssl_cms_decrypt	crypto/cipher	0=$input_filename 2=$certificate 3=$private_key	decrypts the CMS file at the input path with the certificate and private key given (files-13/openssl-probe.out
+openssl.openssl_cms_decrypt	sink/file-read	0=$input_filename	reads the input path, a plain filesystem path: compress.zlib:// is refused (files-13/openssl-probe.out (11)) (
+openssl.openssl_cms_decrypt	sink/file-write	1=$output_filename	writes the decrypted content to the output path (files-13/openssl-probe.out (11), (12)) (os.Create, go.yaml L9
+openssl.openssl_cms_encrypt	crypto/cipher	0=$input_filename 2=$certificate	encrypts the file at the input path to the recipients' certificates given (CMS) (files-13/openssl-probe.out (1
+openssl.openssl_cms_encrypt	sink/file-read	0=$input_filename	reads the input path, a plain filesystem path: compress.zlib:// is refused (files-13/openssl-probe.out (11)) (
+openssl.openssl_cms_encrypt	sink/file-write	1=$output_filename	writes the encrypted message to the output path (files-13/openssl-probe.out (11), (12)) (os.Create, go.yaml L9
+openssl.openssl_cms_read	crypto/key-material	0=$input_filename	the certificates of the CMS PEM data given: its $input_filename is read as the data, not as a path (files-13/o
+openssl.openssl_cms_sign	crypto/signature	0=$input_filename 2=$certificate 3=$private_key	signs the file at the input path with the certificate and private key given (CMS) (files-13/openssl-probe.out 
+openssl.openssl_cms_sign	sink/file-read	0=$input_filename 7=$untrusted_certificates_filename	reads the input path and the untrusted-certificates file, plain filesystem paths (files-13/openssl-probe.out (
+openssl.openssl_cms_sign	sink/file-write	1=$output_filename	writes the signed message to the output path (files-13/openssl-probe.out (12)) (os.Create, go.yaml L915)
+openssl.openssl_cms_verify	guard/authn	0=$input_filename	the verdict on the CMS message at the input path: true only when the signature holds over the content and, wit
+openssl.openssl_cms_verify	crypto/signature	0=$input_filename	checks the signature of the CMS file at the input path, and with no OPENSSL_CMS_NOVERIFY its chain to the CA f
+openssl.openssl_cms_verify	sink/file-read	0=$input_filename 3=$ca_info 4=$untrusted_certificates_filename 7=$sigfile	reads the input path, the CA and untrusted-certificates files and a detached signature's file, plain filesyste
+openssl.openssl_cms_verify	sink/file-write	2=$certificates 5=$content 6=$pk7	writes the signers' certificates, the content and the PKCS#7 structure to the paths given (files-13/openssl-pr
+openssl.openssl_csr_export	crypto/key-material	0=$csr	the signing request as PEM (files-13/fix1-probe.out (3)) (crypto/x509.ParseCertificateRequest, go.yaml L252, i
+openssl.openssl_csr_export_to_file	crypto/key-material	0=$csr	writes the signing request as PEM (files-13/openssl-probe.out (5)) (crypto/x509.ParseCertificateRequest, go.ya
+openssl.openssl_csr_export_to_file	sink/file-write	1=$output_filename	writes the path given, a plain filesystem path (files-13/openssl-probe.out (5)) (os.Create, go.yaml L915; stan
+openssl.openssl_csr_get_public_key	crypto/key-material	0=$csr	loads the public key of the signing request given, as openssl_pkey_get_public does a certificate's (files-13/o
+openssl.openssl_csr_get_public_key	sink/file-read	0=$csr	a file:// path is read, PEM text is parsed, a bare path or another wrapper is not read (files-13/openssl-probe
+openssl.openssl_csr_get_subject	crypto/key-material	0=$csr	loads the subject fields of the signing request given, as openssl_x509_parse does a certificate's (files-13/op
+openssl.openssl_csr_get_subject	sink/file-read	0=$csr	a file:// path is read, PEM text is parsed, a bare path or another wrapper is not read (files-13/openssl-probe
+openssl.openssl_csr_new	crypto/signature	0=$distinguished_names 1=$private_key	a certificate signing request for the subject given, signed with the private key given; with none it fills the
+openssl.openssl_csr_new	crypto/key-material	1=$private_key	with no key object in the variable, generates a new private key into it (files-13/openssl-probe.out (21)) (ope
+openssl.openssl_csr_sign	crypto/signature	0=$csr 1=$ca_certificate 2=$private_key	issues a certificate from the signing request, signed with the CA certificate's key given, or self-signed with
+openssl.openssl_decrypt	crypto/cipher	0=$data 2=$passphrase 4=$iv 5=$tag 6=$aad	the cipher named, with its key and IV; a GCM mode checks the tag given, a wrong tag or key gives false (files-
+openssl.openssl_dh_compute_key	crypto/key-material	0=$public_key 1=$private_key	the Diffie-Hellman shared secret of the peer's public value and the private DH key given (files-13/openssl-pro
+openssl.openssl_digest	crypto/hash	0=$data	the digest of the data given with the algorithm named, md5 equal to md5() (files-13/openssl-probe.out (16)) (c
+openssl.openssl_encrypt	crypto/cipher	0=$data 2=$passphrase 4=$iv 6=$aad	the cipher named, with its key and IV: ECB takes no IV and a fixed IV gives the same ciphertext twice, a GCM o
+openssl.openssl_get_privatekey	crypto/key-material	0=$private_key 1=$passphrase	loads a private key (openssl_pkey_get_private's alias) (files-13/openssl-probe.out (2)) (crypto/x509.ParsePKCS
+openssl.openssl_get_privatekey	sink/file-read	0=$private_key	a file:// path is read, PEM text is parsed, a bare path or another wrapper is not read (files-13/openssl-probe
+openssl.openssl_get_publickey	crypto/key-material	0=$public_key	loads a public key (openssl_pkey_get_public's alias) (files-13/openssl-probe.out (2)) (crypto/x509.ParsePKIXPu
+openssl.openssl_get_publickey	sink/file-read	0=$public_key	a file:// path is read, PEM text is parsed, a bare path or another wrapper is not read (files-13/openssl-probe
+openssl.openssl_open	crypto/cipher	0=$data 2=$encrypted_key 3=$private_key 5=$iv	decrypts sealed data with the envelope key and the private key given (files-13/openssl-probe.out (10)) (crypto
+openssl.openssl_pbkdf2	crypto/kdf	0=$password 1=$salt	PBKDF2 over the password and salt given, equal to hash_pbkdf2's (files-13/openssl-probe.out (16)) (crypto/pbkd
+openssl.openssl_pkcs12_export	crypto/key-material	0=$certificate 2=$private_key 3=$passphrase	a PKCS#12 bundle of the certificate and private key given, under the passphrase given (files-13/openssl-probe.
+openssl.openssl_pkcs12_export_to_file	crypto/key-material	0=$certificate 2=$private_key 3=$passphrase	writes a PKCS#12 bundle of the certificate and private key given, under the passphrase given (files-13/openssl
+openssl.openssl_pkcs12_export_to_file	sink/file-write	1=$output_filename	writes the path given, a plain filesystem path (files-13/openssl-probe.out (5)) (os.Create, go.yaml L915; stan
+openssl.openssl_pkcs12_read	crypto/key-material	0=$pkcs12 2=$passphrase	parses a PKCS#12 bundle with the passphrase given into its certificate and private key (files-13/openssl-probe
+openssl.openssl_pkcs7_decrypt	crypto/cipher	0=$input_filename 2=$certificate 3=$private_key	decrypts the file at the input path with the certificate and private key given (files-13/openssl-probe.out (11
+openssl.openssl_pkcs7_decrypt	sink/file-read	0=$input_filename	reads the input path, a plain filesystem path: compress.zlib:// is refused (files-13/openssl-probe.out (11)) (
+openssl.openssl_pkcs7_decrypt	sink/file-write	1=$output_filename	writes the decrypted content to the output path (files-13/openssl-probe.out (11), (12)) (os.Create, go.yaml L9
+openssl.openssl_pkcs7_encrypt	crypto/cipher	0=$input_filename 2=$certificate	encrypts the file at the input path to the recipients' certificates given (files-13/openssl-probe.out (11), (1
+openssl.openssl_pkcs7_encrypt	sink/file-read	0=$input_filename	reads the input path, a plain filesystem path: compress.zlib:// is refused (files-13/openssl-probe.out (11)) (
+openssl.openssl_pkcs7_encrypt	sink/file-write	1=$output_filename	writes the encrypted message to the output path (files-13/openssl-probe.out (11), (12)) (os.Create, go.yaml L9
+openssl.openssl_pkcs7_read	crypto/key-material	0=$data	the certificates of the PKCS#7 PEM data given (files-13/openssl-probe.out (11)) (java.security.cert.Certificat
+openssl.openssl_pkcs7_sign	crypto/signature	0=$input_filename 2=$certificate 3=$private_key	signs the file at the input path with the certificate and private key given (S/MIME) (files-13/openssl-probe.o
+openssl.openssl_pkcs7_sign	sink/file-read	0=$input_filename 6=$untrusted_certificates_filename	reads the input path and the extra-certificates file, plain filesystem paths (files-13/openssl-probe.out (11))
+openssl.openssl_pkcs7_sign	sink/file-write	1=$output_filename	writes the signed message to the output path (files-13/openssl-probe.out (11)) (os.Create, go.yaml L915)
+openssl.openssl_pkcs7_verify	guard/authn	0=$input_filename	the verdict on the S/MIME message at the input path: true only when the signature holds over the content and, 
+openssl.openssl_pkcs7_verify	crypto/signature	0=$input_filename	checks the signature of the S/MIME file at the input path, and with no PKCS7_NOVERIFY its chain to the CA file
+openssl.openssl_pkcs7_verify	sink/file-read	0=$input_filename 3=$ca_info 4=$untrusted_certificates_filename	reads the input path and the CA and untrusted-certificates files, plain filesystem paths (files-13/openssl-pro
+openssl.openssl_pkcs7_verify	sink/file-write	2=$signers_certificates_filename 5=$content 6=$output_filename	writes the signers' certificates, the content and the PKCS#7 structure to the paths given (files-13/openssl-pr
+openssl.openssl_pkey_derive	crypto/key-material	0=$public_key 1=$private_key	the shared secret of a key agreement, ECDH or DH, between the private and peer public keys given (files-13/ope
+openssl.openssl_pkey_export	crypto/key-material	0=$key 2=$passphrase	the private key as PEM, encrypted under the passphrase given if one is (files-13/openssl-probe.out (1)) (crypt
+openssl.openssl_pkey_export_to_file	crypto/key-material	0=$key 2=$passphrase	writes the private key as PEM, encrypted under the passphrase given if one is (files-13/openssl-probe.out (1),
+openssl.openssl_pkey_export_to_file	sink/file-write	1=$output_filename	writes the path given, a plain filesystem path: compress.zlib:// and file:// are refused (files-13/openssl-pro
+openssl.openssl_pkey_get_details	crypto/key-material	0=$key	the key's type, size, public PEM and its components: for a private key its private ones (RSA d, p, q, …) (file
+openssl.openssl_pkey_get_private	crypto/key-material	0=$private_key 1=$passphrase	loads a private key, decrypted with the passphrase given (files-13/openssl-probe.out (2)) (crypto/x509.ParsePK
+openssl.openssl_pkey_get_private	sink/file-read	0=$private_key	a file:// path is read, PEM text is parsed, a bare path or another wrapper is not read (files-13/openssl-probe
+openssl.openssl_pkey_get_public	crypto/key-material	0=$public_key	loads a public key, or a certificate's (files-13/openssl-probe.out (2)) (crypto/x509.ParsePKIXPublicKey, go.ya
+openssl.openssl_pkey_get_public	sink/file-read	0=$public_key	a file:// path is read, PEM text is parsed, a bare path or another wrapper is not read (files-13/openssl-probe
+openssl.openssl_private_decrypt	crypto/cipher	0=$data 2=$private_key	decrypts the data with the private key given (files-13/openssl-probe.out (8)) (crypto/rsa.DecryptOAEP, go.yaml
+openssl.openssl_private_encrypt	crypto/signature	0=$data 2=$private_key	the raw RSA signature primitive: PKCS#1 type-1 padding over the data, unhashed (files-13/openssl-probe.out (8)
+openssl.openssl_public_decrypt	crypto/signature	0=$data 2=$public_key	recovers private_encrypt's data with the public key given: raw signature recovery (files-13/openssl-probe.out 
+openssl.openssl_public_encrypt	crypto/cipher	0=$data 2=$public_key	encrypts the data with the public key given, PKCS#1 v1.5 padding unless another is given (files-13/openssl-pro
+openssl.openssl_seal	crypto/cipher	0=$data 3=$public_key	encrypts the data under a random key that it encrypts to each public key given (files-13/openssl-probe.out (10
+openssl.openssl_sign	crypto/signature	0=$data 2=$private_key	signs the data with the private key given, a file:// key read as the loaders read it (files-13/openssl-probe.o
+openssl.openssl_spki_export	crypto/key-material	0=$spki	the public key of the SPKAC given, as PEM (files-13/openssl-probe.out (14)) (crypto.Certificate.exportPublicKe
+openssl.openssl_spki_new	crypto/signature	0=$private_key 1=$challenge	an SPKAC: the public key and the challenge given, signed with the private key given (files-13/openssl-probe.ou
+openssl.openssl_spki_verify	crypto/signature	0=$spki	checks the SPKAC's signature over its own public key (files-13/openssl-probe.out (14)) (crypto.Certificate.ver
+openssl.openssl_verify	crypto/signature	0=$data 1=$signature 2=$public_key	checks the signature over the data with the public key given: 1, 0, or -1/false on error (files-13/openssl-pro
+openssl.openssl_x509_check_private_key	crypto/key-material	0=$certificate 1=$private_key	whether the private key given belongs to the certificate given (files-13/openssl-probe.out (13)) (crypto.X509C
+openssl.openssl_x509_checkpurpose	guard/authn	0=$certificate	verifies the certificate's chain to the CA files given and its use for the purpose given: false with no CA lis
+openssl.openssl_x509_checkpurpose	sink/file-read	2=$ca_info 3=$untrusted_certificates_file	reads the CA files and directories and the untrusted-certificates file at the paths given (files-13/openssl-pr
+openssl.openssl_x509_export	crypto/key-material	0=$certificate	the certificate as PEM (files-13/openssl-probe.out (5)) (crypto/x509.ParseCertificate, go.yaml L251, its inver
+openssl.openssl_x509_export_to_file	crypto/key-material	0=$certificate	writes the certificate as PEM (files-13/openssl-probe.out (5)) (crypto/x509.MarshalPKCS8PrivateKey, go.yaml L2
+openssl.openssl_x509_export_to_file	sink/file-write	1=$output_filename	writes the path given, a plain filesystem path: compress.zlib:// and file:// are refused (files-13/openssl-pro
+openssl.openssl_x509_parse	crypto/key-material	0=$certificate	loads a certificate's fields as an array (files-13/openssl-probe.out (2)) (crypto/x509.ParseCertificate, go.ya
+openssl.openssl_x509_parse	sink/file-read	0=$certificate	a file:// path is read, PEM text is parsed, a bare path or another wrapper is not read (files-13/openssl-probe
+openssl.openssl_x509_read	crypto/key-material	0=$certificate	loads a certificate (files-13/openssl-probe.out (2)) (crypto/x509.ParseCertificate, go.yaml L251; java.securit
+openssl.openssl_x509_read	sink/file-read	0=$certificate	a file:// path is read, PEM text is parsed, a bare path or another wrapper is not read (files-13/openssl-probe
+openssl.openssl_x509_verify	crypto/signature	0=$certificate 1=$public_key	checks the certificate's signature with the public key given: 1, 0 or -1 (files-13/openssl-probe.out (13)) (cr
+sodium.sodium_base642bin	propagator/copy	0=$string	decodes base64 in the variant given (files-13/hash-probe.out (11)): the encoding is undone (encoding/base64.En
+sodium.sodium_crypto_aead_aes256gcm_decrypt	crypto/cipher	0=$ciphertext 1=$additional_data 2=$nonce 3=$key	AES-256-GCM AEAD decryption: false when the ciphertext or additional data was altered (files-13/hash-probe.out
+sodium.sodium_crypto_aead_aes256gcm_encrypt	crypto/cipher	0=$message 1=$additional_data 2=$nonce 3=$key	AES-256-GCM AEAD encryption of the message, with the additional data, nonce and key given: a reused nonce is t
+sodium.sodium_crypto_aead_chacha20poly1305_decrypt	crypto/cipher	0=$ciphertext 1=$additional_data 2=$nonce 3=$key	ChaCha20-Poly1305 (original) AEAD decryption: false when the ciphertext or additional data was altered (files-
+sodium.sodium_crypto_aead_chacha20poly1305_encrypt	crypto/cipher	0=$message 1=$additional_data 2=$nonce 3=$key	ChaCha20-Poly1305 (original) AEAD encryption of the message, with the additional data, nonce and key given: a 
+sodium.sodium_crypto_aead_chacha20poly1305_ietf_decrypt	crypto/cipher	0=$ciphertext 1=$additional_data 2=$nonce 3=$key	ChaCha20-Poly1305 (IETF) AEAD decryption: false when the ciphertext or additional data was altered (files-13/h
+sodium.sodium_crypto_aead_chacha20poly1305_ietf_encrypt	crypto/cipher	0=$message 1=$additional_data 2=$nonce 3=$key	ChaCha20-Poly1305 (IETF) AEAD encryption of the message, with the additional data, nonce and key given: a reus
+sodium.sodium_crypto_aead_xchacha20poly1305_ietf_decrypt	crypto/cipher	0=$ciphertext 1=$additional_data 2=$nonce 3=$key	XChaCha20-Poly1305 AEAD decryption: false when the ciphertext or additional data was altered (files-13/hash-pr
+sodium.sodium_crypto_aead_xchacha20poly1305_ietf_encrypt	crypto/cipher	0=$message 1=$additional_data 2=$nonce 3=$key	XChaCha20-Poly1305 AEAD encryption of the message, with the additional data, nonce and key given: a reused non
+sodium.sodium_crypto_auth	crypto/hash	0=$message 1=$key	the HMAC-SHA512-256 tag of the message under the key given (files-13/hash-probe.out (9)) (crypto/hmac.New, go.
+sodium.sodium_crypto_auth_verify	guard/authn	0=$mac 1=$message	the verdict of the tag over the message under the key given, compared in constant time: true or false, and a S
+sodium.sodium_crypto_auth_verify	crypto/hash	0=$mac 1=$message 2=$key	checks the tag of the message under the key given, in constant time: true or false (files-13/hash-probe.out (9
+sodium.sodium_crypto_box	crypto/cipher	0=$message 1=$nonce 2=$key_pair	public-key authenticated encryption of the message with the nonce and the key pair given (files-13/fix1-probe.
+sodium.sodium_crypto_box_keypair_from_secretkey_and_publickey	crypto/key-material	0=$secret_key 1=$public_key	a key pair joined from the secret and public keys given (files-13/fix1-probe.out (5)) (crypto/tls.X509KeyPair,
+sodium.sodium_crypto_box_open	crypto/cipher	0=$ciphertext 1=$nonce 2=$key_pair	opens a box with the nonce and key pair given: false on altered data (files-13/fix1-probe.out (5)) (crypto/cip
+sodium.sodium_crypto_box_publickey_from_secretkey	crypto/key-material	0=$secret_key	derives the public key from the secret key given (files-13/hash-probe.out (9)) (crypto.subtle.getPublicKey, ja
+sodium.sodium_crypto_box_seal	crypto/cipher	0=$message 1=$public_key	anonymous public-key encryption of the message to the public key given (files-13/hash-probe.out (9)) (crypto/r
+sodium.sodium_crypto_box_seal_open	crypto/cipher	0=$ciphertext 1=$key_pair	opens a sealed box with the key pair given (files-13/hash-probe.out (9)) (crypto/rsa.DecryptOAEP, go.yaml L137
+sodium.sodium_crypto_box_secretkey	crypto/key-material	0=$key_pair	the secret half of the X25519 encryption key pair given (files-13/fix1-probe.out (5)) (crypto/ed25519.PrivateK
+sodium.sodium_crypto_box_seed_keypair	crypto/key-material	0=$seed	the X25519 encryption key pair the seed given determines: the same seed gives the same pair (files-13/hash-pro
+sodium.sodium_crypto_generichash	crypto/hash	0=$message 1=$key	BLAKE2b of the message, keyed (a MAC) when a key is given (files-13/hash-probe.out (9)) (hashlib.blake2b, pyth
+sodium.sodium_crypto_generichash_init	crypto/hash	0=$key	starts an incremental BLAKE2b, keyed when a key is given (files-13/hash-probe.out (9)) (hashlib.blake2b, pytho
+sodium.sodium_crypto_ipcrypt_decrypt	crypto/cipher	0=$encrypted_ip 1=$key	decrypts an ipcrypt ciphertext into the IP address under the key given (8.6, absent from the pinned 8.5.12 (fi
+sodium.sodium_crypto_ipcrypt_encrypt	crypto/cipher	0=$ip 1=$key	encrypts the IP address given under the key given (ipcrypt; 8.6, absent from the pinned 8.5.12 (files-13/exist
+sodium.sodium_crypto_ipcrypt_nd_decrypt	crypto/cipher	0=$ciphertext_hex 1=$key	decrypts an ipcrypt-nd ciphertext into the IP address under the key given (8.6, absent from the pinned 8.5.12 
+sodium.sodium_crypto_ipcrypt_nd_encrypt	crypto/cipher	0=$ip 1=$key	encrypts the IP address given under the key given (ipcrypt-nd; 8.6, absent from the pinned 8.5.12 (files-13/ex
+sodium.sodium_crypto_ipcrypt_ndx_decrypt	crypto/cipher	0=$ciphertext_hex 1=$key	decrypts an ipcrypt-ndx ciphertext into the IP address under the key given (8.6, absent from the pinned 8.5.12
+sodium.sodium_crypto_ipcrypt_ndx_encrypt	crypto/cipher	0=$ip 1=$key	encrypts the IP address given under the key given (ipcrypt-ndx; 8.6, absent from the pinned 8.5.12 (files-13/e
+sodium.sodium_crypto_ipcrypt_pfx_decrypt	crypto/cipher	0=$encrypted_ip 1=$key	decrypts an ipcrypt-pfx ciphertext into the IP address under the key given (8.6, absent from the pinned 8.5.12
+sodium.sodium_crypto_ipcrypt_pfx_encrypt	crypto/cipher	0=$ip 1=$key	encrypts the IP address given under the key given (ipcrypt-pfx; 8.6, absent from the pinned 8.5.12 (files-13/e
+sodium.sodium_crypto_kdf_derive_from_key	crypto/kdf	2=$context 3=$key	derives the numbered subkey of the length given from the master key and the 8-byte context given (files-13/has
+sodium.sodium_crypto_kem_dec	crypto/key-material	0=$ciphertext 1=$secret_key	decapsulates the shared secret from the ciphertext with the X-Wing, the default hybrid post-quantum KEM secret
+sodium.sodium_crypto_kem_enc	crypto/key-material	0=$public_key	encapsulates a new shared secret to the X-Wing, the default hybrid post-quantum KEM public key given, returnin
+sodium.sodium_crypto_kem_mlkem768_dec	crypto/key-material	0=$ciphertext 1=$secret_key	decapsulates the shared secret from the ciphertext with the ML-KEM-768 secret key given (8.6, absent from the 
+sodium.sodium_crypto_kem_mlkem768_enc	crypto/key-material	0=$public_key	encapsulates a new shared secret to the ML-KEM-768 public key given, returning the ciphertext and the secret (
+sodium.sodium_crypto_kem_mlkem768_secretkey	crypto/key-material	0=$key_pair	the secret half of the ML-KEM-768 key pair given (8.6, absent from the pinned 8.5.12 (files-13/exists13.out): 
+sodium.sodium_crypto_kem_mlkem768_seed_keypair	crypto/key-material	0=$seed	the ML-KEM-768 key pair the seed given determines (8.6, absent from the pinned 8.5.12 (files-13/exists13.out):
+sodium.sodium_crypto_kem_secretkey	crypto/key-material	0=$key_pair	the secret half of the X-Wing, the default hybrid post-quantum KEM key pair given (8.6, absent from the pinned
+sodium.sodium_crypto_kem_seed_keypair	crypto/key-material	0=$seed	the X-Wing, the default hybrid post-quantum KEM key pair the seed given determines (8.6, absent from the pinne
+sodium.sodium_crypto_kx	crypto/key-material	0=$secret_key 1=$public_key 2=$client_publickey 3=$server_publickey	the older key exchange's shared key from the secret key and the public keys given; absent from the pinned 8.5.
+sodium.sodium_crypto_kx_client_session_keys	crypto/key-material	0=$client_key_pair 1=$server_key	the client's receive and transmit session keys from its key pair and the server's public key (files-13/hash-pr
+sodium.sodium_crypto_kx_secretkey	crypto/key-material	0=$key_pair	the secret half of the X25519 key-exchange key pair given (files-13/fix1-probe.out (5)) (crypto/ed25519.Privat
+sodium.sodium_crypto_kx_seed_keypair	crypto/key-material	0=$seed	the X25519 key-exchange key pair the seed given determines: the same seed gives the same pair (files-13/hash-p
+sodium.sodium_crypto_kx_server_session_keys	crypto/key-material	0=$server_key_pair 1=$client_key	the server's receive and transmit session keys from its key pair and the client's public key (files-13/hash-pr
+sodium.sodium_crypto_pwhash	crypto/kdf	1=$password 2=$salt	Argon2 over the password and salt given: the ops and memory limits decide the strength (files-13/hash-probe.ou
+sodium.sodium_crypto_pwhash_scryptsalsa208sha256	crypto/kdf	1=$password 2=$salt	scrypt over the password and salt given: the ops and memory limits decide the strength (files-13/hash-probe.ou
+sodium.sodium_crypto_pwhash_scryptsalsa208sha256_str	crypto/kdf	0=$password	a scrypt password hash with a random salt, as a storable string (files-13/hash-probe.out (10)) (hashlib.scrypt
+sodium.sodium_crypto_pwhash_scryptsalsa208sha256_str_verify	guard/authn	0=$hash 1=$password	the password check against a scrypt hash: true when the password matches (files-13/hash-probe.out (10)) (stand
+sodium.sodium_crypto_pwhash_scryptsalsa208sha256_str_verify	crypto/kdf	0=$hash 1=$password	recomputes the stored hash's KDF over the password given (files-13/fix1-probe.out (9)) (hashlib.scrypt, python
+sodium.sodium_crypto_pwhash_str	crypto/kdf	0=$password	an Argon2id password hash with a random salt, as a storable $argon2id$ string (files-13/hash-probe.out (10)) (
+sodium.sodium_crypto_pwhash_str_verify	guard/authn	0=$hash 1=$password	the password check against an Argon2 hash: true when the password matches (files-13/hash-probe.out (10)) (stan
+sodium.sodium_crypto_pwhash_str_verify	crypto/kdf	0=$hash 1=$password	recomputes the stored hash's KDF over the password given (files-13/hash-probe.out (10)) (hashlib.scrypt, pytho
+sodium.sodium_crypto_scalarmult	crypto/key-material	0=$n 1=$p	X25519: the shared secret of the secret key and peer public key given (files-13/fix1-probe.out (6)) (crypto/ec
+sodium.sodium_crypto_scalarmult_base	crypto/key-material	0=$secret_key	the X25519 public key of the secret key given, equal to box_publickey (files-13/hash-probe.out (9)) (crypto.su
+sodium.sodium_crypto_scalarmult_ristretto255	crypto/key-material	0=$n 1=$p	ristretto255 scalar multiplication of the point given by the scalar given: n*(m*G) equals m*(n*G), the key agr
+sodium.sodium_crypto_scalarmult_ristretto255_base	crypto/key-material	0=$n	the ristretto255 point of the scalar given, as scalarmult_base gives X25519's public key (files-13/fix1-probe.
+sodium.sodium_crypto_secretbox	crypto/cipher	0=$message 1=$nonce 2=$key	XSalsa20-Poly1305 authenticated encryption of the message with the nonce and key given (files-13/hash-probe.ou
+sodium.sodium_crypto_secretbox_open	crypto/cipher	0=$ciphertext 1=$nonce 2=$key	opens a secretbox: false under a wrong key or on altered data (files-13/hash-probe.out (9)) (crypto/cipher.AEA
+sodium.sodium_crypto_secretstream_xchacha20poly1305_init_pull	crypto/cipher	0=$header 1=$key	starts decrypting a stream from its header under the key given (files-13/hash-probe.out (9)) (crypto/cipher.AE
+sodium.sodium_crypto_secretstream_xchacha20poly1305_init_push	crypto/cipher	0=$key	starts an encrypted stream under the key given and returns its state and header (files-13/hash-probe.out (9)) 
+sodium.sodium_crypto_secretstream_xchacha20poly1305_pull	crypto/cipher	1=$ciphertext 2=$additional_data	decrypts the stream's next message: false on altered data (files-13/hash-probe.out (9)) (crypto/cipher.AEAD.Op
+sodium.sodium_crypto_secretstream_xchacha20poly1305_push	crypto/cipher	1=$message 2=$additional_data	encrypts the next message of the stream with the additional data given (files-13/hash-probe.out (9)) (crypto/c
+sodium.sodium_crypto_shorthash	crypto/hash	0=$message 1=$key	SipHash-2-4 of the message under the key given, 8 bytes: a keyed hash for hash tables, not a MAC for long-live
+sodium.sodium_crypto_sign	crypto/signature	0=$message 1=$secret_key	the message with its Ed25519 signature by the secret key given prepended (files-13/hash-probe.out (9)) (crypto
+sodium.sodium_crypto_sign_detached	crypto/signature	0=$message 1=$secret_key	the Ed25519 signature of the message by the secret key given (files-13/hash-probe.out (9)) (crypto/ed25519.Sig
+sodium.sodium_crypto_sign_ed25519_sk_to_curve25519	crypto/key-material	0=$secret_key	converts an Ed25519 secret key into the X25519 one (files-13/fix1-probe.out (7)) (crypto/ed25519.PrivateKey.Se
+sodium.sodium_crypto_sign_keypair_from_secretkey_and_publickey	crypto/key-material	0=$secret_key 1=$public_key	a key pair joined from the secret and public keys given (files-13/fix1-probe.out (5)) (crypto/tls.X509KeyPair,
+sodium.sodium_crypto_sign_open	crypto/signature	0=$signed_message 1=$public_key	checks a signed message with the public key given and returns the message, false when the signature fails (fil
+sodium.sodium_crypto_sign_publickey_from_secretkey	crypto/key-material	0=$secret_key	derives the public key from the secret key given (files-13/fix1-probe.out (13)) (crypto.subtle.getPublicKey, j
+sodium.sodium_crypto_sign_secretkey	crypto/key-material	0=$key_pair	the secret half of the Ed25519 signing key pair given (files-13/fix1-probe.out (5)) (crypto/ed25519.PrivateKey
+sodium.sodium_crypto_sign_seed_keypair	crypto/key-material	0=$seed	the Ed25519 signing key pair the seed given determines: the same seed gives the same pair (files-13/hash-probe
+sodium.sodium_crypto_sign_verify_detached	crypto/signature	0=$signature 1=$message 2=$public_key	checks the Ed25519 signature of the message with the public key given: true or false (files-13/hash-probe.out 
+sodium.sodium_crypto_stream	crypto/cipher	1=$nonce 2=$key	an XSalsa20 keystream of the length given: a reused nonce is the concern (files-13/hash-probe.out (9)) (crypto
+sodium.sodium_crypto_stream_xchacha20	crypto/cipher	1=$nonce 2=$key	an XChaCha20 keystream of the length given (8.1): a reused nonce is the concern (files-13/hash-probe.out (9)) 
+sodium.sodium_crypto_stream_xchacha20_xor	crypto/cipher	0=$message 1=$nonce 2=$key	XChaCha20 encryption by keystream XOR, unauthenticated (8.1): a reused nonce is the concern (files-13/hash-pro
+sodium.sodium_crypto_stream_xchacha20_xor_ic	crypto/cipher	0=$message 1=$nonce 3=$key	XChaCha20 encryption by keystream XOR from the block counter given, unauthenticated (8.2): a reused nonce is t
+sodium.sodium_crypto_stream_xor	crypto/cipher	0=$message 1=$nonce 2=$key	XSalsa20 encryption by keystream XOR, unauthenticated: a reused nonce is the concern (files-13/hash-probe.out 
+sodium.sodium_crypto_xof_shake128	crypto/hash	1=$message	the SHAKE128 output of the length given over the message (8.6, absent from the pinned 8.5.12 (files-13/exists1
+sodium.sodium_crypto_xof_shake256	crypto/hash	1=$message	the SHAKE256 output of the length given over the message (8.6, absent from the pinned 8.5.12 (files-13/exists1
+sodium.sodium_crypto_xof_turboshake128	crypto/hash	1=$message	the TurboSHAKE128 output of the length given over the message (8.6, absent from the pinned 8.5.12 (files-13/ex
+sodium.sodium_crypto_xof_turboshake256	crypto/hash	1=$message	the TurboSHAKE256 output of the length given over the message (8.6, absent from the pinned 8.5.12 (files-13/ex
+sodium.sodium_hex2bin	propagator/copy	0=$string	decodes hex, skipping the characters given (files-13/hash-probe.out (11)): the encoding is undone (encoding/he
+sodium.sodium_memcmp	guard/authn	0=$string1 1=$string2	constant-time comparison: 0 when equal, -1 otherwise, an exception on unequal lengths (files-13/hash-probe.out
+standard.crypt	crypto/kdf	0=$string 1=$salt	crypt(3) password hashing: the salt's prefix picks the method, and standard DES (a 2-character salt, 8 passwor
+standard.md5	crypto/hash	0=$string	the MD5 digest of the string given: WEAK, broken for collisions and fast for a password (files-13/hash-probe.o
+standard.md5_file	crypto/hash	0=$filename	the MD5 digest of the file at the path given: WEAK (files-13/hash-probe.out (2)) (hashlib.file_digest, python.
+standard.md5_file	sink/file-read	0=$filename	opens the path given through PHP's stream layer, a data:// or php://filter URL included (files-13/hash-probe.o
+standard.password_hash	crypto/kdf	0=$password	hashes the password with bcrypt by default, or argon2i/argon2id, and a random salt (files-13/hash-probe.out (7
+standard.password_verify	guard/authn	0=$password 1=$hash	the password check: true when the password matches the stored hash, a crypt() hash and a sodium pwhash_str has
+standard.password_verify	crypto/kdf	0=$password 1=$hash	recomputes the stored hash's KDF over the password given: the stored hash's method and cost decide the strengt
+standard.sha1	crypto/hash	0=$string	the SHA-1 digest of the string given: WEAK, broken for collisions and fast for a password (files-13/hash-probe
+standard.sha1_file	crypto/hash	0=$filename	the SHA-1 digest of the file at the path given: WEAK (files-13/hash-probe.out (2)) (hashlib.file_digest, pytho
+standard.sha1_file	sink/file-read	0=$filename	opens the path given through PHP's stream layer (files-13/hash-probe.out (2)) (os.ReadFile, go.yaml L942; stan

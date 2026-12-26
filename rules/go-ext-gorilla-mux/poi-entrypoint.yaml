@@ -1,0 +1,982 @@
+# GENERATED from maps/go-ext-gorilla-mux.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-entrypoint-http-handler--github-com_gorilla_mux-Route-Handler
+  message: 'entrypoint/http-handler: github.com/gorilla/mux.Route.Handler'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gorilla/mux.Route.Handler
+    pkg: github.com/gorilla/mux
+    symbol_kind: method
+    since: v1.8.1
+    args:
+    - 0
+    map: maps/go-ext-gorilla-mux.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *mux.Route).Handler(...)'
+    - pattern: '($X : mux.Route).Handler(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gorilla/mux"
+          ...
+      - pattern: $X.Handler(...)
+      - pattern-not: mux.Handler(...)
+      - pattern-not: '($X : *mux.RouteMatch).Handler(...)'
+      - pattern-not: '($X : mux.RouteMatch).Handler(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).BuildOnly(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).BuildOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).BuildOnly(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).BuildVarsFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).BuildVarsFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).BuildVarsFunc(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Handler(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Handler(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Handler(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).HandlerFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).HandlerFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).HandlerFunc(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Headers(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Headers(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Headers(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).HeadersRegexp(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).HeadersRegexp(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).HeadersRegexp(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Host(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Host(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Host(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).MatcherFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).MatcherFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).MatcherFunc(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Methods(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Methods(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Methods(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Name(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Name(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Name(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Path(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Path(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Path(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).PathPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).PathPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).PathPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Queries(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Queries(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Queries(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Schemes(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Schemes(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Schemes(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).BuildVarsFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).BuildVarsFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).BuildVarsFunc(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Get(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Get(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Get(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).GetRoute(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).GetRoute(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).GetRoute(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).HandleFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).HandleFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).HandleFunc(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Headers(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Headers(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Headers(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Host(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Host(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Host(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).MatcherFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).MatcherFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).MatcherFunc(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Methods(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Methods(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Methods(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Name(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Name(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Name(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).NewRoute(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).NewRoute(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).NewRoute(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Path(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Path(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Path(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).PathPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).PathPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).PathPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Queries(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Queries(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Queries(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Schemes(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Schemes(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Schemes(...)
+            ...
+        - pattern-inside: |
+            $X := mux.CurrentRoute(...)
+            ...
+        - pattern-inside: |
+            $X = mux.CurrentRoute(...)
+            ...
+        - pattern-inside: |
+            var $X = mux.CurrentRoute(...)
+            ...
+      - pattern: $X.Handler(...)
+    - pattern: '($Y : *mux.Route).BuildOnly(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).BuildOnly(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).BuildOnly(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).BuildVarsFunc(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).BuildVarsFunc(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).BuildVarsFunc(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Handler(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Handler(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Handler(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).HandlerFunc(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).HandlerFunc(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).HandlerFunc(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Headers(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Headers(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Headers(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).HeadersRegexp(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).HeadersRegexp(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).HeadersRegexp(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Host(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Host(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Host(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).MatcherFunc(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).MatcherFunc(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).MatcherFunc(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Methods(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Methods(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Methods(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Name(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Name(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Name(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Path(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Path(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Path(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).PathPrefix(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).PathPrefix(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).PathPrefix(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Queries(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Queries(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Queries(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Schemes(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Schemes(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Route).Schemes(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).BuildVarsFunc(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).BuildVarsFunc(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).BuildVarsFunc(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Get(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Get(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Get(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).GetRoute(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).GetRoute(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).GetRoute(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Handle(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Handle(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Handle(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).HandleFunc(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).HandleFunc(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).HandleFunc(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Headers(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Headers(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Headers(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Host(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Host(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Host(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).MatcherFunc(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).MatcherFunc(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).MatcherFunc(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Methods(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Methods(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Methods(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Name(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Name(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Name(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).NewRoute(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).NewRoute(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).NewRoute(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Path(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Path(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Path(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).PathPrefix(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).PathPrefix(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).PathPrefix(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Queries(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Queries(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Queries(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Schemes(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Schemes(...).$M1(...).Handler(...)'
+    - pattern: '($Y : *mux.Router).Schemes(...).$M1(...).$M2(...).Handler(...)'
+    - pattern: mux.CurrentRoute(...).Handler(...)
+    - pattern: mux.CurrentRoute(...).$M1(...).Handler(...)
+    - pattern: mux.CurrentRoute(...).$M1(...).$M2(...).Handler(...)
+  - pattern-inside: |
+      import "github.com/gorilla/mux"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gorilla_mux-Route-HandlerFunc
+  message: 'entrypoint/http-handler: github.com/gorilla/mux.Route.HandlerFunc'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gorilla/mux.Route.HandlerFunc
+    pkg: github.com/gorilla/mux
+    symbol_kind: method
+    since: v1.8.1
+    args:
+    - 0
+    map: maps/go-ext-gorilla-mux.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *mux.Route).HandlerFunc(...)'
+    - pattern: '($X : mux.Route).HandlerFunc(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gorilla/mux"
+          ...
+      - pattern: $X.HandlerFunc(...)
+      - pattern-not: mux.HandlerFunc(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).BuildOnly(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).BuildOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).BuildOnly(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).BuildVarsFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).BuildVarsFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).BuildVarsFunc(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Handler(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Handler(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Handler(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).HandlerFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).HandlerFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).HandlerFunc(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Headers(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Headers(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Headers(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).HeadersRegexp(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).HeadersRegexp(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).HeadersRegexp(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Host(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Host(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Host(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).MatcherFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).MatcherFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).MatcherFunc(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Methods(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Methods(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Methods(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Name(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Name(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Name(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Path(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Path(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Path(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).PathPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).PathPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).PathPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Queries(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Queries(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Queries(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Schemes(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Schemes(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Schemes(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).BuildVarsFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).BuildVarsFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).BuildVarsFunc(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Get(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Get(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Get(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).GetRoute(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).GetRoute(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).GetRoute(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).HandleFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).HandleFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).HandleFunc(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Headers(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Headers(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Headers(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Host(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Host(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Host(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).MatcherFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).MatcherFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).MatcherFunc(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Methods(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Methods(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Methods(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Name(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Name(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Name(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).NewRoute(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).NewRoute(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).NewRoute(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Path(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Path(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Path(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).PathPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).PathPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).PathPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Queries(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Queries(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Queries(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).Schemes(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).Schemes(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).Schemes(...)
+            ...
+        - pattern-inside: |
+            $X := mux.CurrentRoute(...)
+            ...
+        - pattern-inside: |
+            $X = mux.CurrentRoute(...)
+            ...
+        - pattern-inside: |
+            var $X = mux.CurrentRoute(...)
+            ...
+      - pattern: $X.HandlerFunc(...)
+    - pattern: '($Y : *mux.Route).BuildOnly(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).BuildOnly(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).BuildOnly(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).BuildVarsFunc(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).BuildVarsFunc(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).BuildVarsFunc(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Handler(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Handler(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Handler(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).HandlerFunc(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).HandlerFunc(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).HandlerFunc(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Headers(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Headers(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Headers(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).HeadersRegexp(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).HeadersRegexp(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).HeadersRegexp(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Host(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Host(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Host(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).MatcherFunc(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).MatcherFunc(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).MatcherFunc(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Methods(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Methods(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Methods(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Name(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Name(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Name(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Path(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Path(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Path(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).PathPrefix(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).PathPrefix(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).PathPrefix(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Queries(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Queries(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Queries(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Schemes(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Schemes(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Route).Schemes(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).BuildVarsFunc(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).BuildVarsFunc(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).BuildVarsFunc(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Get(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Get(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Get(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).GetRoute(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).GetRoute(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).GetRoute(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Handle(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Handle(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Handle(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).HandleFunc(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).HandleFunc(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).HandleFunc(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Headers(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Headers(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Headers(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Host(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Host(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Host(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).MatcherFunc(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).MatcherFunc(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).MatcherFunc(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Methods(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Methods(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Methods(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Name(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Name(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Name(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).NewRoute(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).NewRoute(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).NewRoute(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Path(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Path(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Path(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).PathPrefix(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).PathPrefix(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).PathPrefix(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Queries(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Queries(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Queries(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Schemes(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Schemes(...).$M1(...).HandlerFunc(...)'
+    - pattern: '($Y : *mux.Router).Schemes(...).$M1(...).$M2(...).HandlerFunc(...)'
+    - pattern: mux.CurrentRoute(...).HandlerFunc(...)
+    - pattern: mux.CurrentRoute(...).$M1(...).HandlerFunc(...)
+    - pattern: mux.CurrentRoute(...).$M1(...).$M2(...).HandlerFunc(...)
+  - pattern-inside: |
+      import "github.com/gorilla/mux"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gorilla_mux-Router-Handle
+  message: 'entrypoint/http-handler: github.com/gorilla/mux.Router.Handle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gorilla/mux.Router.Handle
+    pkg: github.com/gorilla/mux
+    symbol_kind: method
+    since: v1.8.1
+    args:
+    - 0
+    - 1
+    map: maps/go-ext-gorilla-mux.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *mux.Router).Handle(...)'
+    - pattern: '($X : mux.Router).Handle(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gorilla/mux"
+          ...
+      - pattern: $X.Handle(...)
+      - pattern-not: mux.Handle(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Subrouter(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Subrouter(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Subrouter(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).SkipClean(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).SkipClean(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).SkipClean(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).StrictSlash(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).StrictSlash(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).StrictSlash(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).UseEncodedPath(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).UseEncodedPath(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).UseEncodedPath(...)
+            ...
+        - pattern-inside: |
+            $X := mux.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = mux.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = mux.NewRouter(...)
+            ...
+      - pattern: $X.Handle(...)
+    - pattern: '($Y : *mux.Route).Subrouter(...).Handle(...)'
+    - pattern: '($Y : *mux.Route).Subrouter(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *mux.Route).Subrouter(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *mux.Router).SkipClean(...).Handle(...)'
+    - pattern: '($Y : *mux.Router).SkipClean(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *mux.Router).SkipClean(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *mux.Router).StrictSlash(...).Handle(...)'
+    - pattern: '($Y : *mux.Router).StrictSlash(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *mux.Router).StrictSlash(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *mux.Router).UseEncodedPath(...).Handle(...)'
+    - pattern: '($Y : *mux.Router).UseEncodedPath(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *mux.Router).UseEncodedPath(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: mux.NewRouter(...).Handle(...)
+    - pattern: mux.NewRouter(...).$M1(...).Handle(...)
+    - pattern: mux.NewRouter(...).$M1(...).$M2(...).Handle(...)
+  - pattern-inside: |
+      import "github.com/gorilla/mux"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gorilla_mux-Router-HandleFunc
+  message: 'entrypoint/http-handler: github.com/gorilla/mux.Router.HandleFunc'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gorilla/mux.Router.HandleFunc
+    pkg: github.com/gorilla/mux
+    symbol_kind: method
+    since: v1.8.1
+    args:
+    - 0
+    - 1
+    map: maps/go-ext-gorilla-mux.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *mux.Router).HandleFunc(...)'
+    - pattern: '($X : mux.Router).HandleFunc(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gorilla/mux"
+          ...
+      - pattern: $X.HandleFunc(...)
+      - pattern-not: mux.HandleFunc(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Subrouter(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Subrouter(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Subrouter(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).SkipClean(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).SkipClean(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).SkipClean(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).StrictSlash(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).StrictSlash(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).StrictSlash(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).UseEncodedPath(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).UseEncodedPath(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).UseEncodedPath(...)
+            ...
+        - pattern-inside: |
+            $X := mux.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = mux.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = mux.NewRouter(...)
+            ...
+      - pattern: $X.HandleFunc(...)
+    - pattern: '($Y : *mux.Route).Subrouter(...).HandleFunc(...)'
+    - pattern: '($Y : *mux.Route).Subrouter(...).$M1(...).HandleFunc(...)'
+    - pattern: '($Y : *mux.Route).Subrouter(...).$M1(...).$M2(...).HandleFunc(...)'
+    - pattern: '($Y : *mux.Router).SkipClean(...).HandleFunc(...)'
+    - pattern: '($Y : *mux.Router).SkipClean(...).$M1(...).HandleFunc(...)'
+    - pattern: '($Y : *mux.Router).SkipClean(...).$M1(...).$M2(...).HandleFunc(...)'
+    - pattern: '($Y : *mux.Router).StrictSlash(...).HandleFunc(...)'
+    - pattern: '($Y : *mux.Router).StrictSlash(...).$M1(...).HandleFunc(...)'
+    - pattern: '($Y : *mux.Router).StrictSlash(...).$M1(...).$M2(...).HandleFunc(...)'
+    - pattern: '($Y : *mux.Router).UseEncodedPath(...).HandleFunc(...)'
+    - pattern: '($Y : *mux.Router).UseEncodedPath(...).$M1(...).HandleFunc(...)'
+    - pattern: '($Y : *mux.Router).UseEncodedPath(...).$M1(...).$M2(...).HandleFunc(...)'
+    - pattern: mux.NewRouter(...).HandleFunc(...)
+    - pattern: mux.NewRouter(...).$M1(...).HandleFunc(...)
+    - pattern: mux.NewRouter(...).$M1(...).$M2(...).HandleFunc(...)
+  - pattern-inside: |
+      import "github.com/gorilla/mux"
+      ...

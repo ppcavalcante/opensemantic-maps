@@ -1,0 +1,58 @@
+{
+ "_generated": "by build/coverage.py from coverage/javascript-ext-express-api-surface.txt \u2014 do not edit",
+ "lang": "javascript",
+ "surface": "coverage/javascript-ext-express-api-surface.txt",
+ "summary": {
+  "symbols": 394,
+  "mapped": 126,
+  "excluded": 268,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 1,
+  "packages_done": 1,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "class": {
+   "excluded": 1
+  },
+  "event": {
+   "excluded": 8,
+   "mapped": 1
+  },
+  "function": {
+   "excluded": 2
+  },
+  "interface": {
+   "excluded": 27
+  },
+  "method": {
+   "excluded": 107,
+   "mapped": 40
+  },
+  "property": {
+   "excluded": 101,
+   "mapped": 82
+  },
+  "variable": {
+   "excluded": 22,
+   "mapped": 3
+  }
+ },
+ "packages": {
+  "express": {
+   "symbols": 394,
+   "mapped": 126,
+   "excluded": 268,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 19,
+    "entrypoint": 59,
+    "sink": 14,
+    "source": 36
+   }
+  }
+ }
+}

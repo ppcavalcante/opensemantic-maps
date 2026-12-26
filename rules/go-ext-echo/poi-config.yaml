@@ -1,0 +1,1456 @@
+# GENERATED from maps/go-ext-echo.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-config-header--github-com_labstack_echo_v5-Config-EnablePathUnescapingStaticFiles
+  message: 'config/header: github.com/labstack/echo/v5.Config.EnablePathUnescapingStaticFiles'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5.Config.EnablePathUnescapingStaticFiles
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: field
+    since: v5.3.1
+    note: 'static paths are unescaped before the filesystem: %2e%2e'
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'echo.Config{..., EnablePathUnescapingStaticFiles: $V, ...}'
+    - pattern: '($X : *echo.Config).EnablePathUnescapingStaticFiles = $V'
+    - pattern: '($X : echo.Config).EnablePathUnescapingStaticFiles = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5-Config-FormParseMaxMemory
+  message: 'config/header: github.com/labstack/echo/v5.Config.FormParseMaxMemory'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5.Config.FormParseMaxMemory
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: field
+    since: v5.3.1
+    note: multipart memory limit
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'echo.Config{..., FormParseMaxMemory: $V, ...}'
+    - pattern: '($X : *echo.Config).FormParseMaxMemory = $V'
+    - pattern: '($X : echo.Config).FormParseMaxMemory = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5-Config-IPExtractor
+  message: 'config/header: github.com/labstack/echo/v5.Config.IPExtractor'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5.Config.IPExtractor
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: field
+    since: v5.3.1
+    note: how RealIP derives the client address
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'echo.Config{..., IPExtractor: $V, ...}'
+    - pattern: '($X : *echo.Config).IPExtractor = $V'
+    - pattern: '($X : echo.Config).IPExtractor = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-cookie--github-com_labstack_echo_v5-Context-SetCookie
+  message: 'config/cookie: github.com/labstack/echo/v5.Context.SetCookie'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: github.com/labstack/echo/v5.Context.SetCookie
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).SetCookie(...)'
+    - pattern: '($X : echo.Context).SetCookie(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.SetCookie(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).SetCookie(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).SetCookie(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).SetCookie(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).SetCookie(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).SetCookie(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).SetCookie(...)'
+    - pattern: echo.NewContext(...).SetCookie(...)
+    - pattern: echo.NewContext(...).$M1(...).SetCookie(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).SetCookie(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5-Echo-IPExtractor
+  message: 'config/header: github.com/labstack/echo/v5.Echo.IPExtractor'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5.Echo.IPExtractor
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: field
+    since: v5.3.1
+    note: how RealIP derives the client address
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'echo.Echo{..., IPExtractor: $V, ...}'
+    - pattern: '($X : *echo.Echo).IPExtractor = $V'
+    - pattern: '($X : echo.Echo).IPExtractor = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.IPExtractor = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5-ExtractIPFromRealIPHeader
+  message: 'config/header: github.com/labstack/echo/v5.ExtractIPFromRealIPHeader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5.ExtractIPFromRealIPHeader
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    note: RealIP trusts X-Real-IP
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.ExtractIPFromRealIPHeader(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5-ExtractIPFromXFFHeader
+  message: 'config/header: github.com/labstack/echo/v5.ExtractIPFromXFFHeader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5.ExtractIPFromXFFHeader
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    note: RealIP trusts X-Forwarded-For (within the trust options)
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.ExtractIPFromXFFHeader(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5-LegacyIPExtractor
+  message: 'config/header: github.com/labstack/echo/v5.LegacyIPExtractor'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5.LegacyIPExtractor
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    note: RealIP trusts X-Forwarded-For / X-Real-IP from anyone
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.LegacyIPExtractor(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5-RouterConfig-UnescapePathParamValues
+  message: 'config/header: github.com/labstack/echo/v5.RouterConfig.UnescapePathParamValues'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5.RouterConfig.UnescapePathParamValues
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: field
+    since: v5.3.1
+    note: path parameters are unescaped
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'echo.RouterConfig{..., UnescapePathParamValues: $V, ...}'
+    - pattern: '($X : *echo.RouterConfig).UnescapePathParamValues = $V'
+    - pattern: '($X : echo.RouterConfig).UnescapePathParamValues = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5-RouterConfig-UseEscapedPathForMatching
+  message: 'config/header: github.com/labstack/echo/v5.RouterConfig.UseEscapedPathForMatching'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5.RouterConfig.UseEscapedPathForMatching
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: field
+    since: v5.3.1
+    note: routes on the ENCODED path
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'echo.RouterConfig{..., UseEscapedPathForMatching: $V, ...}'
+    - pattern: '($X : *echo.RouterConfig).UseEscapedPathForMatching = $V'
+    - pattern: '($X : echo.RouterConfig).UseEscapedPathForMatching = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-tls--github-com_labstack_echo_v5-StartConfig-TLSConfig
+  message: 'config/tls: github.com/labstack/echo/v5.StartConfig.TLSConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: github.com/labstack/echo/v5.StartConfig.TLSConfig
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'echo.StartConfig{..., TLSConfig: $V, ...}'
+    - pattern: '($X : *echo.StartConfig).TLSConfig = $V'
+    - pattern: '($X : echo.StartConfig).TLSConfig = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5-TrustIPRange
+  message: 'config/header: github.com/labstack/echo/v5.TrustIPRange'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5.TrustIPRange
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    note: a proxy range RealIP believes
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.TrustIPRange(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5-TrustLinkLocal
+  message: 'config/header: github.com/labstack/echo/v5.TrustLinkLocal'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5.TrustLinkLocal
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    note: trust link-local proxies
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.TrustLinkLocal(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5-TrustLoopback
+  message: 'config/header: github.com/labstack/echo/v5.TrustLoopback'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5.TrustLoopback
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    note: trust loopback proxies
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.TrustLoopback(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5-TrustPrivateNet
+  message: 'config/header: github.com/labstack/echo/v5.TrustPrivateNet'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5.TrustPrivateNet
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    note: trust private-network proxies
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.TrustPrivateNet(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-BodyLimit
+  message: 'config/header: github.com/labstack/echo/v5/middleware.BodyLimit'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.BodyLimit
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    note: request body size limit
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.BodyLimit(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-BodyLimitConfig-LimitBytes
+  message: 'config/header: github.com/labstack/echo/v5/middleware.BodyLimitConfig.LimitBytes'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.BodyLimitConfig.LimitBytes
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    note: request body size limit
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.BodyLimitConfig{..., LimitBytes: $V, ...}'
+    - pattern: '($X : *middleware.BodyLimitConfig).LimitBytes = $V'
+    - pattern: '($X : middleware.BodyLimitConfig).LimitBytes = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-BodyLimitWithConfig
+  message: 'config/header: github.com/labstack/echo/v5/middleware.BodyLimitWithConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.BodyLimitWithConfig
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    note: request body size limit
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.BodyLimitWithConfig(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-cors--github-com_labstack_echo_v5_middleware-CORS
+  message: 'config/cors: github.com/labstack/echo/v5/middleware.CORS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cors
+    api: github.com/labstack/echo/v5/middleware.CORS
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.CORS(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-cors--github-com_labstack_echo_v5_middleware-CORSConfig-AllowCredentials
+  message: 'config/cors: github.com/labstack/echo/v5/middleware.CORSConfig.AllowCredentials'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cors
+    api: github.com/labstack/echo/v5/middleware.CORSConfig.AllowCredentials
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.CORSConfig{..., AllowCredentials: $V, ...}'
+    - pattern: '($X : *middleware.CORSConfig).AllowCredentials = $V'
+    - pattern: '($X : middleware.CORSConfig).AllowCredentials = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-cors--github-com_labstack_echo_v5_middleware-CORSConfig-AllowHeaders
+  message: 'config/cors: github.com/labstack/echo/v5/middleware.CORSConfig.AllowHeaders'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cors
+    api: github.com/labstack/echo/v5/middleware.CORSConfig.AllowHeaders
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.CORSConfig{..., AllowHeaders: $V, ...}'
+    - pattern: '($X : *middleware.CORSConfig).AllowHeaders = $V'
+    - pattern: '($X : middleware.CORSConfig).AllowHeaders = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-cors--github-com_labstack_echo_v5_middleware-CORSConfig-AllowMethods
+  message: 'config/cors: github.com/labstack/echo/v5/middleware.CORSConfig.AllowMethods'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cors
+    api: github.com/labstack/echo/v5/middleware.CORSConfig.AllowMethods
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.CORSConfig{..., AllowMethods: $V, ...}'
+    - pattern: '($X : *middleware.CORSConfig).AllowMethods = $V'
+    - pattern: '($X : middleware.CORSConfig).AllowMethods = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-cors--github-com_labstack_echo_v5_middleware-CORSConfig-AllowOrigins
+  message: 'config/cors: github.com/labstack/echo/v5/middleware.CORSConfig.AllowOrigins'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cors
+    api: github.com/labstack/echo/v5/middleware.CORSConfig.AllowOrigins
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.CORSConfig{..., AllowOrigins: $V, ...}'
+    - pattern: '($X : *middleware.CORSConfig).AllowOrigins = $V'
+    - pattern: '($X : middleware.CORSConfig).AllowOrigins = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-cors--github-com_labstack_echo_v5_middleware-CORSConfig-ExposeHeaders
+  message: 'config/cors: github.com/labstack/echo/v5/middleware.CORSConfig.ExposeHeaders'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cors
+    api: github.com/labstack/echo/v5/middleware.CORSConfig.ExposeHeaders
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.CORSConfig{..., ExposeHeaders: $V, ...}'
+    - pattern: '($X : *middleware.CORSConfig).ExposeHeaders = $V'
+    - pattern: '($X : middleware.CORSConfig).ExposeHeaders = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-cors--github-com_labstack_echo_v5_middleware-CORSConfig-UnsafeAllowOriginFunc
+  message: 'config/cors: github.com/labstack/echo/v5/middleware.CORSConfig.UnsafeAllowOriginFunc'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cors
+    api: github.com/labstack/echo/v5/middleware.CORSConfig.UnsafeAllowOriginFunc
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.CORSConfig{..., UnsafeAllowOriginFunc: $V, ...}'
+    - pattern: '($X : *middleware.CORSConfig).UnsafeAllowOriginFunc = $V'
+    - pattern: '($X : middleware.CORSConfig).UnsafeAllowOriginFunc = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-cors--github-com_labstack_echo_v5_middleware-CORSWithConfig
+  message: 'config/cors: github.com/labstack/echo/v5/middleware.CORSWithConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cors
+    api: github.com/labstack/echo/v5/middleware.CORSWithConfig
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.CORSWithConfig(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-cookie--github-com_labstack_echo_v5_middleware-CSRFConfig-CookieHTTPOnly
+  message: 'config/cookie: github.com/labstack/echo/v5/middleware.CSRFConfig.CookieHTTPOnly'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: github.com/labstack/echo/v5/middleware.CSRFConfig.CookieHTTPOnly
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.CSRFConfig{..., CookieHTTPOnly: $V, ...}'
+    - pattern: '($X : *middleware.CSRFConfig).CookieHTTPOnly = $V'
+    - pattern: '($X : middleware.CSRFConfig).CookieHTTPOnly = $V'
+    - pattern: middleware.DefaultCSRFConfig.CookieHTTPOnly = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultCSRFConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultCSRFConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultCSRFConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultCSRFConfig
+            ...
+      - pattern: $X.CookieHTTPOnly = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-cookie--github-com_labstack_echo_v5_middleware-CSRFConfig-CookieSameSite
+  message: 'config/cookie: github.com/labstack/echo/v5/middleware.CSRFConfig.CookieSameSite'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: github.com/labstack/echo/v5/middleware.CSRFConfig.CookieSameSite
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.CSRFConfig{..., CookieSameSite: $V, ...}'
+    - pattern: '($X : *middleware.CSRFConfig).CookieSameSite = $V'
+    - pattern: '($X : middleware.CSRFConfig).CookieSameSite = $V'
+    - pattern: middleware.DefaultCSRFConfig.CookieSameSite = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultCSRFConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultCSRFConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultCSRFConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultCSRFConfig
+            ...
+      - pattern: $X.CookieSameSite = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-cookie--github-com_labstack_echo_v5_middleware-CSRFConfig-CookieSecure
+  message: 'config/cookie: github.com/labstack/echo/v5/middleware.CSRFConfig.CookieSecure'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: github.com/labstack/echo/v5/middleware.CSRFConfig.CookieSecure
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.CSRFConfig{..., CookieSecure: $V, ...}'
+    - pattern: '($X : *middleware.CSRFConfig).CookieSecure = $V'
+    - pattern: '($X : middleware.CSRFConfig).CookieSecure = $V'
+    - pattern: middleware.DefaultCSRFConfig.CookieSecure = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultCSRFConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultCSRFConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultCSRFConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultCSRFConfig
+            ...
+      - pattern: $X.CookieSecure = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-DecompressConfig-MaxDecompressedSize
+  message: 'config/header: github.com/labstack/echo/v5/middleware.DecompressConfig.MaxDecompressedSize'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.DecompressConfig.MaxDecompressedSize
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    note: decompression bomb limit
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.DecompressConfig{..., MaxDecompressedSize: $V, ...}'
+    - pattern: '($X : *middleware.DecompressConfig).MaxDecompressedSize = $V'
+    - pattern: '($X : middleware.DecompressConfig).MaxDecompressedSize = $V'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-tls--github-com_labstack_echo_v5_middleware-HTTPSNonWWWRedirect
+  message: 'config/tls: github.com/labstack/echo/v5/middleware.HTTPSNonWWWRedirect'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: github.com/labstack/echo/v5/middleware.HTTPSNonWWWRedirect
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    note: redirects plain HTTP to HTTPS
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.HTTPSNonWWWRedirect(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-tls--github-com_labstack_echo_v5_middleware-HTTPSNonWWWRedirectWithConfig
+  message: 'config/tls: github.com/labstack/echo/v5/middleware.HTTPSNonWWWRedirectWithConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: github.com/labstack/echo/v5/middleware.HTTPSNonWWWRedirectWithConfig
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    note: redirects plain HTTP to HTTPS
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.HTTPSNonWWWRedirectWithConfig(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-tls--github-com_labstack_echo_v5_middleware-HTTPSRedirect
+  message: 'config/tls: github.com/labstack/echo/v5/middleware.HTTPSRedirect'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: github.com/labstack/echo/v5/middleware.HTTPSRedirect
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    note: redirects plain HTTP to HTTPS
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.HTTPSRedirect(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-tls--github-com_labstack_echo_v5_middleware-HTTPSRedirectWithConfig
+  message: 'config/tls: github.com/labstack/echo/v5/middleware.HTTPSRedirectWithConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: github.com/labstack/echo/v5/middleware.HTTPSRedirectWithConfig
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    note: redirects plain HTTP to HTTPS
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.HTTPSRedirectWithConfig(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-tls--github-com_labstack_echo_v5_middleware-HTTPSWWWRedirect
+  message: 'config/tls: github.com/labstack/echo/v5/middleware.HTTPSWWWRedirect'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: github.com/labstack/echo/v5/middleware.HTTPSWWWRedirect
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    note: redirects plain HTTP to HTTPS
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.HTTPSWWWRedirect(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-tls--github-com_labstack_echo_v5_middleware-HTTPSWWWRedirectWithConfig
+  message: 'config/tls: github.com/labstack/echo/v5/middleware.HTTPSWWWRedirectWithConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: github.com/labstack/echo/v5/middleware.HTTPSWWWRedirectWithConfig
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    note: redirects plain HTTP to HTTPS
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.HTTPSWWWRedirectWithConfig(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-MethodOverride
+  message: 'config/header: github.com/labstack/echo/v5/middleware.MethodOverride'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.MethodOverride
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    note: 'the HTTP method becomes client-chosen (form/header/query): can bypass method-based CSRF checks'
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.MethodOverride(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-MethodOverrideWithConfig
+  message: 'config/header: github.com/labstack/echo/v5/middleware.MethodOverrideWithConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.MethodOverrideWithConfig
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    note: 'the HTTP method becomes client-chosen (form/header/query): can bypass method-based CSRF checks'
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.MethodOverrideWithConfig(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-Secure
+  message: 'config/header: github.com/labstack/echo/v5/middleware.Secure'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.Secure
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.Secure(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-SecureConfig-CSPReportOnly
+  message: 'config/header: github.com/labstack/echo/v5/middleware.SecureConfig.CSPReportOnly'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.SecureConfig.CSPReportOnly
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.SecureConfig{..., CSPReportOnly: $V, ...}'
+    - pattern: '($X : *middleware.SecureConfig).CSPReportOnly = $V'
+    - pattern: '($X : middleware.SecureConfig).CSPReportOnly = $V'
+    - pattern: middleware.DefaultSecureConfig.CSPReportOnly = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultSecureConfig
+            ...
+      - pattern: $X.CSPReportOnly = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-SecureConfig-ContentSecurityPolicy
+  message: 'config/header: github.com/labstack/echo/v5/middleware.SecureConfig.ContentSecurityPolicy'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.SecureConfig.ContentSecurityPolicy
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.SecureConfig{..., ContentSecurityPolicy: $V, ...}'
+    - pattern: '($X : *middleware.SecureConfig).ContentSecurityPolicy = $V'
+    - pattern: '($X : middleware.SecureConfig).ContentSecurityPolicy = $V'
+    - pattern: middleware.DefaultSecureConfig.ContentSecurityPolicy = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultSecureConfig
+            ...
+      - pattern: $X.ContentSecurityPolicy = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-SecureConfig-ContentTypeNosniff
+  message: 'config/header: github.com/labstack/echo/v5/middleware.SecureConfig.ContentTypeNosniff'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.SecureConfig.ContentTypeNosniff
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.SecureConfig{..., ContentTypeNosniff: $V, ...}'
+    - pattern: '($X : *middleware.SecureConfig).ContentTypeNosniff = $V'
+    - pattern: '($X : middleware.SecureConfig).ContentTypeNosniff = $V'
+    - pattern: middleware.DefaultSecureConfig.ContentTypeNosniff = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultSecureConfig
+            ...
+      - pattern: $X.ContentTypeNosniff = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-SecureConfig-HSTSExcludeSubdomains
+  message: 'config/header: github.com/labstack/echo/v5/middleware.SecureConfig.HSTSExcludeSubdomains'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.SecureConfig.HSTSExcludeSubdomains
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.SecureConfig{..., HSTSExcludeSubdomains: $V, ...}'
+    - pattern: '($X : *middleware.SecureConfig).HSTSExcludeSubdomains = $V'
+    - pattern: '($X : middleware.SecureConfig).HSTSExcludeSubdomains = $V'
+    - pattern: middleware.DefaultSecureConfig.HSTSExcludeSubdomains = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultSecureConfig
+            ...
+      - pattern: $X.HSTSExcludeSubdomains = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-SecureConfig-HSTSMaxAge
+  message: 'config/header: github.com/labstack/echo/v5/middleware.SecureConfig.HSTSMaxAge'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.SecureConfig.HSTSMaxAge
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.SecureConfig{..., HSTSMaxAge: $V, ...}'
+    - pattern: '($X : *middleware.SecureConfig).HSTSMaxAge = $V'
+    - pattern: '($X : middleware.SecureConfig).HSTSMaxAge = $V'
+    - pattern: middleware.DefaultSecureConfig.HSTSMaxAge = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultSecureConfig
+            ...
+      - pattern: $X.HSTSMaxAge = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-SecureConfig-HSTSPreloadEnabled
+  message: 'config/header: github.com/labstack/echo/v5/middleware.SecureConfig.HSTSPreloadEnabled'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.SecureConfig.HSTSPreloadEnabled
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.SecureConfig{..., HSTSPreloadEnabled: $V, ...}'
+    - pattern: '($X : *middleware.SecureConfig).HSTSPreloadEnabled = $V'
+    - pattern: '($X : middleware.SecureConfig).HSTSPreloadEnabled = $V'
+    - pattern: middleware.DefaultSecureConfig.HSTSPreloadEnabled = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultSecureConfig
+            ...
+      - pattern: $X.HSTSPreloadEnabled = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-SecureConfig-ReferrerPolicy
+  message: 'config/header: github.com/labstack/echo/v5/middleware.SecureConfig.ReferrerPolicy'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.SecureConfig.ReferrerPolicy
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.SecureConfig{..., ReferrerPolicy: $V, ...}'
+    - pattern: '($X : *middleware.SecureConfig).ReferrerPolicy = $V'
+    - pattern: '($X : middleware.SecureConfig).ReferrerPolicy = $V'
+    - pattern: middleware.DefaultSecureConfig.ReferrerPolicy = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultSecureConfig
+            ...
+      - pattern: $X.ReferrerPolicy = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-SecureConfig-XFrameOptions
+  message: 'config/header: github.com/labstack/echo/v5/middleware.SecureConfig.XFrameOptions'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.SecureConfig.XFrameOptions
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.SecureConfig{..., XFrameOptions: $V, ...}'
+    - pattern: '($X : *middleware.SecureConfig).XFrameOptions = $V'
+    - pattern: '($X : middleware.SecureConfig).XFrameOptions = $V'
+    - pattern: middleware.DefaultSecureConfig.XFrameOptions = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultSecureConfig
+            ...
+      - pattern: $X.XFrameOptions = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-SecureConfig-XSSProtection
+  message: 'config/header: github.com/labstack/echo/v5/middleware.SecureConfig.XSSProtection'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.SecureConfig.XSSProtection
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.SecureConfig{..., XSSProtection: $V, ...}'
+    - pattern: '($X : *middleware.SecureConfig).XSSProtection = $V'
+    - pattern: '($X : middleware.SecureConfig).XSSProtection = $V'
+    - pattern: middleware.DefaultSecureConfig.XSSProtection = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultSecureConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultSecureConfig
+            ...
+      - pattern: $X.XSSProtection = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-SecureWithConfig
+  message: 'config/header: github.com/labstack/echo/v5/middleware.SecureWithConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.SecureWithConfig
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.SecureWithConfig(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-config-header--github-com_labstack_echo_v5_middleware-StaticConfig-EnablePathUnescaping
+  message: 'config/header: github.com/labstack/echo/v5/middleware.StaticConfig.EnablePathUnescaping'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/labstack/echo/v5/middleware.StaticConfig.EnablePathUnescaping
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    note: request path is unescaped before the filesystem
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'middleware.StaticConfig{..., EnablePathUnescaping: $V, ...}'
+    - pattern: '($X : *middleware.StaticConfig).EnablePathUnescaping = $V'
+    - pattern: '($X : middleware.StaticConfig).EnablePathUnescaping = $V'
+    - pattern: middleware.DefaultStaticConfig.EnablePathUnescaping = $V
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *middleware.DefaultStaticConfig
+            ...
+        - pattern-inside: |
+            $X = *middleware.DefaultStaticConfig
+            ...
+        - pattern-inside: |
+            $X := middleware.DefaultStaticConfig
+            ...
+        - pattern-inside: |
+            $X = middleware.DefaultStaticConfig
+            ...
+      - pattern: $X.EnablePathUnescaping = $V
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...

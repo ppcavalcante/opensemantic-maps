@@ -1,0 +1,14 @@
+| uri | 121 | 7 | 114 | propagator/concat 6, sanitizer/encode-url 1 |
+| imap | 81 | 43 | 38 | source/network 20, sink/net-outbound 19, propagator/copy 1, sanitizer/allowlist 1, sink/deserialize 1, sink/file-write 1 |
+| soap | 67 | 13 | 54 | source/network 6, entrypoint/rpc 5, sink/net-outbound 5 |
+| snmp | 65 | 22 | 43 | sink/net-outbound 21, source/network 16, sink/file-read 1 |
+| curl | 59 | 9 | 50 | sink/net-outbound 3, source/network 3, sink/file-read 2, propagator/copy 1, sanitizer/encode-url 1 |
+| standard | 54 | 32 | 22 | sink/net-outbound 17, config/tls 7, source/network 5, sanitizer/encode-url 3, propagator/copy 2, entrypoint/event 1, sink/file-read 1, sink/process-exec 1 |
+| sockets | 44 | 13 | 31 | sink/net-outbound 5, entrypoint/event 4, source/network 4 |
+| ftp | 37 | 22 | 15 | sink/net-outbound 19, sink/file-read 3, source/network 3, sink/file-write 2, config/tls 1 |
+| stream | 15 | 11 | 4 | config/tls 7, sink/net-outbound 4, source/network 4 |
+| mbstring | 1 | 1 | 0 | sink/net-outbound 1, sink/process-exec 1 |
+| total | 544 | 173 | 371 | |
+labels 209 {'sink/net-outbound': 94, 'source/network': 61, 'config/tls': 15, 'sink/file-read': 7, 'propagator/concat': 6, 'entrypoint/event': 5, 'entrypoint/rpc': 5, 'sanitizer/encode-url': 5, 'propagator/copy': 4, 'sink/file-write': 3, 'sink/process-exec': 2, 'sanitizer/allowlist': 1, 'sink/deserialize': 1}
+entries with two labels 35 ['curl.curl_exec', 'ftp.ftp_append', 'ftp.ftp_get', 'ftp.ftp_nb_get', 'ftp.ftp_nb_put', 'ftp.ftp_put', 'ftp.ftp_ssl_connect', 'mbstring.mb_send_mail', 'snmp.SNMP.get', 'snmp.SNMP.getnext', 'snmp.SNMP.walk', 'snmp.snmp2_get', 'snmp.snmp2_getnext', 'snmp.snmp2_real_walk', 'snmp.snmp2_walk', 'snmp.snmp3_get', 'snmp.snmp3_getnext', 'snmp.snmp3_real_walk', 'snmp.snmp3_walk', 'snmp.snmpget', 'snmp.snmpgetnext', 'snmp.snmprealwalk', 'snmp.snmpwalk', 'snmp.snmpwalkoid', 'soap.SoapClient.__call', 'soap.SoapClient.__doRequest', 'soap.SoapClient.__soapCall', 'standard.dns_get_record', 'standard.get_headers', 'standard.get_meta_tags', 'standard.mail', 'stream.ftp://', 'stream.ftps://', 'stream.http://', 'stream.https://']
+exclusion lines: exact 72 globs 7 ['curl.*', 'ftp.*', 'imap.*', 'snmp.*', 'soap.*', 'sockets.*', 'uri.*']

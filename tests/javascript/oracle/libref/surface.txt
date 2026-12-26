@@ -1,0 +1,6 @@
+# FIXTURE surface for tests/javascript/oracle/libref (js-map slice 7, C99 (2)(a), T74):
+# every id the two root files give once no DOM lib is in the program.
+# node-runtime: v26.7.0
+# typings: 6.0.3/26.6.4
+fs.readFileSync	function	node22	-	-
+url.URL	class	node22	-	-

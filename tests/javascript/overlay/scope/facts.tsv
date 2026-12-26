@@ -1,0 +1,7 @@
+#fact	receiver	a.ts	w	globalThis.NodeJS.WriteStream,tty.WriteStream,net.Socket,stream.Duplex,stream.Stream,stream.Readable,stream.Writable,events.EventEmitter,globalThis.NodeJS.EventEmitter
+#fact	receiver	packages/x/b.ts	w	globalThis.NodeJS.WriteStream,tty.WriteStream,net.Socket,stream.Duplex,stream.Stream,stream.Readable,stream.Writable,events.EventEmitter,globalThis.NodeJS.EventEmitter
+#file	-	[id].ts	1
+#file	-	a.ts	1
+#file	-	deep/packages/x/b.ts	1
+#file	-	packages/x/b.ts	1
+#file	-	sub/a.ts	1

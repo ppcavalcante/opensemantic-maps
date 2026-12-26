@@ -1,0 +1,2 @@
+[tool.mypy]
+plugins = ["canary_plugin.py"]

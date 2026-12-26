@@ -1,0 +1,318 @@
+(1) each loader x each document x the flags: the text read ('[]' empty, '[SECRET-FILE]' the file entity substituted, '[FROM-EXTERNAL-DTD]' the DTD loaded, '[INCLUDED-FILE]' XInclude done), with libxml's errors
+  DOMDocument::loadXML
+    entity, default: [] a=
+    entity, LIBXML_NOENT: [SECRET-FILE] a=
+    entity, LIBXML_DTDLOAD: [] a=
+    entity, LIBXML_DTDLOAD|LIBXML_NOENT: [SECRET-FILE] a=
+    dtd, default: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_NOENT: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_DTDLOAD: [FROM-EXTERNAL-DTD] a=DEFAULT-ATTR-FROM-DTD
+    dtd, LIBXML_DTDLOAD|LIBXML_NOENT: [FROM-EXTERNAL-DTD] a=DEFAULT-ATTR-FROM-DTD
+    xinclude, default: [] a=
+    xinclude, LIBXML_XINCLUDE: [] a=
+    net, default: [] a=
+    warning: DOMDocument::loadXML(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    net, LIBXML_DTDLOAD: [] a=
+    warning: DOMDocument::loadXML(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_DTDLOAD|LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    internal, default: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD|LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+  DOMDocument::load
+    entity, default: [] a=
+    entity, LIBXML_NOENT: [SECRET-FILE] a=
+    entity, LIBXML_DTDLOAD: [] a=
+    entity, LIBXML_DTDLOAD|LIBXML_NOENT: [SECRET-FILE] a=
+    dtd, default: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_NOENT: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_DTDLOAD: [FROM-EXTERNAL-DTD] a=DEFAULT-ATTR-FROM-DTD
+    dtd, LIBXML_DTDLOAD|LIBXML_NOENT: [FROM-EXTERNAL-DTD] a=DEFAULT-ATTR-FROM-DTD
+    xinclude, default: [] a=
+    xinclude, LIBXML_XINCLUDE: [] a=
+    net, default: [] a=
+    warning: DOMDocument::load(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    net, LIBXML_DTDLOAD: [] a=
+    warning: DOMDocument::load(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_DTDLOAD|LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    internal, default: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD|LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+  simplexml_load_string
+    entity, default: [] a=
+    entity, LIBXML_NOENT: [SECRET-FILE] a=
+    entity, LIBXML_DTDLOAD: [] a=
+    entity, LIBXML_DTDLOAD|LIBXML_NOENT: [SECRET-FILE] a=
+    dtd, default: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_NOENT: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_DTDLOAD: [FROM-EXTERNAL-DTD] a=
+    dtd, LIBXML_DTDLOAD|LIBXML_NOENT: [FROM-EXTERNAL-DTD] a=
+    xinclude, default: [] a=
+    xinclude, LIBXML_XINCLUDE: [] a=
+    net, default: [] a=
+    warning: simplexml_load_string(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    net, LIBXML_DTDLOAD: [] a=
+    warning: simplexml_load_string(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_DTDLOAD|LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    internal, default: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD|LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+  simplexml_load_file
+    entity, default: [] a=
+    entity, LIBXML_NOENT: [SECRET-FILE] a=
+    entity, LIBXML_DTDLOAD: [] a=
+    entity, LIBXML_DTDLOAD|LIBXML_NOENT: [SECRET-FILE] a=
+    dtd, default: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_NOENT: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_DTDLOAD: [FROM-EXTERNAL-DTD] a=
+    dtd, LIBXML_DTDLOAD|LIBXML_NOENT: [FROM-EXTERNAL-DTD] a=
+    xinclude, default: [] a=
+    xinclude, LIBXML_XINCLUDE: [] a=
+    net, default: [] a=
+    warning: simplexml_load_file(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    net, LIBXML_DTDLOAD: [] a=
+    warning: simplexml_load_file(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_DTDLOAD|LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    internal, default: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD|LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+  new SimpleXMLElement(text)
+    entity, default: [] a=
+    entity, LIBXML_NOENT: [SECRET-FILE] a=
+    entity, LIBXML_DTDLOAD: [] a=
+    entity, LIBXML_DTDLOAD|LIBXML_NOENT: [SECRET-FILE] a=
+    dtd, default: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_NOENT: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_DTDLOAD: [FROM-EXTERNAL-DTD] a=
+    dtd, LIBXML_DTDLOAD|LIBXML_NOENT: [FROM-EXTERNAL-DTD] a=
+    xinclude, default: [] a=
+    xinclude, LIBXML_XINCLUDE: [] a=
+    net, default: [] a=
+    warning: SimpleXMLElement::__construct(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    net, LIBXML_DTDLOAD: [] a=
+    warning: SimpleXMLElement::__construct(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_DTDLOAD|LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    internal, default: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD|LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+  new SimpleXMLElement(path, dataIsURL true)
+    entity, default: [] a=
+    entity, LIBXML_NOENT: [SECRET-FILE] a=
+    entity, LIBXML_DTDLOAD: [] a=
+    entity, LIBXML_DTDLOAD|LIBXML_NOENT: [SECRET-FILE] a=
+    dtd, default: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_NOENT: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_DTDLOAD: [FROM-EXTERNAL-DTD] a=
+    dtd, LIBXML_DTDLOAD|LIBXML_NOENT: [FROM-EXTERNAL-DTD] a=
+    xinclude, default: [] a=
+    xinclude, LIBXML_XINCLUDE: [] a=
+    net, default: [] a=
+    warning: SimpleXMLElement::__construct(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    net, LIBXML_DTDLOAD: [] a=
+    warning: SimpleXMLElement::__construct(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_DTDLOAD|LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    internal, default: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD|LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+  XMLReader::XML + read
+    entity, default: a= []
+    entity, LIBXML_NOENT: a= [SECRET-FILE]
+    entity, LIBXML_DTDLOAD: a= []
+    entity, LIBXML_DTDLOAD|LIBXML_NOENT: a= [SECRET-FILE]
+    dtd, default: a= [] [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_NOENT: a= [] [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_DTDLOAD: a=DEFAULT-ATTR-FROM-DTD []
+    dtd, LIBXML_DTDLOAD|LIBXML_NOENT: a=DEFAULT-ATTR-FROM-DTD [FROM-EXTERNAL-DTD]
+    xinclude, default: a= []
+    xinclude, LIBXML_XINCLUDE: a= [INCLUDED-FILE]
+    net, default: a= []
+    warning: XMLReader::read(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_NOENT: a= [] [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    net, LIBXML_DTDLOAD: a= []
+    warning: XMLReader::read(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_DTDLOAD|LIBXML_NOENT: a= [] [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    internal, default: a= []
+    internal, LIBXML_NOENT: a= [AAAAAAAAAAAAAAAA]
+    internal, LIBXML_DTDLOAD: a= []
+    internal, LIBXML_DTDLOAD|LIBXML_NOENT: a= [AAAAAAAAAAAAAAAA]
+  XMLReader::open + read
+    entity, default: a= []
+    entity, LIBXML_NOENT: a= [SECRET-FILE]
+    entity, LIBXML_DTDLOAD: a= []
+    entity, LIBXML_DTDLOAD|LIBXML_NOENT: a= [SECRET-FILE]
+    dtd, default: a= [] [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_NOENT: a= [] [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_DTDLOAD: a=DEFAULT-ATTR-FROM-DTD []
+    dtd, LIBXML_DTDLOAD|LIBXML_NOENT: a=DEFAULT-ATTR-FROM-DTD [FROM-EXTERNAL-DTD]
+    xinclude, default: a= []
+    xinclude, LIBXML_XINCLUDE: a= [INCLUDED-FILE]
+    net, default: a= []
+    warning: XMLReader::read(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_NOENT: a= [] [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    net, LIBXML_DTDLOAD: a= []
+    warning: XMLReader::read(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_DTDLOAD|LIBXML_NOENT: a= [] [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    internal, default: a= []
+    internal, LIBXML_NOENT: a= [AAAAAAAAAAAAAAAA]
+    internal, LIBXML_DTDLOAD: a= []
+    internal, LIBXML_DTDLOAD|LIBXML_NOENT: a= [AAAAAAAAAAAAAAAA]
+  xml_parse
+    entity, default: []
+    dtd, default: [] [libxml: Entity 'dtdent' not defined]
+    xinclude, default: []
+    net, default: []
+    internal, default: [&a;&a;&a;&a;]
+  xml_parse_into_struct
+    entity, default: []
+    dtd, default: [] [libxml: Entity 'dtdent' not defined]
+    xinclude, default: []
+    net, default: []
+    internal, default: [&a;&a;&a;&a;]
+  Dom\XMLDocument::createFromString
+    entity, default: [] a=
+    entity, LIBXML_NOENT: [SECRET-FILE] a=
+    entity, LIBXML_DTDLOAD: [] a=
+    entity, LIBXML_DTDLOAD|LIBXML_NOENT: [SECRET-FILE] a=
+    dtd, default: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_NOENT: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_DTDLOAD: [FROM-EXTERNAL-DTD] a=
+    dtd, LIBXML_DTDLOAD|LIBXML_NOENT: [FROM-EXTERNAL-DTD] a=
+    xinclude, default: [] a=
+    xinclude, LIBXML_XINCLUDE: [] a=
+    net, default: [] a=
+    warning: Dom\XMLDocument::createFromString(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    net, LIBXML_DTDLOAD: [] a=
+    warning: Dom\XMLDocument::createFromString(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_DTDLOAD|LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    internal, default: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD|LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+  Dom\XMLDocument::createFromFile
+    entity, default: [] a=
+    entity, LIBXML_NOENT: [SECRET-FILE] a=
+    entity, LIBXML_DTDLOAD: [] a=
+    entity, LIBXML_DTDLOAD|LIBXML_NOENT: [SECRET-FILE] a=
+    dtd, default: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_NOENT: [] a= [libxml: Entity 'dtdent' not defined]
+    dtd, LIBXML_DTDLOAD: [FROM-EXTERNAL-DTD] a=
+    dtd, LIBXML_DTDLOAD|LIBXML_NOENT: [FROM-EXTERNAL-DTD] a=
+    xinclude, default: [] a=
+    xinclude, LIBXML_XINCLUDE: [] a=
+    net, default: [] a=
+    warning: Dom\XMLDocument::createFromFile(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    net, LIBXML_DTDLOAD: [] a=
+    warning: Dom\XMLDocument::createFromFile(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    net, LIBXML_DTDLOAD|LIBXML_NOENT: [] a= [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+    internal, default: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD: [AAAAAAAAAAAAAAAA] a=
+    internal, LIBXML_DTDLOAD|LIBXML_NOENT: [AAAAAAAAAAAAAAAA] a=
+(2) DOMDocument::xinclude() after a default loadXML: the include is done; XInclude has no flag to keep it off but not calling it
+    before: '[]'
+    xinclude() returns: 1
+    after: '[INCLUDED-FILE]'
+    Dom\XMLDocument::xinclude() returns: 1
+    after: '[INCLUDED-FILE]'
+(3) schemaValidate and relaxNGValidate open the schema path; a schema's xs:include is opened too; validate() of a default-loaded document naming ext.dtd, which declares no element r, fails on that (schema-probe.out (2) traces validate() loading the DOCTYPE's external DTD)
+    schemaValidate(main.xsd, which includes inc.xsd): true
+   
+    warning: DOMDocument::schemaValidateSource(http://127.0.0.1:9/inc.xsd): Failed to open stream: Connection refused
+    warning: DOMDocument::schemaValidateSource(): Invalid Schema
+    schemaValidateSource(net.xsd text, including http://127.0.0.1:9/): false
+    [libxml: failed to load external entity "http://127.0.0.1:9/inc.xsd" | Element '{http://www.w3.org/2001/XMLSchema}include': Failed to load the document 'http://127.0.0.1:9/inc.xsd' for inclusion.]
+    warning: DOMDocument::schemaValidate(): Invalid Schema
+    schemaValidate(missing path): false
+    [libxml: failed to load external entity "<tmp>/none.xsd" | Failed to locate the main schema resource at '<tmp>/none.xsd'.]
+    relaxNGValidate(s.rng): true
+   
+    schemaValidate(data:// URL): true
+   
+    validate() after a default load of a document naming an external DTD: false
+    [libxml: Entity 'dtdent' not defined | No declaration for element r]
+(4) libxml_set_external_entity_loader: the callback receives every external load libxml makes (entity, DTD, XInclude, schema include) and decides what is opened; returning null refuses it
+    libxml_get_external_entity_loader is the callback: true
+    entity with LIBXML_NOENT, loader returning null: calls: array (   0 => 'file://<tmp>/secret.txt', )
+      text: '[]'
+    dtd with LIBXML_NOENT, loader returning null: calls: array (   0 => 'file://<tmp>/ext.dtd', )
+      text: '[]'
+    xinclude with LIBXML_NOENT, loader returning null: calls: array ( )
+      text: '[]'
+    xinclude() after a default load: loader calls: array (   0 => 'file://<tmp>/inc.xml', )
+    entity with no flag: loader calls: array ( )
+    DOMDocument::load(path) goes through the loader too: calls: array (   0 => '<tmp>/internal.xml', )
+    warning: DOMDocument::schemaValidate(): Invalid Schema
+    schemaValidate: calls: array (   0 => '<tmp>/main.xsd', )
+    a loader returning a local path for an http:// entity: text: '[SECRET-FILE]'
+    after resetting with null, the getter: NULL
+(5) libxml_disable_entity_loader on 8.5.12: deprecated since 8.0; given true, it still refuses the external load LIBXML_NOENT would make
+    function_exists: true
+    warning: Function libxml_disable_entity_loader() is deprecated since 8.0, as external entity loading is disabled by default
+    libxml_disable_entity_loader(true) returns: false
+    entity with LIBXML_NOENT after it: text: '[]'
+    [libxml: failed to load external entity "file://<tmp>/secret.txt"]
+    warning: Function libxml_disable_entity_loader() is deprecated since 8.0, as external entity loading is disabled by default
+(6) libxml_set_streams_context: the context is used for the loads that follow (here its http header option, on the closed port, shows only as the same refused connection)
+    libxml_set_streams_context returns: NULL
+    warning: DOMDocument::loadXML(http://127.0.0.1:9/ent): Failed to open stream: Connection refused
+    [libxml: failed to load external entity "http://127.0.0.1:9/ent"]
+(7) libxml_use_internal_errors(true) keeps parse errors from the output and in libxml_get_errors; false sends them as warnings
+    warning: DOMDocument::loadXML(): Opening and ending tag mismatch: x line 1 and r in Entity, line: 1
+    warning: DOMDocument::loadXML(): Premature end of data in tag r line 1 in Entity, line: 1
+    libxml_use_internal_errors(true) returns the previous setting: false
+    then the errors are kept: 2
+    libxml_get_last_error: LibXMLError
+      its fields: array (   0 => 3,   1 => 77,   2 => 1,   3 => 11,   4 => 'Premature end of data in tag r line 1', )
+(8) the HTML loaders: DOMDocument::loadHTML expands no entity from an external DTD, reads no file; loadHTMLFile opens the path given; Dom\HTMLDocument (lexbor) the same
+    loadHTML with an external DTD and LIBXML_NOENT|LIBXML_DTDLOAD: '[&dtdent;]'
+    loadHTMLFile(path): 'HTML-FILE'
+    loadHTMLFile(php://filter URL): 'HTML-FILE'
+    Dom\HTMLDocument::createFromString: '[&dtdent;]'
+    Dom\HTMLDocument::createFromFile(path): 'HTML-FILE'
+    loadHTML keeps scripts and handlers in the tree: '<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"> <html><body><p onclick="x()">a<script>s()</script></p></body></html> '
+(9) the path loaders open their argument through PHP's stream layer: a php://filter URL is read; libxml percent-encodes a data:// URL's comma, so DOMDocument::load refuses it while XMLReader::open reads it; an http:// URL is fetched
+    DOMDocument::load(php://filter): 'INCLUDED-FILE'
+   
+    warning: DOMDocument::load(data://text/plain%2C%3Cr%3EDATA%3C/r%3E): Failed to open stream: rfc2397: no comma in URL
+    DOMDocument::load(data://): false
+    [libxml: failed to load external entity "data://text/plain%2C%3Cr%3EDATA%3C/r%3E"]
+    simplexml_load_file(php://filter): 'INCLUDED-FILE'
+   
+    XMLReader::open(data://): 'a= DATA'
+   
+    Dom\XMLDocument::createFromFile(php://filter): 'INCLUDED-FILE'
+   
+    warning: DOMDocument::load(http://127.0.0.1:9/doc.xml): Failed to open stream: Connection refused
+    DOMDocument::load(http://127.0.0.1:9/doc.xml): false
+    [libxml: failed to load external entity "http://127.0.0.1:9/doc.xml"]
+    warning: simplexml_load_file(http://127.0.0.1:9/doc.xml): Failed to open stream: Connection refused
+    simplexml_load_file(http://127.0.0.1:9/doc.xml): false
+    [libxml: failed to load external entity "http://127.0.0.1:9/doc.xml"]
+(10) an internal entity's amplified expansion (1000 bytes x 10^6): libxml refuses it as a loop, with and without LIBXML_NOENT
+    1000 x 10^6 bytes with LIBXML_NOENT: loaded: false
+    [libxml: Detected an entity reference loop]
+    the same with no flag: loaded, length of text: false
+    [libxml: Detected an entity reference loop]
+(11) XMLReader::setParserProperty(XMLReader::SUBST_ENTITIES) and LOADDTD are the reader's NOENT and DTDLOAD
+    entity with SUBST_ENTITIES: 'a= [SECRET-FILE]'
+    dtd with LOADDTD and SUBST_ENTITIES: 'a=DEFAULT-ATTR-FROM-DTD [FROM-EXTERNAL-DTD]'
+    XMLReader::fromString(entity, LIBXML_NOENT): 'a= [SECRET-FILE]'
+    XMLReader::fromUri(path, LIBXML_NOENT): 'a= [SECRET-FILE]'
+(12) xml_set_external_entity_ref_handler: the xml extension hands an external entity's system id to the handler and loads nothing itself
+    handler got: array (   0 => 'file://<tmp>/secret.txt', )
+    text: '[]'
+    xml_parser_set_option(XML_OPTION_CASE_FOLDING, 0): true
+    xml_parser_free on 8.5: true

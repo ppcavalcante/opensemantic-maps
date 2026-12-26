@@ -1,0 +1,18 @@
+openssl.openssl_csr_export	crypto/key-material	the signing request as PEM (crypto/x509.ParseCertificateRequest, go.yaml L252, its inverse)
+openssl.openssl_csr_sign	crypto/signature	issues a certificate from the signing request, signed with the CA certificate's key given, or self-signed with
+random.Random\Engine\Secure.generate	crypto/rng	the secure engine's next bytes from the CSPRNG (crypto/rand.Read, go.yaml L130; secrets.token_bytes, python.ya
+sodium.sodium_crypto_box	crypto/cipher	public-key authenticated encryption of the message with the nonce and the key pair given (crypto/cipher.AEAD.S
+sodium.sodium_crypto_box_keypair_from_secretkey_and_publickey	crypto/key-material	a key pair joined from the secret and public keys given (crypto/tls.X509KeyPair, go.yaml L222). The list holds
+sodium.sodium_crypto_box_open	crypto/cipher	opens a box with the nonce and key pair given: false on altered data (crypto/cipher.AEAD.Open, go.yaml L52). T
+sodium.sodium_crypto_box_secretkey	crypto/key-material	the secret half of the X25519 encryption key pair given (crypto/ed25519.PrivateKey.Seed, go.yaml L95; crypto/e
+sodium.sodium_crypto_core_ristretto255_random	crypto/rng	the secure source: a random ristretto255 point from libsodium's CSPRNG (8.1) (crypto/rand.Read, go.yaml L130)
+sodium.sodium_crypto_core_ristretto255_scalar_random	crypto/rng	the secure source: a random ristretto255 scalar from libsodium's CSPRNG (8.1) (crypto/rand.Read, go.yaml L130)
+sodium.sodium_crypto_kx_secretkey	crypto/key-material	the secret half of the X25519 key-exchange key pair given (crypto/ed25519.PrivateKey.Seed, go.yaml L95; crypto
+sodium.sodium_crypto_pwhash_scryptsalsa208sha256_str_verify	crypto/kdf	recomputes the stored hash's KDF over the password given (hashlib.scrypt, python.yaml L841; judgement call 5)
+sodium.sodium_crypto_pwhash_str_verify	crypto/kdf	recomputes the stored hash's KDF over the password given (hashlib.scrypt, python.yaml L841; judgement call 5)
+sodium.sodium_crypto_scalarmult	crypto/key-material	X25519: the shared secret of the secret key and peer public key given (crypto/ecdh.PrivateKey.ECDH, go.yaml L8
+sodium.sodium_crypto_sign_ed25519_sk_to_curve25519	crypto/key-material	converts an Ed25519 secret key into the X25519 one (crypto/ed25519.PrivateKey.Seed, go.yaml L95). The list hol
+sodium.sodium_crypto_sign_keypair_from_secretkey_and_publickey	crypto/key-material	a key pair joined from the secret and public keys given (crypto/tls.X509KeyPair, go.yaml L222). The list holds
+sodium.sodium_crypto_sign_secretkey	crypto/key-material	the secret half of the Ed25519 signing key pair given (crypto/ed25519.PrivateKey.Seed, go.yaml L95; crypto/ecd
+standard.password_verify	crypto/kdf	recomputes the stored hash's KDF over the password given: the stored hash's method and cost decide the strengt
+17 notes cite no files-13 output and do not say they rest on the stub

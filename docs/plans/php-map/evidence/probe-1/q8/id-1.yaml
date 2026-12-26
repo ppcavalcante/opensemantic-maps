@@ -1,0 +1,2 @@
+rules:
+- {id: 'poi-php-sink-PDO::query', languages: [php], severity: INFO, message: x, pattern: exec(...)}

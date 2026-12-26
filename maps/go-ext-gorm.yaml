@@ -1,0 +1,74 @@
+# Semantic map for gorm.io/gorm v1.31.2 — a Go framework map (design §6.4).
+# Surface pinned in coverage/go-ext.yaml. Policy as the stdlib map (DECISIONS.md D18).
+
+lang: go
+surface: coverage/go-ext-gorm-api-surface.txt
+
+entries:
+  # ── gorm.io/gorm ────────────────────────────────────────────────
+  - {api: gorm.io/gorm.ChainInterface.Group, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.ChainInterface.Having, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.ChainInterface.Not, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.ChainInterface.Or, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.ChainInterface.Order, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.ChainInterface.Select, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.ChainInterface.Table, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.ChainInterface.Where, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.CreateInterface.Group, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.CreateInterface.Having, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.CreateInterface.Not, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.CreateInterface.Or, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.CreateInterface.Order, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.CreateInterface.Select, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.CreateInterface.Table, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.CreateInterface.Where, role: sink, facet: sql, args: [0], note: 'generics API: a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.DB.Delete, role: sink, facet: sql, args: [1], note: 'an inline condition: a string is a raw SQL fragment', via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Distinct, role: sink, facet: sql, args: [0], note: 'a raw SQL fragment: injection when it is built from input; values after it are bound parameters', via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Exec, role: sink, facet: sql, args: [0], note: the query TEXT; the variadic values are bound parameters, via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Find, roles: [{role: source, facet: database, args: [0]}, {role: sink, facet: sql, args: [1], note: 'an inline condition: a string is a raw SQL fragment'}], via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.First, roles: [{role: source, facet: database, args: [0]}, {role: sink, facet: sql, args: [1], note: 'an inline condition: a string is a raw SQL fragment'}], via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.FirstOrCreate, roles: [{role: source, facet: database, args: [0]}, {role: sink, facet: sql, args: [1], note: 'an inline condition: a string is a raw SQL fragment'}], via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.FirstOrInit, roles: [{role: source, facet: database, args: [0]}, {role: sink, facet: sql, args: [1], note: 'an inline condition: a string is a raw SQL fragment'}], via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Group, role: sink, facet: sql, args: [0], note: 'a raw SQL fragment: injection when it is built from input; values after it are bound parameters', via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Having, role: sink, facet: sql, args: [0], note: 'a raw SQL fragment: injection when it is built from input; values after it are bound parameters', via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.InnerJoins, role: sink, facet: sql, args: [0], note: 'a raw SQL fragment: injection when it is built from input; values after it are bound parameters', via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Joins, role: sink, facet: sql, args: [0], note: 'a raw SQL fragment: injection when it is built from input; values after it are bound parameters', via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Last, roles: [{role: source, facet: database, args: [0]}, {role: sink, facet: sql, args: [1], note: 'an inline condition: a string is a raw SQL fragment'}], via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Not, role: sink, facet: sql, args: [0], note: 'a raw SQL fragment: injection when it is built from input; values after it are bound parameters', via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Omit, role: sink, facet: sql, args: [0], note: 'a raw SQL fragment: injection when it is built from input; values after it are bound parameters', via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Or, role: sink, facet: sql, args: [0], note: 'a raw SQL fragment: injection when it is built from input; values after it are bound parameters', via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Order, role: sink, facet: sql, args: [0], note: 'a raw SQL fragment: injection when it is built from input; values after it are bound parameters', via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Pluck, roles: [{role: sink, facet: sql, args: [0], note: the column is SQL}, {role: source, facet: database, args: [1]}], via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Raw, role: sink, facet: sql, args: [0], note: the query TEXT; the variadic values are bound parameters, via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Scan, role: source, facet: database, args: [0], via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.ScanRows, role: source, facet: database, args: [1], via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Select, role: sink, facet: sql, args: [0], note: 'a raw SQL fragment: injection when it is built from input; values after it are bound parameters', via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Table, role: sink, facet: sql, args: [0], note: 'a raw SQL fragment: injection when it is built from input; values after it are bound parameters', via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Take, roles: [{role: source, facet: database, args: [0]}, {role: sink, facet: sql, args: [1], note: 'an inline condition: a string is a raw SQL fragment'}], via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Update, role: sink, facet: sql, args: [0], note: the COLUMN name is SQL; the value is bound, via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.UpdateColumn, role: sink, facet: sql, args: [0], note: the COLUMN name is SQL; the value is bound, via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.DB.Where, role: sink, facet: sql, args: [0], note: 'a raw SQL fragment: injection when it is built from input; values after it are bound parameters', via: [typed, var, ctor, import]}
+  - {api: gorm.io/gorm.ExecInterface.Find, role: source, facet: database, returns: [0], note: 'generics API: rows read back'}
+  - {api: gorm.io/gorm.ExecInterface.First, role: source, facet: database, returns: [0], note: 'generics API: rows read back'}
+  - {api: gorm.io/gorm.ExecInterface.Last, role: source, facet: database, returns: [0], note: 'generics API: rows read back'}
+  - {api: gorm.io/gorm.ExecInterface.Scan, role: source, facet: database, args: [1]}
+  - {api: gorm.io/gorm.ExecInterface.Take, role: source, facet: database, returns: [0], note: 'generics API: rows read back'}
+  - {api: gorm.io/gorm.Expr, role: sink, facet: sql, args: [0], note: 'a raw SQL fragment: injection when it is built from input; values after it are bound parameters'}
+  - {api: gorm.io/gorm.Interface.Exec, role: sink, facet: sql, args: [1], note: 'generics API: the query TEXT'}
+  - {api: gorm.io/gorm.Interface.Raw, role: sink, facet: sql, args: [0], note: 'generics API: the query TEXT'}
+
+exclusions:
+  # ── gorm.io/gorm ────────────────────────────────────────────────
+  - {match: gorm.io/gorm.DB.DB, as_of: v1.31.2, reason: 'the underlying *sql.DB, mapped at database/sql'}
+  - {match: gorm.io/gorm.DB.Debug, as_of: v1.31.2, reason: logs SQL for one session}
+  - {match: gorm.io/gorm.DB.Save, as_of: v1.31.2, reason: 'writes a struct: values are bound parameters'}
+  - {match: gorm.io/gorm.DB.Session, as_of: v1.31.2, reason: 'session options (dry run, prepared statements, ...)'}
+  - {match: gorm.io/gorm.DB.Unscoped, as_of: v1.31.2, reason: 'includes soft-deleted rows: a query-scope change, not a setting'}
+  - {match: gorm.io/gorm.DB.UpdateColumns, as_of: v1.31.2, reason: as Updates}
+  - {match: gorm.io/gorm.DB.Updates, as_of: v1.31.2, reason: 'writes a struct/map: values are bound (a request-shaped map is mass assignment — the source is what to look at)'}
+  - {match: gorm.io/gorm.Open, as_of: v1.31.2, reason: the DSN is in the dialector the driver package builds}
+  - {match: gorm.io/gorm.*, as_of: v1.31.2, reason: 'reviewed at v1.31.2: the rest — chain plumbing (Model, Limit, Offset, Preload, Scopes, Clauses, Assign/Attrs), transactions, associations, callbacks and plugins, soft-delete clauses, prepared-statement pools, errors, dialector and driver interfaces'}
+  - {match: gorm.io/gorm.DB.Create*, as_of: v1.31.2, reason: 'writes a struct/map: its values are bound parameters'}
+  - {match: gorm.io/gorm.DB.Row*, as_of: v1.31.2, reason: the *sql.Row/*sql.Rows are mapped at database/sql (Scan)}
+  - {match: gorm.io/gorm.Migrator.*, as_of: v1.31.2, reason: 'schema migration at startup: program-chosen models'}
+  - {match: gorm.io/gorm.Statement.*, as_of: v1.31.2, reason: 'statement builder internals, for plugins'}

@@ -1,0 +1,42 @@
+(1) mt_srand(42) makes mt_rand, rand, shuffle, str_shuffle and array_rand repeat
+  the same sequence after the same seed: true
+  another seed, the same sequence: false
+(2) srand is mt_srand's alias, rand mt_rand's
+  srand(7) then rand, rand = mt_srand(7) then mt_rand, mt_rand: true
+(3) with no seed call, two processes draw different values (the engine seeds itself)
+  two fresh processes, the same first mt_rand(): false
+(4) Randomizer: Mt19937(seed), PcgOneseq128XslRr64(seed) and Xoshiro256StarStar(seed) repeat; Secure and the default do not
+  Random\Engine\Mt19937(42), twice: true
+  Random\Engine\PcgOneseq128XslRr64(42), twice: true
+  Random\Engine\Xoshiro256StarStar(42), twice: true
+  Secure, twice: false
+  new Randomizer() engine: Random\Engine\Secure
+  Secure implements CryptoSafeEngine: true; Mt19937 does: false
+(5) Mt19937(seed) gives the sequence mt_srand(seed) gives mt_rand
+  the first two values: true
+(6) an engine's generate() returns raw bytes; serialize exports its state, and unserialize restores a generator that continues the sequence
+  generate(): 8 bytes
+  serialize: O:32:"Random\Engine\Xoshiro256StarStar":2:{i:0;a...
+  unserialize(serialize) continues with the same next value: true
+  Mt19937 __debugInfo keys: __states
+  Pcg jump(3) = three generate() calls: true
+  new Random\Engine\Secure() serialize: Exception: Serialization of 'Random\Engine\Secure' is not allowed
+  a Randomizer over Mt19937, unserialized, continues: true
+(7) lcg_value on 8.5.12, and getrandmax/mt_getrandmax
+  warning: Function lcg_value() is deprecated since 8.4, use \Random\Randomizer::getFloat() instead
+  lcg_value in [0,1): true
+  getrandmax: 2147483647, mt_getrandmax: 2147483647
+(8) uniqid: 13 hex digits of the time in seconds and microseconds; more_entropy appends a decimal from the combined LCG
+  uniqid(): length 13, hex: true
+  its first 8 hex digits are the current Unix time: true
+  uniqid('p_', true): length 25, matches p_<13 hex><digit>.<8 digits>: true
+  two consecutive uniqid() share their first 10 hex digits: true
+(9) random_bytes, random_int: no seed affects them
+  the same after the same mt_srand: false
+(10) gmp: gmp_random_seed makes gmp_random_bits and gmp_random_range repeat
+  the same after the same seed: true
+  gmp_random exists on 8.5.12: false
+(11) the random errors and the IntervalBoundary enum
+  IntervalBoundary cases: ClosedOpen ClosedClosed OpenClosed OpenOpen
+  getInt(5, 1): ValueError
+done

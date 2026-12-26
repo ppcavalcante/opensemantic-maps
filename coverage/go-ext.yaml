@@ -1,0 +1,35 @@
+# Third-party Go API surfaces, pinned by module version. `make surface-ext`
+# regenerates coverage/go-ext-<name>-api-surface.txt from each entry with
+# build/surface_gomod. A version bump is a surface diff: new symbols appear
+# as unreviewed in the matching maps/go-ext-<name>.yaml.
+surfaces:
+  - name: gorilla-mux
+    module: github.com/gorilla/mux@v1.8.1
+    packages: [github.com/gorilla/mux]
+  - name: gorilla-websocket
+    module: github.com/gorilla/websocket@v1.5.3
+    packages: [github.com/gorilla/websocket]
+  - name: jwt
+    module: github.com/golang-jwt/jwt/v5@v5.3.1
+    packages: [github.com/golang-jwt/jwt/v5]
+  - name: chi
+    module: github.com/go-chi/chi/v5@v5.3.1
+    packages: [github.com/go-chi/chi/v5, github.com/go-chi/chi/v5/middleware]
+  - name: gin
+    module: github.com/gin-gonic/gin@v1.12.0
+    packages: [github.com/gin-gonic/gin]
+  - name: echo
+    module: github.com/labstack/echo/v5@v5.3.1
+    packages: [github.com/labstack/echo/v5, github.com/labstack/echo/v5/middleware]
+  - name: grpc
+    module: google.golang.org/grpc@v1.83.1
+    packages: [google.golang.org/grpc, google.golang.org/grpc/metadata, google.golang.org/grpc/credentials, google.golang.org/grpc/credentials/insecure, google.golang.org/grpc/peer]
+  - name: gorm
+    module: gorm.io/gorm@v1.31.2
+    packages: [gorm.io/gorm]
+  - name: sqlx
+    module: github.com/jmoiron/sqlx@v1.4.0
+    packages: [github.com/jmoiron/sqlx]
+  - name: httprouter
+    module: github.com/julienschmidt/httprouter@v1.3.0
+    packages: [github.com/julienschmidt/httprouter]

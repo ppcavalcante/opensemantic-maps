@@ -1,0 +1,3 @@
+cacti lib/database.php:46 db_connect_real PDO.PDO sink/net-outbound
+cacti lib/ldap.php:522 Connect ldap.ldap_connect sink/net-outbound
+2 functions

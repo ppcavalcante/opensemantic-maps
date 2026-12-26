@@ -1,0 +1,103 @@
+# Semantic map for github.com/jmoiron/sqlx v1.4.0 — a Go framework map (design §6.4).
+# Surface pinned in coverage/go-ext.yaml. Policy as the stdlib map (DECISIONS.md D18).
+
+lang: go
+surface: coverage/go-ext-sqlx-api-surface.txt
+
+entries:
+  # ── github.com/jmoiron/sqlx ─────────────────────────────────────
+  - {api: github.com/jmoiron/sqlx.Conn.GetContext, roles: [{role: sink, facet: sql, args: [2], note: the query TEXT; the values are bound parameters}, {role: source, facet: database, args: [1]}]}
+  - {api: github.com/jmoiron/sqlx.Conn.PreparexContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Conn.QueryRowxContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Conn.QueryxContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Conn.SelectContext, roles: [{role: sink, facet: sql, args: [2], note: the query TEXT; the values are bound parameters}, {role: source, facet: database, args: [1]}]}
+  - {api: github.com/jmoiron/sqlx.Connect, role: sink, facet: net-outbound, args: [1], note: 'the DSN: host, credentials and driver options'}
+  - {api: github.com/jmoiron/sqlx.ConnectContext, role: sink, facet: net-outbound, args: [2], note: 'the DSN: host, credentials and driver options'}
+  - {api: github.com/jmoiron/sqlx.DB.Get, roles: [{role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}, {role: source, facet: database, args: [0]}]}
+  - {api: github.com/jmoiron/sqlx.DB.GetContext, roles: [{role: sink, facet: sql, args: [2], note: the query TEXT; the values are bound parameters}, {role: source, facet: database, args: [1]}]}
+  - {api: github.com/jmoiron/sqlx.DB.MustExec, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.DB.MustExecContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.DB.NamedExec, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.DB.NamedExecContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.DB.NamedQuery, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.DB.NamedQueryContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.DB.PrepareNamed, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.DB.PrepareNamedContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.DB.Preparex, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.DB.PreparexContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.DB.QueryRowx, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.DB.QueryRowxContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.DB.Queryx, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.DB.QueryxContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.DB.Select, roles: [{role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}, {role: source, facet: database, args: [0]}]}
+  - {api: github.com/jmoiron/sqlx.DB.SelectContext, roles: [{role: sink, facet: sql, args: [2], note: the query TEXT; the values are bound parameters}, {role: source, facet: database, args: [1]}]}
+  - {api: github.com/jmoiron/sqlx.Execer.Exec, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.ExecerContext.ExecContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Get, roles: [{role: sink, facet: sql, args: [2]}, {role: source, facet: database, args: [1]}]}
+  - {api: github.com/jmoiron/sqlx.GetContext, roles: [{role: sink, facet: sql, args: [3]}, {role: source, facet: database, args: [2]}]}
+  - {api: github.com/jmoiron/sqlx.LoadFile, role: sink, facet: sql, args: [1], note: executes the SQL in a file at a host path}
+  - {api: github.com/jmoiron/sqlx.LoadFileContext, role: sink, facet: sql, args: [2], note: executes the SQL in a file at a host path}
+  - {api: github.com/jmoiron/sqlx.MapScan, role: source, facet: database, args: [1]}
+  - {api: github.com/jmoiron/sqlx.MustConnect, role: sink, facet: net-outbound, args: [1], note: 'the DSN: host, credentials and driver options'}
+  - {api: github.com/jmoiron/sqlx.MustExec, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.MustExecContext, role: sink, facet: sql, args: [2], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.MustOpen, role: sink, facet: net-outbound, args: [1], note: 'the DSN: host, credentials and driver options'}
+  - {api: github.com/jmoiron/sqlx.NamedExec, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.NamedExecContext, role: sink, facet: sql, args: [2], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.NamedQuery, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.NamedQueryContext, role: sink, facet: sql, args: [2], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.NamedStmt.Get, role: source, facet: database, args: [0], note: rows read back; the query text was fixed at Prepare}
+  - {api: github.com/jmoiron/sqlx.NamedStmt.GetContext, role: source, facet: database, args: [1], note: rows read back; the query text was fixed at Prepare}
+  - {api: github.com/jmoiron/sqlx.NamedStmt.Select, role: source, facet: database, args: [0], note: rows read back; the query text was fixed at Prepare}
+  - {api: github.com/jmoiron/sqlx.NamedStmt.SelectContext, role: source, facet: database, args: [1], note: rows read back; the query text was fixed at Prepare}
+  - {api: github.com/jmoiron/sqlx.Open, role: sink, facet: net-outbound, args: [1], note: 'the DSN: host, credentials and driver options'}
+  - {api: github.com/jmoiron/sqlx.Preparer.Prepare, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.PreparerContext.PrepareContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Preparex, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.PreparexContext, role: sink, facet: sql, args: [2], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Queryer.Query, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Queryer.QueryRowx, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Queryer.Queryx, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.QueryerContext.QueryContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.QueryerContext.QueryRowxContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.QueryerContext.QueryxContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Row.MapScan, role: source, facet: database, args: [0]}
+  - {api: github.com/jmoiron/sqlx.Row.Scan, role: source, facet: database, args: [0]}
+  - {api: github.com/jmoiron/sqlx.Row.SliceScan, role: source, facet: database, returns: [0]}
+  - {api: github.com/jmoiron/sqlx.Row.StructScan, role: source, facet: database, args: [0]}
+  - {api: github.com/jmoiron/sqlx.Rows.MapScan, role: source, facet: database, args: [0]}
+  - {api: github.com/jmoiron/sqlx.Rows.SliceScan, role: source, facet: database, returns: [0]}
+  - {api: github.com/jmoiron/sqlx.Rows.StructScan, role: source, facet: database, args: [0]}
+  - {api: github.com/jmoiron/sqlx.Select, roles: [{role: sink, facet: sql, args: [2]}, {role: source, facet: database, args: [1]}]}
+  - {api: github.com/jmoiron/sqlx.SelectContext, roles: [{role: sink, facet: sql, args: [3]}, {role: source, facet: database, args: [2]}]}
+  - {api: github.com/jmoiron/sqlx.SliceScan, role: source, facet: database, returns: [0]}
+  - {api: github.com/jmoiron/sqlx.Stmt.Get, role: source, facet: database, args: [0], note: rows read back; the query text was fixed at Prepare}
+  - {api: github.com/jmoiron/sqlx.Stmt.GetContext, role: source, facet: database, args: [1], note: rows read back; the query text was fixed at Prepare}
+  - {api: github.com/jmoiron/sqlx.Stmt.Select, role: source, facet: database, args: [0], note: rows read back; the query text was fixed at Prepare}
+  - {api: github.com/jmoiron/sqlx.Stmt.SelectContext, role: source, facet: database, args: [1], note: rows read back; the query text was fixed at Prepare}
+  - {api: github.com/jmoiron/sqlx.StructScan, role: source, facet: database, args: [1]}
+  - {api: github.com/jmoiron/sqlx.Tx.Get, roles: [{role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}, {role: source, facet: database, args: [0]}]}
+  - {api: github.com/jmoiron/sqlx.Tx.GetContext, roles: [{role: sink, facet: sql, args: [2], note: the query TEXT; the values are bound parameters}, {role: source, facet: database, args: [1]}]}
+  - {api: github.com/jmoiron/sqlx.Tx.MustExec, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Tx.MustExecContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Tx.NamedExec, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Tx.NamedExecContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Tx.NamedQuery, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Tx.PrepareNamed, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Tx.PrepareNamedContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Tx.Preparex, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Tx.PreparexContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Tx.QueryRowx, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Tx.QueryRowxContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Tx.Queryx, role: sink, facet: sql, args: [0], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Tx.QueryxContext, role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}
+  - {api: github.com/jmoiron/sqlx.Tx.Select, roles: [{role: sink, facet: sql, args: [1], note: the query TEXT; the values are bound parameters}, {role: source, facet: database, args: [0]}]}
+  - {api: github.com/jmoiron/sqlx.Tx.SelectContext, roles: [{role: sink, facet: sql, args: [2], note: the query TEXT; the values are bound parameters}, {role: source, facet: database, args: [1]}]}
+
+exclusions:
+  # ── github.com/jmoiron/sqlx ─────────────────────────────────────
+  - {match: github.com/jmoiron/sqlx.In, as_of: v1.4.0, reason: 'rewrites a query''s IN (?) bindvars; the query it returns reaches a mapped sink'}
+  - {match: github.com/jmoiron/sqlx.Named, as_of: v1.4.0, reason: binds a struct into a named query's parameters}
+  - {match: github.com/jmoiron/sqlx.*, as_of: v1.4.0, reason: 'reviewed at v1.4.0: the rest — bindvar rewriting, name mapping, transactions, Unsafe mode, column metadata, driver helpers'}
+  - {match: github.com/jmoiron/sqlx.NamedStmt.*, as_of: v1.4.0, reason: 'a prepared named statement: values are bound — the text was fixed at PrepareNamed'}
+  - {match: github.com/jmoiron/sqlx.Stmt.*, as_of: v1.4.0, reason: 'a prepared statement: values are bound — the query text was fixed at Preparex, the mapped sink'}

@@ -1,0 +1,641 @@
+api                                          role       oracle  found  recall  extra  fnval
+re.Pattern.match                             sanitizer       9      0      0%      2      0
+struct.Struct.unpack                         sink            9      0      0%      0      0
+struct.Struct.unpack                         source          9      0      0%      0      0
+compression.zstd.ZstdFile                    sink            3      0      0%      0      0
+compression.zstd.ZstdFile                    propagator      3      0      0%      0      0
+typing.IO.read                               source          2      0      0%     14      0
+asyncio.subprocess.Process.stderr            source          1      0      0%      0      0
+asyncio.subprocess.Process.stdout            source          1      0      0%      0      0
+types.FrameType.f_locals                     sink            1      0      0%      0      0
+_csv.Writer.writerows                        propagator      0      0       -      0      0
+builtins.ascii                               propagator      0      0       -      0      0
+builtins.breakpoint                          sink            0      0       -      0      0
+builtins.bytearray.fromhex                   propagator      0      0       -      0      0
+builtins.bytes.fromhex                       propagator      0      0       -      0      0
+builtins.compile                             sink            0      0       -      0      0
+builtins.complex                             sanitizer       0      0       -      0      0
+builtins.delattr                             sink            0      0       -      0      0
+builtins.eval                                sink            0      0       -      0      0
+builtins.exec                                sink            0      0       -      0      0
+builtins.format                              propagator      0      0       -      0      0
+builtins.globals                             sink            0      0       -      0      0
+compileall.compile_file                      sink            0      0       -      0      0
+configparser.RawConfigParser.read            sink            0      0       -      0      0
+configparser.RawConfigParser.read            source          0      0       -      0      0
+csv.reader                                   source          0      0       -      0      0
+ctypes.CDLL                                  sink            0      0       -      0      0
+ctypes.c_char_p                              sink            0      0       -      0      0
+email.feedparser.FeedParser.feed             sink            0      0       -      0      0
+email.parser.Parser.parsestr                 sink            0      0       -      0      0
+fcntl.ioctl                                  sink            0      0       -      0      0
+filecmp.cmp                                  sink            0      0       -      0      0
+filecmp.cmpfiles                             sink            0      0       -      0      0
+filecmp.dircmp                               sink            0      0       -      0      0
+fileinput.FileInput                          sink            0      0       -      0      0
+fileinput.FileInput                          source          0      0       -      0      0
+fileinput.FileInput.readline                 source          0      0       -      0      0
+fileinput.hook_compressed                    sink            0      0       -      0      0
+fileinput.input                              sink            0      0       -      0      0
+fileinput.input                              source          0      0       -      0      0
+genericpath.commonprefix                     sanitizer       0      0       -      0      0
+glob.glob                                    sink            0      0       -      0      0
+glob.glob0                                   sink            0      0       -      0      0
+glob.glob1                                   sink            0      0       -      0      0
+glob.iglob                                   sink            0      0       -      0      0
+hashlib.sha224                               crypto          0      0       -      0      0
+html.parser.HTMLParser.feed                  sink            0      0       -      0      0
+http.client.HTTPResponse.read                source          0      0       -      0      0
+http.server.BaseHTTPRequestHandler           entrypoint      0      0       -      0      0
+importlib.import_module                      sink            0      0       -      0      0
+importlib.metadata.Distribution.at           sink            0      0       -      0      0
+importlib.metadata.Distribution.entry_points source          0      0       -      0      0
+importlib.metadata.Distribution.metadata     source          0      0       -      0      0
+importlib.metadata.Distribution.read_text    sink            0      0       -      0      0
+importlib.metadata.Distribution.read_text    source          0      0       -      0      0
+importlib.metadata.Distribution.version      source          0      0       -      0      0
+importlib.resources.abc.Traversable.open     sink            0      0       -      0      0
+io.BufferedIOBase.read1                      source          0      0       -      0      0
+io.BufferedIOBase.readinto                   source          0      0       -      0      0
+io.BufferedIOBase.readinto1                  source          0      0       -      0      0
+io.BufferedRWPair.peek                       source          0      0       -      0      0
+io.BufferedRandom.peek                       source          0      0       -      0      0
+io.BufferedReader.peek                       source          0      0       -      0      0
+io.BufferedReader.truncate                   sink            0      0       -      1      0
+io.FileIO                                    sink            0      0       -      0      0
+io.FileIO.read                               source          0      0       -     14      0
+io.IOBase.read                               source          0      0       -      0      0
+io.IOBase.readline                           source          0      0       -      1      0
+io.IOBase.readlines                          source          0      0       -      0      0
+io.IOBase.write                              sink            0      0       -      0      0
+io.IOBase.writelines                         sink            0      0       -      0      0
+io.RawIOBase.read                            source          0      0       -      0      0
+io.RawIOBase.readall                         source          0      0       -      0      0
+io.RawIOBase.readinto                        source          0      0       -      0      0
+io.RawIOBase.write                           sink            0      0       -      9      0
+io.TextIOBase.readline                       source          0      0       -      0      0
+io.TextIOBase.readlines                      source          0      0       -      0      0
+io.TextIOBase.writelines                     sink            0      0       -      0      0
+io.TextIOWrapper.readline                    source          0      0       -      0      0
+io.TextIOWrapper.truncate                    sink            0      0       -      1      0
+io.open                                      sink            0      0       -      0      0
+io.open_code                                 sink            0      0       -      0      0
+linecache.getline                            sink            0      0       -      0      0
+linecache.getline                            source          0      0       -      0      0
+linecache.getlines                           sink            0      0       -      0      0
+linecache.getlines                           source          0      0       -      0      0
+linecache.updatecache                        sink            0      0       -      0      0
+linecache.updatecache                        source          0      0       -      0      0
+logging.Logger.critical                      sink            0      0       -      1      0
+logging.Logger.exception                     sink            0      0       -      1      0
+logging.Logger.log                           sink            0      0       -      2      0
+logging.warning                              sink            0      0       -      0      0
+logging.config.dictConfig                    sink            0      0       -      0      0
+logging.handlers.RotatingFileHandler         sink            0      0       -      0      0
+mmap.mmap.move                               sink            0      0       -      0      0
+mmap.mmap.read                               source          0      0       -      0      0
+mmap.mmap.read_byte                          source          0      0       -      0      0
+mmap.mmap.readline                           source          0      0       -      0      0
+mmap.mmap.resize                             sink            0      0       -      0      0
+mmap.mmap.write                              sink            0      0       -      0      0
+mmap.mmap.write_byte                         sink            0      0       -      0      0
+nt.environ                                   source          0      0       -      0      0
+optparse.OptionParser.parse_args             source          0      0       -      0      0
+optparse.OptionParser.values                 source          0      0       -      0      0
+os._Environ.pop                              source          0      0       -      0      0
+os._Environ.setdefault                       source          0      0       -      0      0
+os._wrap_close.read                          source          0      0       -      0      0
+os._wrap_close.readline                      source          0      0       -      0      0
+os._wrap_close.readlines                     source          0      0       -      0      0
+os._wrap_close.write                         sink            0      0       -      0      0
+os._wrap_close.writelines                    sink            0      0       -      0      0
+os.add_dll_directory                         sink            0      0       -      0      0
+os.chflags                                   config          0      0       -      0      0
+os.chroot                                    config          0      0       -      0      0
+os.copy_file_range                           propagator      0      0       -      0      0
+os.environb                                  source          0      0       -      0      0
+os.execl                                     sink            0      0       -      0      0
+os.execle                                    sink            0      0       -      0      0
+os.execlp                                    sink            0      0       -      0      0
+os.execlpe                                   sink            0      0       -      0      0
+os.execv                                     sink            0      0       -      0      0
+os.execve                                    sink            0      0       -      0      0
+os.execvp                                    sink            0      0       -      0      0
+os.execvpe                                   sink            0      0       -      0      0
+os.forkpty                                   sink            0      0       -      0      0
+os.ftruncate                                 sink            0      0       -      0      0
+os.fwalk                                     sink            0      0       -      0      0
+os.get_exec_path                             source          0      0       -      0      0
+os.getenv                                    source          0      0       -      0      0
+os.getenvb                                   source          0      0       -      0      0
+os.getrandom                                 crypto          0      0       -      0      0
+os.initgroups                                config          0      0       -      0      0
+os.lchflags                                  config          0      0       -      0      0
+os.lchmod                                    config          0      0       -      0      0
+os.lchown                                    config          0      0       -      0      0
+os.popen                                     sink            0      0       -      0      0
+os.posix_fallocate                           sink            0      0       -      0      0
+os.posix_spawn                               sink            0      0       -      0      0
+os.posix_spawnp                              sink            0      0       -      0      0
+os.pread                                     source          0      0       -      0      0
+os.preadv                                    source          0      0       -      0      0
+os.pwrite                                    sink            0      0       -      0      0
+os.pwritev                                   sink            0      0       -      0      0
+os.readinto                                  source          0      0       -      0      0
+os.readv                                     source          0      0       -      0      0
+os.removedirs                                sink            0      0       -      0      0
+os.removexattr                               sink            0      0       -      0      0
+os.rename                                    sink            0      0       -      0      0
+os.renames                                   sink            0      0       -      0      0
+os.sendfile                                  propagator      0      0       -      0      0
+os.setegid                                   config          0      0       -      0      0
+os.seteuid                                   config          0      0       -      0      0
+os.setgid                                    config          0      0       -      0      0
+os.setgroups                                 config          0      0       -      0      0
+os.setns                                     config          0      0       -      0      0
+os.setregid                                  config          0      0       -      0      0
+os.setresgid                                 config          0      0       -      0      0
+os.setresuid                                 config          0      0       -      0      0
+os.setreuid                                  config          0      0       -      0      0
+os.setuid                                    config          0      0       -      0      0
+os.setxattr                                  sink            0      0       -      0      0
+os.spawnl                                    sink            0      0       -      0      0
+os.spawnle                                   sink            0      0       -      0      0
+os.spawnlp                                   sink            0      0       -      0      0
+os.spawnlpe                                  sink            0      0       -      0      0
+os.spawnv                                    sink            0      0       -      0      0
+os.spawnve                                   sink            0      0       -      0      0
+os.spawnvp                                   sink            0      0       -      0      0
+os.spawnvpe                                  sink            0      0       -      0      0
+os.splice                                    propagator      0      0       -      0      0
+os.startfile                                 sink            0      0       -      0      0
+os.system                                    sink            0      0       -      0      0
+os.truncate                                  sink            0      0       -      0      0
+os.unshare                                   config          0      0       -      0      0
+os.writev                                    sink            0      0       -      0      0
+pathlib.Path.chmod                           config          0      0       -      0      0
+pathlib.Path.copy                            sink            0      0       -      0      0
+pathlib.Path.copy                            sink            0      0       -      0      0
+pathlib.Path.copy_into                       sink            0      0       -      0      0
+pathlib.Path.copy_into                       sink            0      0       -      0      0
+pathlib.Path.glob                            sink            0      0       -      0      0
+pathlib.Path.hardlink_to                     sink            0      0       -      0      0
+pathlib.Path.lchmod                          config          0      0       -      0      0
+pathlib.Path.move                            sink            0      0       -      0      0
+pathlib.Path.move_into                       sink            0      0       -      0      0
+pathlib.Path.read_bytes                      sink            0      0       -      0      0
+pathlib.Path.read_bytes                      source          0      0       -      0      0
+pathlib.Path.read_text                       sink            0      0       -      0      0
+pathlib.Path.read_text                       source          0      0       -      0      0
+pathlib.Path.readlink                        sink            0      0       -      0      0
+pathlib.Path.rename                          sink            0      0       -      0      0
+pathlib.Path.resolve                         sanitizer       0      0       -      0      0
+pathlib.Path.rglob                           sink            0      0       -      0      0
+pathlib.Path.symlink_to                      sink            0      0       -      0      0
+pathlib.Path.touch                           sink            0      0       -      0      0
+pathlib.Path.walk                            sink            0      0       -      0      0
+pathlib.Path.write_bytes                     sink            0      0       -      0      0
+pathlib.Path.write_text                      sink            0      0       -      0      0
+pathlib.PurePath.is_relative_to              sanitizer       0      0       -      0      0
+pathlib.PurePath.relative_to                 sanitizer       0      0       -      0      0
+pathlib.PurePath.with_name                   propagator      0      0       -      0      0
+pipes.Template.append                        sink            0      0       -      0      0
+pipes.Template.copy                          sink            0      0       -      0      0
+pipes.Template.copy                          sink            0      0       -      0      0
+pipes.Template.open                          sink            0      0       -      0      0
+pipes.Template.open                          sink            0      0       -      0      0
+pipes.Template.prepend                       sink            0      0       -      0      0
+posix.environ                                source          0      0       -      0      0
+posixpath.commonpath                         sanitizer       0      0       -      0      0
+posixpath.expandvars                         source          0      0       -      0      0
+posixpath.relpath                            sanitizer       0      0       -      0      0
+pty.fork                                     sink            0      0       -      0      0
+pty.spawn                                    sink            0      0       -      0      0
+re.Pattern.fullmatch                         sanitizer       0      0       -      1      1
+resource.prlimit                             config          0      0       -      0      0
+resource.setrlimit                           config          0      0       -      0      0
+runpy.run_module                             sink            0      0       -      0      0
+shutil.chown                                 config          0      0       -      0      0
+shutil.copy                                  sink            0      0       -      0      0
+shutil.copy                                  sink            0      0       -      0      0
+shutil.copy2                                 sink            0      0       -      0      0
+shutil.copy2                                 sink            0      0       -      0      0
+shutil.copyfile                              sink            0      0       -      0      0
+shutil.copyfile                              sink            0      0       -      0      0
+shutil.copyfileobj                           propagator      0      0       -      0      0
+shutil.copymode                              config          0      0       -      0      0
+shutil.copystat                              config          0      0       -      0      0
+shutil.copytree                              sink            0      0       -      0      0
+shutil.copytree                              sink            0      0       -      0      0
+shutil.make_archive                          sink            0      0       -      0      0
+shutil.make_archive                          sink            0      0       -      0      0
+shutil.move                                  sink            0      0       -      0      0
+shutil.unpack_archive                        sink            0      0       -      0      0
+shutil.unpack_archive                        sink            0      0       -      0      0
+shutil.which                                 sink            0      0       -      0      0
+signal.sigtimedwait                          entrypoint      0      0       -      0      0
+signal.sigwaitinfo                           entrypoint      0      0       -      0      0
+sqlite3.Connection.execute                   sink            0      0       -      0      0
+sqlite3.Cursor.execute                       sink            0      0       -      0      0
+subprocess.CalledProcessError.output         source          0      0       -      0      0
+subprocess.CalledProcessError.stderr         source          0      0       -      0      0
+subprocess.CalledProcessError.stdout         source          0      0       -      0      0
+subprocess.CompletedProcess.stderr           source          0      0       -      0      0
+subprocess.CompletedProcess.stdout           source          0      0       -      0      0
+subprocess.Popen.communicate                 sink            0      0       -      0      0
+subprocess.Popen.communicate                 source          0      0       -      0      0
+subprocess.TimeoutExpired.output             source          0      0       -      0      0
+subprocess.TimeoutExpired.stderr             source          0      0       -      0      0
+subprocess.TimeoutExpired.stdout             source          0      0       -      0      0
+subprocess.check_call                        sink            0      0       -      0      0
+subprocess.getoutput                         sink            0      0       -      0      0
+subprocess.getoutput                         source          0      0       -      0      0
+subprocess.getstatusoutput                   sink            0      0       -      0      0
+subprocess.getstatusoutput                   source          0      0       -      0      0
+subprocess.run                               sink            0      0       -      0      0
+sys.breakpointhook                           sink            0      0       -      0      0
+sys.meta_path                                sink            0      0       -      0      0
+sys.orig_argv                                source          0      0       -      0      0
+sys.path_hooks                               sink            0      0       -      0      0
+sys.pycache_prefix                           sink            0      0       -      0      0
+sys.remote_exec                              sink            0      0       -      0      0
+sys.set_int_max_str_digits                   config          0      0       -      0      0
+tarfile.LinkOutsideDestinationError          sanitizer       0      0       -      0      0
+tarfile.TarFile                              sink            0      0       -      0      0
+tarfile.TarFile                              sink            0      0       -      0      0
+tarfile.TarFile.extractfile                  source          0      0       -      0      0
+tarfile.TarFile.getmember                    source          0      0       -      0      0
+tarfile.TarFile.getmembers                   source          0      0       -      0      0
+tarfile.TarFile.utime                        sink            0      0       -      0      0
+tarfile.TarInfo.mode                         source          0      0       -      9      0
+tarfile.data_filter                          sanitizer       0      0       -      0      0
+tarfile.fully_trusted_filter                 config          0      0       -      0      1
+tarfile.is_tarfile                           sink            0      0       -      0      0
+tarfile.tar_filter                           sanitizer       0      0       -      0      0
+tempfile.SpooledTemporaryFile                sink            0      0       -      0      0
+tempfile.SpooledTemporaryFile.read           source          0      0       -      0      0
+tempfile.SpooledTemporaryFile.read1          source          0      0       -      0      0
+tempfile.SpooledTemporaryFile.readinto       source          0      0       -      0      0
+tempfile.SpooledTemporaryFile.readinto1      source          0      0       -      0      0
+tempfile.SpooledTemporaryFile.readline       source          0      0       -      0      0
+tempfile.SpooledTemporaryFile.readlines      source          0      0       -      0      0
+tempfile.SpooledTemporaryFile.truncate       sink            0      0       -      0      0
+tempfile.SpooledTemporaryFile.write          sink            0      0       -      0      0
+tempfile.SpooledTemporaryFile.writelines     sink            0      0       -      0      0
+tempfile.TemporaryFile                       sink            0      0       -      0      0
+tempfile._TemporaryFileWrapper.read          source          0      0       -      1      0
+tempfile._TemporaryFileWrapper.readline      source          0      0       -      0      0
+tempfile._TemporaryFileWrapper.readlines     source          0      0       -      0      0
+tempfile._TemporaryFileWrapper.truncate      sink            0      0       -      0      0
+tempfile._TemporaryFileWrapper.write         sink            0      0       -      1      0
+tempfile._TemporaryFileWrapper.writelines    sink            0      0       -      0      0
+tempfile.mkstemp                             sink            0      0       -      0      0
+tempfile.mktemp                              sink            0      0       -      0      0
+tomllib.load                                 sink            0      0       -      0      0
+tomllib.load                                 source          0      0       -      0      0
+tomllib.loads                                sink            0      0       -      0      0
+tomllib.loads                                source          0      0       -      0      0
+typing.IO.readline                           source          0      0       -      1      0
+typing.IO.readlines                          source          0      0       -      0      0
+typing.IO.truncate                           sink            0      0       -      3      0
+urllib.parse.unquote                         propagator      0      0       -      0      0
+urllib.parse.urljoin                         propagator      0      0       -      0      0
+urllib.request.pathname2url                  sanitizer       0      0       -      0      0
+urllib.request.url2pathname                  propagator      0      0       -      0      0
+venv.EnvBuilder.create                       sink            0      0       -      0      0
+venv.EnvBuilder.ensure_directories           sink            0      0       -      0      0
+warnings.showwarning                         sink            0      0       -      0      0
+xmlrpc.client.ServerProxy                    sink            0      0       -      0      0
+xmlrpc.client.Transport.parse_response       sink            0      0       -      0      0
+xmlrpc.client.Transport.parse_response       source          0      0       -      0      0
+zipfile.ZipFile                              sink            0      0       -      0      0
+zipfile.ZipFile                              sink            0      0       -      0      0
+zipfile.ZipFile.getinfo                      source          0      0       -      0      0
+zipfile.ZipFile.infolist                     source          0      0       -      0      0
+zipfile.ZipFile.namelist                     source          0      0       -      0      0
+zipfile.ZipFile.open                         source          0      0       -      0      0
+zipfile.ZipFile.read                         source          0      0       -      0      0
+zipfile.ZipFile.write                        sink            0      0       -      0      0
+zipfile.ZipInfo.external_attr                source          0      0       -      0      0
+zipfile.ZipInfo.filename                     source          0      0       -      0      0
+zipfile.is_zipfile                           sink            0      0       -      0      0
+pathlib.Path.open                            sink           10      2     20%      0      0
+io.BufferedIOBase.write                      sink           12      3     25%      8      0
+subprocess.Popen.stdout                      source          4      1     25%      0      0
+pathlib.PurePath.name                        sanitizer       9      3     33%      0      0
+pathlib.Path.unlink                          sink            8      3     38%      0      0
+builtins.str.format_map                      propagator      2      1     50%      0      0
+subprocess.Popen.stdin                       sink            2      1     50%      0      0
+logging.Logger.error                         sink            3      2     67%      0      0
+io.BufferedWriter.write                      sink            7      5     71%      4      0
+typing.IO.write                              sink            8      6     75%      9      0
+io.TextIOBase.read                           source          5      4     80%     10      0
+logging.Logger.warning                       sink            6      5     83%      0      0
+builtins.str.format                          propagator     31     27     87%      0      0
+logging.Logger.info                          sink           18     16     89%     10      0
+io.TextIOBase.write                          sink           10      9     90%      7      0
+builtins.print                               sink          136    136    100%      0      0
+builtins.str                                 propagator    127    127    100%      0      0
+builtins.getattr                             sink          110    110    100%      0      0
+os.environ                                   source         91     91    100%      1      0
+os._Environ.get                              source         82     82    100%      0      0
+builtins.int                                 sanitizer      79     79    100%      0      0
+posixpath.join                               propagator     41     41    100%      0      0
+ntpath.join                                  propagator     39     39    100%      0      0
+builtins.open                                sink           36     36    100%      0      0
+http.server.BaseHTTPRequestHandler.send_header config         28     28    100%      0      0
+builtins.hasattr                             sink           27     27    100%      0      0
+os.urandom                                   crypto         19     19    100%      0      0
+posixpath.normpath                           sanitizer      19     19    100%      0      0
+json.dumps                                   propagator     15     15    100%      0      0
+os.open                                      sink           14     14    100%      0      0
+io.BufferedIOBase.read                       source         13     13    100%     35      0
+http.server.BaseHTTPRequestHandler.send_error sink           12     12    100%      0      0
+builtins.setattr                             sink           11     11    100%      0      0
+builtins.float                               sanitizer      10     10    100%      0      0
+hashlib.sha256                               crypto          9      9    100%      0      2
+os.read                                      source          7      7    100%      0      0
+socketserver.StreamRequestHandler.wfile      sink            7      7    100%      0      0
+sys.argv                                     source          7      7    100%      0      0
+http.server.BaseHTTPRequestHandler.headers   source          6      6    100%      0      0
+ntpath.realpath                              sanitizer       6      6    100%      0      0
+pathlib.PurePath.joinpath                    propagator      6      6    100%      0      0
+posixpath.abspath                            sanitizer       6      6    100%      0      0
+posixpath.realpath                           sanitizer       6      6    100%      0      0
+hmac.compare_digest                          guard           5      5    100%      0      0
+html.escape                                  sanitizer       5      5    100%      0      0
+os.listdir                                   sink            5      5    100%      0      0
+os.listdir                                   source          5      5    100%      0      0
+os.unlink                                    sink            5      5    100%      0      0
+os.write                                     sink            5      5    100%      0      0
+pathlib.Path.iterdir                         sink            5      5    100%      1      0
+binascii.a2b_base64                          propagator      4      4    100%      0      0
+logging.debug                                sink            4      4    100%      0      0
+os.utime                                     sink            4      4    100%      0      0
+pathlib.Path.absolute                        sanitizer       4      4    100%      0      0
+random.randint                               crypto          4      4    100%      0      0
+signal.signal                                entrypoint      4      4    100%      0      0
+subprocess.Popen                             sink            4      4    100%      0      0
+sys.stdin                                    source          4      4    100%      0      0
+http.server.BaseHTTPRequestHandler.path      source          3      3    100%      5      0
+json.loads                                   sink            3      3    100%      0      0
+json.loads                                   source          3      3    100%      0      0
+os.link                                      sink            3      3    100%      0      1
+os.mkdir                                     sink            3      3    100%      0      0
+os.rmdir                                     sink            3      3    100%      0      0
+os.scandir                                   sink            3      3    100%      0      0
+pathlib.Path.rmdir                           sink            3      3    100%      2      0
+posixpath.basename                           sanitizer       3      3    100%      0      0
+random.random                                crypto          3      3    100%      0      0
+re.Pattern.search                            sanitizer       3      3    100%      2      0
+shutil.rmtree                                sink            3      3    100%      0      0
+subprocess.call                              sink            3      3    100%      0      0
+tarfile.TarInfo.name                         source          3      3    100%      3      0
+traceback.format_exception                   propagator      3      3    100%      0      0
+builtins.input                               source          2      2    100%      1      1
+builtins.vars                                sink            2      2    100%      0      0
+hashlib.new                                  crypto          2      2    100%      0      0
+json.dump                                    propagator      2      2    100%      0      0
+json.load                                    sink            2      2    100%      0      0
+json.load                                    source          2      2    100%      0      0
+logging.Logger.debug                         sink            2      2    100%      0      0
+marshal.dump                                 propagator      2      2    100%      0      0
+operator.attrgetter                          sink            2      2    100%      0      0
+os.access                                    sink            2      2    100%      0      0
+os.chmod                                     config          2      2    100%      0      0
+os.fork                                      sink            2      2    100%      0      0
+os.makedirs                                  sink            2      2    100%      0      0
+os.replace                                   sink            2      2    100%      0      0
+pathlib.Path.mkdir                           sink            2      2    100%      3      0
+random.seed                                  crypto          2      2    100%      0      0
+re.match                                     sanitizer       2      2    100%      0      0
+re.search                                    sanitizer       2      2    100%      0      0
+subprocess.check_output                      sink            2      2    100%      0      0
+subprocess.check_output                      source          2      2    100%      0      0
+tarfile.open                                 sink            2      2    100%      0      0
+tarfile.open                                 sink            2      2    100%      0      0
+traceback.format_exc                         propagator      2      2    100%      0      0
+urllib.parse.quote                           sanitizer       2      2    100%      0      0
+warnings.warn                                sink            2      2    100%      0      0
+asyncio.subprocess.create_subprocess_exec    sink            1      1    100%      0      0
+base64.b64decode                             propagator      1      1    100%      0      0
+binascii.unhexlify                           propagator      1      1    100%      0      0
+builtins.repr                                propagator      1      1    100%      0      0
+getpass.getpass                              source          1      1    100%      0      0
+getpass.getuser                              source          1      1    100%      0      0
+hashlib.pbkdf2_hmac                          crypto          1      1    100%      0      0
+hmac.new                                     crypto          1      1    100%      0      0
+http.server.BaseHTTPRequestHandler.address_string source          1      1    100%      0      0
+http.server.BaseHTTPRequestHandler.requestline source          1      1    100%      0      0
+http.server.ThreadingHTTPServer              entrypoint      1      1    100%      0      0
+io.BufferedRandom.truncate                   sink            1      1    100%      0      0
+io.BufferedWriter.truncate                   sink            1      1    100%      0      0
+io.IOBase.truncate                           sink            1      1    100%      0      0
+logging.Logger.handle                        sink            1      1    100%      0      0
+logging.config.fileConfig                    sink            1      1    100%      0      0
+logging.config.fileConfig                    sink            1      1    100%      0      0
+mmap.mmap                                    source          1      1    100%      0      0
+os._Environ.copy                             source          1      1    100%      0      0
+os.chown                                     config          1      1    100%      0      0
+os.fchmod                                    config          1      1    100%      0      0
+os.fchown                                    config          1      1    100%      0      0
+os.mkfifo                                    sink            1      1    100%      0      0
+os.mknod                                     sink            1      1    100%      0      0
+os.readlink                                  sink            1      1    100%      0      0
+os.remove                                    sink            1      1    100%      0      0
+os.symlink                                   sink            1      1    100%      0      0
+os.umask                                     config          1      1    100%      0      0
+os.walk                                      sink            1      1    100%      0      0
+pathlib.Path.replace                         sink            1      1    100%      1      0
+pkgutil.get_data                             sink            1      1    100%      0      0
+pkgutil.get_data                             source          1      1    100%      0      0
+pyexpat.XMLParserType.Parse                  sink            1      1    100%      0      0
+random.choice                                crypto          1      1    100%      0      0
+re.fullmatch                                 sanitizer       1      1    100%      0      0
+signal.sigwait                               entrypoint      1      1    100%      0      0
+socket.getaddrinfo                           sink            1      1    100%      0      0
+socketserver.StreamRequestHandler.rfile      source          1      1    100%      0      0
+struct.unpack                                sink            1      1    100%      0      0
+struct.unpack                                source          1      1    100%      0      0
+subprocess.Popen.stderr                      source          1      1    100%      0      0
+sys.modules                                  sink            1      1    100%      0      0
+sys.path                                     sink            1      1    100%      0      0
+tarfile.TarFile.extraction_filter            config          1      1    100%      0      0
+tarfile.TarFile.next                         source          1      1    100%      0      0
+tarfile.TarInfo.linkname                     source          1      1    100%      0      0
+tempfile.NamedTemporaryFile                  sink            1      1    100%      0      0
+tempfile.TemporaryDirectory                  sink            1      1    100%      0      0
+tempfile.mkdtemp                             sink            1      1    100%      0      0
+timeit.timeit                                sink            1      1    100%      0      0
+traceback.format_exception_only              propagator      1      1    100%      0      0
+urllib.parse.unquote_to_bytes                propagator      1      1    100%      0      0
+uuid.uuid4                                   crypto          1      1    100%      0      0
+xml.etree.ElementTree.tostring               propagator      1      1    100%      0      0
+
+TOTAL oracle sites 1358, found 1273 -> recall 93.7%; points 1466, over-match 164 -> precision 88.8%; function values (invisible to patterns) 6; counted any=2743 unchecked=0 not-in-surface=0 shadowed=0 removed-module=0 dunder=37 private-name=2 ambiguous=0 refused-path=0
+
+misses / over-matches (first 3 per entry):
+  asyncio.subprocess.Process.stderr [source]
+      miss  src/borg/cockpit/runner.py:53
+  asyncio.subprocess.Process.stdout [source]
+      miss  src/borg/cockpit/runner.py:53
+  builtins.input [source]
+      extra src/borg/helpers/yes_no.py:101
+  builtins.str.format [propagator]
+      miss  src/borg/archiver/info_cmd.py:36
+      miss  src/borg/archiver/repo_info_cmd.py:45
+      miss  src/borg/helpers/errors.py:29
+  builtins.str.format_map [propagator]
+      miss  src/borg/helpers/parseformat.py:1086
+  compression.zstd.ZstdFile [sink]
+      miss  src/borg/archiver/tar_cmds.py:325
+      miss  src/borg/archiver/tar_cmds.py:331
+      miss  src/borg/archiver/tar_cmds.py:333
+  compression.zstd.ZstdFile [propagator]
+      miss  src/borg/archiver/tar_cmds.py:325
+      miss  src/borg/archiver/tar_cmds.py:331
+      miss  src/borg/archiver/tar_cmds.py:333
+  http.server.BaseHTTPRequestHandler.path [source]
+      extra src/borg/webdav.py:750
+      extra src/borg/webdav.py:750
+      extra src/borg/webdav.py:778
+  io.BufferedIOBase.read [source]
+      extra src/borg/archive.py:2993
+      extra src/borg/cache.py:387
+      extra src/borg/cache.py:818
+  io.BufferedIOBase.write [sink]
+      miss  src/borg/archive.py:476
+      miss  src/borg/archive.py:509
+      miss  src/borg/webdav.py:558
+      extra src/borg/archiver/debug_cmd.py:62
+      extra src/borg/archiver/debug_cmd.py:132
+      extra src/borg/archiver/debug_cmd.py:210
+  io.BufferedReader.truncate [sink]
+      extra src/borg/helpers/fs.py:490
+  io.BufferedWriter.write [sink]
+      miss  src/borg/archive.py:1081
+      miss  src/borg/archive.py:1090
+      extra src/borg/cache.py:1322
+      extra src/borg/crypto/file_integrity.py:252
+      extra src/borg/helpers/fs.py:456
+  io.FileIO.read [source]
+      extra src/borg/archiver/benchmark_cmd.py:264
+      extra src/borg/archiver/debug_cmd.py:217
+      extra src/borg/archiver/debug_cmd.py:234
+  io.IOBase.readline [source]
+      extra src/borg/helpers/nanorst.py:120
+  io.RawIOBase.write [sink]
+      extra src/borg/archiver/debug_cmd.py:62
+      extra src/borg/archiver/debug_cmd.py:132
+      extra src/borg/archiver/debug_cmd.py:210
+  io.TextIOBase.read [source]
+      miss  src/borg/helpers/misc.py:172
+      extra src/borg/archiver/benchmark_cmd.py:264
+      extra src/borg/archiver/debug_cmd.py:217
+      extra src/borg/archiver/debug_cmd.py:234
+  io.TextIOBase.write [sink]
+      miss  src/borg/helpers/misc.py:183
+      extra src/borg/archiver/debug_cmd.py:62
+      extra src/borg/archiver/debug_cmd.py:132
+      extra src/borg/archiver/debug_cmd.py:210
+  io.TextIOWrapper.truncate [sink]
+      extra src/borg/helpers/fs.py:490
+  logging.Logger.critical [sink]
+      extra src/borg/logger.py:343
+  logging.Logger.error [sink]
+      miss  src/borg/cockpit/runner.py:59
+  logging.Logger.exception [sink]
+      extra src/borg/logger.py:318
+  logging.Logger.info [sink]
+      miss  src/borg/archiver/__init__.py:172
+      miss  src/borg/archiver/__init__.py:503
+      extra src/borg/archiver/create_cmd.py:314
+      extra src/borg/archiver/delete_cmd.py:59
+      extra src/borg/archiver/prune_cmd.py:240
+  logging.Logger.log [sink]
+      extra src/borg/helpers/misc.py:87
+      extra src/borg/logger.py:313
+  logging.Logger.warning [sink]
+      miss  src/borg/cockpit/runner.py:28
+  os.environ [source]
+      extra src/borg/repository.py:133
+  pathlib.Path.iterdir [sink]
+      extra src/borg/cache.py:94
+  pathlib.Path.mkdir [sink]
+      extra src/borg/cache.py:1320
+      extra src/borg/legacy/repository.py:317
+      extra src/borg/legacy/repository.py:1376
+  pathlib.Path.open [sink]
+      miss  src/borg/fslocking.py:149
+      miss  src/borg/fslocking.py:285
+      miss  src/borg/fslocking.py:307
+  pathlib.Path.replace [sink]
+      extra src/borg/helpers/parseformat.py:582
+  pathlib.Path.rmdir [sink]
+      extra src/borg/fslocking.py:176
+      extra src/borg/legacy/repository.py:1448
+  pathlib.Path.unlink [sink]
+      miss  src/borg/fslocking.py:185
+      miss  src/borg/fslocking.py:253
+      miss  src/borg/fslocking.py:277
+  pathlib.PurePath.name [sanitizer]
+      miss  src/borg/crypto/key.py:800
+      miss  src/borg/crypto/key.py:814
+      miss  src/borg/fslocking.py:143
+  re.Pattern.fullmatch [sanitizer]
+      extra src/borg/webdav.py:102
+  re.Pattern.match [sanitizer]
+      miss  src/borg/helpers/argparsing.py:162
+      miss  src/borg/helpers/parseformat.py:870
+      miss  src/borg/helpers/parseformat.py:875
+      extra src/borg/legacy/archives.py:133
+      extra src/borg/manifest.py:286
+  re.Pattern.search [sanitizer]
+      extra src/borg/helpers/parseformat.py:1002
+      extra src/borg/helpers/parseformat.py:1004
+  struct.Struct.unpack [sink]
+      miss  src/borg/legacy/repository.py:1522
+      miss  src/borg/legacy/repository.py:1587
+      miss  src/borg/legacy/upgrade.py:102
+  struct.Struct.unpack [source]
+      miss  src/borg/legacy/repository.py:1522
+      miss  src/borg/legacy/repository.py:1587
+      miss  src/borg/legacy/upgrade.py:102
+  subprocess.Popen.stdin [sink]
+      miss  src/borg/legacy/remote.py:618
+  subprocess.Popen.stdout [source]
+      miss  src/borg/archiver/create_cmd.py:169
+      miss  src/borg/archiver/create_cmd.py:201
+      miss  src/borg/legacy/remote.py:619
+  tarfile.TarInfo.mode [source]
+      extra src/borg/archiver/tar_cmds.py:64
+      extra src/borg/archiver/tar_cmds.py:77
+      extra src/borg/webdav.py:514
+  tarfile.TarInfo.name [source]
+      extra src/borg/archiver/tar_cmds.py:481
+      extra src/borg/archiver/tar_cmds.py:488
+      extra src/borg/archiver/tar_cmds.py:549
+  tempfile._TemporaryFileWrapper.read [source]
+      extra src/borg/archiver/benchmark_cmd.py:264
+  tempfile._TemporaryFileWrapper.write [sink]
+      extra src/borg/archiver/benchmark_cmd.py:103
+  types.FrameType.f_locals [sink]
+      miss  src/borg/archiver/__init__.py:552
+  typing.IO.read [source]
+      miss  src/borg/chunkers/failing.py:45
+      miss  src/borg/platform/base.py:259
+      extra src/borg/archiver/benchmark_cmd.py:264
+      extra src/borg/archiver/debug_cmd.py:217
+      extra src/borg/archiver/debug_cmd.py:234
+  typing.IO.readline [source]
+      extra src/borg/helpers/nanorst.py:120
+  typing.IO.truncate [sink]
+      extra src/borg/archive.py:503
+      extra src/borg/archive.py:1091
+      extra src/borg/helpers/fs.py:490
+  typing.IO.write [sink]
+      miss  src/borg/archive.py:991
+      miss  src/borg/platform/base.py:256
+      extra src/borg/archiver/debug_cmd.py:62
+      extra src/borg/archiver/debug_cmd.py:132
+      extra src/borg/archiver/debug_cmd.py:210

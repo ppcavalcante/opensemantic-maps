@@ -1,0 +1,2669 @@
+{
+ "_generated": "by build/coverage.py from coverage/java-api-surface.txt \u2014 do not edit",
+ "lang": "java",
+ "surface": "coverage/java-api-surface.txt",
+ "summary": {
+  "symbols": 50240,
+  "mapped": 1726,
+  "excluded": 48514,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 277,
+  "packages_done": 277,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "annotation": {
+   "excluded": 111,
+   "mapped": 3
+  },
+  "class": {
+   "excluded": 3542,
+   "mapped": 78
+  },
+  "enum": {
+   "excluded": 168
+  },
+  "enum-constant": {
+   "excluded": 1499,
+   "mapped": 2
+  },
+  "field": {
+   "excluded": 3934,
+   "mapped": 4
+  },
+  "interface": {
+   "excluded": 1740,
+   "mapped": 18
+  },
+  "method": {
+   "excluded": 37517,
+   "mapped": 1621
+  },
+  "record": {
+   "excluded": 3
+  }
+ },
+ "packages": {
+  "com.sun.java.accessibility.util": {
+   "symbols": 152,
+   "mapped": 0,
+   "excluded": 152,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "com.sun.management": {
+   "symbols": 83,
+   "mapped": 2,
+   "excluded": 81,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "com.sun.net.httpserver": {
+   "symbols": 128,
+   "mapped": 35,
+   "excluded": 93,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 9,
+    "entrypoint": 8,
+    "guard": 5,
+    "sink": 3,
+    "source": 11
+   }
+  },
+  "com.sun.net.httpserver.spi": {
+   "symbols": 4,
+   "mapped": 2,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 2
+   }
+  },
+  "com.sun.nio.file": {
+   "symbols": 22,
+   "mapped": 0,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "com.sun.nio.sctp": {
+   "symbols": 126,
+   "mapped": 9,
+   "excluded": 117,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 4,
+    "sink": 3,
+    "source": 2
+   }
+  },
+  "com.sun.security.auth": {
+   "symbols": 88,
+   "mapped": 0,
+   "excluded": 88,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "com.sun.security.auth.callback": {
+   "symbols": 2,
+   "mapped": 2,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 2
+   }
+  },
+  "com.sun.security.auth.login": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "com.sun.security.auth.module": {
+   "symbols": 70,
+   "mapped": 4,
+   "excluded": 66,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "guard": 4
+   }
+  },
+  "com.sun.security.jgss": {
+   "symbols": 22,
+   "mapped": 0,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.applet": {
+   "symbols": 46,
+   "mapped": 9,
+   "excluded": 37,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 14,
+    "source": 2
+   }
+  },
+  "java.awt": {
+   "symbols": 2499,
+   "mapped": 24,
+   "excluded": 2475,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 3,
+    "sink": 21,
+    "source": 7
+   }
+  },
+  "java.awt.color": {
+   "symbols": 44,
+   "mapped": 2,
+   "excluded": 42,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "java.awt.datatransfer": {
+   "symbols": 91,
+   "mapped": 11,
+   "excluded": 80,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 12,
+    "source": 3
+   }
+  },
+  "java.awt.desktop": {
+   "symbols": 63,
+   "mapped": 3,
+   "excluded": 60,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 3
+   }
+  },
+  "java.awt.dnd": {
+   "symbols": 202,
+   "mapped": 6,
+   "excluded": 196,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 6
+   }
+  },
+  "java.awt.dnd.peer": {
+   "symbols": 20,
+   "mapped": 0,
+   "excluded": 20,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.awt.event": {
+   "symbols": 227,
+   "mapped": 0,
+   "excluded": 227,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.awt.font": {
+   "symbols": 292,
+   "mapped": 0,
+   "excluded": 292,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.awt.geom": {
+   "symbols": 516,
+   "mapped": 0,
+   "excluded": 516,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.awt.im": {
+   "symbols": 40,
+   "mapped": 0,
+   "excluded": 40,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.awt.im.spi": {
+   "symbols": 28,
+   "mapped": 0,
+   "excluded": 28,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.awt.image": {
+   "symbols": 613,
+   "mapped": 0,
+   "excluded": 613,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.awt.image.renderable": {
+   "symbols": 84,
+   "mapped": 0,
+   "excluded": 84,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.awt.peer": {
+   "symbols": 187,
+   "mapped": 0,
+   "excluded": 187,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.awt.print": {
+   "symbols": 63,
+   "mapped": 0,
+   "excluded": 63,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.beans": {
+   "symbols": 248,
+   "mapped": 13,
+   "excluded": 235,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 13,
+    "source": 1
+   }
+  },
+  "java.beans.beancontext": {
+   "symbols": 188,
+   "mapped": 6,
+   "excluded": 182,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2,
+    "sink": 6
+   }
+  },
+  "java.io": {
+   "symbols": 660,
+   "mapped": 117,
+   "excluded": 543,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 12,
+    "propagator": 3,
+    "sanitizer": 7,
+    "sink": 36,
+    "source": 67
+   }
+  },
+  "java.lang": {
+   "symbols": 1785,
+   "mapped": 106,
+   "excluded": 1679,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "crypto": 2,
+    "guard": 27,
+    "propagator": 4,
+    "sanitizer": 21,
+    "sink": 36,
+    "source": 15
+   }
+  },
+  "java.lang.annotation": {
+   "symbols": 42,
+   "mapped": 0,
+   "excluded": 42,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.lang.classfile": {
+   "symbols": 1133,
+   "mapped": 4,
+   "excluded": 1129,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4
+   }
+  },
+  "java.lang.classfile.attribute": {
+   "symbols": 248,
+   "mapped": 0,
+   "excluded": 248,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.lang.classfile.components": {
+   "symbols": 37,
+   "mapped": 0,
+   "excluded": 37,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.lang.classfile.constantpool": {
+   "symbols": 117,
+   "mapped": 0,
+   "excluded": 117,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.lang.classfile.instruction": {
+   "symbols": 150,
+   "mapped": 0,
+   "excluded": 150,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.lang.constant": {
+   "symbols": 166,
+   "mapped": 0,
+   "excluded": 166,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.lang.foreign": {
+   "symbols": 379,
+   "mapped": 18,
+   "excluded": 361,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 18
+   }
+  },
+  "java.lang.instrument": {
+   "symbols": 25,
+   "mapped": 5,
+   "excluded": 20,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 5
+   }
+  },
+  "java.lang.invoke": {
+   "symbols": 310,
+   "mapped": 45,
+   "excluded": 265,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 45
+   }
+  },
+  "java.lang.management": {
+   "symbols": 168,
+   "mapped": 2,
+   "excluded": 166,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 2
+   }
+  },
+  "java.lang.module": {
+   "symbols": 137,
+   "mapped": 0,
+   "excluded": 137,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.lang.ref": {
+   "symbols": 21,
+   "mapped": 0,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.lang.reflect": {
+   "symbols": 345,
+   "mapped": 16,
+   "excluded": 329,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 16
+   }
+  },
+  "java.lang.runtime": {
+   "symbols": 31,
+   "mapped": 0,
+   "excluded": 31,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.math": {
+   "symbols": 126,
+   "mapped": 3,
+   "excluded": 123,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 1,
+    "sanitizer": 2
+   }
+  },
+  "java.net": {
+   "symbols": 648,
+   "mapped": 83,
+   "excluded": 565,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 7,
+    "propagator": 2,
+    "sanitizer": 34,
+    "sink": 22,
+    "source": 20
+   }
+  },
+  "java.net.http": {
+   "symbols": 197,
+   "mapped": 16,
+   "excluded": 181,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 2,
+    "entrypoint": 2,
+    "sink": 7,
+    "source": 5
+   }
+  },
+  "java.net.spi": {
+   "symbols": 13,
+   "mapped": 2,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "java.nio": {
+   "symbols": 254,
+   "mapped": 0,
+   "excluded": 254,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.nio.channels": {
+   "symbols": 225,
+   "mapped": 24,
+   "excluded": 201,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 4,
+    "sink": 13,
+    "source": 8
+   }
+  },
+  "java.nio.channels.spi": {
+   "symbols": 43,
+   "mapped": 0,
+   "excluded": 43,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.nio.charset": {
+   "symbols": 102,
+   "mapped": 0,
+   "excluded": 102,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.nio.charset.spi": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.nio.file": {
+   "symbols": 229,
+   "mapped": 47,
+   "excluded": 182,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 3,
+    "propagator": 2,
+    "sanitizer": 6,
+    "sink": 38,
+    "source": 8
+   }
+  },
+  "java.nio.file.attribute": {
+   "symbols": 139,
+   "mapped": 11,
+   "excluded": 128,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 7,
+    "sink": 3,
+    "source": 1
+   }
+  },
+  "java.nio.file.spi": {
+   "symbols": 31,
+   "mapped": 16,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "sink": 17,
+    "source": 2
+   }
+  },
+  "java.rmi": {
+   "symbols": 31,
+   "mapped": 8,
+   "excluded": 23,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "guard": 1,
+    "propagator": 1,
+    "sink": 8,
+    "source": 2
+   }
+  },
+  "java.rmi.activation": {
+   "symbols": 72,
+   "mapped": 10,
+   "excluded": 62,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 2,
+    "sink": 10
+   }
+  },
+  "java.rmi.dgc": {
+   "symbols": 11,
+   "mapped": 0,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.rmi.registry": {
+   "symbols": 12,
+   "mapped": 7,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "sink": 8,
+    "source": 1
+   }
+  },
+  "java.rmi.server": {
+   "symbols": 105,
+   "mapped": 10,
+   "excluded": 95,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 3,
+    "sink": 6,
+    "source": 1
+   }
+  },
+  "java.security": {
+   "symbols": 539,
+   "mapped": 44,
+   "excluded": 495,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 3,
+    "crypto": 32,
+    "guard": 6,
+    "sink": 3,
+    "source": 1
+   }
+  },
+  "java.security.acl": {
+   "symbols": 35,
+   "mapped": 1,
+   "excluded": 34,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "guard": 1
+   }
+  },
+  "java.security.cert": {
+   "symbols": 375,
+   "mapped": 28,
+   "excluded": 347,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 18,
+    "crypto": 8,
+    "guard": 2
+   }
+  },
+  "java.security.interfaces": {
+   "symbols": 62,
+   "mapped": 16,
+   "excluded": 46,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 16
+   }
+  },
+  "java.security.spec": {
+   "symbols": 157,
+   "mapped": 0,
+   "excluded": 157,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.sql": {
+   "symbols": 794,
+   "mapped": 88,
+   "excluded": 706,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 8,
+    "sink": 10,
+    "source": 70
+   }
+  },
+  "java.text": {
+   "symbols": 455,
+   "mapped": 5,
+   "excluded": 450,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 4
+   }
+  },
+  "java.text.spi": {
+   "symbols": 21,
+   "mapped": 0,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.time": {
+   "symbols": 711,
+   "mapped": 0,
+   "excluded": 711,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.time.chrono": {
+   "symbols": 345,
+   "mapped": 3,
+   "excluded": 342,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "java.time.format": {
+   "symbols": 129,
+   "mapped": 1,
+   "excluded": 128,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "java.time.temporal": {
+   "symbols": 181,
+   "mapped": 0,
+   "excluded": 181,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.time.zone": {
+   "symbols": 66,
+   "mapped": 0,
+   "excluded": 66,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.util": {
+   "symbols": 1638,
+   "mapped": 40,
+   "excluded": 1598,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 28,
+    "propagator": 6,
+    "sanitizer": 3,
+    "sink": 3
+   }
+  },
+  "java.util.concurrent": {
+   "symbols": 1019,
+   "mapped": 10,
+   "excluded": 1009,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 10
+   }
+  },
+  "java.util.concurrent.atomic": {
+   "symbols": 312,
+   "mapped": 42,
+   "excluded": 270,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 42
+   }
+  },
+  "java.util.concurrent.locks": {
+   "symbols": 191,
+   "mapped": 0,
+   "excluded": 191,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.util.function": {
+   "symbols": 122,
+   "mapped": 0,
+   "excluded": 122,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.util.jar": {
+   "symbols": 90,
+   "mapped": 15,
+   "excluded": 75,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4,
+    "source": 12
+   }
+  },
+  "java.util.logging": {
+   "symbols": 157,
+   "mapped": 24,
+   "excluded": 133,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "guard": 1,
+    "sink": 25
+   }
+  },
+  "java.util.prefs": {
+   "symbols": 106,
+   "mapped": 39,
+   "excluded": 67,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 22,
+    "source": 18
+   }
+  },
+  "java.util.random": {
+   "symbols": 66,
+   "mapped": 34,
+   "excluded": 32,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 34
+   }
+  },
+  "java.util.regex": {
+   "symbols": 56,
+   "mapped": 3,
+   "excluded": 53,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 3
+   }
+  },
+  "java.util.spi": {
+   "symbols": 34,
+   "mapped": 2,
+   "excluded": 32,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "java.util.stream": {
+   "symbols": 281,
+   "mapped": 0,
+   "excluded": 281,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "java.util.zip": {
+   "symbols": 167,
+   "mapped": 15,
+   "excluded": 152,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3,
+    "sink": 3,
+    "source": 10
+   }
+  },
+  "javax.accessibility": {
+   "symbols": 309,
+   "mapped": 0,
+   "excluded": 309,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.activation": {
+   "symbols": 105,
+   "mapped": 5,
+   "excluded": 100,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 5,
+    "source": 3
+   }
+  },
+  "javax.activity": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.annotation": {
+   "symbols": 21,
+   "mapped": 0,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.annotation.processing": {
+   "symbols": 57,
+   "mapped": 1,
+   "excluded": 56,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 1
+   }
+  },
+  "javax.crypto": {
+   "symbols": 169,
+   "mapped": 32,
+   "excluded": 137,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 31,
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "javax.crypto.interfaces": {
+   "symbols": 12,
+   "mapped": 2,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 2
+   }
+  },
+  "javax.crypto.spec": {
+   "symbols": 104,
+   "mapped": 2,
+   "excluded": 102,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 2
+   }
+  },
+  "javax.imageio": {
+   "symbols": 306,
+   "mapped": 16,
+   "excluded": 290,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 2,
+    "sink": 16,
+    "source": 1
+   }
+  },
+  "javax.imageio.event": {
+   "symbols": 29,
+   "mapped": 0,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.imageio.metadata": {
+   "symbols": 164,
+   "mapped": 0,
+   "excluded": 164,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.imageio.plugins.bmp": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.imageio.plugins.jpeg": {
+   "symbols": 36,
+   "mapped": 0,
+   "excluded": 36,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.imageio.plugins.tiff": {
+   "symbols": 85,
+   "mapped": 0,
+   "excluded": 85,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.imageio.spi": {
+   "symbols": 91,
+   "mapped": 2,
+   "excluded": 89,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "javax.imageio.stream": {
+   "symbols": 174,
+   "mapped": 4,
+   "excluded": 170,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4,
+    "source": 1
+   }
+  },
+  "javax.jws": {
+   "symbols": 32,
+   "mapped": 2,
+   "excluded": 30,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 2
+   }
+  },
+  "javax.jws.soap": {
+   "symbols": 30,
+   "mapped": 0,
+   "excluded": 30,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.lang.model": {
+   "symbols": 42,
+   "mapped": 0,
+   "excluded": 42,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.lang.model.element": {
+   "symbols": 211,
+   "mapped": 0,
+   "excluded": 211,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.lang.model.type": {
+   "symbols": 84,
+   "mapped": 0,
+   "excluded": 84,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.lang.model.util": {
+   "symbols": 238,
+   "mapped": 0,
+   "excluded": 238,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.management": {
+   "symbols": 398,
+   "mapped": 20,
+   "excluded": 378,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 5,
+    "sink": 21,
+    "source": 5
+   }
+  },
+  "javax.management.loading": {
+   "symbols": 45,
+   "mapped": 13,
+   "excluded": 32,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 17
+   }
+  },
+  "javax.management.modelmbean": {
+   "symbols": 96,
+   "mapped": 2,
+   "excluded": 94,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "sink": 1
+   }
+  },
+  "javax.management.monitor": {
+   "symbols": 124,
+   "mapped": 0,
+   "excluded": 124,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.management.openmbean": {
+   "symbols": 213,
+   "mapped": 0,
+   "excluded": 213,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.management.relation": {
+   "symbols": 192,
+   "mapped": 0,
+   "excluded": 192,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.management.remote": {
+   "symbols": 74,
+   "mapped": 4,
+   "excluded": 70,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "guard": 1,
+    "sink": 4
+   }
+  },
+  "javax.management.remote.rmi": {
+   "symbols": 174,
+   "mapped": 2,
+   "excluded": 172,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "sink": 2
+   }
+  },
+  "javax.management.timer": {
+   "symbols": 49,
+   "mapped": 0,
+   "excluded": 49,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.naming": {
+   "symbols": 223,
+   "mapped": 26,
+   "excluded": 197,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 33,
+    "source": 2
+   }
+  },
+  "javax.naming.directory": {
+   "symbols": 106,
+   "mapped": 13,
+   "excluded": 93,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 15,
+    "source": 4
+   }
+  },
+  "javax.naming.event": {
+   "symbols": 29,
+   "mapped": 4,
+   "excluded": 25,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 4
+   }
+  },
+  "javax.naming.ldap": {
+   "symbols": 104,
+   "mapped": 7,
+   "excluded": 97,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 2,
+    "entrypoint": 1,
+    "sink": 4
+   }
+  },
+  "javax.naming.ldap.spi": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.naming.spi": {
+   "symbols": 41,
+   "mapped": 3,
+   "excluded": 38,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "javax.net": {
+   "symbols": 6,
+   "mapped": 2,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "sink": 1
+   }
+  },
+  "javax.net.ssl": {
+   "symbols": 298,
+   "mapped": 58,
+   "excluded": 240,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 42,
+    "guard": 5,
+    "sink": 1,
+    "source": 10
+   }
+  },
+  "javax.print": {
+   "symbols": 163,
+   "mapped": 0,
+   "excluded": 163,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.print.attribute": {
+   "symbols": 113,
+   "mapped": 0,
+   "excluded": 113,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.print.attribute.standard": {
+   "symbols": 663,
+   "mapped": 1,
+   "excluded": 662,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "javax.print.event": {
+   "symbols": 29,
+   "mapped": 0,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.rmi": {
+   "symbols": 6,
+   "mapped": 2,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 2
+   }
+  },
+  "javax.rmi.CORBA": {
+   "symbols": 67,
+   "mapped": 3,
+   "excluded": 64,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 2
+   }
+  },
+  "javax.rmi.ssl": {
+   "symbols": 11,
+   "mapped": 1,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1
+   }
+  },
+  "javax.script": {
+   "symbols": 111,
+   "mapped": 6,
+   "excluded": 105,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 6
+   }
+  },
+  "javax.security.auth": {
+   "symbols": 39,
+   "mapped": 1,
+   "excluded": 38,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1
+   }
+  },
+  "javax.security.auth.callback": {
+   "symbols": 43,
+   "mapped": 0,
+   "excluded": 43,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.security.auth.kerberos": {
+   "symbols": 85,
+   "mapped": 7,
+   "excluded": 78,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 5,
+    "sink": 2
+   }
+  },
+  "javax.security.auth.login": {
+   "symbols": 36,
+   "mapped": 1,
+   "excluded": 35,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "guard": 1
+   }
+  },
+  "javax.security.auth.spi": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.security.auth.x500": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.security.cert": {
+   "symbols": 24,
+   "mapped": 2,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 2
+   }
+  },
+  "javax.security.sasl": {
+   "symbols": 43,
+   "mapped": 5,
+   "excluded": 38,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 4,
+    "guard": 1
+   }
+  },
+  "javax.smartcardio": {
+   "symbols": 77,
+   "mapped": 0,
+   "excluded": 77,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.sound": {
+   "symbols": 7,
+   "mapped": 1,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "javax.sound.midi": {
+   "symbols": 227,
+   "mapped": 13,
+   "excluded": 214,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 22
+   }
+  },
+  "javax.sound.midi.spi": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.sound.sampled": {
+   "symbols": 238,
+   "mapped": 17,
+   "excluded": 221,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 22
+   }
+  },
+  "javax.sound.sampled.spi": {
+   "symbols": 19,
+   "mapped": 0,
+   "excluded": 19,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.sql": {
+   "symbols": 152,
+   "mapped": 3,
+   "excluded": 149,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "javax.sql.rowset": {
+   "symbols": 198,
+   "mapped": 7,
+   "excluded": 191,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 8
+   }
+  },
+  "javax.sql.rowset.serial": {
+   "symbols": 116,
+   "mapped": 0,
+   "excluded": 116,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.sql.rowset.spi": {
+   "symbols": 36,
+   "mapped": 1,
+   "excluded": 35,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 1
+   }
+  },
+  "javax.swing": {
+   "symbols": 3875,
+   "mapped": 21,
+   "excluded": 3854,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 22,
+    "source": 12
+   }
+  },
+  "javax.swing.border": {
+   "symbols": 108,
+   "mapped": 0,
+   "excluded": 108,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.swing.colorchooser": {
+   "symbols": 32,
+   "mapped": 0,
+   "excluded": 32,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.swing.event": {
+   "symbols": 199,
+   "mapped": 2,
+   "excluded": 197,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 2
+   }
+  },
+  "javax.swing.filechooser": {
+   "symbols": 41,
+   "mapped": 2,
+   "excluded": 39,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "javax.swing.plaf": {
+   "symbols": 145,
+   "mapped": 0,
+   "excluded": 145,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.swing.plaf.basic": {
+   "symbols": 2113,
+   "mapped": 2,
+   "excluded": 2111,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "javax.swing.plaf.metal": {
+   "symbols": 606,
+   "mapped": 0,
+   "excluded": 606,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.swing.plaf.multi": {
+   "symbols": 473,
+   "mapped": 0,
+   "excluded": 473,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.swing.plaf.nimbus": {
+   "symbols": 48,
+   "mapped": 0,
+   "excluded": 48,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.swing.plaf.synth": {
+   "symbols": 745,
+   "mapped": 1,
+   "excluded": 744,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "javax.swing.table": {
+   "symbols": 274,
+   "mapped": 0,
+   "excluded": 274,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.swing.text": {
+   "symbols": 1334,
+   "mapped": 4,
+   "excluded": 1330,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 4
+   }
+  },
+  "javax.swing.text.html": {
+   "symbols": 549,
+   "mapped": 14,
+   "excluded": 535,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 22,
+    "source": 1
+   }
+  },
+  "javax.swing.text.html.parser": {
+   "symbols": 130,
+   "mapped": 3,
+   "excluded": 127,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "javax.swing.text.rtf": {
+   "symbols": 4,
+   "mapped": 1,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "javax.swing.tree": {
+   "symbols": 376,
+   "mapped": 0,
+   "excluded": 376,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.swing.undo": {
+   "symbols": 95,
+   "mapped": 0,
+   "excluded": 95,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.tools": {
+   "symbols": 195,
+   "mapped": 11,
+   "excluded": 184,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 11,
+    "source": 3
+   }
+  },
+  "javax.transaction": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.transaction.xa": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.bind": {
+   "symbols": 211,
+   "mapped": 20,
+   "excluded": 191,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 4,
+    "sanitizer": 11,
+    "sink": 10,
+    "source": 4
+   }
+  },
+  "javax.xml.bind.annotation": {
+   "symbols": 114,
+   "mapped": 0,
+   "excluded": 114,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.bind.annotation.adapters": {
+   "symbols": 20,
+   "mapped": 0,
+   "excluded": 20,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.bind.attachment": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.bind.helpers": {
+   "symbols": 74,
+   "mapped": 2,
+   "excluded": 72,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 4,
+    "source": 1
+   }
+  },
+  "javax.xml.bind.util": {
+   "symbols": 8,
+   "mapped": 1,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 1
+   }
+  },
+  "javax.xml.catalog": {
+   "symbols": 36,
+   "mapped": 2,
+   "excluded": 34,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4
+   }
+  },
+  "javax.xml.crypto": {
+   "symbols": 56,
+   "mapped": 0,
+   "excluded": 56,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.crypto.dom": {
+   "symbols": 23,
+   "mapped": 0,
+   "excluded": 23,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.crypto.dsig": {
+   "symbols": 86,
+   "mapped": 2,
+   "excluded": 84,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 1,
+    "guard": 1
+   }
+  },
+  "javax.xml.crypto.dsig.dom": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.crypto.dsig.keyinfo": {
+   "symbols": 35,
+   "mapped": 0,
+   "excluded": 35,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.crypto.dsig.spec": {
+   "symbols": 26,
+   "mapped": 0,
+   "excluded": 26,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.datatype": {
+   "symbols": 92,
+   "mapped": 0,
+   "excluded": 92,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.namespace": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.parsers": {
+   "symbols": 69,
+   "mapped": 2,
+   "excluded": 67,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 6,
+    "source": 1
+   }
+  },
+  "javax.xml.soap": {
+   "symbols": 204,
+   "mapped": 4,
+   "excluded": 200,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 3,
+    "source": 3
+   }
+  },
+  "javax.xml.stream": {
+   "symbols": 150,
+   "mapped": 4,
+   "excluded": 146,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 8,
+    "source": 2
+   }
+  },
+  "javax.xml.stream.events": {
+   "symbols": 73,
+   "mapped": 0,
+   "excluded": 73,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.stream.util": {
+   "symbols": 61,
+   "mapped": 0,
+   "excluded": 61,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.transform": {
+   "symbols": 64,
+   "mapped": 4,
+   "excluded": 60,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 14
+   }
+  },
+  "javax.xml.transform.dom": {
+   "symbols": 15,
+   "mapped": 0,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.transform.sax": {
+   "symbols": 29,
+   "mapped": 3,
+   "excluded": 26,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 9
+   }
+  },
+  "javax.xml.transform.stax": {
+   "symbols": 11,
+   "mapped": 0,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.transform.stream": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.validation": {
+   "symbols": 47,
+   "mapped": 2,
+   "excluded": 45,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 7
+   }
+  },
+  "javax.xml.ws": {
+   "symbols": 125,
+   "mapped": 11,
+   "excluded": 114,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 3,
+    "guard": 1,
+    "sink": 7,
+    "source": 2
+   }
+  },
+  "javax.xml.ws.handler": {
+   "symbols": 21,
+   "mapped": 0,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.ws.handler.soap": {
+   "symbols": 7,
+   "mapped": 0,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.ws.http": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.ws.soap": {
+   "symbols": 31,
+   "mapped": 0,
+   "excluded": 31,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.ws.spi": {
+   "symbols": 25,
+   "mapped": 4,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "sink": 3
+   }
+  },
+  "javax.xml.ws.spi.http": {
+   "symbols": 31,
+   "mapped": 0,
+   "excluded": 31,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.ws.wsaddressing": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "javax.xml.xpath": {
+   "symbols": 60,
+   "mapped": 4,
+   "excluded": 56,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 12,
+    "source": 4
+   }
+  },
+  "jdk": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "jdk.dynalink": {
+   "symbols": 71,
+   "mapped": 0,
+   "excluded": 71,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "jdk.dynalink.beans": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "jdk.dynalink.linker": {
+   "symbols": 49,
+   "mapped": 0,
+   "excluded": 49,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "jdk.dynalink.linker.support": {
+   "symbols": 44,
+   "mapped": 6,
+   "excluded": 38,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 6
+   }
+  },
+  "jdk.dynalink.support": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "jdk.incubator.concurrent": {
+   "symbols": 33,
+   "mapped": 0,
+   "excluded": 33,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "jdk.incubator.foreign": {
+   "symbols": 515,
+   "mapped": 31,
+   "excluded": 484,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 31,
+    "source": 2
+   }
+  },
+  "jdk.incubator.http": {
+   "symbols": 194,
+   "mapped": 18,
+   "excluded": 176,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 2,
+    "entrypoint": 3,
+    "sink": 9,
+    "source": 4
+   }
+  },
+  "jdk.incubator.vector": {
+   "symbols": 755,
+   "mapped": 0,
+   "excluded": 755,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "jdk.jfr": {
+   "symbols": 173,
+   "mapped": 3,
+   "excluded": 170,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "jdk.jfr.consumer": {
+   "symbols": 114,
+   "mapped": 8,
+   "excluded": 106,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 12,
+    "source": 3
+   }
+  },
+  "jdk.management": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "jdk.management.jfr": {
+   "symbols": 85,
+   "mapped": 4,
+   "excluded": 81,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 5
+   }
+  },
+  "jdk.nashorn.api.scripting": {
+   "symbols": 146,
+   "mapped": 11,
+   "excluded": 135,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 2,
+    "sink": 9,
+    "source": 1
+   }
+  },
+  "jdk.nashorn.api.tree": {
+   "symbols": 427,
+   "mapped": 1,
+   "excluded": 426,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "jdk.net": {
+   "symbols": 37,
+   "mapped": 0,
+   "excluded": 37,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "jdk.nio": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "jdk.nio.mapmode": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "jdk.security.jarsigner": {
+   "symbols": 18,
+   "mapped": 1,
+   "excluded": 17,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 1
+   }
+  },
+  "netscape.javascript": {
+   "symbols": 10,
+   "mapped": 2,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "org.ietf.jgss": {
+   "symbols": 103,
+   "mapped": 6,
+   "excluded": 97,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 5,
+    "guard": 1
+   }
+  },
+  "org.omg.CORBA": {
+   "symbols": 1080,
+   "mapped": 23,
+   "excluded": 1057,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 4,
+    "sink": 13,
+    "source": 10
+   }
+  },
+  "org.omg.CORBA.DynAnyPackage": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.CORBA.ORBPackage": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.CORBA.TypeCodePackage": {
+   "symbols": 16,
+   "mapped": 0,
+   "excluded": 16,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.CORBA.portable": {
+   "symbols": 154,
+   "mapped": 4,
+   "excluded": 150,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "sink": 3,
+    "source": 3
+   }
+  },
+  "org.omg.CORBA_2_3": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.CORBA_2_3.portable": {
+   "symbols": 10,
+   "mapped": 2,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "org.omg.CosNaming": {
+   "symbols": 194,
+   "mapped": 11,
+   "excluded": 183,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 11
+   }
+  },
+  "org.omg.CosNaming.NamingContextExtPackage": {
+   "symbols": 34,
+   "mapped": 0,
+   "excluded": 34,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.CosNaming.NamingContextPackage": {
+   "symbols": 87,
+   "mapped": 0,
+   "excluded": 87,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.Dynamic": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.DynamicAny": {
+   "symbols": 723,
+   "mapped": 0,
+   "excluded": 723,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.DynamicAny.DynAnyFactoryPackage": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.DynamicAny.DynAnyPackage": {
+   "symbols": 16,
+   "mapped": 0,
+   "excluded": 16,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.IOP": {
+   "symbols": 140,
+   "mapped": 4,
+   "excluded": 136,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2,
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "org.omg.IOP.CodecFactoryPackage": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.IOP.CodecPackage": {
+   "symbols": 24,
+   "mapped": 0,
+   "excluded": 24,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.Messaging": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.PortableInterceptor": {
+   "symbols": 232,
+   "mapped": 1,
+   "excluded": 231,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "org.omg.PortableInterceptor.ORBInitInfoPackage": {
+   "symbols": 24,
+   "mapped": 0,
+   "excluded": 24,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.PortableServer": {
+   "symbols": 196,
+   "mapped": 10,
+   "excluded": 186,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 10
+   }
+  },
+  "org.omg.PortableServer.CurrentPackage": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.PortableServer.POAManagerPackage": {
+   "symbols": 15,
+   "mapped": 0,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.PortableServer.POAPackage": {
+   "symbols": 81,
+   "mapped": 0,
+   "excluded": 81,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.PortableServer.ServantLocatorPackage": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.PortableServer.portable": {
+   "symbols": 9,
+   "mapped": 1,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1
+   }
+  },
+  "org.omg.SendingContext": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.omg.stub.java.rmi": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.w3c.dom": {
+   "symbols": 206,
+   "mapped": 1,
+   "excluded": 205,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "org.w3c.dom.bootstrap": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.w3c.dom.css": {
+   "symbols": 330,
+   "mapped": 0,
+   "excluded": 330,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.w3c.dom.events": {
+   "symbols": 44,
+   "mapped": 0,
+   "excluded": 44,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.w3c.dom.html": {
+   "symbols": 637,
+   "mapped": 0,
+   "excluded": 637,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.w3c.dom.ls": {
+   "symbols": 67,
+   "mapped": 6,
+   "excluded": 61,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2,
+    "sink": 13,
+    "source": 3
+   }
+  },
+  "org.w3c.dom.ranges": {
+   "symbols": 29,
+   "mapped": 0,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.w3c.dom.stylesheets": {
+   "symbols": 23,
+   "mapped": 0,
+   "excluded": 23,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.w3c.dom.traversal": {
+   "symbols": 27,
+   "mapped": 0,
+   "excluded": 27,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.w3c.dom.views": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.w3c.dom.xpath": {
+   "symbols": 22,
+   "mapped": 0,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.xml.sax": {
+   "symbols": 113,
+   "mapped": 2,
+   "excluded": 111,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 6
+   }
+  },
+  "org.xml.sax.ext": {
+   "symbols": 49,
+   "mapped": 0,
+   "excluded": 49,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "org.xml.sax.helpers": {
+   "symbols": 143,
+   "mapped": 3,
+   "excluded": 140,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 9
+   }
+  },
+  "sun.misc": {
+   "symbols": 107,
+   "mapped": 60,
+   "excluded": 47,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 2,
+    "sink": 58
+   }
+  },
+  "sun.reflect": {
+   "symbols": 17,
+   "mapped": 2,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  }
+ }
+}

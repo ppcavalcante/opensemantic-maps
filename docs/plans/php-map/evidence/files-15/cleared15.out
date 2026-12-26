@@ -1,0 +1,863 @@
+== freshrss coerce app/views/auth/reauth.phtml:1 <file>
+  sink 7 language.echo html-render
+  sink 10 language.echo html-render
+  sink 11 language.echo html-render
+  sink 13 language.echo html-render
+  sink 15 language.echo html-render
+  sink 17 language.echo html-render
+  sink 23 language.echo html-render
+  sink 23 language.echo html-render
+  coerce 23 standard.intval <p class="help"><?= _i('help') ?> <?= _t('gen.auth.reauth.tip', intval($reauth_time / 60)) ?></p>
+  sink 26 language.echo html-render
+== freshrss coerce app/views/configure/archiving.phtml:1 <file>
+  sink 7 language.echo html-render
+  sink 8 language.echo html-render
+  sink 8 language.echo html-render
+  sink 10 language.echo html-render
+  sink 11 language.echo html-render
+  sink 14 language.echo html-render
+  sink 23 language.echo html-render
+  sink 29 language.echo html-render
+  coerce 29 standard.intval echo '<option value="' . intval(FreshRSS_Context::userConf()->ttl_default) . '" selected="selected">'
+  coerce 30 standard.intval . intval(FreshRSS_Context::userConf()->ttl_default) . 's</option>';
+  sink 32 language.echo html-render
+  sink 37 language.echo html-render
+  sink 41 language.echo html-render
+  sink 41 language.echo html-render
+  sink 44 language.echo html-render
+  sink 46 language.echo html-render
+  sink 48 language.echo html-render
+  sink 56 language.echo html-render
+  sink 58 language.echo html-render
+  sink 59 language.echo html-render
+  sink 62 language.echo html-render
+  sink 62 language.echo html-render
+  sink 63 language.echo html-render
+  sink 63 language.echo html-render
+  sink 64 language.echo html-render
+  sink 64 language.echo html-render
+  sink 65 language.echo html-render
+  sink 65 language.echo html-render
+  sink 66 language.echo html-render
+  sink 66 language.echo html-render
+  sink 73 language.echo html-render
+  sink 73 language.echo html-render
+  sink 76 language.echo html-render
+  sink 78 language.echo html-render
+  sink 86 language.echo html-render
+  sink 88 language.echo html-render
+  sink 96 language.echo html-render
+  sink 98 language.echo html-render
+  sink 105 language.echo html-render
+  sink 106 language.echo html-render
+  sink 114 language.echo html-render
+  sink 115 language.echo html-render
+  sink 120 language.echo html-render
+  sink 121 language.echo html-render
+  sink 122 language.echo html-render
+  sink 125 language.echo html-render
+  sink 127 language.echo html-render
+  sink 133 language.echo html-render
+  sink 138 language.echo html-render
+  sink 139 language.echo html-render
+  sink 143 language.echo html-render
+  sink 144 language.echo html-render
+  sink 144 language.echo html-render
+  sink 151 language.echo html-render
+  sink 153 language.echo html-render
+freshrss: 2 functions cleared only by coerce
+freshrss: 0 functions cleared only by addsl
+== cacti coerce auth_2fa.php:1 <file>
+  sink 31 standard.header redirect
+  coerce 42 standard.intval $tfaMins = intval(read_config_option('secpass_2fatime'));
+  sink 157 language.print html-render
+  sink 160 language.print html-render
+  sink 166 language.print html-render
+  sink 172 language.print html-render
+== cacti coerce automation_devices.php:644 export_discovery_results
+  sink 651 standard.header redirect
+  sink 652 standard.header redirect
+  sink 653 language.print html-render
+  coerce 669 standard.intval $days   = intval($host['sysUpTime'] / 8640000);
+  coerce 670 standard.intval $hours  = intval(($host['sysUpTime'] - ($days * 8640000)) / 360000);
+  sink 676 language.print html-render
+== cacti coerce cli/add_device.php:1 <file>
+  coerce 52 standard.intval $site_id       = intval(read_config_option('default_site') ?? 0);
+  coerce 53 standard.intval $template_id   = intval(read_config_option('default_template') ?? 0);
+  coerce 55 standard.intval $snmp_ver      = intval(read_config_option('snmp_version') ?? 2);
+  coerce 69 standard.intval $snmp_port            = intval(read_config_option('snmp_port') ?? 161);
+  coerce 70 standard.intval $snmp_timeout         = intval(read_config_option('snmp_timeout') ?? 500);
+  coerce 71 standard.intval $snmp_retries         = intval(read_config_option('snmp_retries') ?? 3);
+  coerce 79 standard.intval $ping_method    = intval(read_config_option('ping_method') ?? 4);
+  coerce 80 standard.intval $ping_port      = intval(read_config_option('ping_port') ?? 22);
+  coerce 81 standard.intval $ping_timeout   = intval(read_config_option('ping_timeout') ?? 500);
+  coerce 82 standard.intval $ping_retries   = intval(read_config_option('ping_retries') ?? 2);
+  coerce 83 standard.intval $max_oids       = intval(read_config_option('max_get_size') ?? 5);
+  coerce 86 standard.intval $device_threads = intval(read_config_option('device_threads') ?? 1);
+  sink 238 language.print html-render
+  sink 260 language.print html-render
+  sink 271 language.print html-render
+  sink 282 language.print html-render
+  sink 293 language.print html-render
+  sink 304 language.print html-render
+  sink 336 language.print html-render
+  sink 362 language.print html-render
+  sink 370 language.print html-render
+  sink 376 language.print html-render
+  sink 382 language.print html-render
+  sink 388 language.print html-render
+  sink 399 language.print html-render
+  sink 410 language.print html-render
+  sink 425 language.print html-render
+  sink 433 language.print html-render
+  sink 452 language.print html-render
+  sink 473 language.print html-render
+  sink 488 language.print html-render
+  sink 495 language.print html-render
+  sink 501 language.print html-render
+  sink 508 language.print html-render
+  sink 515 language.print html-render
+  sink 521 language.print html-render
+  sink 532 language.print html-render
+  sink 540 language.print html-render
+  sink 552 language.print html-render
+  sink 557 language.print html-render
+  sink 572 language.print html-render
+  sink 576 language.print html-render
+== cacti coerce cli/add_group.php:1 <file>
+  coerce 65 standard.intval $groupId = intval($value);
+  sink 106 language.print html-render
+  sink 140 language.print html-render
+  sink 151 language.print html-render
+  sink 158 language.print html-render
+  sink 183 language.print html-render
+  sink 190 language.print html-render
+  sink 194 language.print html-render
+== cacti coerce cli/add_group_perms.php:1 <file>
+  coerce 71 standard.intval $groupId = intval($value);
+  sink 80 language.print html-render
+  coerce 88 standard.intval $itemId = intval($value);
+  coerce 92 standard.intval $hostId = intval($value);
+  sink 137 language.print html-render
+  sink 171 language.print html-render
+  sink 172 language.print html-render
+  sink 199 language.print html-render
+  sink 209 language.print html-render
+  sink 216 language.print html-render
+  sink 227 language.print html-render
+  sink 236 language.print html-render
+  sink 245 language.print html-render
+  sink 254 language.print html-render
+  sink 276 language.print html-render
+== cacti coerce cli/add_perms.php:1 <file>
+  coerce 69 standard.intval $userId = intval($value);
+  sink 77 language.print html-render
+  coerce 85 standard.intval $itemId = intval($value);
+  coerce 89 standard.intval $hostId = intval($value);
+  sink 134 language.print html-render
+  sink 168 language.print html-render
+  sink 169 language.print html-render
+  sink 201 language.print html-render
+  sink 212 language.print html-render
+  sink 219 language.print html-render
+  sink 230 language.print html-render
+  sink 239 language.print html-render
+  sink 248 language.print html-render
+  sink 257 language.print html-render
+== cacti coerce cli/add_tree.php:1 <file>
+  coerce 90 standard.intval $parentNode = intval($value);
+  coerce 94 standard.intval $treeId = intval($value);
+  coerce 102 standard.intval $graphId = intval($value);
+  coerce 106 standard.intval $hostId = intval($value);
+  coerce 110 standard.intval $siteId = intval($value);
+  sink 155 language.print html-render
+  sink 182 language.print html-render
+  sink 183 language.print html-render
+  sink 201 language.print html-render
+  sink 202 language.print html-render
+  sink 215 language.print html-render
+  sink 231 language.print html-render
+  sink 240 language.print html-render
+  sink 249 language.print html-render
+  sink 262 language.print html-render
+  sink 269 language.print html-render
+  sink 282 language.print html-render
+  sink 291 language.print html-render
+  sink 314 language.print html-render
+  sink 325 language.print html-render
+  sink 336 language.print html-render
+  sink 342 language.print html-render
+  sink 362 language.print html-render
+  sink 366 language.print html-render
+== cacti coerce cli/audit_database.php:190 audit_database_defaults_file
+  sink 191 standard.tempnam file-write
+  sink 199 standard.unlink file-write
+  sink 208 standard.unlink file-write
+  coerce 220 standard.intval $contents .= 'port=' . intval($port) . PHP_EOL;
+  sink 223 standard.file_put_contents file-write
+  sink 224 standard.unlink file-write
+== cacti coerce cli/batchgapfix.php:1 <file>
+  sink 38 language.print html-render
+  coerce 112 standard.intval $child = intval($value);
+  sink 139 language.print html-render
+  sink 148 language.print html-render
+  sink 155 language.print html-render
+  sink 162 language.print html-render
+  sink 169 language.print html-render
+  sink 175 language.print html-render
+  sink 181 language.print html-render
+  sink 187 language.print html-render
+  sink 193 language.print html-render
+  sink 203 language.print html-render
+  sink 223 standard.printf html-render
+  sink 230 standard.printf html-render
+  sink 234 standard.printf html-render
+  sink 238 standard.printf html-render
+  sink 244 standard.printf html-render
+  sink 249 language.print html-render
+  sink 258 language.print html-render
+  sink 259 language.print html-render
+  sink 300 language.print html-render
+  sink 315 standard.printf html-render
+  sink 338 standard.printf html-render
+  sink 367 standard.printf html-render
+  sink 372 standard.printf html-render
+  sink 379 standard.printf html-render
+  sink 408 language.print html-render
+  sink 447 standard.exec process-exec
+  sink 455 standard.printf html-render
+  sink 458 standard.printf html-render
+  sink 465 standard.printf html-render
+== cacti coerce cli/change_device.php:1 <file>
+  coerce 77 standard.intval $device_id = intval($value);
+  coerce 126 standard.intval $overrides['disabled'] = intval($value) == 0 ? 'on' : '';
+  sink 219 language.print html-render
+  sink 241 language.print html-render
+  sink 252 language.print html-render
+  sink 263 language.print html-render
+  sink 274 language.print html-render
+  sink 285 language.print html-render
+  sink 311 language.print html-render
+  sink 319 language.print html-render
+  sink 328 language.print html-render
+  sink 348 language.print html-render
+  sink 354 language.print html-render
+  sink 360 language.print html-render
+  sink 366 language.print html-render
+  sink 374 language.print html-render
+  sink 380 language.print html-render
+  sink 387 language.print html-render
+  sink 394 language.print html-render
+  sink 400 language.print html-render
+  sink 410 language.print html-render
+  sink 418 language.print html-render
+  sink 424 language.print html-render
+  sink 442 language.print html-render
+  sink 455 language.print html-render
+  sink 463 language.print html-render
+  sink 469 language.print html-render
+  sink 475 language.print html-render
+  sink 496 language.print html-render
+  sink 519 language.print html-render
+  sink 524 language.print html-render
+== cacti coerce cli/clone_device_template.php:1 <file>
+  sink 35 language.print html-render
+  coerce 101 standard.intval $list_device = intval($value);
+  coerce 105 standard.intval $template_id = intval($value);
+  sink 166 language.print html-render
+  sink 223 standard.printf html-render
+  sink 224 standard.printf html-render
+  sink 225 standard.printf html-render
+  sink 240 standard.printf html-render
+  sink 241 standard.printf html-render
+  sink 242 standard.printf html-render
+  sink 243 standard.printf html-render
+  sink 244 standard.printf html-render
+  sink 248 standard.printf html-render
+  sink 256 standard.printf html-render
+  sink 260 standard.printf html-render
+  sink 263 standard.printf html-render
+  sink 266 standard.fopen file-write
+  sink 273 standard.printf html-render
+  sink 285 standard.printf html-render
+  sink 293 standard.printf html-render
+  sink 294 standard.printf html-render
+== cacti coerce cli/float_rrdfiles.php:341 float_rrdfile
+  sink 365 standard.exec process-exec
+  sink 373 standard.fopen file-write
+  sink 378 standard.fopen file-write
+  coerce 417 standard.intval $timestamp = intval($parts[5]);
+  sink 431 standard.fwrite file-write
+  sink 443 standard.fwrite file-write
+  sink 464 standard.fwrite file-write
+  sink 474 standard.fwrite file-write
+  sink 484 standard.fwrite file-write
+  sink 494 standard.fwrite file-write
+  sink 510 standard.fwrite file-write
+  sink 524 standard.exec process-exec
+  sink 527 standard.unlink file-write
+== cacti coerce cli/import_template.php:1 <file>
+  coerce 80 standard.intval $profile_id = intval($value);
+  sink 97 language.print html-render
+  sink 105 language.print html-render
+  sink 110 language.print html-render
+  sink 119 language.print html-render
+  sink 126 standard.fopen file-write
+  sink 130 language.print html-render
+  sink 136 language.print html-render
+  sink 141 language.print html-render
+  sink 147 language.print html-render
+== cacti coerce cli/migrate_poller.php:1 <file>
+  coerce 73 standard.intval $source_poller = intval($value);
+  coerce 77 standard.intval $dest_poller = intval($value);
+  sink 105 language.print html-render
+  sink 113 language.print html-render
+  sink 120 language.print html-render
+  sink 126 language.print html-render
+  sink 132 language.print html-render
+  sink 139 language.print html-render
+  sink 143 language.print html-render
+  sink 148 language.print html-render
+  sink 153 language.print html-render
+  sink 164 language.print html-render
+  sink 165 language.print html-render
+== cacti coerce cli/poller_reindex_hosts.php:1 <file>
+  coerce 96 standard.intval $host_id = intval($value);
+  sink 98 language.print html-render
+  coerce 108 standard.intval $query_id = intval($value);
+  sink 110 language.print html-render
+  sink 127 language.print html-render
+  sink 162 language.print html-render
+  sink 212 language.print html-render
+== cacti coerce cli/rebuild_poller_cache.php:1 <file>
+  coerce 83 standard.intval $host_id = intval($value);
+  sink 86 language.print html-render
+  coerce 93 standard.intval $host_template_id = intval($value);
+  sink 96 language.print html-render
+  coerce 103 standard.intval $data_template_id = intval($value);
+  sink 106 language.print html-render
+  sink 118 language.print html-render
+  sink 154 language.print html-render
+  sink 196 language.print html-render
+== cacti coerce cli/remove_broken_graphs.php:1 <file>
+  sink 47 standard.shell_exec process-exec
+  sink 91 language.print html-render
+  sink 100 language.print html-render
+  sink 110 language.print html-render
+  sink 133 language.print html-render
+  sink 135 language.print html-render
+  sink 139 language.print html-render
+  sink 142 language.print html-render
+  sink 144 language.print html-render
+  sink 147 language.print html-render
+  sink 151 standard.printf html-render
+  sink 153 language.print html-render
+  sink 154 language.print html-render
+  sink 155 language.print html-render
+  sink 156 language.print html-render
+  sink 158 language.print html-render
+  sink 162 standard.printf html-render
+  sink 164 language.print html-render
+  coerce 168 standard.intval $local_graph_id = intval($local_graph_id);
+  sink 172 standard.printf html-render
+  sink 181 language.print html-render
+  sink 183 standard.printf html-render
+== cacti coerce cli/rrdresize.php:1 <file>
+  sink 68 language.print html-render
+  sink 75 language.print html-render
+  sink 86 language.print html-render
+  sink 92 standard.mkdir file-write
+  sink 93 language.print html-render
+  sink 99 language.print html-render
+  sink 104 language.print html-render
+  sink 136 language.print html-render
+  sink 149 language.print html-render
+  sink 165 language.print html-render
+  sink 169 language.print html-render
+  sink 172 language.print html-render
+  sink 174 language.print html-render
+  sink 180 language.print html-render
+  sink 186 language.print html-render
+  sink 240 standard.mkdir file-write
+  sink 241 language.print html-render
+  sink 247 standard.fopen file-write
+  sink 269 language.print html-render
+  sink 288 language.print html-render
+  coerce 306 standard.intval $local_data_id = intval(substr($host_file, 0, -4));
+  sink 565 json.json_decode deserialize
+  sink 565 SimpleXML.simplexml_load_string deserialize
+  sink 750 standard.print_r html-render
+  sink 751 language.print html-render
+  sink 879 standard.file_put_contents file-write
+  sink 908 standard.mkdir file-write
+  sink 913 standard.copy file-read
+  sink 913 standard.copy file-write
+  sink 921 standard.copy file-read
+  sink 921 standard.copy file-write
+  sink 933 standard.fwrite file-write
+  sink 938 standard.fwrite file-write
+  sink 946 standard.fwrite file-write
+== cacti coerce cli/structure_rra_paths.php:1 <file>
+  sink 29 language.print html-render
+  sink 37 language.print html-render
+  sink 85 language.print html-render
+  sink 96 language.print html-render
+  sink 103 language.print html-render
+  sink 110 language.print html-render
+  sink 118 language.print html-render
+  coerce 134 standard.intval $maxdirs  = intval(read_config_option('extended_paths_hashes'));
+  sink 196 standard.printf html-render
+  sink 204 standard.printf html-render
+  sink 222 standard.mkdir file-write
+  sink 229 language.print html-render
+  sink 235 language.print html-render
+  sink 301 language.print html-render
+  sink 314 standard.rename file-write
+  sink 323 language.print html-render
+  sink 332 language.print html-render
+  sink 350 language.print html-render
+== cacti coerce data_source_profiles.php:1 <file>
+  sink 83 language.print html-render
+  sink 85 language.print html-render
+  sink 88 language.print html-render
+  sink 96 language.print html-render
+  coerce 96 standard.intval print get_size(intval(grv('id')), gnrv('type'), grv('cfs'), intval(grv('rows')));
+  coerce 96 standard.intval print get_size(intval(grv('id')), gnrv('type'), grv('cfs'), intval(grv('rows')));
+== cacti coerce graph_xport.php:1 <file>
+  sink 98 standard.header redirect
+  sink 99 language.print html-render
+  sink 130 standard.header redirect
+  sink 131 standard.header redirect
+  sink 134 standard.header redirect
+  sink 137 standard.header redirect
+  sink 140 standard.header redirect
+  sink 201 language.print html-render
+  sink 206 language.print html-render
+  sink 217 language.print html-render
+  sink 218 language.print html-render
+  sink 219 language.print html-render
+  sink 220 language.print html-render
+  sink 224 language.print html-render
+  sink 225 language.print html-render
+  sink 226 language.print html-render
+  sink 227 language.print html-render
+  sink 231 language.print html-render
+  sink 232 language.print html-render
+  sink 233 language.print html-render
+  sink 234 language.print html-render
+  sink 238 language.print html-render
+  sink 239 language.print html-render
+  sink 240 language.print html-render
+  sink 241 language.print html-render
+  sink 245 language.print html-render
+  sink 246 language.print html-render
+  sink 247 language.print html-render
+  sink 248 language.print html-render
+  sink 267 language.print html-render
+  sink 270 language.print html-render
+  sink 271 language.print html-render
+  sink 294 language.print html-render
+  sink 297 language.print html-render
+  sink 298 language.print html-render
+  sink 316 language.print html-render
+  sink 320 language.print html-render
+  sink 329 language.print html-render
+  coerce 332 standard.floatval $row_data = floatval($row['col' . $i]);
+  sink 346 language.print html-render
+== cacti coerce include/global_session.php:1 <file>
+  sink 124 language.print html-render
+  sink 125 language.print html-render
+  sink 126 language.print html-render
+  sink 127 language.print html-render
+  sink 128 language.print html-render
+  sink 129 language.print html-render
+  sink 130 language.print html-render
+  sink 131 language.print html-render
+  sink 132 language.print html-render
+  sink 134 language.print html-render
+  sink 135 language.print html-render
+  sink 137 language.print html-render
+  sink 138 language.print html-render
+  coerce 138 standard.intval var select2SearchRows=<?php print intval(read_config_option('select2_search_rows')); ?>;
+== cacti coerce install/cli_test.php:1 <file>
+  coerce 32 standard.intval $value = intval($argv[1]);
+  sink 33 language.print html-render
+== cacti coerce lib/api_automation.php:4314 automation_get_dns_from_ip
+  sink 4359 standard.fsockopen net-outbound
+  coerce 4365 standard.intval @stream_set_timeout($handle, intval(floor($timeout / 1000)), ($timeout * 1000) % 1000000);
+  sink 4369 standard.fwrite file-write
+  sink 4390 standard.unpack deserialize
+  sink 4405 standard.unpack deserialize
+== cacti coerce lib/api_automation.php:4437 ping_netbios_name
+  sink 4438 standard.fsockopen net-outbound
+  coerce 4441 standard.intval stream_set_timeout($handle, intval(floor($timeout_ms / 1000)), ($timeout_ms * 1000) % 1000000);
+  sink 4447 standard.fwrite file-write
+  coerce 4467 standard.hexdec $names = hexdec((string) ord($response[56]));
+  coerce 4473 standard.hexdec if (hexdec((string) ord($response[$i])) == 0) {
+== cacti coerce lib/api_scheduler.php:174 api_scheduler_javascript
+  sink 180 language.print html-render
+  sink 190 language.print html-render
+  sink 200 language.print html-render
+  sink 210 language.print html-render
+  sink 220 language.print html-render
+  sink 233 language.print html-render
+  coerce 233 standard.intval minDateTime: new Date(<?php print date('Y') . ', ' . (date('m') - 1) . ', ' . date('d, H') . ', ' . date('i', intval(ceil(time() / 300)) * 300) . ', 0
+  sink 261 language.print html-render
+  sink 261 language.print html-render
+  sink 262 language.print html-render
+  sink 262 language.print html-render
+  sink 264 language.print html-render
+  sink 264 language.print html-render
+  sink 265 language.print html-render
+  sink 265 language.print html-render
+  sink 267 language.print html-render
+  sink 267 language.print html-render
+  sink 268 language.print html-render
+  sink 268 language.print html-render
+  sink 278 language.print html-render
+  sink 278 language.print html-render
+  sink 279 language.print html-render
+  sink 279 language.print html-render
+  sink 281 language.print html-render
+  sink 281 language.print html-render
+  sink 282 language.print html-render
+  sink 282 language.print html-render
+  sink 284 language.print html-render
+  sink 284 language.print html-render
+  sink 285 language.print html-render
+  sink 285 language.print html-render
+  sink 295 language.print html-render
+  sink 295 language.print html-render
+  sink 296 language.print html-render
+  sink 296 language.print html-render
+  sink 298 language.print html-render
+  sink 298 language.print html-render
+  sink 299 language.print html-render
+  sink 299 language.print html-render
+  sink 301 language.print html-render
+  sink 301 language.print html-render
+  sink 302 language.print html-render
+  sink 302 language.print html-render
+== cacti coerce lib/dsstats.php:1329 dsstats_rrdtool_execute
+  coerce 1332 standard.intval $use_proxy = (intval(read_config_option('storage_location')) > 0 ? true : false);
+  sink 1346 standard.fwrite file-write
+== cacti coerce lib/functions.php:10900 detect_cpu_cores
+  sink 10904 standard.shell_exec process-exec
+  sink 10911 standard.shell_exec process-exec
+  sink 10914 standard.shell_exec process-exec
+  sink 10916 standard.shell_exec process-exec
+  sink 10918 standard.shell_exec process-exec
+  coerce 10926 standard.intval return intval(trim((string) $cpu_cores));
+== cacti coerce lib/functions.php:7174 email_test
+  sink 7179 language.print html-render
+  sink 7196 language.print html-render
+  coerce 7199 standard.intval $smtp_port     = intval(read_config_option('settings_smtp_port'));
+  coerce 7203 standard.intval $smtp_timeout  = intval(read_config_option('settings_smtp_timeout'));
+  sink 7220 language.print html-render
+  sink 7239 language.print html-render
+  sink 7241 language.print html-render
+  sink 7242 language.print html-render
+  sink 7252 language.print html-render
+  sink 7256 language.print html-render
+== cacti coerce lib/functions.php:7673 get_classic_tabimage
+  sink 7718 gd.imagecreatefromgif deserialize
+  sink 7718 gd.imagecreatefromgif file-read
+  sink 7757 gd.imagettfbbox deserialize
+  sink 7757 gd.imagettfbbox file-read
+  sink 7774 gd.imagettfbbox deserialize
+  sink 7774 gd.imagettfbbox file-read
+  sink 7829 gd.imagettftext deserialize
+  sink 7829 gd.imagettftext file-read
+  coerce 7829 standard.intval imagettftext($tab, $line[2], 0, intval($line[3]), intval($line[4]), $white, (string) $line[1], $line[0]);
+  coerce 7829 standard.intval imagettftext($tab, $line[2], 0, intval($line[3]), intval($line[4]), $white, (string) $line[1], $line[0]);
+  coerce 7831 standard.intval imagestring($tab, (int) $line[1], intval($line[3]), intval($line[4]), $line[0], $white);
+  coerce 7831 standard.intval imagestring($tab, (int) $line[1], intval($line[3]), intval($line[4]), $line[0], $white);
+  sink 7841 gd.imagegif file-write
+== cacti coerce lib/functions.php:7269 get_dns_from_ip
+  sink 7311 standard.fsockopen net-outbound
+  coerce 7317 standard.intval @stream_set_timeout($handle, intval(floor($timeout / 1000)), ($timeout * 1000) % 1000000);
+  sink 7321 standard.fwrite file-write
+  sink 7351 standard.unpack deserialize
+  sink 7366 standard.unpack deserialize
+== cacti coerce lib/html_graph.php:1743 html_graph_get_reports
+  coerce 1756 standard.intval if (!reports_add_graphs(gfrv('report_id'), intval($item), grv('timespan'), grv('align'))) {
+  sink 1772 standard.header redirect
+== cacti coerce lib/html_tree.php:1189 grow_right_pane_tree
+  coerce 1305 standard.intval $data_query_id        = intval($host_group_data_array[1]);
+  coerce 1312 standard.intval $host_group_data_name = '<i class="bold">' . __('Graph Template:') . '</i> ' . (empty($host_group_data_array[1]) ? __('Non Query Based') : htmle($name
+  coerce 1313 standard.intval $data_query_id        = intval($host_group_data_array[1]);
+  sink 1358 language.print html-render
+  sink 1359 language.print html-render
+  sink 1360 language.print html-render
+  sink 1362 language.print html-render
+  sink 1363 language.print html-render
+  sink 1408 language.print html-render
+  sink 1560 language.print html-render
+  sink 1565 language.print html-render
+  sink 1593 language.print html-render
+== cacti coerce lib/installer.php:140 __construct
+  sink 141 standard.var_export html-render
+  sink 147 standard.var_export html-render
+  sink 157 standard.var_export html-render
+  sink 169 standard.var_export html-render
+  sink 174 standard.var_export html-render
+  sink 177 standard.var_export html-render
+  sink 187 standard.var_export html-render
+  coerce 230 standard.intval $this->eula          = intval(read_config_option('install_eula', true));
+  coerce 231 standard.intval $this->cronInterval  = intval(read_config_option('cron_interval', true));
+  sink 245 standard.var_export html-render
+  sink 246 standard.var_export html-render
+== cacti coerce lib/installer.php:3986 installServer
+  coerce 3989 standard.intval $profile_id = intval($this->profile);
+  sink 3996 standard.var_export html-render
+  sink 4034 standard.var_export html-render
+== cacti coerce lib/rrd.php:5669 rrdtool_create_error_image
+  sink 5700 language.include code-eval
+  sink 5770 gd.imagecreatefrompng deserialize
+  sink 5770 gd.imagecreatefrompng file-read
+  coerce 5787 standard.intval $maxstring = intval(ceil((450 - (125 + 10)) / ($font_size / 0.9)));
+  sink 5817 gd.imagettftext deserialize
+  sink 5817 gd.imagettftext file-read
+  coerce 5817 standard.intval if (@imagettftext($image, $font_size, 0, $xpos, intval($ypos), $text_color, $font_file, $string) === false) {
+  coerce 5826 standard.intval if (@imagestring($image, $font_size, $xpos, intval($ypos), $string, $text_color) === false) {
+  sink 5839 gd.imagepng file-write
+  sink 5842 gd.imagepng file-write
+== cacti coerce lib/rrd.php:1502 rrdtool_function_create
+  coerce 1602 standard.intval $speed = is_array($data_local) ? rrdtool_function_interface_speed($data_local) : (string) intval(read_config_option('default_interface_speed')) * 1000
+  sink 1677 standard.mkdir file-write
+== cacti coerce lib/utility.php:1543 utilities_get_mysql_recommendations
+  sink 1886 language.print html-render
+  sink 1894 language.print html-render
+  sink 1895 language.print html-render
+  sink 1897 language.print html-render
+  sink 1898 language.print html-render
+  coerce 1920 standard.intval $value         = intval(trim($r['value'], 'M')) * 1024 * 1024;
+  sink 2113 standard.system process-exec
+  sink 2154 language.print html-render
+  sink 2155 language.print html-render
+  sink 2156 language.print html-render
+  sink 2157 language.print html-render
+  sink 2158 language.print html-render
+== cacti coerce lib/utility.php:2231 utilities_get_system_memory
+  sink 2235 standard.exec process-exec
+  sink 2236 standard.exec process-exec
+  sink 2237 standard.exec process-exec
+  sink 2238 standard.exec process-exec
+  sink 2239 standard.exec process-exec
+  sink 2240 standard.exec process-exec
+  coerce 2244 standard.intval $memInfo[$key] = intval($values[1]) * 1000;
+  sink 2261 standard.file_get_contents file-read
+  coerce 2266 standard.intval $val             = intval(trim($val, " kBb\r\n"));
+  sink 2275 standard.exec process-exec
+  coerce 2283 standard.intval $memInfo['MemTotal']  = (isset($parts[1]) ? intval($parts[1]) * 1000 : 0);
+  coerce 2284 standard.intval $memInfo['MemUsed']   = (isset($parts[2]) ? intval($parts[2]) * 1000 : 0);
+  coerce 2285 standard.intval $memInfo['MemFree']   = (isset($parts[3]) ? intval($parts[3]) * 1000 : 0);
+  coerce 2286 standard.intval $memInfo['MemShared'] = (isset($parts[4]) ? intval($parts[4]) * 1000 : 0);
+  coerce 2287 standard.intval $memInfo['Buffers']   = (isset($parts[5]) ? intval($parts[5]) * 1000 : 0);
+  coerce 2288 standard.intval $memInfo['Cached']    = (isset($parts[6]) ? intval($parts[6]) * 1000 : 0);
+  coerce 2292 standard.intval $memInfo['Active']    = (isset($parts[2]) ? intval($parts[3]) * 1000 : 0);
+  coerce 2293 standard.intval $memInfo['Inactive']  = (isset($parts[3]) ? intval($parts[3]) * 1000 : 0);
+  coerce 2297 standard.intval $memInfo['SwapTotal'] = (isset($parts[1]) ? intval($parts[1]) * 1000 : 0);
+  coerce 2298 standard.intval $memInfo['SwapUsed']  = (isset($parts[2]) ? intval($parts[2]) * 1000 : 0);
+== cacti coerce package_import.php:1544 package_import
+  coerce 1592 standard.intval $package_location = intval(grv('package_location'));
+  sink 1690 json.json_decode deserialize
+  sink 1728 language.print html-render
+== cacti coerce poller_commands.php:1 <file>
+  coerce 59 standard.intval $threads   = intval(read_config_option('commands_processes'));
+  coerce 107 standard.intval $threads = intval($value);
+  sink 116 language.print html-render
+  coerce 231 standard.intval $device_id     = intval($device_id);
+  coerce 232 standard.intval $data_query_id = intval($data_query_id);
+== cacti coerce poller_dsstats.php:1 <file>
+  sink 116 language.print html-render
+  coerce 162 standard.intval $timeout = intval(read_config_option('dsstats_timeout'));
+== cacti coerce poller_maintenance.php:1 <file>
+  sink 89 language.print html-render
+  coerce 101 standard.intval $timeout = intval(read_config_option('maintenance_timeout'));
+== cacti coerce poller_reports.php:1 <file>
+  coerce 62 standard.intval $report_id = intval($value);
+  coerce 66 standard.intval $queue_id = intval($value);
+  sink 93 language.print html-render
+  coerce 122 standard.intval $timeout = intval(read_config_option('scheduler_timeout'));
+  coerce 221 standard.intval $timeout = intval(read_config_option('scheduler_timeout'));
+== cacti coerce poller_rrdcheck.php:1 <file>
+  sink 104 language.print html-render
+  coerce 131 standard.intval $timeout = intval(read_config_option('rrdcheck_timeout'));
+== cacti coerce poller_spikekill.php:1 <file>
+  sink 79 language.print html-render
+  coerce 87 standard.intval $timeout = intval(read_config_option('spikekill_timeout'));
+  sink 94 language.print html-render
+  sink 107 language.print html-render
+  sink 114 language.print html-render
+  sink 154 language.print html-render
+== cacti coerce poller_spikekill.php:214 purge_spike_backups
+  coerce 216 standard.intval $retention = intval(read_config_option('spikekill_purge'));
+  sink 227 standard.scandir file-read
+  sink 238 standard.unlink file-write
+== cacti coerce scripts/aruba_instant_wlan_client.php:1 <file>
+  sink 16 language.print html-render
+  sink 17 language.print html-render
+  coerce 21 standard.intval $host_id     = intval($_SERVER['argv'][1]);
+  coerce 30 standard.intval $query_index = intval($_SERVER['argv'][4]);
+  sink 81 language.print html-render
+  sink 103 language.print html-render
+  sink 129 language.print html-render
+  sink 151 language.print html-render
+  sink 174 language.print html-render
+  sink 192 language.print html-render
+== cacti coerce scripts/query_akcp_airflow.php:1 <file>
+  coerce 26 standard.intval $snmp_version    = intval($_SERVER['argv'][3]);
+  coerce 27 standard.intval $snmp_port       = intval($_SERVER['argv'][4]);
+  coerce 28 standard.intval $snmp_timeout    = intval($_SERVER['argv'][5]);
+  coerce 29 standard.intval $max_oids        = intval($_SERVER['argv'][6]);
+  coerce 49 standard.intval $snmp_retries   = intval(read_config_option('snmp_retries'));
+  sink 88 language.print html-render
+  sink 131 language.print html-render
+  sink 154 language.print html-render
+== cacti coerce scripts/query_akcp_fourtwenty.php:1 <file>
+  coerce 26 standard.intval $snmp_version   = intval($_SERVER['argv'][3]);
+  coerce 27 standard.intval $snmp_port      = intval($_SERVER['argv'][4]);
+  coerce 28 standard.intval $snmp_timeout   = intval($_SERVER['argv'][5]);
+  coerce 29 standard.intval $max_oids       = intval($_SERVER['argv'][6]);
+  sink 88 language.print html-render
+  sink 131 language.print html-render
+  sink 154 language.print html-render
+== cacti coerce scripts/query_akcp_humidity.php:1 <file>
+  coerce 26 standard.intval $snmp_version   = intval($_SERVER['argv'][3]);
+  coerce 27 standard.intval $snmp_port      = intval($_SERVER['argv'][4]);
+  coerce 28 standard.intval $snmp_timeout   = intval($_SERVER['argv'][5]);
+  coerce 29 standard.intval $max_oids       = intval($_SERVER['argv'][6]);
+  coerce 49 standard.intval $snmp_retries = intval(read_config_option('snmp_retries'));
+  sink 88 language.print html-render
+  sink 131 language.print html-render
+  sink 154 language.print html-render
+== cacti coerce scripts/query_host_cpu.php:1 <file>
+  coerce 36 standard.intval $host_id   = intval($_SERVER['argv'][2]);
+  coerce 42 standard.intval $snmp_version  = intval($snmp[0]);
+  coerce 43 standard.intval $snmp_port     = intval($snmp[1]);
+  coerce 44 standard.intval $snmp_timeout  = intval($snmp[2]);
+  coerce 45 standard.intval $snmp_retries  = intval($snmp[3]);
+  coerce 46 standard.intval $max_oids      = intval($snmp[4]);
+  sink 72 language.print html-render
+  sink 79 language.print html-render
+  sink 90 language.print html-render
+  sink 92 language.print html-render
+  sink 103 language.print html-render
+== cacti coerce scripts/query_host_partitions.php:1 <file>
+  coerce 40 standard.intval $host_id    = intval($_SERVER['argv'][2]);
+  coerce 46 standard.intval $snmp_version  = intval($snmp[0]);
+  coerce 47 standard.intval $snmp_port     = intval($snmp[1]);
+  coerce 48 standard.intval $snmp_timeout  = intval($snmp[2]);
+  coerce 49 standard.intval $snmp_retries  = intval($snmp[3]);
+  coerce 50 standard.intval $max_oids      = intval($snmp[4]);
+  sink 76 language.print html-render
+  sink 83 language.print html-render
+  sink 93 language.print html-render
+  sink 110 language.print html-render
+  sink 112 language.print html-render
+  sink 115 language.print html-render
+== cacti coerce scripts/ss_aruba_oscx_6x00.php:15 ss_aruba_oscx_6x00
+  sink 102 language.print html-render
+  sink 133 language.print html-render
+  sink 138 language.print html-render
+  sink 140 language.print html-render
+  sink 159 language.print html-render
+  sink 198 language.print html-render
+  sink 200 language.print html-render
+  sink 202 language.print html-render
+  sink 206 language.print html-render
+  sink 208 language.print html-render
+  sink 211 language.print html-render
+  coerce 269 standard.intval return (intval($return_val) / 1000);
+== cacti coerce scripts/ss_host_cpu.php:39 ss_host_cpu
+  coerce 41 standard.intval $snmp_version = intval($snmp[0]);
+  coerce 42 standard.intval $snmp_port    = intval($snmp[1]);
+  coerce 43 standard.intval $snmp_timeout = intval($snmp[2]);
+  coerce 44 standard.intval $snmp_retries = intval($snmp[3]);
+  coerce 45 standard.intval $max_oids     = intval($snmp[4]);
+  sink 79 language.print html-render
+  sink 86 language.print html-render
+  sink 113 language.print html-render
+  sink 115 language.print html-render
+  sink 123 language.print html-render
+== cacti coerce scripts/ss_host_disk.php:39 ss_host_disk
+  sink 85 language.print html-render
+  sink 115 language.print html-render
+  sink 117 language.print html-render
+  coerce 141 standard.intval $sau = intval($sau);
+  coerce 148 standard.intval $snmp_data = intval($snmp_data);
+== cacti coerce scripts/ss_netsnmp_lmsensors.php:37 ss_netsnmp_lmsensors_is_vhost
+  sink 39 standard.shell_exec process-exec
+  coerce 39 standard.intval $virtual = intval(shell_exec('/usr/bin/hostnamectl 2> /dev/null | grep -i virtual | wc -l'));
+== cacti coerce scripts/ss_nimble_alletra_volumes.php:15 ss_nimble_alletra_volumes
+  sink 68 language.print html-render
+  sink 71 language.print html-render
+  sink 110 language.print html-render
+  sink 166 language.print html-render
+  coerce 166 standard.bindec print $key . ':' . bindec($long) . PHP_EOL;
+  sink 168 language.print html-render
+  coerce 168 standard.bindec print $key . ':' . bindec($long) * 1000000 . PHP_EOL;
+  coerce 224 standard.intval $low  = str_pad(decbin(intval($return_val_low)), 32, '0', STR_PAD_LEFT);
+  coerce 225 standard.intval $high = str_pad(decbin(intval($return_val_high)), 32, '0', STR_PAD_LEFT);
+  coerce 228 standard.bindec return bindec($high . $low);
+  coerce 230 standard.bindec return bindec($high . $low) * 1000000;
+== cacti coerce utilities.php:1028 boost_display_run_status
+  sink 1071 language.print html-render
+  sink 1074 language.print html-render
+  sink 1077 language.print html-render
+  sink 1081 language.print html-render
+  sink 1086 language.print html-render
+  coerce 1151 standard.intval $avg_row_length = ($total_records ? intval($data_length / $total_records) : 0);
+  sink 1200 standard.opendir file-read
+  sink 1247 language.print html-render
+  sink 1251 language.print html-render
+  sink 1256 language.print html-render
+  sink 1262 language.print html-render
+  sink 1266 language.print html-render
+  sink 1270 language.print html-render
+  sink 1274 language.print html-render
+  sink 1277 language.print html-render
+  sink 1286 language.print html-render
+  sink 1290 language.print html-render
+  sink 1294 language.print html-render
+  sink 1326 language.print html-render
+  sink 1339 language.print html-render
+  sink 1343 language.print html-render
+  sink 1352 language.print html-render
+  sink 1354 language.print html-render
+  sink 1361 language.print html-render
+  sink 1364 language.print html-render
+  sink 1367 language.print html-render
+  sink 1370 language.print html-render
+  sink 1373 language.print html-render
+  sink 1378 language.print html-render
+  sink 1381 language.print html-render
+  sink 1395 language.print html-render
+  sink 1426 language.print html-render
+  sink 1461 language.print html-render
+  sink 1463 language.print html-render
+  sink 1472 language.print html-render
+  sink 1475 language.print html-render
+  sink 1478 language.print html-render
+  sink 1481 language.print html-render
+  sink 1484 language.print html-render
+  sink 1490 language.print html-render
+  sink 1493 language.print html-render
+  sink 1496 language.print html-render
+  sink 1499 language.print html-render
+cacti: 59 functions cleared only by coerce
+== cacti addsl cli/poller_data_sources_reapply_names.php:1 <file>
+  sink 44 language.print html-render
+  sink 94 language.print html-render
+  sink 130 language.print html-render
+  sink 150 language.print html-render
+  addsl 168 standard.addslashes addslashes(get_data_source_title($data_source['local_data_id'])) .
+  sink 175 language.print html-render
+  sink 176 language.print html-render
+  sink 177 language.print html-render
+  sink 178 language.print html-render
+  sink 179 language.print html-render
+  sink 180 language.print html-render
+  sink 183 language.print html-render
+cacti: 1 functions cleared only by addsl

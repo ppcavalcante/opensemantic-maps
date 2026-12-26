@@ -1,0 +1,133 @@
+# GENERATED from maps/python.yaml by build/generate.py — do not edit
+rules:
+- id: poi-python-guard-authn--hmac-compare_digest
+  message: 'guard/authn: hmac.compare_digest'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: hmac.compare_digest
+    pkg: hmac
+    symbol_kind: function
+    since: mypy2.3.1
+    note: constant-time MAC comparison — absence where MACs are compared with == is the concern (crypto/hmac.Equal,
+      go.yaml L109)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hmac.compare_digest(...)
+  - pattern: _hashlib.compare_digest(...)
+  - pattern: secrets.compare_digest(...)
+- id: poi-python-guard-authn--multiprocessing-connection-deliver_challenge
+  message: 'guard/authn: multiprocessing.connection.deliver_challenge'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: multiprocessing.connection.deliver_challenge
+    pkg: multiprocessing.connection
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'sends a random challenge and verifies the peer''s HMAC of it with the authkey (hmac.compare_digest),
+      raising AuthenticationError: the access decision (crypto/hmac.Equal, go.yaml L109; hmac.compare_digest
+      precedent)'
+    map: maps/python.yaml
+  pattern: multiprocessing.connection.deliver_challenge(...)
+- id: poi-python-guard-authz--sqlite3-Connection-set_authorizer
+  message: 'guard/authz: sqlite3.Connection.set_authorizer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authz
+    api: sqlite3.Connection.set_authorizer
+    pkg: sqlite3
+    symbol_kind: method
+    since: mypy2.3.1
+    note: installs the callback SQLite consults for every action (read column, insert, attach, pragma,
+      function …) while a statement is prepared; its SQLITE_DENY/IGNORE is the access decision, the documented
+      control for running untrusted SQL — a guard installer as echo middleware.KeyAuth (go-ext-echo.yaml
+      L153; chi middleware.BasicAuth, go-ext-chi.yaml L42)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.set_authorizer(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = sqlite3.Connection(...)
+          ...
+      - pattern-inside: |-
+          with sqlite3.Connection(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = sqlite3.dbapi2.Connection(...)
+          ...
+      - pattern-inside: |-
+          with sqlite3.dbapi2.Connection(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = sqlite3.connect(...)
+          ...
+      - pattern-inside: |-
+          with sqlite3.connect(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _sqlite3.connect(...)
+          ...
+      - pattern-inside: |-
+          with _sqlite3.connect(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = sqlite3.dbapi2.connect(...)
+          ...
+      - pattern-inside: |-
+          with sqlite3.dbapi2.connect(...) as $X:
+              ...
+  - pattern: sqlite3.Connection(...).set_authorizer(...)
+  - pattern: sqlite3.dbapi2.Connection(...).set_authorizer(...)
+  - pattern: sqlite3.connect(...).set_authorizer(...)
+  - pattern: _sqlite3.connect(...).set_authorizer(...)
+  - pattern: sqlite3.dbapi2.connect(...).set_authorizer(...)
+  - patterns:
+    - pattern: $X.set_authorizer(...)
+    - metavariable-type:
+        metavariable: $X
+        type: sqlite3.Connection
+  - pattern: sqlite3.Cursor.connection.set_authorizer(...)
+  - pattern: sqlite3.dbapi2.Cursor.connection.set_authorizer(...)
+  - pattern: sqlite3.Connection.set_authorizer(...)
+  - pattern: sqlite3.dbapi2.Connection.set_authorizer(...)
+- id: poi-python-guard-authn--ssl-match_hostname
+  message: 'guard/authn: ssl.match_hostname'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: ssl.match_hostname
+    pkg: ssl
+    symbol_kind: function
+    since: mypy2.3.1
+    deprecated: 'yes'
+    note: 'removed in 3.12: checks that a peer certificate (getpeercert() dict) matches the hostname,
+      raising CertificateError otherwise: the access decision (crypto/x509.Certificate.VerifyHostname,
+      go.yaml L238; crypto/tls.Conn.VerifyHostname L212)'
+    map: maps/python.yaml
+  pattern: ssl.match_hostname(...)

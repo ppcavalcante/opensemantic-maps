@@ -1,0 +1,102 @@
+# GENERATED from maps/go-ext-chi.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-source-http-request--github-com_go-chi_chi_v5-Context-URLParam
+  message: 'source/http-request: github.com/go-chi/chi/v5.Context.URLParam'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/go-chi/chi/v5.Context.URLParam
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Context).URLParam(...)'
+    - pattern: '($X : chi.Context).URLParam(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewRouteContext(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouteContext(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouteContext(...)
+            ...
+        - pattern-inside: |
+            $X := chi.RouteContext(...)
+            ...
+        - pattern-inside: |
+            $X = chi.RouteContext(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.RouteContext(...)
+            ...
+      - pattern: $X.URLParam(...)
+    - pattern: chi.NewRouteContext(...).URLParam(...)
+    - pattern: chi.NewRouteContext(...).$M1(...).URLParam(...)
+    - pattern: chi.NewRouteContext(...).$M1(...).$M2(...).URLParam(...)
+    - pattern: chi.RouteContext(...).URLParam(...)
+    - pattern: chi.RouteContext(...).$M1(...).URLParam(...)
+    - pattern: chi.RouteContext(...).$M1(...).$M2(...).URLParam(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-source-http-request--github-com_go-chi_chi_v5-URLParam
+  message: 'source/http-request: github.com/go-chi/chi/v5.URLParam'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/go-chi/chi/v5.URLParam
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 1
+    returns:
+    - 0
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern: chi.URLParam(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-source-http-request--github-com_go-chi_chi_v5-URLParamFromCtx
+  message: 'source/http-request: github.com/go-chi/chi/v5.URLParamFromCtx'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/go-chi/chi/v5.URLParamFromCtx
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: func
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern: chi.URLParamFromCtx(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...

@@ -1,0 +1,29 @@
+rules:
+- id: var-ref
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern: shutil.rmtree
+- id: var-write
+  languages: [python]
+  severity: INFO
+  message: m
+  pattern: shutil.rmtree = $V
+- id: attr-read
+  languages: [python]
+  severity: INFO
+  message: m
+  patterns:
+  - pattern: $X.stdin
+  - pattern-inside: |
+      $X = subprocess.Popen(...)
+      ...
+- id: attr-write
+  languages: [python]
+  severity: INFO
+  message: m
+  patterns:
+  - pattern: $X.stdin = $V
+  - pattern-inside: |
+      $X = subprocess.Popen(...)
+      ...

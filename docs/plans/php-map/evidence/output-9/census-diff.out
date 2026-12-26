@@ -1,0 +1,69 @@
+freshrss: census print-only 9, measured print-only 5, both 4
+  census only: in source-sink with a non-print sink: 1
+  census only: not in source-sink: 4
+  ours only: 1
+  census-only app/install.php printStep0: not in source-sink
+  census-only app/install.php printStep3: not in source-sink
+  census-only app/layout/layout.phtml <file>: in source-sink, also a non-print sink: standard.call_user_func
+  census-only app/views/index/global.phtml <file>: not in source-sink
+  census-only tests/cli/cli-parser-test.php <file>: not in source-sink
+  ours-only cli/health.php <file>
+cacti: census print-only 118, measured print-only 80, both 71
+  census only: in source-sink with a non-print sink: 47
+  ours only: 9
+  census-only cli/float_rrdfiles.php <file>: in source-sink, also a non-print sink: standard.printf
+  census-only cli/remove_device.php <file>: in source-sink, also a non-print sink: standard.printf
+  census-only cli/repair_database.php <file>: in source-sink, also a non-print sink: standard.printf
+  census-only cli/show_perms.php <file>: in source-sink, also a non-print sink: standard.printf
+  census-only cli/structure_rra_paths.php <file>: in source-sink, also a non-print sink: standard.printf
+  census-only cli/version.php <file>: in source-sink, also a non-print sink: standard.printf
+  census-only scripts/ss_apache_stats.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_aruba_instant_ap.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_aruba_instant_client.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_aruba_oscx_6x00.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_count_oids.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_cpoller.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_entity_sensor.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_esxi_vhosts.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_f5_cpu.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_fortigate_ips.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_fortigate_ipsec.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_fortigate_virus.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_fping.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_gexport.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_host_cpu.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_host_disk.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_hstats.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_juniper_operating.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_cpu.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_disk.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_health.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_interfaces.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_mem.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_procs.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_qcount.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_qtrees.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_queues.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_qusers.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_snmpget.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_trees.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_uptime.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_users.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_wapcount.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_wireless_reg.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_mikrotik_wrcount.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_multicpu_avg.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_net_snmp_disk_bytes.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_net_snmp_disk_io.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_nimble_alletra_total.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_nimble_alletra_volumes.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  census-only scripts/ss_webseer.php <file>: in source-sink, also a non-print sink: standard.call_user_func_array
+  ours-only auth_profile.php settings
+  ours-only cli/copy_user.php <file>
+  ours-only cli/genkey.php <file>
+  ours-only cli/import_package.php <file>
+  ours-only cli/import_template.php <file>
+  ours-only cli/splice_rrd.php createRRDFileFromXML
+  ours-only install/install.php <file>
+  ours-only lib/functions.php cacti_log
+  ours-only scripts/sql.php <file>

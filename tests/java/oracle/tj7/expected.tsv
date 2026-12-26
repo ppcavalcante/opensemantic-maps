@@ -1,0 +1,7 @@
+#count	unicode-escape	src/E.java	3
+#count	unicode-escape	src/E.java	3
+#file	-	src/E.java	1
+java.io.File	call	src/E.java	4
+java.lang.Runtime.exec	call	src/E.java	3
+java.lang.Runtime.getRuntime	call	src/E.java	3
+java.lang.String.trim	call	src/E.java	5

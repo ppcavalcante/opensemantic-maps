@@ -1,0 +1,18 @@
+# The per-run PHPStan configuration of the PHP oracle (php-map C31, C47 (1), C66, C73).
+# launch.py oracle fills the three @...@ lines through its one emitter, which writes each path
+# single-quoted and refuses a path holding a percent sign, an at sign, a quote, a backslash or a
+# control character, or a component starting with a dash. Nothing else is filled in: no corpus
+# configuration is ever read. Our extension loads through `-a`, never through this file.
+# customRulesetUsed with no level: only the oracle's own rule runs (C33).
+parameters:
+	customRulesetUsed: true
+	phpVersion: 80600
+	tmpDir: @TMPDIR@
+	fileExtensions: [php, phtml]
+	internalErrorsCountLimit: 1000000
+	reportUnmatchedIgnoredErrors: false
+	paths:
+@PATHS@
+@SCAN_DIRECTORIES@
+rules:
+	- PhpMapOracle\SiteRule

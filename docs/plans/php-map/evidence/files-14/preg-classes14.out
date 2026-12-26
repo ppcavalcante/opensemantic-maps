@@ -1,0 +1,5 @@
+freshrss: 10 functions: key-name 0, extraction 6, sink-input 2, other-check 2, input-pattern 0
+cacti: 70 functions: key-name 35, extraction 21, sink-input 5, other-check 7, input-pattern 2
+functions whose every preg_match point tests ^chk_: freshrss 0, cacti 26
+freshrss: put back by the anchored-only alternative 2: key-name 0, extraction 2, sink-input 0, other-check 0, input-pattern 0
+cacti: put back by the anchored-only alternative 28: key-name 4, extraction 17, sink-input 3, other-check 2, input-pattern 2

@@ -1,0 +1,19 @@
+# The chain-call shapes for the ids used: producers whose returns= is String.
+# helper(), shelper(), List.get and Map.get are not among them (returns= of a
+# type variable is its erasure, java.lang.Object).
+rules:
+  - id: untyped-chain-call
+    languages: [java]
+    severity: INFO
+    message: untyped-chain-call
+    pattern-either:
+      - pattern: (java.lang.String $X).trim(...)
+      - pattern: (String $X).trim(...)
+      - pattern: (java.lang.String $X).isEmpty(...)
+      - pattern: (String $X).isEmpty(...)
+      - pattern: java.lang.String.valueOf(...).trim(...)
+      - pattern: String.valueOf(...).trim(...)
+      - pattern: $X.toString(...).trim(...)
+      - pattern: $X.substring(...).trim(...)
+      - pattern: $X.toString(...).isEmpty(...)
+      - pattern: $X.getName(...).isEmpty(...)

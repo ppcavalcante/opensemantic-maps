@@ -1,0 +1,58 @@
+rules:
+- id: parent-plain
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C extends PDO { ... }
+  - pattern: parent::query(...)
+- id: parent-q
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C extends \PDO { ... }
+  - pattern: parent::query(...)
+- id: parent-ci
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C extends PDO { ... }
+  - pattern: parent::$M(...)
+  - metavariable-regex:
+      metavariable: $M
+      regex: (?i)^query$
+- id: parent-any-base
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C extends $B { ... }
+  - pattern: parent::$M(...)
+  - metavariable-regex:
+      metavariable: $B
+      regex: (?i)^\\?pdo$
+  - metavariable-regex:
+      metavariable: $M
+      regex: (?i)^query$
+- id: parent-bare
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: parent::query(...)
+- id: self-static
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C extends PDO { ... }
+  - pattern-either:
+    - pattern: self::query(...)
+    - pattern: static::query(...)
+    - pattern: $this->query(...)

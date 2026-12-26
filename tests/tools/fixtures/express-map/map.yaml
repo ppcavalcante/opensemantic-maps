@@ -1,0 +1,10 @@
+# A fixture Express map for validate (express-map slice 2, E26-E28): inherited rows with the
+# labels maps/javascript.yaml gives their Node parents (http.IncomingMessage.url, .headers,
+# http.ServerResponse.end), and one Express-own entry.
+lang: javascript
+surface: tests/tools/fixtures/express-map/surface.txt
+entries:
+  - {api: express.Request.body, role: source, facet: http-request}
+  - {api: express.Request.url, role: source, facet: http-request}
+  - {api: express.Request.headers, roles: [{role: source, facet: http-request}, {role: source, facet: network}]}
+  - {api: express.Response.end, role: sink, facet: html-render, args: [0]}

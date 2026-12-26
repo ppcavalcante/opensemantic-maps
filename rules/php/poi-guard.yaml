@@ -1,0 +1,612 @@
+# GENERATED from maps/php.yaml by build/generate.py — do not edit
+rules:
+- id: poi-php-guard-authz--PDO-Pdo_x5c_Sqlite-setAuthorizer
+  message: 'guard/authz: PDO.Pdo\Sqlite.setAuthorizer'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authz
+    api: PDO.Pdo\Sqlite.setAuthorizer
+    pkg: PDO
+    symbol_kind: method
+    since: php8.5
+    args:
+    - 0
+    note: 'installs the callback SQLite consults for every action while a statement is prepared: a DENY
+      for a read refused the query (files-12/pdo-probe.out (11)) (sqlite3.Connection.set_authorizer, python.yaml
+      L1959; sqlite.DatabaseSync.setAuthorizer, javascript.yaml L867; judgement call 10)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->setAuthorizer(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - Pdo\Sqlite
+        - \Pdo\Sqlite
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... Pdo\Sqlite $P; ... }
+      - pattern-inside: trait $C { ... Pdo\Sqlite $P; ... }
+    - pattern: $this->$Q->setAuthorizer(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:Pdo\\Sqlite)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->setAuthorizer(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static Pdo\Sqlite $P; ... }
+      - pattern-inside: trait $C { ... static Pdo\Sqlite $P; ... }
+    - pattern-either:
+      - pattern: self::$P->setAuthorizer(...)
+      - pattern: static::$P->setAuthorizer(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:Pdo\\Sqlite)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->setAuthorizer(...)
+      - pattern: static::$P->setAuthorizer(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->setAuthorizer(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:Pdo\\Sqlite)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (Pdo\Sqlite $E) { ... }
+      - pattern-inside: try { ... } catch (Pdo\Sqlite $E) { ... } finally { ... }
+    - pattern: $E->setAuthorizer(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:Pdo\\Sqlite)\s*(?:\|.*)?$
+    - pattern: $E->setAuthorizer(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new Pdo\Sqlite(...))->setAuthorizer(...)
+  - patterns:
+    - pattern: (new $K(...))->setAuthorizer(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:Pdo\\Sqlite)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new Pdo\Sqlite(...);
+          ...
+    - pattern: $S->setAuthorizer(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:Pdo\\Sqlite)$
+    - pattern: $S->setAuthorizer(...)
+  - patterns:
+    - pattern-either:
+      - pattern: Pdo\Sqlite::setAuthorizer(...)
+  - patterns:
+    - pattern: $K::setAuthorizer(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:Pdo\\Sqlite)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends Pdo\Sqlite { ... }
+      - pattern-inside: |-
+          class $A extends Pdo\Sqlite { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::setAuthorizer(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:Pdo\\Sqlite)$
+    - pattern: parent::setAuthorizer(...)
+- id: poi-php-guard-authn--hash-hash__equals
+  message: 'guard/authn: hash.hash_equals'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: hash.hash_equals
+    pkg: hash
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    note: 'constant-time string comparison: absence where hashes, MACs or tokens are compared with ==
+      is the concern (files-13/hash-probe.out (4)) (crypto/hmac.Equal, go.yaml L109; crypto/subtle.ConstantTimeCompare,
+      go.yaml L184; hmac.compare_digest, python.yaml L855; java.security.MessageDigest.isEqual, java.yaml
+      L792; crypto.timingSafeEqual, javascript.yaml L202)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: hash_equals(...)
+  - pattern: \hash_equals(...)
+- id: poi-php-guard-authn--ldap-ldap__bind
+  message: 'guard/authn: ldap.ldap_bind'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: ldap.ldap_bind
+    pkg: ldap
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    - 2
+    note: the directory checks the DN's password, and the result is how PHP programs authenticate a user
+      against LDAP (departs from ftp.ftp_login, this map, ftplib.FTP.login, python.yaml L10713, imaplib.IMAP4.login,
+      python.yaml L11391, and smtplib.SMTP.login, python.yaml L16875, excluded as a program's own login;
+      judgement call 12)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: ldap_bind(...)
+  - pattern: \ldap_bind(...)
+- id: poi-php-guard-authn--ldap-ldap__bind__ext
+  message: 'guard/authn: ldap.ldap_bind_ext'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: ldap.ldap_bind_ext
+    pkg: ldap
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    - 2
+    note: the directory checks the DN's password, and the result is how PHP programs authenticate a user
+      against LDAP (departs from ftp.ftp_login, this map, ftplib.FTP.login, python.yaml L10713, imaplib.IMAP4.login,
+      python.yaml L11391, and smtplib.SMTP.login, python.yaml L16875, excluded as a program's own login;
+      judgement call 12)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: ldap_bind_ext(...)
+  - pattern: \ldap_bind_ext(...)
+- id: poi-php-guard-authn--ldap-ldap__sasl__bind
+  message: 'guard/authn: ldap.ldap_sasl_bind'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: ldap.ldap_sasl_bind
+    pkg: ldap
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    - 2
+    - 4
+    - 5
+    - 6
+    note: the directory checks the credentials, realm and identities, as ldap_bind; the mechanism names
+      how, and is no credential (judgement call 12)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: ldap_sasl_bind(...)
+  - pattern: \ldap_sasl_bind(...)
+- id: poi-php-guard-authn--openssl-openssl__cms__verify
+  message: 'guard/authn: openssl.openssl_cms_verify'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: openssl.openssl_cms_verify
+    pkg: openssl
+    symbol_kind: function
+    since: php8.0
+    args:
+    - 0
+    note: 'the verdict on the CMS message at the input path: true only when the signature holds over the
+      content and, with no OPENSSL_CMS_NOVERIFY, the signer''s chain reaches the CA files given; false
+      with another certificate as CA, with no CA list, or on altered content (files-13/fix1-probe.out
+      (2); files-13/openssl-probe.out (12)) (javax.xml.crypto.dsig.XMLSignature.validate, java.yaml L1629;
+      openssl.openssl_x509_checkpurpose, this map; judgement call 5). The list holds the input path, whose
+      content is checked'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: openssl_cms_verify(...)
+  - pattern: \openssl_cms_verify(...)
+- id: poi-php-guard-authn--openssl-openssl__pkcs7__verify
+  message: 'guard/authn: openssl.openssl_pkcs7_verify'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: openssl.openssl_pkcs7_verify
+    pkg: openssl
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'the verdict on the S/MIME message at the input path: true only when the signature holds over
+      the content and, with no PKCS7_NOVERIFY, the signer''s chain reaches the CA files given; false with
+      another certificate as CA, with no CA list, or on altered content (files-13/fix1-probe.out (1);
+      files-13/openssl-probe.out (11)) (javax.xml.crypto.dsig.XMLSignature.validate, java.yaml L1629;
+      openssl.openssl_x509_checkpurpose, this map; judgement call 5). The list holds the input path, whose
+      content is checked'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: openssl_pkcs7_verify(...)
+  - pattern: \openssl_pkcs7_verify(...)
+- id: poi-php-guard-authn--openssl-openssl__x509__checkpurpose
+  message: 'guard/authn: openssl.openssl_x509_checkpurpose'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: openssl.openssl_x509_checkpurpose
+    pkg: openssl
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'verifies the certificate''s chain to the CA files given and its use for the purpose given:
+      false with no CA list (files-13/openssl-probe.out (13)) (crypto/x509.Certificate.Verify, go.yaml
+      L237; java.security.cert.CertPathValidator.validate, java.yaml L820)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: openssl_x509_checkpurpose(...)
+  - pattern: \openssl_x509_checkpurpose(...)
+- id: poi-php-guard-authn--sodium-sodium__crypto__auth__verify
+  message: 'guard/authn: sodium.sodium_crypto_auth_verify'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: sodium.sodium_crypto_auth_verify
+    pkg: sodium
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    note: 'the verdict of the tag over the message under the key given, compared in constant time: true
+      or false, and a SodiumException for a tag of the wrong length (files-13/hash-probe.out (9); files-13/fix1-probe.out
+      (11)) (multiprocessing.connection.deliver_challenge, python.yaml L1366; hash.hash_equals, this map;
+      judgement call 5). The list holds the tag and the message compared'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: sodium_crypto_auth_verify(...)
+  - pattern: \sodium_crypto_auth_verify(...)
+- id: poi-php-guard-authn--sodium-sodium__crypto__pwhash__scryptsalsa208sha256__str__verify
+  message: 'guard/authn: sodium.sodium_crypto_pwhash_scryptsalsa208sha256_str_verify'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: sodium.sodium_crypto_pwhash_scryptsalsa208sha256_str_verify
+    pkg: sodium
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    note: 'the password check against a scrypt hash: true when the password matches (files-13/hash-probe.out
+      (10)) (standard.password_verify, this map; BasicAuth, go-ext-echo.yaml L127; judgement call 5)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: sodium_crypto_pwhash_scryptsalsa208sha256_str_verify(...)
+  - pattern: \sodium_crypto_pwhash_scryptsalsa208sha256_str_verify(...)
+- id: poi-php-guard-authn--sodium-sodium__crypto__pwhash__str__verify
+  message: 'guard/authn: sodium.sodium_crypto_pwhash_str_verify'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: sodium.sodium_crypto_pwhash_str_verify
+    pkg: sodium
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    note: 'the password check against an Argon2 hash: true when the password matches (files-13/hash-probe.out
+      (10)) (standard.password_verify, this map; BasicAuth, go-ext-echo.yaml L127; judgement call 5)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: sodium_crypto_pwhash_str_verify(...)
+  - pattern: \sodium_crypto_pwhash_str_verify(...)
+- id: poi-php-guard-authn--sodium-sodium__memcmp
+  message: 'guard/authn: sodium.sodium_memcmp'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: sodium.sodium_memcmp
+    pkg: sodium
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    note: 'constant-time comparison: 0 when equal, -1 otherwise, an exception on unequal lengths (files-13/hash-probe.out
+      (8)) (crypto/subtle.ConstantTimeCompare, go.yaml L184; hmac.compare_digest, python.yaml L855; crypto.timingSafeEqual,
+      javascript.yaml L202; hash.hash_equals, this map)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: sodium_memcmp(...)
+  - pattern: \sodium_memcmp(...)
+- id: poi-php-guard-authz--sqlite3-SQLite3-setAuthorizer
+  message: 'guard/authz: sqlite3.SQLite3.setAuthorizer'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authz
+    api: sqlite3.SQLite3.setAuthorizer
+    pkg: sqlite3
+    symbol_kind: method
+    since: php8.0
+    args:
+    - 0
+    note: 'installs the callback SQLite consults for every action while a statement is prepared: a DENY
+      for a read refused the query (files-12/sqlite-probe.out (9)) (sqlite3.Connection.set_authorizer,
+      python.yaml L1959; sqlite.DatabaseSync.setAuthorizer, javascript.yaml L867; judgement call 10)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->setAuthorizer(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - SQLite3
+        - \SQLite3
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... SQLite3 $P; ... }
+      - pattern-inside: trait $C { ... SQLite3 $P; ... }
+    - pattern: $this->$Q->setAuthorizer(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SQLite3)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->setAuthorizer(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static SQLite3 $P; ... }
+      - pattern-inside: trait $C { ... static SQLite3 $P; ... }
+    - pattern-either:
+      - pattern: self::$P->setAuthorizer(...)
+      - pattern: static::$P->setAuthorizer(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SQLite3)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->setAuthorizer(...)
+      - pattern: static::$P->setAuthorizer(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->setAuthorizer(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:SQLite3)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (SQLite3 $E) { ... }
+      - pattern-inside: try { ... } catch (SQLite3 $E) { ... } finally { ... }
+    - pattern: $E->setAuthorizer(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:SQLite3)\s*(?:\|.*)?$
+    - pattern: $E->setAuthorizer(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new SQLite3(...))->setAuthorizer(...)
+  - patterns:
+    - pattern: (new $K(...))->setAuthorizer(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SQLite3)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new SQLite3(...);
+          ...
+    - pattern: $S->setAuthorizer(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SQLite3)$
+    - pattern: $S->setAuthorizer(...)
+  - patterns:
+    - pattern-either:
+      - pattern: SQLite3::setAuthorizer(...)
+  - patterns:
+    - pattern: $K::setAuthorizer(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SQLite3)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends SQLite3 { ... }
+      - pattern-inside: |-
+          class $A extends SQLite3 { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::setAuthorizer(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:SQLite3)$
+    - pattern: parent::setAuthorizer(...)
+- id: poi-php-guard-authn--standard-password__verify
+  message: 'guard/authn: standard.password_verify'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: standard.password_verify
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    note: 'the password check: true when the password matches the stored hash, a crypt() hash and a sodium
+      pwhash_str hash included, false against a plain md5 hex digest (files-13/hash-probe.out (7), (10))
+      (BasicAuth, go-ext-echo.yaml L127; crypto/hmac.Equal, go.yaml L109; ldap.ldap_bind, this map; judgement
+      call 5)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: password_verify(...)
+  - pattern: \password_verify(...)

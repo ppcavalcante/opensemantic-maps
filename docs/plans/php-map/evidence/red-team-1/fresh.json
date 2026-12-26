@@ -1,0 +1,177 @@
+{
+ "counts": {
+  "files_with_html_or_close_tag": 480,
+  "stream_literal": 777,
+  "include_req": 146,
+  "self_static_call": 485,
+  "chain_call": 158,
+  "chain_prop": 432,
+  "echo_stmt": 75,
+  "shorttag_echo": 159,
+  "string_callable_arg": 55,
+  "echo_only_sq_literal": 8,
+  "print_stmt": 71,
+  "static_prop_recv": 28,
+  "nullsafe": 24,
+  "parent_call": 62,
+  "arr_recv_call": 11,
+  "GLOBALS": 26,
+  "dyn_call": 17,
+  "call_user_func": 7,
+  "global_stmt": 6,
+  "echo_only_interp_dq": 6,
+  "echo_only_plain_dq": 4,
+  "new_dynamic": 4,
+  "files": 505
+ },
+ "examples": {
+  "stream_literal": [
+   "config.default.php:29",
+   "constants.php:11",
+   "constants.php:13",
+   "app/shares.php:33"
+  ],
+  "include_req": [
+   "constants.php:44",
+   "index.php:5",
+   "app/actualize_script.php:4",
+   "app/install.php:15"
+  ],
+  "self_static_call": [
+   "app/FreshRSS.php:47",
+   "app/FreshRSS.php:58",
+   "app/FreshRSS.php:66",
+   "app/FreshRSS.php:77"
+  ],
+  "chain_call": [
+   "app/FreshRSS.php:37",
+   "app/install.php:272",
+   "app/Controllers/apiController.php:28",
+   "app/Controllers/authController.php:49"
+  ],
+  "chain_prop": [
+   "app/FreshRSS.php:33",
+   "app/FreshRSS.php:61",
+   "app/FreshRSS.php:65",
+   "app/FreshRSS.php:84"
+  ],
+  "echo_stmt": [
+   "app/actualize_script.php:61",
+   "app/actualize_script.php:65",
+   "app/actualize_script.php:128",
+   "app/actualize_script.php:163"
+  ],
+  "shorttag_echo": [
+   "app/install.php:379",
+   "app/install.php:379",
+   "app/install.php:381",
+   "app/install.php:381"
+  ],
+  "string_callable_arg": [
+   "app/install.php:9",
+   "app/install.php:164",
+   "app/install.php:457",
+   "app/install.php:457"
+  ],
+  "echo_only_sq_literal": [
+   "app/install.php:774",
+   "lib/lib_rss.php:152",
+   "lib/lib_rss.php:157",
+   "lib/lib_rss.php:161"
+  ],
+  "print_stmt": [
+   "app/shares.php:187",
+   "app/i18n/ar/conf.php:330",
+   "app/i18n/ar/gen.php:346",
+   "app/i18n/az/conf.php:330"
+  ],
+  "static_prop_recv": [
+   "app/Controllers/entryController.php:60",
+   "app/Controllers/entryController.php:94",
+   "app/Controllers/entryController.php:108",
+   "app/Controllers/entryController.php:114"
+  ],
+  "nullsafe": [
+   "app/Controllers/importExportController.php:706",
+   "app/Controllers/indexController.php:64",
+   "app/Controllers/indexController.php:64",
+   "app/Controllers/indexController.php:65"
+  ],
+  "parent_call": [
+   "app/Controllers/javascriptController.php:13",
+   "app/Controllers/statsController.php:16",
+   "app/Exceptions/AlreadySubscribedException.php:7",
+   "app/Exceptions/BadUrlException.php:6"
+  ],
+  "arr_recv_call": [
+   "app/Models/BooleanSearch.php:489",
+   "app/Models/BooleanSearch.php:499",
+   "app/Models/BooleanSearch.php:524",
+   "app/Models/BooleanSearch.php:534"
+  ],
+  "GLOBALS": [
+   "app/Models/DatabaseDAO.php:28",
+   "app/Models/DatabaseDAO.php:326",
+   "app/Models/DatabaseDAO.php:326",
+   "app/Models/DatabaseDAO.php:327"
+  ],
+  "dyn_call": [
+   "app/Models/Feed.php:1167",
+   "app/Models/Feed.php:1168",
+   "app/Models/Feed.php:1179",
+   "app/Models/Feed.php:1199"
+  ],
+  "call_user_func": [
+   "app/Models/Share.php:306",
+   "lib/Minz/Dispatcher.php:122",
+   "lib/Minz/ExtensionManager.php:315",
+   "lib/Minz/ExtensionManager.php:345"
+  ],
+  "global_stmt": [
+   "cli/CliOptionsParser.php:15",
+   "lib/http-conditional.php:104",
+   "lib/http-conditional.php:139",
+   "lib/http-conditional.php:211"
+  ],
+  "echo_only_interp_dq": [
+   "cli/actualize-user.php:54",
+   "cli/actualize-user.php:59",
+   "cli/export-sqlite-auto.php:66",
+   "cli/manipulate.translation.php:78"
+  ],
+  "echo_only_plain_dq": [
+   "cli/export-sqlite-auto.php:28",
+   "lib/http-conditional.php:148",
+   "p/api/greader.php:756",
+   "p/api/greader.php:896"
+  ],
+  "new_dynamic": [
+   "lib/Minz/ActionController.php:43",
+   "lib/Minz/Dispatcher.php:95",
+   "lib/Minz/ExtensionManager.php:142",
+   "lib/Minz/Mailer.php:45"
+  ]
+ },
+ "stream_args": [
+  [
+   "file_get_contents php://input",
+   4
+  ],
+  [
+   "parse_url http://{$host}",
+   2
+  ],
+  [
+   "strlen http://a.bc",
+   2
+  ],
+  [
+   "freshrss_feed http://example.n",
+   1
+  ],
+  [
+   "fopen php://stderr",
+   1
+  ]
+ ]
+}

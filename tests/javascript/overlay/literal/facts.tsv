@@ -1,0 +1,2 @@
+#fact	call	src/a.ts	requireModule	globalThis.require
+#file	-	src/a.ts	1

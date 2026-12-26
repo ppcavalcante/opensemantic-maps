@@ -1,0 +1,31 @@
+rules:
+- id: result-scope
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      $S = $D->prepare(...);
+      ...
+  - metavariable-type:
+      metavariable: $D
+      type: PDO
+  - pattern: $S->execute(...)
+- id: ns-guarded-unqualified
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern-either:
+  - patterns:
+    - pattern: new PDO(...)
+    - pattern-not-inside: |
+        namespace $N;
+        ...
+    - pattern-not-inside: |
+        namespace $N { ... }
+  - patterns:
+    - pattern-inside: |
+        use PDO;
+        ...
+    - pattern: new PDO(...)
+- {id: exec, languages: [php], severity: INFO, message: x, pattern: exec(...)}

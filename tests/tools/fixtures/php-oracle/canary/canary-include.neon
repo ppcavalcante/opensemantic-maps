@@ -1,0 +1,4 @@
+# php-map P48 canary
+parameters:
+	bootstrapFiles:
+		- canary-include-bootstrap.php

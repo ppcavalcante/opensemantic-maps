@@ -1,0 +1,326 @@
+# GENERATED from maps/go-ext-jwt.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-guard-authn--github-com_golang-jwt_jwt_v5-Parse
+  message: 'guard/authn: github.com/golang-jwt/jwt/v5.Parse'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/golang-jwt/jwt/v5.Parse
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: verifies the token; the Keyfunc decides the key — and must check the alg
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.Parse(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-guard-authn--github-com_golang-jwt_jwt_v5-ParseWithClaims
+  message: 'guard/authn: github.com/golang-jwt/jwt/v5.ParseWithClaims'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/golang-jwt/jwt/v5.ParseWithClaims
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    - 2
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.ParseWithClaims(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-guard-authn--github-com_golang-jwt_jwt_v5-Parser-Parse
+  message: 'guard/authn: github.com/golang-jwt/jwt/v5.Parser.Parse'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/golang-jwt/jwt/v5.Parser.Parse
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *jwt.Parser).Parse(...)'
+    - pattern: '($X : jwt.Parser).Parse(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := jwt.NewParser(...)
+            ...
+        - pattern-inside: |
+            $X = jwt.NewParser(...)
+            ...
+        - pattern-inside: |
+            var $X = jwt.NewParser(...)
+            ...
+      - pattern: $X.Parse(...)
+    - pattern: jwt.NewParser(...).Parse(...)
+    - pattern: jwt.NewParser(...).$M1(...).Parse(...)
+    - pattern: jwt.NewParser(...).$M1(...).$M2(...).Parse(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-guard-authn--github-com_golang-jwt_jwt_v5-Parser-ParseWithClaims
+  message: 'guard/authn: github.com/golang-jwt/jwt/v5.Parser.ParseWithClaims'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/golang-jwt/jwt/v5.Parser.ParseWithClaims
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 2
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *jwt.Parser).ParseWithClaims(...)'
+    - pattern: '($X : jwt.Parser).ParseWithClaims(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := jwt.NewParser(...)
+            ...
+        - pattern-inside: |
+            $X = jwt.NewParser(...)
+            ...
+        - pattern-inside: |
+            var $X = jwt.NewParser(...)
+            ...
+      - pattern: $X.ParseWithClaims(...)
+    - pattern: jwt.NewParser(...).ParseWithClaims(...)
+    - pattern: jwt.NewParser(...).$M1(...).ParseWithClaims(...)
+    - pattern: jwt.NewParser(...).$M1(...).$M2(...).ParseWithClaims(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-guard-authn--github-com_golang-jwt_jwt_v5-SigningMethodNone
+  message: 'guard/authn: github.com/golang-jwt/jwt/v5.SigningMethodNone'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/golang-jwt/jwt/v5.SigningMethodNone
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: var
+    since: v5.3.1
+    note: the none algorithm
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.SigningMethodNone
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-guard-authn--github-com_golang-jwt_jwt_v5-Token-Valid
+  message: 'guard/authn: github.com/golang-jwt/jwt/v5.Token.Valid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/golang-jwt/jwt/v5.Token.Valid
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: field
+    since: v5.3.1
+    note: 'field read: the verification verdict'
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern-either:
+        - pattern: '($X : *jwt.Token).Valid'
+        - pattern: '($X : jwt.Token).Valid'
+        - patterns:
+          - pattern-either:
+            - pattern-inside: |
+                $X, $E := ($Y : *jwt.Parser).Parse(...)
+                ...
+            - pattern-inside: |
+                $X, $E = ($Y : *jwt.Parser).Parse(...)
+                ...
+            - pattern-inside: |
+                $X, $E1, $E2 := ($Y : *jwt.Parser).ParseUnverified(...)
+                ...
+            - pattern-inside: |
+                $X, $E1, $E2 = ($Y : *jwt.Parser).ParseUnverified(...)
+                ...
+            - pattern-inside: |
+                $X, $E := ($Y : *jwt.Parser).ParseWithClaims(...)
+                ...
+            - pattern-inside: |
+                $X, $E = ($Y : *jwt.Parser).ParseWithClaims(...)
+                ...
+            - pattern-inside: |
+                $X := jwt.New(...)
+                ...
+            - pattern-inside: |
+                $X = jwt.New(...)
+                ...
+            - pattern-inside: |
+                var $X = jwt.New(...)
+                ...
+            - pattern-inside: |
+                $X := jwt.NewWithClaims(...)
+                ...
+            - pattern-inside: |
+                $X = jwt.NewWithClaims(...)
+                ...
+            - pattern-inside: |
+                var $X = jwt.NewWithClaims(...)
+                ...
+            - pattern-inside: |
+                $X, $E := jwt.Parse(...)
+                ...
+            - pattern-inside: |
+                $X, $E = jwt.Parse(...)
+                ...
+            - pattern-inside: |
+                $X, $E := jwt.ParseWithClaims(...)
+                ...
+            - pattern-inside: |
+                $X, $E = jwt.ParseWithClaims(...)
+                ...
+          - pattern: $X.Valid
+        - pattern: jwt.New(...).Valid
+        - pattern: jwt.New(...).$M1(...).Valid
+        - pattern: jwt.New(...).$M1(...).$M2(...).Valid
+        - pattern: jwt.NewWithClaims(...).Valid
+        - pattern: jwt.NewWithClaims(...).$M1(...).Valid
+        - pattern: jwt.NewWithClaims(...).$M1(...).$M2(...).Valid
+      - pattern-not-inside: $GX.Valid = $GV
+    - patterns:
+      - pattern: $Y.Valid = $R
+      - metavariable-pattern:
+          metavariable: $R
+          pattern-either:
+          - pattern: '($X : *jwt.Token).Valid'
+          - pattern: '($X : jwt.Token).Valid'
+          - patterns:
+            - pattern-either:
+              - pattern-inside: |
+                  $X, $E := ($Y : *jwt.Parser).Parse(...)
+                  ...
+              - pattern-inside: |
+                  $X, $E = ($Y : *jwt.Parser).Parse(...)
+                  ...
+              - pattern-inside: |
+                  $X, $E1, $E2 := ($Y : *jwt.Parser).ParseUnverified(...)
+                  ...
+              - pattern-inside: |
+                  $X, $E1, $E2 = ($Y : *jwt.Parser).ParseUnverified(...)
+                  ...
+              - pattern-inside: |
+                  $X, $E := ($Y : *jwt.Parser).ParseWithClaims(...)
+                  ...
+              - pattern-inside: |
+                  $X, $E = ($Y : *jwt.Parser).ParseWithClaims(...)
+                  ...
+              - pattern-inside: |
+                  $X := jwt.New(...)
+                  ...
+              - pattern-inside: |
+                  $X = jwt.New(...)
+                  ...
+              - pattern-inside: |
+                  var $X = jwt.New(...)
+                  ...
+              - pattern-inside: |
+                  $X := jwt.NewWithClaims(...)
+                  ...
+              - pattern-inside: |
+                  $X = jwt.NewWithClaims(...)
+                  ...
+              - pattern-inside: |
+                  var $X = jwt.NewWithClaims(...)
+                  ...
+              - pattern-inside: |
+                  $X, $E := jwt.Parse(...)
+                  ...
+              - pattern-inside: |
+                  $X, $E = jwt.Parse(...)
+                  ...
+              - pattern-inside: |
+                  $X, $E := jwt.ParseWithClaims(...)
+                  ...
+              - pattern-inside: |
+                  $X, $E = jwt.ParseWithClaims(...)
+                  ...
+            - pattern: $X.Valid
+          - pattern: jwt.New(...).Valid
+          - pattern: jwt.New(...).$M1(...).Valid
+          - pattern: jwt.New(...).$M1(...).$M2(...).Valid
+          - pattern: jwt.NewWithClaims(...).Valid
+          - pattern: jwt.NewWithClaims(...).$M1(...).Valid
+          - pattern: jwt.NewWithClaims(...).$M1(...).$M2(...).Valid
+      - focus-metavariable: $R
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-guard-authn--github-com_golang-jwt_jwt_v5-WithoutClaimsValidation
+  message: 'guard/authn: github.com/golang-jwt/jwt/v5.WithoutClaimsValidation'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/golang-jwt/jwt/v5.WithoutClaimsValidation
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    note: 'WEAKENS the guard: exp/nbf/iat are not checked'
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.WithoutClaimsValidation(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...

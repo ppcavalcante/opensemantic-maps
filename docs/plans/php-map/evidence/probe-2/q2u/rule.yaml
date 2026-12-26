@@ -1,0 +1,26 @@
+rules:
+- id: u1
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: 'unset($X);'
+- id: u2
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: 'unset($X)'
+- id: u3
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: 'unset(...);'
+- id: u4
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: 'unset($X, ...);'
+- id: u5
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: 'unset(..., $X, ...);'

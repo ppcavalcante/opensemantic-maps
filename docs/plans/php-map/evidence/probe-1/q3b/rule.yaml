@@ -1,0 +1,38 @@
+rules:
+- id: mvtype-PDO
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $X->query(...)
+  - metavariable-type:
+      metavariable: $X
+      type: PDO
+- id: mvtype-bsPDO
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $X->query(...)
+  - metavariable-type:
+      metavariable: $X
+      type: \PDO
+- id: mvtype-nsPDO
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $X->query(...)
+  - metavariable-type:
+      metavariable: $X
+      type: App\PDO
+- id: new-PDO
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: new PDO(...)
+- id: new-bsPDO
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: new \PDO(...)

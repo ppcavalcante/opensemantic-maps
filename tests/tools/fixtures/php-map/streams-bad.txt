@@ -1,0 +1,7 @@
+# PHP fixture surface (php-map slice 2, P9: a stream name outside C36's pattern beside one inside it), in build/surface_php.py's row format
+# split: module
+# package standard standard
+# package stream stream
+standard.exec	function	php7.4	-	-
+stream.PHP://x	stream	php7.4	-	-
+stream.compress.zlib://	stream	php7.4	-	-

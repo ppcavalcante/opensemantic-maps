@@ -1,0 +1,45 @@
+# Semantic map for github.com/golang-jwt/jwt/v5 v5.3.1 — a Go framework map (design §6.4).
+# Surface pinned in coverage/go-ext.yaml. Policy as the stdlib map (DECISIONS.md D18).
+
+lang: go
+surface: coverage/go-ext-jwt-api-surface.txt
+
+entries:
+  # ── github.com/golang-jwt/jwt/v5 ────────────────────────────────
+  - {api: github.com/golang-jwt/jwt/v5.New, role: crypto, facet: signature, args: [0]}
+  - {api: github.com/golang-jwt/jwt/v5.NewWithClaims, role: crypto, facet: signature, args: [0, 1]}
+  - {api: github.com/golang-jwt/jwt/v5.Parse, role: guard, facet: authn, args: [0, 1], note: verifies the token; the Keyfunc decides the key — and must check the alg}
+  - {api: github.com/golang-jwt/jwt/v5.ParseECPrivateKeyFromPEM, role: crypto, facet: key-material, args: [0]}
+  - {api: github.com/golang-jwt/jwt/v5.ParseECPublicKeyFromPEM, role: crypto, facet: key-material, args: [0]}
+  - {api: github.com/golang-jwt/jwt/v5.ParseEdPrivateKeyFromPEM, role: crypto, facet: key-material, args: [0]}
+  - {api: github.com/golang-jwt/jwt/v5.ParseEdPublicKeyFromPEM, role: crypto, facet: key-material, args: [0]}
+  - {api: github.com/golang-jwt/jwt/v5.ParseRSAPrivateKeyFromPEM, role: crypto, facet: key-material, args: [0]}
+  - {api: github.com/golang-jwt/jwt/v5.ParseRSAPrivateKeyFromPEMWithPassword, role: crypto, facet: key-material, args: [0]}
+  - {api: github.com/golang-jwt/jwt/v5.ParseRSAPublicKeyFromPEM, role: crypto, facet: key-material, args: [0]}
+  - {api: github.com/golang-jwt/jwt/v5.ParseWithClaims, role: guard, facet: authn, args: [0, 2]}
+  - {api: github.com/golang-jwt/jwt/v5.Parser.Parse, role: guard, facet: authn, args: [0, 1]}
+  - {api: github.com/golang-jwt/jwt/v5.Parser.ParseUnverified, role: sink, facet: deserialize, args: [0], note: decodes a token WITHOUT verifying its signature}
+  - {api: github.com/golang-jwt/jwt/v5.Parser.ParseWithClaims, role: guard, facet: authn, args: [0, 2]}
+  - {api: github.com/golang-jwt/jwt/v5.SigningMethodECDSA.Sign, role: crypto, facet: signature}
+  - {api: github.com/golang-jwt/jwt/v5.SigningMethodECDSA.Verify, role: crypto, facet: signature}
+  - {api: github.com/golang-jwt/jwt/v5.SigningMethodEd25519.Sign, role: crypto, facet: signature}
+  - {api: github.com/golang-jwt/jwt/v5.SigningMethodEd25519.Verify, role: crypto, facet: signature}
+  - {api: github.com/golang-jwt/jwt/v5.SigningMethodHMAC.Sign, role: crypto, facet: signature}
+  - {api: github.com/golang-jwt/jwt/v5.SigningMethodHMAC.Verify, role: crypto, facet: signature}
+  - {api: github.com/golang-jwt/jwt/v5.SigningMethodNone, role: guard, facet: authn, note: the none algorithm}
+  - {api: github.com/golang-jwt/jwt/v5.SigningMethodRSA.Sign, role: crypto, facet: signature}
+  - {api: github.com/golang-jwt/jwt/v5.SigningMethodRSA.Verify, role: crypto, facet: signature}
+  - {api: github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS.Sign, role: crypto, facet: signature}
+  - {api: github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS.Verify, role: crypto, facet: signature}
+  - {api: github.com/golang-jwt/jwt/v5.Token.SignedString, role: crypto, facet: signature, args: [0], note: the signing key}
+  - {api: github.com/golang-jwt/jwt/v5.Token.Valid, role: guard, facet: authn, note: 'field read: the verification verdict'}
+  - {api: github.com/golang-jwt/jwt/v5.WithAudience, role: sanitizer, facet: allowlist}
+  - {api: github.com/golang-jwt/jwt/v5.WithExpirationRequired, role: sanitizer, facet: allowlist}
+  - {api: github.com/golang-jwt/jwt/v5.WithIssuer, role: sanitizer, facet: allowlist}
+  - {api: github.com/golang-jwt/jwt/v5.WithSubject, role: sanitizer, facet: allowlist}
+  - {api: github.com/golang-jwt/jwt/v5.WithValidMethods, role: sanitizer, facet: allowlist, args: [0], note: 'pins the algorithm: the alg-confusion guard'}
+  - {api: github.com/golang-jwt/jwt/v5.WithoutClaimsValidation, role: guard, facet: authn, note: 'WEAKENS the guard: exp/nbf/iat are not checked'}
+
+exclusions:
+  # ── github.com/golang-jwt/jwt/v5 ────────────────────────────────
+  - {match: github.com/golang-jwt/jwt/v5.*, as_of: v5.3.1, reason: 'reviewed at v5.3.1: the rest of the package — routing plumbing, types, option structs, errors and helpers with no role'}

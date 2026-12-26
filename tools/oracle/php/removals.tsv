@@ -1,0 +1,12 @@
+# sha256 9555a9f3c462a8f5ec4464529745fe94a2753a6625f3b5413327b609cce4daaf
+# source docs/plans/php-map/evidence/research-1.md 9806b3f1c93a9a51c68d8691131dd97fae796be1280f1218451abec10076d93f
+# Extension removals the stubs do not mark (php-map C15, C22): `<module>\t<removed>\t<evidence>`; every row of the
+# module gets removed=<removed> unless its own is earlier. Read from the evidence file above, §2, which quotes
+# php-src UPGRADING §8 of PHP-8.0 and PHP-8.4 (C14's re-pin moves the source to php-src at the 8.6 tag).
+# pdo_oci, removed in 8.4, has no stub directory, so no row (C43).
+# Reviewed data: after an edit, the first line is `# sha256 ` and the sha256 of every byte after that line
+# (`tail -n +2 <file> | shasum -a 256`); build/surface_php.py and the oracle refuse a mismatch (C93).
+imap	8.4	PHP-8.4 UPGRADING §8; RFC unbundle_imap_pspell_oci8
+oci8	8.4	PHP-8.4 UPGRADING §8; RFC unbundle_imap_pspell_oci8
+pspell	8.4	PHP-8.4 UPGRADING §8; RFC unbundle_imap_pspell_oci8
+xmlrpc	8.0	PHP-8.0 UPGRADING §8: the xmlrpc extension has been unbundled and moved to PECL

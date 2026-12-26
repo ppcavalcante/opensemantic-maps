@@ -1,0 +1,101 @@
+checked 100 args lists, 0 missing
+Phar.Phar	sink/file-write	0=$filename	opens or creates the phar archive at the path given; its member methods change that file (zipfile.ZipFile, pyt
+Phar.Phar	sink/deserialize	0=$filename	parses the archive's format. On 8.5.12 it unserializes no metadata (files-10/phar-probe.out): getMetadata does
+Phar.Phar.addFile	sink/file-read	0=$filename	reads the file at the path given into the archive (zipfile.ZipFile.write, python.yaml L2601)
+Phar.Phar.buildFromDirectory	sink/file-read	0=$directory 1=$pattern	reads every file under the directory given that matches the pattern into the archive (zipfile.ZipFile.write, p
+Phar.Phar.buildFromIterator	sink/file-read	0=$iterator	reads every file the iterator names into the archive (zipfile.ZipFile.write, python.yaml L2601)
+Phar.Phar.extractTo	sink/file-write	0=$directory	writes the archive's members under the directory given by their archive NAME. On 8.5.12, from tars written byt
+Phar.Phar.loadPhar	sink/file-read	0=$filename	loads the phar at the path given under the alias given, so phar://alias/… reaches it (os.ReadFile, go.yaml L94
+Phar.Phar.loadPhar	sink/deserialize	0=$filename	parses the archive's format; on 8.5.12 no metadata is unserialized (files-10/phar-probe.out) (archive/zip.NewR
+Phar.Phar.mount	sink/file-read	1=$externalPath	maps the external path given into the running archive, so reads of the archive path read it (os.DirFS, go.yaml
+Phar.Phar.offsetGet	source/file-read	0=$localName	the member's PharFileInfo, whose name came from the archive (java.util.jar.JarFile.getEntry, java.yaml L1064; 
+Phar.Phar.setSignatureAlgorithm	crypto/signature	0=$algo 1=$privateKey	signs the archive on write with the algorithm given (MD5, SHA1, SHA256, SHA512, or OpenSSL with the private ke
+Phar.Phar.unlinkArchive	sink/file-write	0=$filename	deletes the archive file at the path given (os.Remove, go.yaml L944)
+Phar.Phar.webPhar	sink/file-read	0=$alias 1=$index 2=$fileNotFoundScript 3=$mimeTypes 4=$rewrite	serves the archive member the request URI names, running PHP members and sending the rest, with the rewrite ca
+Phar.PharData	sink/file-write	0=$filename	opens or creates the tar or zip archive at the path given; its member methods change that file (zipfile.ZipFil
+Phar.PharData	sink/deserialize	0=$filename	parses the archive's format. On 8.5.12 it unserializes no metadata (files-10/phar-probe.out): getMetadata does
+Phar.PharData.addFile	sink/file-read	0=$filename	reads the file at the path given into the archive (zipfile.ZipFile.write, python.yaml L2601)
+Phar.PharData.buildFromDirectory	sink/file-read	0=$directory 1=$pattern	reads every file under the directory given that matches the pattern into the archive (zipfile.ZipFile.write, p
+Phar.PharData.buildFromIterator	sink/file-read	0=$iterator	reads every file the iterator names into the archive (zipfile.ZipFile.write, python.yaml L2601)
+Phar.PharData.extractTo	sink/file-write	0=$directory	writes the archive's members under the directory given by their archive NAME. On 8.5.12, from tars written byt
+Phar.PharData.loadPhar	sink/file-read	0=$filename	loads the phar at the path given under the alias given, so phar://alias/… reaches it (os.ReadFile, go.yaml L94
+Phar.PharData.loadPhar	sink/deserialize	0=$filename	parses the archive's format; on 8.5.12 no metadata is unserialized (files-10/phar-probe.out) (archive/zip.NewR
+Phar.PharData.mount	sink/file-read	1=$externalPath	maps the external path given into the running archive, so reads of the archive path read it (os.DirFS, go.yaml
+Phar.PharData.offsetGet	source/file-read	0=$localName	the member's PharFileInfo, whose name came from the archive (java.util.jar.JarFile.getEntry, java.yaml L1064; 
+Phar.PharData.setSignatureAlgorithm	crypto/signature	0=$algo 1=$privateKey	signs the archive on write with the algorithm given (MD5, SHA1, SHA256, SHA512, or OpenSSL with the private ke
+Phar.PharData.unlinkArchive	sink/file-write	0=$filename	deletes the archive file at the path given (os.Remove, go.yaml L944)
+Phar.PharData.webPhar	sink/file-read	0=$alias 1=$index 2=$fileNotFoundScript 3=$mimeTypes 4=$rewrite	serves the archive member the request URI names, running PHP members and sending the rest, with the rewrite ca
+Phar.PharFileInfo	sink/file-read	0=$filename	opens the archive member at the phar:// path given (archive/zip.File.Open, go.yaml L27); on 8.5.12 no metadata
+SPL.DirectoryIterator	sink/file-read	0=$directory	lists the directory at the path given (os.ReadDir, go.yaml L941; os.scandir, python.yaml L1527)
+SPL.FilesystemIterator	sink/file-read	0=$directory	lists the directory at the path given (os.ReadDir, go.yaml L941; os.scandir, python.yaml L1527)
+SPL.GlobIterator	sink/file-read	0=$pattern	lists the directory matching the glob pattern at the path given (os.ReadDir, go.yaml L941; os.scandir, python.
+SPL.RecursiveDirectoryIterator	sink/file-read	0=$directory	lists the directory at the path given (os.ReadDir, go.yaml L941; os.scandir, python.yaml L1527)
+SPL.SplFileObject	sink/file-write	0=$filename	opens the path given; the mode decides read, write, append or create (builtins.open, python.yaml L265; fopen, 
+SPL.SplFileObject.fputcsv	sink/file-write	0=$fields	writes the fields given as a CSV line; the open decides where (os.File.Write, go.yaml L927; typing.IO.write, p
+SPL.SplFileObject.ftruncate	sink/file-write	0=$size	truncates the file; the open decides where (os.File.Write, go.yaml L927; typing.IO.write, python.yaml L2274; f
+SPL.SplFileObject.fwrite	sink/file-write	0=$data	writes the string given; the open decides where (os.File.Write, go.yaml L927; typing.IO.write, python.yaml L22
+bz2.bzdecompress	propagator/copy	0=$data	decompresses the bzip2 data given: a decompression bomb, with no length bound (bz2.decompress, python.yaml L28
+bz2.bzopen	sink/file-write	0=$file	opens the bzip2 file at the path given; the mode decides read or write (bz2.open, python.yaml L285). A literal
+bz2.bzwrite	sink/file-write	1=$data	writes the string given to the bzip2 file (gzip.GzipFile.write, python.yaml L831)
+exif.exif_read_data	sink/file-read	0=$file	reads the image file at the path given (os.ReadFile, go.yaml L942)
+exif.exif_thumbnail	sink/file-read	0=$file	reads the image file at the path given (os.ReadFile, go.yaml L942)
+exif.read_exif_data	sink/file-read	0=$filename	reads the image file at the path given (os.ReadFile, go.yaml L942) (removed in 8.0)
+standard.basename	sanitizer/path-normalize	0=$path	strips the directories and returns the last component, so `../../etc/passwd` gives `passwd` (files-10/files-pr
+standard.chgrp	config/permission	0=$filename 1=$group	sets a file's group (os.Chown, go.yaml L912)
+standard.chmod	config/permission	0=$filename 1=$permissions	sets a file's mode bits (os.Chmod, go.yaml L911; os.chmod, python.yaml L1473; fs.chmod, javascript.yaml L350)
+standard.chown	config/permission	0=$filename 1=$user	sets a file's owner (os.Chown, go.yaml L912; os.chown, python.yaml L1474)
+standard.chroot	config/permission	0=$directory	changes the process's root directory, CLI with root only (os.chroot, python.yaml L1475)
+standard.copy	sink/file-read	0=$from	reads the source path, which can be a URL (shutil.copy, python.yaml L1838; fs.copyFile, javascript.yaml L356; 
+standard.copy	sink/file-write	1=$to	writes the destination path (shutil.copy, python.yaml L1838; fs.copyFile, javascript.yaml L356)
+standard.dir	sink/file-read	0=$directory	opens the directory at the path given as a Directory object (os.ReadDir, go.yaml L941; fs.opendir, javascript.
+standard.error_log	sink/log-write	0=$message 2=$destination	logs the message given to the server log by default; message_type 1 mails it to argument 2 and 3 appends it to
+standard.file	sink/file-read	0=$filename	the path, which can be a URL: traversal and disclosure (os.ReadFile, go.yaml L942; fs.readFileSync, javascript
+standard.file_get_contents	sink/file-read	0=$filename	the path, which can be a URL: traversal and disclosure (os.ReadFile, go.yaml L942; fs.readFileSync, javascript
+standard.file_put_contents	sink/file-write	0=$filename 1=$data	writes or appends the data given to the path given (os.WriteFile, go.yaml L967; fs.writeFileSync, javascript.y
+standard.fopen	sink/file-write	0=$filename	opens the path given; the mode decides read, write, append or create, and a URL fetches it (builtins.open, pyt
+standard.fputcsv	sink/file-write	1=$fields	writes the fields given as one CSV line to the open stream; its open decides where: a file, a socket, php://ou
+standard.fputs	sink/file-write	1=$data	fwrite's alias: writes the string given to the open stream; its open decides where: a file, a socket, php://ou
+standard.ftruncate	sink/file-write	1=$size	truncates the open file (os.File.Truncate, go.yaml L926)
+standard.fwrite	sink/file-write	1=$data	writes the string given to the open stream; its open decides where: a file, a socket, php://output (the respon
+standard.getdir	sink/file-read	0=$directory	dir's 8.0 alias: opens the directory at the path given (os.ReadDir, go.yaml L941; fs.opendir, javascript.yaml 
+standard.glob	sink/file-read	0=$pattern	lists the paths matching the pattern given (filepath.Glob, go.yaml L998; glob.glob, python.yaml L819)
+standard.iptcembed	sink/file-read	1=$filename	reads the JPEG file at the path given and returns it with the IPTC data embedded, or with spool 2 writes it to
+standard.lchgrp	config/permission	0=$filename 1=$group	sets a symlink's own group (os.Lchown, go.yaml L931)
+standard.lchown	config/permission	0=$filename 1=$user	sets a symlink's own owner (os.Lchown, go.yaml L931; os.lchown, python.yaml L1500)
+standard.link	sink/file-write	0=$target 1=$link	creates a hard link at the second path to the first (os.Link, go.yaml L932)
+standard.mkdir	sink/file-write	0=$directory 1=$permissions	creates the directory, with recursive its parents (os.Mkdir and MkdirAll, go.yaml L934-L935; fs.mkdirSync, jav
+standard.move_uploaded_file	sink/file-write	1=$to	moves an upload of this request to the destination given; the source must be one (it refuses any other file, f
+standard.opendir	sink/file-read	0=$directory	opens the directory at the path given for readdir (os.ReadDir, go.yaml L941; fs.opendir, javascript.yaml L400)
+standard.php_strip_whitespace	sink/file-read	0=$filename	the path, which can be a URL: traversal and disclosure (os.ReadFile, go.yaml L942; fs.readFileSync, javascript
+standard.readlink	sink/file-read	0=$path	reads a symlink's target (os.Readlink, go.yaml L943; fs.readlink, javascript.yaml L412)
+standard.realpath	sanitizer/path-normalize	0=$path	resolves `.`, `..` and symlinks to an absolute path, false for a missing one; it does NOT confine: `base/../..
+standard.rename	sink/file-write	0=$from 1=$to	moves the file at the first path to the second (os.Rename, go.yaml L946; shutil.move, python.yaml L1846)
+standard.rmdir	sink/file-write	0=$directory	deletes the empty directory (os.Remove, go.yaml L944; java.io.File.delete, java.yaml L230)
+standard.scandir	sink/file-read	0=$directory	lists the directory at the path given (os.ReadDir, go.yaml L941; os.listdir, python.yaml L1502)
+standard.stream_copy_to_stream	propagator/copy	0=$from 1=$to	copies the rest of one open stream to another (io.Copy, go.yaml L469; shutil.copyfileobj, python.yaml L1841)
+standard.symlink	sink/file-write	0=$target 1=$link	creates a symbolic link at the second path to the first (os.Symlink, go.yaml L965; fs.symlinkSync, javascript.
+standard.syslog	sink/log-write	1=$message	logs the message given to the system log (syslog.syslog, python.yaml L2080; log/syslog.Writer.Info, go.yaml L5
+standard.tempnam	sink/file-write	0=$directory 1=$prefix	creates a file with a unique name in the directory given, with the prefix given (files-10/files-probe.out) (os
+standard.touch	sink/file-write	0=$filename	creates the file if missing, else sets its times (os.Chtimes, go.yaml L913; os.utime, python.yaml L1557)
+standard.umask	config/permission	0=$mask	sets the mask every later file and directory is created under (syscall.Umask, go.yaml L1186; os.umask, python.
+standard.unlink	sink/file-write	0=$filename	deletes the file (os.Remove, go.yaml L944; fs.unlinkSync, javascript.yaml L438)
+zip.ZipArchive.addFile	sink/file-read	0=$filepath	reads the file or files the path, glob or pattern given name into the archive (zipfile.ZipFile.write, python.y
+zip.ZipArchive.addGlob	sink/file-read	0=$pattern	reads the file or files the path, glob or pattern given name into the archive (zipfile.ZipFile.write, python.y
+zip.ZipArchive.addPattern	sink/file-read	0=$pattern 1=$path	reads the file or files the path, glob or pattern given name into the archive (zipfile.ZipFile.write, python.y
+zip.ZipArchive.extractTo	sink/file-write	0=$pathto	writes the members under the directory given by their archive NAME. On 8.5.12 with libzip 1.12.1, from a zip w
+zip.ZipArchive.open	sink/file-write	0=$filename	opens the zip file at the path given; the flags decide create, overwrite or read-only, and the member methods 
+zip.ZipArchive.open	sink/deserialize	0=$filename	parses the zip's format (archive/zip.NewReader, go.yaml L29; zipfile.ZipFile, python.yaml L2591)
+zip.ZipArchive.openString	sink/deserialize	0=$data	8.6: parses the zip held in the string given (archive/zip.NewReader, go.yaml L29)
+zip.ZipArchive.replaceFile	sink/file-read	0=$filepath	reads the file or files the path, glob or pattern given name into the archive (zipfile.ZipFile.write, python.y
+zip.zip_open	sink/file-read	0=$filename	opens the zip file at the path given, read-only (removed in 8.0) (archive/zip.OpenReader, go.yaml L30)
+zip.zip_open	sink/deserialize	0=$filename	parses the zip's format (archive/zip.NewReader, go.yaml L29)
+zlib.gzdecode	propagator/copy	0=$data	decompresses the GZIP data given: a decompression bomb unless max_length bounds it; 10,196 bytes gave 10 MiB, 
+zlib.gzfile	sink/file-read	0=$filename	the path of the gzip file to read (os.ReadFile, go.yaml L942; file, this map)
+zlib.gzinflate	propagator/copy	0=$data	decompresses the raw DEFLATE data given: a decompression bomb unless max_length bounds it; 10,196 bytes gave 1
+zlib.gzopen	sink/file-write	0=$filename	opens the gzip file at the path given; the mode decides read or write (gzip.open, python.yaml L833, which also
+zlib.gzputs	sink/file-write	1=$data	writes the string given to the gzip file (gzip.GzipFile.write, python.yaml L831)
+zlib.gzuncompress	propagator/copy	0=$data	decompresses the ZLIB data given: a decompression bomb unless max_length bounds it; 10,196 bytes gave 10 MiB, 
+zlib.gzwrite	sink/file-write	1=$data	writes the string given to the gzip file (gzip.GzipFile.write, python.yaml L831)
+zlib.inflate_add	propagator/copy	1=$data	decompresses a chunk of compressed data in an incremental context: a decompression bomb unless max_length boun
+zlib.readgzfile	sink/file-read	0=$filename	reads the gzip file at the path given and writes it decompressed to the output, as readfile (this map, slice-9
+zlib.zlib_decode	propagator/copy	0=$data	decompresses the ZLIB, GZIP or raw data given: a decompression bomb unless max_length bounds it; 10,196 bytes 

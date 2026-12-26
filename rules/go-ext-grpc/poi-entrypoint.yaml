@@ -1,0 +1,132 @@
+# GENERATED from maps/go-ext-grpc.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-entrypoint-rpc--google-golang-org_grpc-Server-RegisterService
+  message: 'entrypoint/rpc: google.golang.org/grpc.Server.RegisterService'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: google.golang.org/grpc.Server.RegisterService
+    pkg: google.golang.org/grpc
+    symbol_kind: method
+    since: v1.83.1
+    args:
+    - 1
+    note: 'the service implementation: its methods are the RPC handlers'
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.Server).RegisterService(...)'
+    - pattern: '($X : grpc.Server).RegisterService(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := grpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            $X = grpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            var $X = grpc.NewServer(...)
+            ...
+      - pattern: $X.RegisterService(...)
+    - pattern: grpc.NewServer(...).RegisterService(...)
+    - pattern: grpc.NewServer(...).$M1(...).RegisterService(...)
+    - pattern: grpc.NewServer(...).$M1(...).$M2(...).RegisterService(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-entrypoint-rpc--google-golang-org_grpc-Server-Serve
+  message: 'entrypoint/rpc: google.golang.org/grpc.Server.Serve'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: google.golang.org/grpc.Server.Serve
+    pkg: google.golang.org/grpc
+    symbol_kind: method
+    since: v1.83.1
+    note: 'server start: the listener every RPC is reached through'
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.Server).Serve(...)'
+    - pattern: '($X : grpc.Server).Serve(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := grpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            $X = grpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            var $X = grpc.NewServer(...)
+            ...
+      - pattern: $X.Serve(...)
+    - pattern: grpc.NewServer(...).Serve(...)
+    - pattern: grpc.NewServer(...).$M1(...).Serve(...)
+    - pattern: grpc.NewServer(...).$M1(...).$M2(...).Serve(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-entrypoint-rpc--google-golang-org_grpc-ServiceRegistrar-RegisterService
+  message: 'entrypoint/rpc: google.golang.org/grpc.ServiceRegistrar.RegisterService'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: google.golang.org/grpc.ServiceRegistrar.RegisterService
+    pkg: google.golang.org/grpc
+    symbol_kind: imethod
+    since: v1.83.1
+    args:
+    - 1
+    note: generated pb.RegisterXServer calls this
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.ServiceRegistrar).RegisterService(...)'
+    - pattern: '($X : grpc.ServiceRegistrar).RegisterService(...)'
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-entrypoint-rpc--google-golang-org_grpc-UnknownServiceHandler
+  message: 'entrypoint/rpc: google.golang.org/grpc.UnknownServiceHandler'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: google.golang.org/grpc.UnknownServiceHandler
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    note: handles every unregistered method
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.UnknownServiceHandler(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...

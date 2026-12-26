@@ -1,0 +1,45 @@
+== (1) start Thu Nov 12 16:08:56 CET 2026
+16:08  up 7 days, 20:27, 48 users, load averages: 16.19 15.86 13.10
+exit=0
+Thu Nov 12 16:13:06 CET 2026
+16:13  up 7 days, 20:31, 48 users, load averages: 14.79 17.10 14.52
+2
+0
+test_PHP_C124_a_merged_row_carries_the_methods_returns_and_the_propertys_type (tests.tools.test_surface_php.StubRowMerges.test_PHP_C124_a_merged_row_carries_the_methods_returns_and_the_propertys_type) ... ok
+test_PHP_C124_a_merged_row_is_deprecated_from_the_later_of_the_two_and_only_when_both_are (tests.tools.test_surface_php.StubRowMerges.test_PHP_C124_a_merged_row_is_deprecated_from_the_later_of_the_two_and_only_when_both_are) ... ok
+test_PHP_C124_a_merged_method_row_gets_the_property_form_as_well (tests.tools.test_lang_php.RuleTests.test_PHP_C124_a_merged_method_row_gets_the_property_form_as_well) ... ok
+p79: blank-2mb 1.79 s
+p79: use-comment 0.17 s
+p79: string-1mb 0.17 s
+p79: blank-300kb 0.38 s
+== (2)
+4
+       0
+== immutability
+diff=0
+status=0
+== (4)
+1
+1
+1
+short done Thu Nov 12 16:13:06 CET 2026
+== (3) start Thu Nov 12 16:13:06 CET 2026
+16:13  up 7 days, 20:31, 48 users, load averages: 14.79 17.10 14.52
+check exit=0
+Thu Nov 12 18:38:47 CET 2026
+18:38  up 7 days, 22:56, 49 users, load averages: 6.93 6.67 6.53
+--- passed=336 failed=0 no-fixture=0 ---
+real 8740.82
+== immutability after check
+diff=0
+status=0
+== make check summary (scan-results/php-map/w2/w2-check.log)
+Ran 735 tests in 5309.449s
+OK (skipped=113)
+--- passed=336 failed=0 no-fixture=0 ---
+real 8740.82
+user 9084.30
+sys 428.64
+== C24 lines from /tmp/php-test.txt (step 1)
+test_PHP_C24_a_qualified_class_name_matches_in_any_letter_case (tests.tools.test_lang_php.RuleTests.test_PHP_C24_a_qualified_class_name_matches_in_any_letter_case) ... ok
+test_PHP_C24_via_ctor_reaches_a_local_the_constructor_initialised_and_no_typed_parameter (tests.tools.test_lang_php.RuleTests.test_PHP_C24_via_ctor_reaches_a_local_the_constructor_initialised_and_no_typed_parameter) ... ok

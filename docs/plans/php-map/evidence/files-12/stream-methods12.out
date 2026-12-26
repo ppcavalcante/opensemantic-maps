@@ -1,0 +1,12 @@
+freshrss: stream points 5; on a line calling a path= method name 0
+  lib/Minz/Request.php:572 stream.php://input: $ORIGINAL_INPUT = file_get_contents('php://input', false, null, 0, 1048576);
+  lib/lib_rss.php:12 stream.php://stderr: define('STDERR', fopen('php://stderr', 'w'));
+  p/api/fever.php:36 stream.php://input: $ORIGINAL_INPUT = file_get_contents('php://input', false, null, 0, 1_048_576) ?: '';
+  p/api/greader.php:1148 stream.php://input: self::$ORIGINAL_INPUT = file_get_contents('php://input', false, null, 0, 1048576) ?: '';
+  p/api/pshb.php:12 stream.php://input: $ORIGINAL_INPUT = file_get_contents('php://input', false, null, 0, MAX_PAYLOAD) ?: '';
+cacti: stream points 5; on a line calling a path= method name 0
+  cli/clone_device_template.php:266 stream.php://stdin: $fin = fopen('php://stdin', 'r');
+  host.php:628 stream.php://output: $stdout = fopen('php://output', 'w');
+  lib/csp_report_endpoint.php:166 stream.php://input: $inputStream = fopen('php://input', 'rb');
+  script_server.php:50 stream.php://stdin: define('STDIN', fopen('php://stdin', 'r'));
+  script_server.php:51 stream.php://stdout: define('STDOUT', fopen('php://stdout', 'w'));

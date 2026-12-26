@@ -1,0 +1,1635 @@
+# GENERATED from maps/go-ext-echo.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-BindBody
+  message: 'source/http-request: github.com/labstack/echo/v5.BindBody'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.BindBody
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 1
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.BindBody(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-BindHeaders
+  message: 'source/http-request: github.com/labstack/echo/v5.BindHeaders'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.BindHeaders
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 1
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.BindHeaders(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-BindPathValues
+  message: 'source/http-request: github.com/labstack/echo/v5.BindPathValues'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.BindPathValues
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 1
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.BindPathValues(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-BindQueryParams
+  message: 'source/http-request: github.com/labstack/echo/v5.BindQueryParams'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.BindQueryParams
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 1
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.BindQueryParams(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Binder-Bind
+  message: 'source/http-request: github.com/labstack/echo/v5.Binder.Bind'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Binder.Bind
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 1
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Binder).Bind(...)'
+    - pattern: '($X : echo.Binder).Bind(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-Bind
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.Bind'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.Bind
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).Bind(...)'
+    - pattern: '($X : echo.Context).Bind(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.Bind(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).Bind(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).Bind(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).Bind(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).Bind(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).Bind(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).Bind(...)'
+    - pattern: echo.NewContext(...).Bind(...)
+    - pattern: echo.NewContext(...).$M1(...).Bind(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).Bind(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-Cookie
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.Cookie'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.Cookie
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).Cookie(...)'
+    - pattern: '($X : echo.Context).Cookie(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.Cookie(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).Cookie(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).Cookie(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).Cookie(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).Cookie(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).Cookie(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).Cookie(...)'
+    - pattern: echo.NewContext(...).Cookie(...)
+    - pattern: echo.NewContext(...).$M1(...).Cookie(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).Cookie(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-Cookies
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.Cookies'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.Cookies
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).Cookies(...)'
+    - pattern: '($X : echo.Context).Cookies(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.Cookies(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).Cookies(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).Cookies(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).Cookies(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).Cookies(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).Cookies(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).Cookies(...)'
+    - pattern: echo.NewContext(...).Cookies(...)
+    - pattern: echo.NewContext(...).$M1(...).Cookies(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).Cookies(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-FormFile
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.FormFile'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.FormFile
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).FormFile(...)'
+    - pattern: '($X : echo.Context).FormFile(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.FormFile(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).FormFile(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).FormFile(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).FormFile(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).FormFile(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).FormFile(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).FormFile(...)'
+    - pattern: echo.NewContext(...).FormFile(...)
+    - pattern: echo.NewContext(...).$M1(...).FormFile(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).FormFile(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-FormValue
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.FormValue'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.FormValue
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).FormValue(...)'
+    - pattern: '($X : echo.Context).FormValue(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.FormValue(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).FormValue(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).FormValue(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).FormValue(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).FormValue(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).FormValue(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).FormValue(...)'
+    - pattern: echo.NewContext(...).FormValue(...)
+    - pattern: echo.NewContext(...).$M1(...).FormValue(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).FormValue(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-FormValueOr
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.FormValueOr'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.FormValueOr
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).FormValueOr(...)'
+    - pattern: '($X : echo.Context).FormValueOr(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.FormValueOr(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).FormValueOr(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).FormValueOr(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).FormValueOr(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).FormValueOr(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).FormValueOr(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).FormValueOr(...)'
+    - pattern: echo.NewContext(...).FormValueOr(...)
+    - pattern: echo.NewContext(...).$M1(...).FormValueOr(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).FormValueOr(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-FormValues
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.FormValues'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.FormValues
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).FormValues(...)'
+    - pattern: '($X : echo.Context).FormValues(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.FormValues(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).FormValues(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).FormValues(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).FormValues(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).FormValues(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).FormValues(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).FormValues(...)'
+    - pattern: echo.NewContext(...).FormValues(...)
+    - pattern: echo.NewContext(...).$M1(...).FormValues(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).FormValues(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-MultipartForm
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.MultipartForm'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.MultipartForm
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).MultipartForm(...)'
+    - pattern: '($X : echo.Context).MultipartForm(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.MultipartForm(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).MultipartForm(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).MultipartForm(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).MultipartForm(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).MultipartForm(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).MultipartForm(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).MultipartForm(...)'
+    - pattern: echo.NewContext(...).MultipartForm(...)
+    - pattern: echo.NewContext(...).$M1(...).MultipartForm(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).MultipartForm(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-Param
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.Param'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.Param
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).Param(...)'
+    - pattern: '($X : echo.Context).Param(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.Param(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).Param(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).Param(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).Param(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).Param(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).Param(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).Param(...)'
+    - pattern: echo.NewContext(...).Param(...)
+    - pattern: echo.NewContext(...).$M1(...).Param(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).Param(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-ParamOr
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.ParamOr'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.ParamOr
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).ParamOr(...)'
+    - pattern: '($X : echo.Context).ParamOr(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.ParamOr(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).ParamOr(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).ParamOr(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).ParamOr(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).ParamOr(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).ParamOr(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).ParamOr(...)'
+    - pattern: echo.NewContext(...).ParamOr(...)
+    - pattern: echo.NewContext(...).$M1(...).ParamOr(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).ParamOr(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-PathValues
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.PathValues'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.PathValues
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).PathValues(...)'
+    - pattern: '($X : echo.Context).PathValues(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.PathValues(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).PathValues(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).PathValues(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).PathValues(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).PathValues(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).PathValues(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).PathValues(...)'
+    - pattern: echo.NewContext(...).PathValues(...)
+    - pattern: echo.NewContext(...).$M1(...).PathValues(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).PathValues(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-QueryParam
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.QueryParam'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.QueryParam
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).QueryParam(...)'
+    - pattern: '($X : echo.Context).QueryParam(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.QueryParam(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).QueryParam(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).QueryParam(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).QueryParam(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).QueryParam(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).QueryParam(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).QueryParam(...)'
+    - pattern: echo.NewContext(...).QueryParam(...)
+    - pattern: echo.NewContext(...).$M1(...).QueryParam(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).QueryParam(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-QueryParamOr
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.QueryParamOr'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.QueryParamOr
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).QueryParamOr(...)'
+    - pattern: '($X : echo.Context).QueryParamOr(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.QueryParamOr(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).QueryParamOr(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).QueryParamOr(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).QueryParamOr(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).QueryParamOr(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).QueryParamOr(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).QueryParamOr(...)'
+    - pattern: echo.NewContext(...).QueryParamOr(...)
+    - pattern: echo.NewContext(...).$M1(...).QueryParamOr(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).QueryParamOr(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-QueryParams
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.QueryParams'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.QueryParams
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).QueryParams(...)'
+    - pattern: '($X : echo.Context).QueryParams(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.QueryParams(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).QueryParams(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).QueryParams(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).QueryParams(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).QueryParams(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).QueryParams(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).QueryParams(...)'
+    - pattern: echo.NewContext(...).QueryParams(...)
+    - pattern: echo.NewContext(...).$M1(...).QueryParams(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).QueryParams(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-QueryString
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.QueryString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.QueryString
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).QueryString(...)'
+    - pattern: '($X : echo.Context).QueryString(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.QueryString(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).QueryString(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).QueryString(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).QueryString(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).QueryString(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).QueryString(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).QueryString(...)'
+    - pattern: echo.NewContext(...).QueryString(...)
+    - pattern: echo.NewContext(...).$M1(...).QueryString(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).QueryString(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-RealIP
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.RealIP'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.RealIP
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    note: 'from X-Forwarded-For / X-Real-IP unless an IPExtractor restricts it: client-controlled'
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).RealIP(...)'
+    - pattern: '($X : echo.Context).RealIP(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.RealIP(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).RealIP(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).RealIP(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).RealIP(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).RealIP(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).RealIP(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).RealIP(...)'
+    - pattern: echo.NewContext(...).RealIP(...)
+    - pattern: echo.NewContext(...).$M1(...).RealIP(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).RealIP(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-Context-Scheme
+  message: 'source/http-request: github.com/labstack/echo/v5.Context.Scheme'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.Context.Scheme
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    note: from X-Forwarded-Proto and friends when not TLS
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).Scheme(...)'
+    - pattern: '($X : echo.Context).Scheme(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.Scheme(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).Scheme(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).Scheme(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).Scheme(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).Scheme(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).Scheme(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).Scheme(...)'
+    - pattern: echo.NewContext(...).Scheme(...)
+    - pattern: echo.NewContext(...).$M1(...).Scheme(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).Scheme(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-DefaultBinder-Bind
+  message: 'source/http-request: github.com/labstack/echo/v5.DefaultBinder.Bind'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.DefaultBinder.Bind
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    note: decodes the request INTO the argument (out-parameter)
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.DefaultBinder).Bind(...)'
+    - pattern: '($X : echo.DefaultBinder).Bind(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-FormFieldBinder
+  message: 'source/http-request: github.com/labstack/echo/v5.FormFieldBinder'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.FormFieldBinder
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    returns:
+    - 0
+    note: a ValueBinder over request values; its methods bind them into out-parameters
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.FormFieldBinder(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-FormValue
+  message: 'source/http-request: github.com/labstack/echo/v5.FormValue'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.FormValue
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    returns:
+    - 0
+    note: typed (generic) request value
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.FormValue(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-FormValueOr
+  message: 'source/http-request: github.com/labstack/echo/v5.FormValueOr'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.FormValueOr
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    returns:
+    - 0
+    note: typed (generic) request value
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.FormValueOr(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-FormValues
+  message: 'source/http-request: github.com/labstack/echo/v5.FormValues'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.FormValues
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    returns:
+    - 0
+    note: typed (generic) request value
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.FormValues(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-FormValuesOr
+  message: 'source/http-request: github.com/labstack/echo/v5.FormValuesOr'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.FormValuesOr
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    returns:
+    - 0
+    note: typed (generic) request value
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.FormValuesOr(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-PathParam
+  message: 'source/http-request: github.com/labstack/echo/v5.PathParam'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.PathParam
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    returns:
+    - 0
+    note: typed (generic) request value
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.PathParam(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-PathParamOr
+  message: 'source/http-request: github.com/labstack/echo/v5.PathParamOr'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.PathParamOr
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    returns:
+    - 0
+    note: typed (generic) request value
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.PathParamOr(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-PathValues-Get
+  message: 'source/http-request: github.com/labstack/echo/v5.PathValues.Get'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.PathValues.Get
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    note: URL path parameter
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.PathValues).Get(...)'
+    - pattern: '($X : echo.PathValues).Get(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).PathValues(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).PathValues(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).PathValues(...)
+            ...
+      - pattern: $X.Get(...)
+    - pattern: '($Y : *echo.Context).PathValues(...).Get(...)'
+    - pattern: '($Y : *echo.Context).PathValues(...).$M1(...).Get(...)'
+    - pattern: '($Y : *echo.Context).PathValues(...).$M1(...).$M2(...).Get(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-PathValues-GetOr
+  message: 'source/http-request: github.com/labstack/echo/v5.PathValues.GetOr'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.PathValues.GetOr
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    returns:
+    - 0
+    note: URL path parameter
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.PathValues).GetOr(...)'
+    - pattern: '($X : echo.PathValues).GetOr(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).PathValues(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).PathValues(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).PathValues(...)
+            ...
+      - pattern: $X.GetOr(...)
+    - pattern: '($Y : *echo.Context).PathValues(...).GetOr(...)'
+    - pattern: '($Y : *echo.Context).PathValues(...).$M1(...).GetOr(...)'
+    - pattern: '($Y : *echo.Context).PathValues(...).$M1(...).$M2(...).GetOr(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-PathValuesBinder
+  message: 'source/http-request: github.com/labstack/echo/v5.PathValuesBinder'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.PathValuesBinder
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    returns:
+    - 0
+    note: a ValueBinder over request values; its methods bind them into out-parameters
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.PathValuesBinder(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-QueryParam
+  message: 'source/http-request: github.com/labstack/echo/v5.QueryParam'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.QueryParam
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    returns:
+    - 0
+    note: typed (generic) request value
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.QueryParam(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-QueryParamOr
+  message: 'source/http-request: github.com/labstack/echo/v5.QueryParamOr'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.QueryParamOr
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    returns:
+    - 0
+    note: typed (generic) request value
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.QueryParamOr(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-QueryParams
+  message: 'source/http-request: github.com/labstack/echo/v5.QueryParams'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.QueryParams
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    returns:
+    - 0
+    note: typed (generic) request value
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.QueryParams(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-QueryParamsBinder
+  message: 'source/http-request: github.com/labstack/echo/v5.QueryParamsBinder'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.QueryParamsBinder
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    returns:
+    - 0
+    note: a ValueBinder over request values; its methods bind them into out-parameters
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.QueryParamsBinder(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-source-http-request--github-com_labstack_echo_v5-QueryParamsOr
+  message: 'source/http-request: github.com/labstack/echo/v5.QueryParamsOr'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/labstack/echo/v5.QueryParamsOr
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: func
+    since: v5.3.1
+    returns:
+    - 0
+    note: typed (generic) request value
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: echo.QueryParamsOr(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...

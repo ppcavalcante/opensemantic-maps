@@ -1,0 +1,1349 @@
+dom	dom_import_simplexml	$node
+dom	DOMNode.insertBefore	$node,$child
+dom	DOMNode.replaceChild	$node,$child
+dom	DOMNode.removeChild	$child
+dom	DOMNode.appendChild	$node
+dom	DOMNode.hasChildNodes	
+dom	DOMNode.cloneNode	$deep,$deep
+dom	DOMNode.normalize	
+dom	DOMNode.isSupported	$feature,$version
+dom	DOMNode.hasAttributes	
+dom	DOMNode.compareDocumentPosition	$other
+dom	DOMNode.isSameNode	$otherNode
+dom	DOMNode.lookupPrefix	$namespace
+dom	DOMNode.isDefaultNamespace	$namespace
+dom	DOMNode.lookupNamespaceURI	$prefix
+dom	DOMNode.lookupNamespaceUri	$prefix
+dom	DOMNode.isEqualNode	$otherNode
+dom	DOMNode.getFeature	$feature,$version
+dom	DOMNode.setUserData	$key,$data,$handler
+dom	DOMNode.getUserData	$key
+dom	DOMNode.getNodePath	
+dom	DOMNode.getLineNo	
+dom	DOMNode.C14N	$exclusive,$withComments,$xpath,$nsPrefixes
+dom	DOMNode.C14NFile	$uri,$exclusive,$withComments,$xpath,$nsPrefixes
+dom	DOMNode.contains	$other
+dom	DOMNode.getRootNode	$options
+dom	DOMNode.__sleep	
+dom	DOMNode.__wakeup	
+dom	DOMStringList.item	$index
+dom	DOMNameList.getName	$index
+dom	DOMNameList.getNamespaceURI	$index
+dom	DOMImplementationList.item	$index
+dom	DOMImplementationSource.getDomimplementation	$features
+dom	DOMImplementationSource.getDomimplementations	$features
+dom	DOMImplementation.getFeature	$feature,$version
+dom	DOMImplementation.hasFeature	$feature,$version
+dom	DOMImplementation.createDocumentType	$qualifiedName,$publicId,$publicId,$systemId,$systemId
+dom	DOMImplementation.createDocument	$namespace,$namespace,$qualifiedName,$qualifiedName,$doctype,$doctype
+dom	DOMNameSpaceNode.__sleep	
+dom	DOMNameSpaceNode.__wakeup	
+dom	DOMDocumentFragment.__construct	
+dom	DOMDocumentFragment.appendXML	$data
+dom	DOMDocumentFragment.append	$nodes
+dom	DOMDocumentFragment.prepend	$nodes
+dom	DOMDocumentFragment.replaceChildren	$nodes
+dom	DOMDocument.createElement	$localName,$value
+dom	DOMDocument.createDocumentFragment	
+dom	DOMDocument.createTextNode	$data
+dom	DOMDocument.createComment	$data
+dom	DOMDocument.createCDATASection	$data
+dom	DOMDocument.createProcessingInstruction	$target,$data,$data
+dom	DOMDocument.createAttribute	$localName
+dom	DOMDocument.createEntityReference	$name
+dom	DOMDocument.getElementsByTagName	$qualifiedName
+dom	DOMDocument.importNode	$node,$deep,$deep
+dom	DOMDocument.createElementNS	$namespace,$qualifiedName,$value
+dom	DOMDocument.createAttributeNS	$namespace,$qualifiedName
+dom	DOMDocument.getElementsByTagNameNS	$namespace,$localName
+dom	DOMDocument.getElementById	$elementId
+dom	DOMDocument.adoptNode	$node
+dom	DOMDocument.append	$nodes
+dom	DOMDocument.prepend	$nodes
+dom	DOMDocument.replaceChildren	$nodes
+dom	DOMDocument.normalizeDocument	
+dom	DOMDocument.renameNode	$node,$namespace,$qualifiedName
+dom	DOMDocument.load	$filename,$options
+dom	DOMDocument.save	$filename,$options
+dom	DOMDocument.loadXML	$source,$options
+dom	DOMDocument.saveXML	$node,$options
+dom	DOMDocument.__construct	$version,$encoding
+dom	DOMDocument.validate	
+dom	DOMDocument.xinclude	$options
+dom	DOMDocument.loadHTML	$source,$options
+dom	DOMDocument.loadHTMLFile	$filename,$options
+dom	DOMDocument.saveHTML	$node
+dom	DOMDocument.saveHTMLFile	$filename
+dom	DOMDocument.schemaValidate	$filename,$flags
+dom	DOMDocument.schemaValidateSource	$source,$flags
+dom	DOMDocument.relaxNGValidate	$filename
+dom	DOMDocument.relaxNGValidateSource	$source
+dom	DOMDocument.registerNodeClass	$baseClass,$extendedClass
+dom	DOMNodeList.item	$index
+dom	DOMNodeList.count	
+dom	DOMNodeList.getIterator	
+dom	DOMNamedNodeMap.getNamedItem	$qualifiedName
+dom	DOMNamedNodeMap.setNamedItem	$arg
+dom	DOMNamedNodeMap.removeNamedItem	$name
+dom	DOMNamedNodeMap.item	$index,$index
+dom	DOMNamedNodeMap.getNamedItemNS	$namespaceURI,$namespace,$localName,$localName
+dom	DOMNamedNodeMap.setNamedItemNS	$arg
+dom	DOMNamedNodeMap.removeNamedItemNS	$namespace,$localName
+dom	DOMNamedNodeMap.count	
+dom	DOMNamedNodeMap.getIterator	
+dom	DOMCharacterData.substringData	$offset,$count
+dom	DOMCharacterData.appendData	$data
+dom	DOMCharacterData.insertData	$offset,$data
+dom	DOMCharacterData.deleteData	$offset,$count
+dom	DOMCharacterData.replaceData	$offset,$count,$data
+dom	DOMCharacterData.remove	
+dom	DOMCharacterData.before	$nodes
+dom	DOMCharacterData.after	$nodes
+dom	DOMCharacterData.replaceWith	$nodes
+dom	DOMAttr.isId	
+dom	DOMAttr.__construct	$name,$value
+dom	DOMElement.getAttribute	$qualifiedName
+dom	DOMElement.setAttribute	$qualifiedName,$value
+dom	DOMElement.removeAttribute	$qualifiedName
+dom	DOMElement.getAttributeNode	$qualifiedName
+dom	DOMElement.setAttributeNode	$attr
+dom	DOMElement.removeAttributeNode	$attr
+dom	DOMElement.getElementsByTagName	$qualifiedName
+dom	DOMElement.getAttributeNS	$namespace,$localName
+dom	DOMElement.setAttributeNS	$namespace,$qualifiedName,$value
+dom	DOMElement.removeAttributeNS	$namespace,$localName
+dom	DOMElement.getAttributeNodeNS	$namespace,$localName
+dom	DOMElement.setAttributeNodeNS	$attr
+dom	DOMElement.getElementsByTagNameNS	$namespace,$localName
+dom	DOMElement.hasAttribute	$qualifiedName
+dom	DOMElement.hasAttributeNS	$namespace,$localName
+dom	DOMElement.setIdAttribute	$qualifiedName,$isId
+dom	DOMElement.setIdAttributeNS	$namespace,$qualifiedName,$isId
+dom	DOMElement.setIdAttributeNode	$attr,$isId
+dom	DOMElement.remove	
+dom	DOMElement.before	$nodes
+dom	DOMElement.after	$nodes
+dom	DOMElement.replaceWith	$nodes
+dom	DOMElement.append	$nodes
+dom	DOMElement.prepend	$nodes
+dom	DOMElement.replaceChildren	$nodes
+dom	DOMElement.__construct	$qualifiedName,$value,$namespace
+dom	DOMElement.getAttributeNames	
+dom	DOMElement.toggleAttribute	$qualifiedName,$force
+dom	DOMElement.insertAdjacentElement	$where,$element
+dom	DOMElement.insertAdjacentText	$where,$data
+dom	DOMText.splitText	$offset
+dom	DOMText.isWhitespaceInElementContent	
+dom	DOMText.isElementContentWhitespace	
+dom	DOMText.replaceWholeText	$content
+dom	DOMText.__construct	$data
+dom	DOMComment.__construct	$data
+dom	DOMUserDataHandler.handle	
+dom	DOMErrorHandler.handleError	$error
+dom	DOMConfiguration.setParameter	$name,$value
+dom	DOMConfiguration.getParameter	$name
+dom	DOMConfiguration.canSetParameter	$name,$value
+dom	DOMCdataSection.__construct	$data
+dom	DOMEntityReference.__construct	$name
+dom	DOMProcessingInstruction.__construct	$name,$value
+dom	DOMStringExtend.findOffset16	$offset32
+dom	DOMStringExtend.findOffset32	$offset16
+dom	DOMXPath.__construct	$document,$registerNodeNS
+dom	DOMXPath.registerNamespace	$prefix,$namespace
+dom	DOMXPath.query	$expression,$contextNode,$registerNodeNS
+dom	DOMXPath.evaluate	$expression,$contextNode,$registerNodeNS
+dom	DOMXPath.registerPhpFunctions	$restrict
+dom	DOMXPath.registerPhpFunctionNS	$namespaceURI,$name,$callable
+dom	DOMXPath.quote	$str
+dom	DOMParentNode.append	$nodes
+dom	DOMParentNode.prepend	$nodes
+dom	DOMParentNode.replaceChildren	$nodes
+dom	DOMChildNode.remove	
+dom	DOMChildNode.before	$nodes
+dom	DOMChildNode.after	$nodes
+dom	DOMChildNode.replaceWith	$nodes
+dom	Implementation.createDocumentType	$qualifiedName,$publicId,$systemId
+dom	Implementation.createDocument	$namespace,$qualifiedName,$doctype
+dom	Implementation.createHTMLDocument	$title
+dom	NamespaceInfo.__construct	
+dom	NodeList.count	
+dom	NodeList.getIterator	
+dom	NodeList.item	$index
+dom	NamedNodeMap.item	$index
+dom	NamedNodeMap.getNamedItem	$qualifiedName
+dom	NamedNodeMap.getNamedItemNS	$namespace,$localName
+dom	NamedNodeMap.count	
+dom	NamedNodeMap.getIterator	
+dom	DtdNamedNodeMap.item	$index
+dom	DtdNamedNodeMap.getNamedItem	$qualifiedName
+dom	DtdNamedNodeMap.getNamedItemNS	$namespace,$localName
+dom	DtdNamedNodeMap.count	
+dom	DtdNamedNodeMap.getIterator	
+dom	HTMLCollection.item	$index
+dom	HTMLCollection.namedItem	$key
+dom	HTMLCollection.count	
+dom	HTMLCollection.getIterator	
+dom	XPath.__construct	$document,$registerNodeNS
+dom	XPath.evaluate	$expression,$contextNode,$registerNodeNS
+dom	XPath.query	$expression,$contextNode,$registerNodeNS
+dom	XPath.registerNamespace	$prefix,$namespace
+dom	XPath.registerPhpFunctions	$restrict
+dom	XPath.registerPhpFunctionNS	$namespaceURI,$name,$callable
+dom	XPath.quote	$str
+dom	TokenList.__construct	
+dom	TokenList.item	$index
+dom	TokenList.contains	$token
+dom	TokenList.add	$tokens
+dom	TokenList.remove	$tokens
+dom	TokenList.toggle	$token,$force
+dom	TokenList.replace	$token,$newToken
+dom	TokenList.supports	$token
+dom	TokenList.count	
+dom	TokenList.getIterator	
+dom	ParentNode.append	$nodes
+dom	ParentNode.prepend	$nodes
+dom	ParentNode.replaceChildren	$nodes
+dom	ParentNode.querySelector	$selectors
+dom	ParentNode.querySelectorAll	$selectors
+dom	ChildNode.remove	
+dom	ChildNode.before	$nodes
+dom	ChildNode.after	$nodes
+dom	ChildNode.replaceWith	$nodes
+dom	AdjacentPosition.cases	
+dom	AdjacentPosition.from	$value
+dom	AdjacentPosition.tryFrom	$value
+dom	Node.__construct	
+dom	Node.getRootNode	$options
+dom	Node.hasChildNodes	
+dom	Node.normalize	
+dom	Node.cloneNode	$deep
+dom	Node.isEqualNode	$otherNode
+dom	Node.isSameNode	$otherNode
+dom	Node.compareDocumentPosition	$other
+dom	Node.contains	$other
+dom	Node.lookupPrefix	$namespace
+dom	Node.lookupNamespaceURI	$prefix
+dom	Node.isDefaultNamespace	$namespace
+dom	Node.insertBefore	$node,$child
+dom	Node.appendChild	$node
+dom	Node.replaceChild	$node,$child
+dom	Node.removeChild	$child
+dom	Node.getLineNo	
+dom	Node.getNodePath	
+dom	Node.C14N	$exclusive,$withComments,$xpath,$nsPrefixes
+dom	Node.C14NFile	$uri,$exclusive,$withComments,$xpath,$nsPrefixes
+dom	Node.__sleep	
+dom	Node.__wakeup	
+dom	DocumentFragment.appendXml	$data
+dom	DocumentFragment.append	$nodes
+dom	DocumentFragment.prepend	$nodes
+dom	DocumentFragment.replaceChildren	$nodes
+dom	DocumentFragment.querySelector	$selectors
+dom	DocumentFragment.querySelectorAll	$selectors
+dom	Document.getElementsByTagName	$qualifiedName
+dom	Document.getElementsByTagNameNS	$namespace,$localName
+dom	Document.createElement	$localName
+dom	Document.createElementNS	$namespace,$qualifiedName
+dom	Document.createDocumentFragment	
+dom	Document.createTextNode	$data
+dom	Document.createCDATASection	$data
+dom	Document.createComment	$data
+dom	Document.createProcessingInstruction	$target,$data
+dom	Document.importNode	$node,$deep
+dom	Document.adoptNode	$node
+dom	Document.createAttribute	$localName
+dom	Document.createAttributeNS	$namespace,$qualifiedName
+dom	Document.getElementById	$elementId
+dom	Document.registerNodeClass	$baseClass,$extendedClass
+dom	Document.schemaValidate	$filename,$flags
+dom	Document.schemaValidateSource	$source,$flags
+dom	Document.relaxNgValidate	$filename
+dom	Document.relaxNgValidateSource	$source
+dom	Document.append	$nodes
+dom	Document.prepend	$nodes
+dom	Document.replaceChildren	$nodes
+dom	Document.importLegacyNode	$node,$deep
+dom	Document.querySelector	$selectors
+dom	Document.querySelectorAll	$selectors
+dom	Document.getElementsByClassName	$classNames
+dom	HTMLDocument.createEmpty	$encoding
+dom	HTMLDocument.createFromFile	$path,$options,$overrideEncoding
+dom	HTMLDocument.createFromString	$source,$options,$overrideEncoding
+dom	HTMLDocument.saveXml	$node,$options
+dom	HTMLDocument.saveXmlFile	$filename,$options
+dom	HTMLDocument.saveHtml	$node
+dom	HTMLDocument.saveHtmlFile	$filename
+dom	XMLDocument.createEmpty	$version,$encoding
+dom	XMLDocument.createFromFile	$path,$options,$overrideEncoding
+dom	XMLDocument.createFromString	$source,$options,$overrideEncoding
+dom	XMLDocument.createEntityReference	$name
+dom	XMLDocument.validate	
+dom	XMLDocument.xinclude	$options
+dom	XMLDocument.saveXml	$node,$options
+dom	XMLDocument.saveXmlFile	$filename,$options
+dom	CharacterData.substringData	$offset,$count
+dom	CharacterData.appendData	$data
+dom	CharacterData.insertData	$offset,$data
+dom	CharacterData.deleteData	$offset,$count
+dom	CharacterData.replaceData	$offset,$count,$data
+dom	CharacterData.remove	
+dom	CharacterData.before	$nodes
+dom	CharacterData.after	$nodes
+dom	CharacterData.replaceWith	$nodes
+dom	Attr.isId	
+dom	Attr.rename	$namespaceURI,$qualifiedName
+dom	Element.hasAttributes	
+dom	Element.getAttributeNames	
+dom	Element.getAttribute	$qualifiedName
+dom	Element.getAttributeNS	$namespace,$localName
+dom	Element.setAttribute	$qualifiedName,$value
+dom	Element.setAttributeNS	$namespace,$qualifiedName,$value
+dom	Element.removeAttribute	$qualifiedName
+dom	Element.removeAttributeNS	$namespace,$localName
+dom	Element.toggleAttribute	$qualifiedName,$force
+dom	Element.hasAttribute	$qualifiedName
+dom	Element.hasAttributeNS	$namespace,$localName
+dom	Element.getAttributeNode	$qualifiedName
+dom	Element.getAttributeNodeNS	$namespace,$localName
+dom	Element.setAttributeNode	$attr
+dom	Element.setAttributeNodeNS	$attr
+dom	Element.removeAttributeNode	$attr
+dom	Element.getElementsByTagName	$qualifiedName
+dom	Element.getElementsByTagNameNS	$namespace,$localName
+dom	Element.insertAdjacentElement	$where,$element
+dom	Element.insertAdjacentText	$where,$data
+dom	Element.setIdAttribute	$qualifiedName,$isId
+dom	Element.setIdAttributeNS	$namespace,$qualifiedName,$isId
+dom	Element.setIdAttributeNode	$attr,$isId
+dom	Element.remove	
+dom	Element.before	$nodes
+dom	Element.after	$nodes
+dom	Element.replaceWith	$nodes
+dom	Element.append	$nodes
+dom	Element.prepend	$nodes
+dom	Element.replaceChildren	$nodes
+dom	Element.querySelector	$selectors
+dom	Element.querySelectorAll	$selectors
+dom	Element.closest	$selectors
+dom	Element.matches	$selectors
+dom	Element.getInScopeNamespaces	
+dom	Element.getDescendantNamespaces	
+dom	Element.rename	$namespaceURI,$qualifiedName
+dom	Element.getElementsByClassName	$classNames
+dom	Element.insertAdjacentHTML	$where,$string
+dom	Text.splitText	$offset
+dom	DocumentType.remove	
+dom	DocumentType.before	$nodes
+dom	DocumentType.after	$nodes
+dom	DocumentType.replaceWith	$nodes
+dom	import_simplexml	$node
+xmlwriter	XMLWriter.openUri	$uri
+xmlwriter	XMLWriter.openMemory	
+xmlwriter	XMLWriter.setIndent	$enable
+xmlwriter	XMLWriter.setIndentString	$indentation
+xmlwriter	XMLWriter.startComment	
+xmlwriter	XMLWriter.endComment	
+xmlwriter	XMLWriter.startAttribute	$name
+xmlwriter	XMLWriter.endAttribute	
+xmlwriter	XMLWriter.writeAttribute	$name,$value
+xmlwriter	XMLWriter.startAttributeNs	$prefix,$name,$namespace
+xmlwriter	XMLWriter.writeAttributeNs	$prefix,$name,$namespace,$value
+xmlwriter	XMLWriter.startElement	$name
+xmlwriter	XMLWriter.endElement	
+xmlwriter	XMLWriter.fullEndElement	
+xmlwriter	XMLWriter.startElementNs	$prefix,$name,$namespace
+xmlwriter	XMLWriter.writeElement	$name,$content
+xmlwriter	XMLWriter.writeElementNs	$prefix,$name,$namespace,$content
+xmlwriter	XMLWriter.startPi	$target
+xmlwriter	XMLWriter.endPi	
+xmlwriter	XMLWriter.writePi	$target,$content
+xmlwriter	XMLWriter.startCdata	
+xmlwriter	XMLWriter.endCdata	
+xmlwriter	XMLWriter.writeCdata	$content
+xmlwriter	XMLWriter.text	$content
+xmlwriter	XMLWriter.writeRaw	$content
+xmlwriter	XMLWriter.startDocument	$version,$encoding,$standalone
+xmlwriter	XMLWriter.endDocument	
+xmlwriter	XMLWriter.writeComment	$content
+xmlwriter	XMLWriter.startDtd	$qualifiedName,$publicId,$systemId
+xmlwriter	XMLWriter.endDtd	
+xmlwriter	XMLWriter.writeDtd	$name,$publicId,$systemId,$content
+xmlwriter	XMLWriter.startDtdElement	$qualifiedName
+xmlwriter	XMLWriter.endDtdElement	
+xmlwriter	XMLWriter.writeDtdElement	$name,$content
+xmlwriter	XMLWriter.startDtdAttlist	$name
+xmlwriter	XMLWriter.endDtdAttlist	
+xmlwriter	XMLWriter.writeDtdAttlist	$name,$content
+xmlwriter	XMLWriter.startDtdEntity	$name,$isParam
+xmlwriter	XMLWriter.endDtdEntity	
+xmlwriter	XMLWriter.writeDtdEntity	$name,$content,$isParam,$publicId,$systemId,$notationData
+xmlwriter	XMLWriter.outputMemory	$flush
+xmlwriter	XMLWriter.flush	$empty
+xmlwriter	XMLWriter.toUri	$uri
+xmlwriter	XMLWriter.toMemory	
+xmlwriter	XMLWriter.toStream	$stream
+xmlwriter	xmlwriter_open_uri	$uri
+xmlwriter	xmlwriter_open_memory	
+xmlwriter	xmlwriter_set_indent	$writer,$enable
+xmlwriter	xmlwriter_set_indent_string	$writer,$indentation
+xmlwriter	xmlwriter_start_comment	$writer
+xmlwriter	xmlwriter_end_comment	$writer
+xmlwriter	xmlwriter_start_attribute	$writer,$name
+xmlwriter	xmlwriter_end_attribute	$writer
+xmlwriter	xmlwriter_write_attribute	$writer,$name,$value
+xmlwriter	xmlwriter_start_attribute_ns	$writer,$prefix,$name,$namespace
+xmlwriter	xmlwriter_write_attribute_ns	$writer,$prefix,$name,$namespace,$value
+xmlwriter	xmlwriter_start_element	$writer,$name
+xmlwriter	xmlwriter_end_element	$writer
+xmlwriter	xmlwriter_full_end_element	$writer
+xmlwriter	xmlwriter_start_element_ns	$writer,$prefix,$name,$namespace
+xmlwriter	xmlwriter_write_element	$writer,$name,$content
+xmlwriter	xmlwriter_write_element_ns	$writer,$prefix,$name,$namespace,$content
+xmlwriter	xmlwriter_start_pi	$writer,$target
+xmlwriter	xmlwriter_end_pi	$writer
+xmlwriter	xmlwriter_write_pi	$writer,$target,$content
+xmlwriter	xmlwriter_start_cdata	$writer
+xmlwriter	xmlwriter_end_cdata	$writer
+xmlwriter	xmlwriter_write_cdata	$writer,$content
+xmlwriter	xmlwriter_text	$writer,$content
+xmlwriter	xmlwriter_write_raw	$writer,$content
+xmlwriter	xmlwriter_start_document	$writer,$version,$encoding,$standalone
+xmlwriter	xmlwriter_end_document	$writer
+xmlwriter	xmlwriter_write_comment	$writer,$content
+xmlwriter	xmlwriter_start_dtd	$writer,$qualifiedName,$publicId,$systemId
+xmlwriter	xmlwriter_end_dtd	$writer
+xmlwriter	xmlwriter_write_dtd	$writer,$name,$publicId,$systemId,$content
+xmlwriter	xmlwriter_start_dtd_element	$writer,$qualifiedName
+xmlwriter	xmlwriter_end_dtd_element	$writer
+xmlwriter	xmlwriter_write_dtd_element	$writer,$name,$content
+xmlwriter	xmlwriter_start_dtd_attlist	$writer,$name
+xmlwriter	xmlwriter_end_dtd_attlist	$writer
+xmlwriter	xmlwriter_write_dtd_attlist	$writer,$name,$content
+xmlwriter	xmlwriter_start_dtd_entity	$writer,$name,$isParam
+xmlwriter	xmlwriter_end_dtd_entity	$writer
+xmlwriter	xmlwriter_write_dtd_entity	$writer,$name,$content,$isParam,$publicId,$systemId,$notationData
+xmlwriter	xmlwriter_output_memory	$writer,$flush
+xmlwriter	xmlwriter_flush	$writer,$empty
+tidy	tidy.getOpt	$option
+tidy	tidy.cleanRepair	
+tidy	tidy.parseFile	$filename,$config,$encoding,$useIncludePath
+tidy	tidy.parseString	$string,$config,$encoding
+tidy	tidy.repairString	$string,$config,$encoding
+tidy	tidy.repairFile	$filename,$config,$encoding,$useIncludePath
+tidy	tidy.diagnose	
+tidy	tidy.getRelease	
+tidy	tidy.getConfig	
+tidy	tidy.getStatus	
+tidy	tidy.getHtmlVer	
+tidy	tidy.getOptDoc	$option
+tidy	tidy.isXhtml	
+tidy	tidy.isXml	
+tidy	tidy.root	
+tidy	tidy.head	
+tidy	tidy.html	
+tidy	tidy.body	
+tidy	tidy.__construct	$filename,$config,$encoding,$useIncludePath
+tidy	tidyNode.hasChildren	
+tidy	tidyNode.hasSiblings	
+tidy	tidyNode.isComment	
+tidy	tidyNode.isHtml	
+tidy	tidyNode.isText	
+tidy	tidyNode.isJste	
+tidy	tidyNode.isAsp	
+tidy	tidyNode.isPhp	
+tidy	tidyNode.getParent	
+tidy	tidyNode.getPreviousSibling	
+tidy	tidyNode.getNextSibling	
+tidy	tidyNode.__construct	
+tidy	tidy_getopt	$tidy,$option
+tidy	tidy_parse_string	$string,$config,$encoding
+tidy	tidy_parse_file	$filename,$config,$encoding,$useIncludePath
+tidy	tidy_get_output	$tidy
+tidy	tidy_get_error_buffer	$tidy
+tidy	tidy_clean_repair	$tidy
+tidy	tidy_repair_string	$string,$config,$encoding
+tidy	tidy_repair_file	$filename,$config,$encoding,$useIncludePath
+tidy	tidy_diagnose	$tidy
+tidy	tidy_get_release	
+tidy	tidy_get_config	$tidy
+tidy	tidy_get_status	$tidy
+tidy	tidy_get_html_ver	$tidy
+tidy	tidy_is_xhtml	$tidy
+tidy	tidy_is_xml	$tidy
+tidy	tidy_error_count	$tidy
+tidy	tidy_warning_count	$tidy
+tidy	tidy_access_count	$tidy
+tidy	tidy_config_count	$tidy
+tidy	tidy_get_opt_doc	$tidy,$option
+tidy	tidy_get_root	$tidy
+tidy	tidy_get_head	$tidy
+tidy	tidy_get_html	$tidy
+tidy	tidy_get_body	$tidy
+tidy	ob_tidyhandler	$input,$mode
+xmlreader	XMLReader.close	
+xmlreader	XMLReader.getAttribute	$name
+xmlreader	XMLReader.getAttributeNo	$index
+xmlreader	XMLReader.getAttributeNs	$name,$namespace
+xmlreader	XMLReader.getParserProperty	$property
+xmlreader	XMLReader.isValid	
+xmlreader	XMLReader.lookupNamespace	$prefix
+xmlreader	XMLReader.moveToAttributeNo	$index
+xmlreader	XMLReader.moveToAttribute	$name
+xmlreader	XMLReader.moveToAttributeNs	$name,$namespace
+xmlreader	XMLReader.moveToElement	
+xmlreader	XMLReader.moveToFirstAttribute	
+xmlreader	XMLReader.moveToNextAttribute	
+xmlreader	XMLReader.open	$uri,$encoding,$flags
+xmlreader	XMLReader.read	
+xmlreader	XMLReader.next	$name
+xmlreader	XMLReader.readInnerXml	
+xmlreader	XMLReader.readOuterXml	
+xmlreader	XMLReader.readString	
+xmlreader	XMLReader.setSchema	$filename
+xmlreader	XMLReader.setParserProperty	$property,$value
+xmlreader	XMLReader.setRelaxNGSchema	$filename
+xmlreader	XMLReader.setRelaxNGSchemaSource	$source
+xmlreader	XMLReader.XML	$source,$encoding,$flags
+xmlreader	XMLReader.expand	$baseNode
+xmlreader	XMLReader.fromUri	$uri,$encoding,$flags
+xmlreader	XMLReader.fromStream	$stream,$encoding,$flags,$documentUri
+xmlreader	XMLReader.fromString	$source,$encoding,$flags
+SimpleXML	SimpleXMLElement.__construct	$data,$options,$dataIsURL,$namespaceOrPrefix,$isPrefix
+SimpleXML	SimpleXMLElement.__get	$name
+SimpleXML	SimpleXMLElement.asXML	$filename
+SimpleXML	SimpleXMLElement.saveXML	$filename
+SimpleXML	SimpleXMLElement.xpath	$expression
+SimpleXML	SimpleXMLElement.registerXPathNamespace	$prefix,$namespace
+SimpleXML	SimpleXMLElement.attributes	$namespaceOrPrefix,$isPrefix
+SimpleXML	SimpleXMLElement.children	$namespaceOrPrefix,$isPrefix
+SimpleXML	SimpleXMLElement.getNamespaces	$recursive
+SimpleXML	SimpleXMLElement.getDocNamespaces	$recursive,$fromRoot
+SimpleXML	SimpleXMLElement.getName	
+SimpleXML	SimpleXMLElement.addChild	$qualifiedName,$value,$namespace
+SimpleXML	SimpleXMLElement.addAttribute	$qualifiedName,$value,$value,$namespace
+SimpleXML	SimpleXMLElement.__toString	
+SimpleXML	SimpleXMLElement.count	
+SimpleXML	SimpleXMLElement.offsetExists	$offset
+SimpleXML	SimpleXMLElement.offsetGet	$offset
+SimpleXML	SimpleXMLElement.offsetSet	$offset,$value
+SimpleXML	SimpleXMLElement.offsetUnset	$offset
+SimpleXML	SimpleXMLElement.rewind	
+SimpleXML	SimpleXMLElement.valid	
+SimpleXML	SimpleXMLElement.current	
+SimpleXML	SimpleXMLElement.key	
+SimpleXML	SimpleXMLElement.next	
+SimpleXML	SimpleXMLElement.hasChildren	
+SimpleXML	SimpleXMLElement.getChildren	
+SimpleXML	SimpleXMLElement.__debugInfo	
+SimpleXML	SimpleXMLIterator.rewind	
+SimpleXML	SimpleXMLIterator.valid	
+SimpleXML	SimpleXMLIterator.current	
+SimpleXML	SimpleXMLIterator.key	
+SimpleXML	SimpleXMLIterator.next	
+SimpleXML	SimpleXMLIterator.hasChildren	
+SimpleXML	SimpleXMLIterator.getChildren	
+SimpleXML	SimpleXMLIterator.__toString	
+SimpleXML	SimpleXMLIterator.count	
+SimpleXML	simplexml_load_file	$filename,$class_name,$options,$namespace_or_prefix,$is_prefix
+SimpleXML	simplexml_load_string	$data,$class_name,$options,$namespace_or_prefix,$is_prefix
+SimpleXML	simplexml_import_dom	$node,$class_name
+xml	xml_parser_create	$encoding
+xml	xml_parser_create_ns	$encoding,$separator
+xml	xml_set_object	$parser,$object
+xml	xml_set_element_handler	$parser,$start_handler,$end_handler
+xml	xml_set_character_data_handler	$parser,$handler
+xml	xml_set_processing_instruction_handler	$parser,$handler
+xml	xml_set_default_handler	$parser,$handler
+xml	xml_set_unparsed_entity_decl_handler	$parser,$handler
+xml	xml_set_notation_decl_handler	$parser,$handler
+xml	xml_set_external_entity_ref_handler	$parser,$handler
+xml	xml_set_start_namespace_decl_handler	$parser,$handler
+xml	xml_set_end_namespace_decl_handler	$parser,$handler
+xml	xml_parse	$parser,$data,$is_final
+xml	xml_parse_into_struct	$parser,$data,$values,$index
+xml	xml_get_error_code	$parser
+xml	xml_error_string	$error_code
+xml	xml_get_current_line_number	$parser
+xml	xml_get_current_column_number	$parser
+xml	xml_get_current_byte_index	$parser
+xml	xml_parser_free	$parser
+xml	xml_parser_set_option	$parser,$option,$value
+xml	xml_parser_get_option	$parser,$option
+xsl	XSLTProcessor.importStylesheet	$stylesheet
+xsl	XSLTProcessor.transformToDoc	$document,$returnClass
+xsl	XSLTProcessor.transformToUri	$document,$uri
+xsl	XSLTProcessor.transformToXml	$document
+xsl	XSLTProcessor.setParameter	$namespace,$name,$value
+xsl	XSLTProcessor.getParameter	$namespace,$name
+xsl	XSLTProcessor.removeParameter	$namespace,$name
+xsl	XSLTProcessor.hasExsltSupport	
+xsl	XSLTProcessor.registerPHPFunctions	$functions
+xsl	XSLTProcessor.registerPHPFunctionNS	$namespaceURI,$name,$callable
+xsl	XSLTProcessor.setProfiling	$filename
+xsl	XSLTProcessor.setSecurityPrefs	$preferences
+xsl	XSLTProcessor.getSecurityPrefs	
+libxml	libxml_set_streams_context	$context
+libxml	libxml_use_internal_errors	$use_errors,$use_errors
+libxml	libxml_get_last_error	
+libxml	libxml_clear_errors	
+libxml	libxml_get_errors	
+libxml	libxml_disable_entity_loader	$disable
+libxml	libxml_set_external_entity_loader	$resolver_function
+libxml	libxml_get_external_entity_loader	
+json	JsonSerializable.jsonSerialize	
+json	JsonIncrementalParser.__construct	$depth,$options
+json	JsonIncrementalParser.getError	
+json	JsonIncrementalParser.reset	
+json	JsonIncrementalParser.parse	$json
+json	JsonIncrementalParser.parseFile	$filename
+json	JsonIncrementalParser.get	$options
+json	json_encode	$value,$flags,$depth
+json	json_decode	$json,$associative,$depth,$flags
+json	json_last_error	
+json	json_last_error_msg	
+json	json_validate	$json,$depth,$flags
+xmlrpc	xmlrpc_encode	$value
+xmlrpc	xmlrpc_decode	$xml,$encoding
+xmlrpc	xmlrpc_decode_request	$xml,$method,$encoding
+xmlrpc	xmlrpc_encode_request	$method,$params,$output_options
+xmlrpc	xmlrpc_get_type	$value
+xmlrpc	xmlrpc_set_type	$value,$type
+xmlrpc	xmlrpc_is_fault	$arg
+xmlrpc	xmlrpc_server_create	
+xmlrpc	xmlrpc_server_destroy	$server
+xmlrpc	xmlrpc_server_register_method	$server,$method_name,$function
+xmlrpc	xmlrpc_server_call_method	$server,$xml,$user_data,$output_options
+xmlrpc	xmlrpc_parse_method_descriptions	$xml
+xmlrpc	xmlrpc_server_add_introspection_data	$server,$desc
+xmlrpc	xmlrpc_server_register_introspection_callback	$server,$function
+tokenizer	PhpToken.__construct	$id,$text,$line,$pos
+tokenizer	PhpToken.getTokenName	
+tokenizer	PhpToken.tokenize	$code,$flags
+tokenizer	PhpToken.is	$kind
+tokenizer	PhpToken.isIgnorable	
+tokenizer	PhpToken.__toString	
+tokenizer	token_get_all	$code,$flags
+tokenizer	token_name	$id
+pcre	preg_match	$pattern,$subject,$matches,$flags,$offset
+pcre	preg_match_all	$pattern,$subject,$matches,$flags,$offset
+pcre	preg_replace	$pattern,$replacement,$subject,$limit,$count
+pcre	preg_replace_callback	$pattern,$callback,$subject,$limit,$count,$flags
+pcre	preg_replace_callback_array	$pattern,$subject,$limit,$count,$flags
+pcre	preg_filter	$pattern,$replacement,$subject,$limit,$count
+pcre	preg_split	$pattern,$subject,$limit,$flags
+pcre	preg_quote	$str,$delimiter
+pcre	preg_grep	$pattern,$array,$flags
+pcre	preg_last_error	
+pcre	preg_last_error_msg	
+standard	PS_UNRESERVE_PREFIX___halt_compiler	
+standard	hex2bin	$string
+standard	http_response_code	$response_code
+standard	PS_UNRESERVE_PREFIX_array	$_
+standard	PS_UNRESERVE_PREFIX_list	$var1,$_
+standard	PS_UNRESERVE_PREFIX_die	$status
+standard	PS_UNRESERVE_PREFIX_exit	$status
+standard	PS_UNRESERVE_PREFIX_empty	$var
+standard	PS_UNRESERVE_PREFIX_isset	$var,$_
+standard	PS_UNRESERVE_PREFIX_unset	$var,$_
+standard	PS_UNRESERVE_PREFIX_eval	$code
+standard	Generator.rewind	
+standard	Generator.valid	
+standard	Generator.current	
+standard	Generator.key	
+standard	Generator.next	
+standard	Generator.send	$value
+standard	Generator.PS_UNRESERVE_PREFIX_throw	$exception
+standard	Generator.getReturn	
+standard	Generator.__wakeup	
+standard	Generator.__debugInfo	
+standard	object.__construct	
+standard	object.__destruct	
+standard	object.__call	$name,$arguments
+standard	object.__callStatic	$name,$arguments
+standard	object.__get	$name
+standard	object.__set	$name,$value
+standard	object.__isset	$name
+standard	object.__unset	$name
+standard	object.__sleep	
+standard	object.__wakeup	
+standard	object.__toString	
+standard	object.__invoke	
+standard	object.__debugInfo	
+standard	object.__set_state	$an_array
+standard	object.__clone	
+standard	object.__serialize	
+standard	object.__unserialize	$data
+standard	dl	$extension_filename
+standard	cli_set_process_title	$title
+standard	cli_get_process_title	
+standard	is_iterable	$value
+standard	utf8_encode	$string
+standard	utf8_decode	$string
+standard	error_clear_last	
+standard	sapi_windows_cp_get	$kind
+standard	sapi_windows_cp_set	$codepage
+standard	sapi_windows_cp_conv	$in_codepage,$out_codepage,$subject
+standard	sapi_windows_cp_is_utf8	
+standard	sapi_windows_vt100_support	$stream,$enable
+standard	sapi_windows_set_ctrl_handler	$handler,$add
+standard	sapi_windows_generate_ctrl_event	$event,$pid
+standard	password_get_info	$hash
+standard	password_hash	$password,$algo,$options
+standard	password_needs_rehash	$hash,$algo,$options
+standard	password_verify	$password,$hash
+standard	password_algos	
+standard	php_user_filter.filter	$in,$out,$consumed,$closing
+standard	php_user_filter.onCreate	
+standard	php_user_filter.onClose	
+standard	php_user_filter.seek	$offset,$whence,$chain
+standard	Directory.close	$dir_handle
+standard	Directory.rewind	$dir_handle
+standard	Directory.read	$dir_handle
+standard	constant	$name
+standard	bin2hex	$string
+standard	sleep	$seconds
+standard	usleep	$microseconds
+standard	time_nanosleep	$seconds,$nanoseconds
+standard	time_sleep_until	$timestamp
+standard	strptime	$timestamp,$format
+standard	flush	
+standard	wordwrap	$string,$width,$break,$cut_long_words
+standard	htmlspecialchars	$string,$flags,$encoding,$double_encode
+standard	htmlentities	$string,$flags,$encoding,$double_encode
+standard	html_entity_decode	$string,$flags,$encoding
+standard	htmlspecialchars_decode	$string,$flags
+standard	get_html_translation_table	$table,$flags,$encoding
+standard	sha1	$string,$binary
+standard	sha1_file	$filename,$binary
+standard	md5	$string,$binary
+standard	md5_file	$filename,$binary
+standard	crc32	$string
+standard	iptcparse	$iptc_block
+standard	iptcembed	$iptc_data,$filename,$spool
+standard	getimagesize	$filename,$image_info
+standard	image_type_to_mime_type	$image_type
+standard	image_type_to_extension	$image_type,$include_dot
+standard	phpinfo	$flags
+standard	phpversion	$extension
+standard	phpcredits	$flags
+standard	php_logo_guid	
+standard	php_real_logo_guid	
+standard	php_egg_logo_guid	
+standard	zend_logo_guid	
+standard	php_sapi_name	
+standard	php_uname	$mode
+standard	php_ini_scanned_files	
+standard	php_ini_loaded_file	
+standard	strnatcmp	$string1,$string2
+standard	strnatcasecmp	$string1,$string2
+standard	substr_count	$haystack,$needle,$offset,$length
+standard	strspn	$string,$characters,$offset,$length
+standard	strcspn	$string,$characters,$offset,$length
+standard	strtok	$string,$token,$token
+standard	strtoupper	$string
+standard	strtolower	$string
+standard	strpos	$haystack,$needle,$offset
+standard	stripos	$haystack,$needle,$offset
+standard	strrpos	$haystack,$needle,$offset
+standard	strripos	$haystack,$needle,$offset
+standard	strrev	$string
+standard	hebrev	$string,$max_chars_per_line
+standard	hebrevc	$hebrew_text,$max_chars_per_line
+standard	nl2br	$string,$use_xhtml
+standard	basename	$path,$suffix
+standard	dirname	$path,$levels
+standard	pathinfo	$path,$flags
+standard	stripslashes	$string
+standard	stripcslashes	$string
+standard	strstr	$haystack,$needle,$before_needle
+standard	stristr	$haystack,$needle,$before_needle
+standard	strrchr	$haystack,$needle,$before_needle
+standard	str_shuffle	$string
+standard	str_word_count	$string,$format,$characters
+standard	str_split	$string,$length
+standard	strpbrk	$string,$char_list,$characters
+standard	substr_compare	$haystack,$needle,$offset,$length,$case_insensitive
+standard	strcoll	$string1,$string2
+standard	money_format	$format,$number
+standard	substr	$string,$offset,$length
+standard	substr_replace	$string,$replace,$offset,$length
+standard	quotemeta	$string
+standard	ucfirst	$string
+standard	lcfirst	$string
+standard	ucwords	$string,$separators
+standard	strtr	$string,$from,$to
+standard	strtr	$str,$replace_pairs
+standard	addslashes	$string
+standard	addcslashes	$string,$characters
+standard	rtrim	$string,$characters,$characters
+standard	str_replace	$search,$replace,$subject,$count
+standard	str_ireplace	$search,$replace,$subject,$count
+standard	str_repeat	$string,$times
+standard	count_chars	$string,$mode
+standard	chunk_split	$string,$length,$separator
+standard	trim	$string,$characters,$characters
+standard	ltrim	$string,$characters,$characters
+standard	strip_tags	$string,$allowed_tags
+standard	similar_text	$string1,$string2,$percent
+standard	explode	$separator,$string,$limit
+standard	implode	$separator,$array
+standard	join	$separator,$array
+standard	setlocale	$category,$locales,$rest,$rest
+standard	localeconv	
+standard	array_find	$array,$callback
+standard	array_find_key	$array,$callback
+standard	array_any	$array,$callback
+standard	array_all	$array,$callback
+standard	http_get_last_response_headers	
+standard	http_clear_last_response_headers	
+standard	request_parse_body	$options
+standard	fpow	$num,$exponent
+standard	RoundingMode.cases	
+standard	nl_langinfo	$item
+standard	soundex	$string
+standard	levenshtein	$string1,$string2,$insertion_cost,$replacement_cost,$deletion_cost
+standard	chr	$codepoint
+standard	ord	$character
+standard	parse_str	$string,$result,$result
+standard	str_getcsv	$string,$separator,$enclosure,$escape
+standard	str_pad	$string,$length,$pad_string,$pad_type
+standard	chop	$string,$characters,$characters
+standard	strchr	$haystack,$needle,$before_needle
+standard	sprintf	$format,$values,$values
+standard	printf	$format,$values
+standard	vprintf	$format,$values
+standard	vsprintf	$format,$values
+standard	fprintf	$stream,$format,$values
+standard	vfprintf	$stream,$format,$values
+standard	sscanf	$string,$format,$vars
+standard	fscanf	$stream,$format,$vars
+standard	parse_url	$url,$component
+standard	urlencode	$string
+standard	urldecode	$string
+standard	rawurlencode	$string
+standard	rawurldecode	$string
+standard	http_build_query	$data,$numeric_prefix,$arg_separator,$encoding_type
+standard	readlink	$path
+standard	linkinfo	$path
+standard	symlink	$target,$link
+standard	link	$target,$link
+standard	unlink	$filename,$context
+standard	exec	$command,$output,$result_code
+standard	system	$command,$result_code
+standard	escapeshellcmd	$command
+standard	escapeshellarg	$arg
+standard	passthru	$command,$result_code
+standard	shell_exec	$command
+standard	proc_open	$command,$descriptor_spec,$pipes,$cwd,$env_vars,$options
+standard	proc_close	$process
+standard	proc_terminate	$process,$signal
+standard	proc_get_status	$process
+standard	proc_nice	$priority
+standard	getservbyname	$service,$protocol
+standard	getservbyport	$port,$protocol
+standard	getprotobyname	$protocol
+standard	getprotobynumber	$protocol
+standard	getmyuid	
+standard	getmygid	
+standard	getmypid	
+standard	getmyinode	
+standard	getlastmod	
+standard	base64_decode	$string,$strict
+standard	base64_encode	$string
+standard	convert_uuencode	$string
+standard	convert_uudecode	$string
+standard	abs	$num
+standard	ceil	$num
+standard	floor	$num
+standard	round	$num,$precision,$mode,$mode
+standard	sin	$num
+standard	cos	$num
+standard	tan	$num
+standard	asin	$num
+standard	acos	$num
+standard	atan	$num
+standard	atanh	$num
+standard	atan2	$y,$x
+standard	sinh	$num
+standard	cosh	$num
+standard	tanh	$num
+standard	asinh	$num
+standard	acosh	$num
+standard	expm1	$num
+standard	log1p	$num
+standard	pi	
+standard	is_finite	$num
+standard	is_nan	$num
+standard	intdiv	$num1,$num2
+standard	is_infinite	$num
+standard	pow	$num,$exponent
+standard	exp	$num
+standard	log	$num,$base
+standard	log10	$num
+standard	sqrt	$num
+standard	hypot	$x,$y
+standard	deg2rad	$num
+standard	rad2deg	$num
+standard	bindec	$binary_string
+standard	hexdec	$hex_string
+standard	octdec	$octal_string
+standard	decbin	$num
+standard	decoct	$num
+standard	dechex	$num
+standard	base_convert	$num,$from_base,$to_base
+standard	number_format	$num,$decimals,$decimal_separator,$thousands_separator
+standard	fmod	$num1,$num2
+standard	fdiv	$num1,$num2
+standard	inet_ntop	$ip
+standard	inet_pton	$ip
+standard	ip2long	$ip
+standard	long2ip	$ip
+standard	getenv	$varname,$name,$local_only
+standard	putenv	$assignment
+standard	getopt	$short_options,$long_options,$rest_index
+standard	sys_getloadavg	
+standard	microtime	$as_float
+standard	gettimeofday	$as_float
+standard	getrusage	$mode
+standard	uniqid	$prefix,$more_entropy
+standard	quoted_printable_decode	$string
+standard	quoted_printable_encode	$string
+standard	convert_cyr_string	$str,$from,$to
+standard	get_current_user	
+standard	set_time_limit	$seconds
+standard	get_cfg_var	$option
+standard	magic_quotes_runtime	$new_setting
+standard	set_magic_quotes_runtime	$new_setting
+standard	get_magic_quotes_gpc	
+standard	get_magic_quotes_runtime	
+standard	import_request_variables	$types,$prefix
+standard	error_log	$message,$message_type,$destination,$additional_headers
+standard	clamp	$value,$min,$max
+standard	error_get_last	
+standard	call_user_func	$callback,$args
+standard	call_user_func_array	$callback,$args
+standard	call_user_method	$method_name,$obj,$parameter
+standard	call_user_method_array	$method_name,$obj,$params
+standard	forward_static_call	$callback,$args
+standard	forward_static_call_array	$callback,$args
+standard	serialize	$value
+standard	unserialize	$data,$options
+standard	var_dump	$value,$values
+standard	var_dump	$vars
+standard	var_export	$value,$return
+standard	debug_zval_dump	$value,$values,$values
+standard	print_r	$value,$return
+standard	memory_get_usage	$real_usage
+standard	memory_get_peak_usage	$real_usage
+standard	memory_reset_peak_usage	
+standard	register_shutdown_function	$callback,$args
+standard	register_tick_function	$callback,$args
+standard	unregister_tick_function	$callback
+standard	highlight_file	$filename,$return
+standard	show_source	$filename,$return
+standard	highlight_string	$string,$return
+standard	hrtime	$as_number
+standard	php_strip_whitespace	$filename
+standard	ini_get	$option
+standard	ini_get_all	$extension,$details
+standard	ini_set	$option,$value
+standard	ini_alter	$option,$value
+standard	ini_restore	$option
+standard	ini_parse_quantity	$shorthand
+standard	get_include_path	
+standard	set_include_path	$include_path
+standard	restore_include_path	
+standard	setcookie	$name,$value,$expires_or_options,$path,$domain,$secure,$httponly
+standard	setcookie	$name,$value,$options
+standard	setrawcookie	$name,$value,$expires_or_options,$path,$domain,$secure,$httponly
+standard	setrawcookie	$name,$value,$options
+standard	header	$header,$replace,$response_code
+standard	header_remove	$name
+standard	headers_sent	$filename,$line
+standard	headers_list	
+standard	apache_request_headers	
+standard	getallheaders	
+standard	connection_aborted	
+standard	connection_status	
+standard	ignore_user_abort	$enable
+standard	parse_ini_file	$filename,$process_sections,$scanner_mode
+standard	parse_ini_string	$ini_string,$process_sections,$scanner_mode
+standard	is_uploaded_file	$filename
+standard	move_uploaded_file	$from,$to
+standard	net_get_interfaces	
+standard	gethostbyaddr	$ip
+standard	gethostbyname	$hostname
+standard	gethostbynamel	$hostname
+standard	gethostname	
+standard	dns_check_record	$hostname,$type
+standard	checkdnsrr	$hostname,$type
+standard	dns_get_mx	$hostname,$hosts,$weights
+standard	getmxrr	$hostname,$hosts,$weights
+standard	dns_get_record	$hostname,$type,$authoritative_name_servers,$additional_records,$raw
+standard	boolval	$value
+standard	intval	$value,$base
+standard	floatval	$value
+standard	doubleval	$value
+standard	strval	$value
+standard	gettype	$value
+standard	settype	$var,$type
+standard	is_null	$value
+standard	is_resource	$value
+standard	is_bool	$value
+standard	is_long	$value
+standard	is_float	$value
+standard	is_int	$value
+standard	is_integer	$value
+standard	is_double	$value
+standard	is_real	$var
+standard	is_numeric	$value
+standard	is_string	$value
+standard	is_array	$value
+standard	is_object	$value
+standard	is_scalar	$value
+standard	is_callable	$value,$syntax_only,$callable_name
+standard	is_countable	$value
+standard	pclose	$handle
+standard	popen	$command,$mode
+standard	readfile	$filename,$use_include_path,$context
+standard	rewind	$stream
+standard	rmdir	$directory,$context
+standard	umask	$mask
+standard	fclose	$stream
+standard	feof	$stream
+standard	fgetc	$stream
+standard	fgets	$stream,$length
+standard	fgetss	$handle,$length,$allowable_tags
+standard	fread	$stream,$length
+standard	fopen	$filename,$mode,$use_include_path,$context
+standard	fpassthru	$stream
+standard	ftruncate	$stream,$size
+standard	fstat	$stream
+standard	fseek	$stream,$offset,$whence
+standard	ftell	$stream
+standard	fflush	$stream
+standard	fsync	$stream
+standard	fdatasync	$stream
+standard	fwrite	$stream,$data,$length
+standard	fputs	$stream,$data,$length
+standard	mkdir	$directory,$permissions,$recursive,$context
+standard	rename	$from,$to,$context
+standard	copy	$from,$to,$context
+standard	tempnam	$directory,$prefix
+standard	tmpfile	
+standard	file	$filename,$flags,$context
+standard	file_get_contents	$filename,$use_include_path,$context,$offset,$length
+standard	file_put_contents	$filename,$data,$flags,$context
+standard	stream_select	$read,$write,$except,$seconds,$microseconds,$context
+standard	stream_context_create	$options,$params
+standard	stream_context_set_params	$context,$params
+standard	stream_context_get_params	$context
+standard	stream_context_set_option	$context,$wrapper_or_options,$option_name,$value
+standard	stream_context_set_option	$stream_or_context,$options
+standard	stream_context_set_options	$context,$options
+standard	stream_context_get_options	$stream_or_context
+standard	stream_context_get_default	$options
+standard	stream_context_set_default	$options
+standard	stream_filter_prepend	$stream,$filter_name,$mode,$params
+standard	stream_filter_append	$stream,$filter_name,$mode,$params
+standard	stream_filter_remove	$stream_filter
+standard	stream_socket_client	$address,$error_code,$error_message,$timeout,$flags,$context
+standard	stream_socket_server	$address,$error_code,$error_message,$flags,$context
+standard	stream_socket_accept	$socket,$timeout,$peer_name
+standard	stream_socket_get_name	$socket,$remote
+standard	stream_socket_recvfrom	$socket,$length,$flags,$address
+standard	stream_socket_sendto	$socket,$data,$flags,$address
+standard	stream_socket_enable_crypto	$stream,$enable,$crypto_method,$session_stream
+standard	stream_socket_shutdown	$stream,$mode
+standard	stream_socket_pair	$domain,$type,$protocol,$context
+standard	stream_copy_to_stream	$from,$to,$length,$offset,$context
+standard	stream_get_contents	$stream,$length,$offset
+standard	stream_supports_lock	$stream
+standard	fgetcsv	$stream,$length,$separator,$enclosure,$escape
+standard	fputcsv	$stream,$fields,$separator,$enclosure,$escape,$eol
+standard	flock	$stream,$operation,$would_block
+standard	get_meta_tags	$filename,$use_include_path
+standard	stream_set_write_buffer	$stream,$size
+standard	stream_set_read_buffer	$stream,$size
+standard	set_file_buffer	$stream,$size
+standard	set_socket_blocking	$socket,$mode
+standard	stream_set_blocking	$stream,$enable
+standard	socket_set_blocking	$stream,$enable
+standard	stream_get_meta_data	$stream
+standard	stream_get_line	$stream,$length,$ending
+standard	stream_wrapper_register	$protocol,$class,$flags
+standard	stream_register_wrapper	$protocol,$class,$flags
+standard	stream_resolve_include_path	$filename
+standard	stream_wrapper_unregister	$protocol
+standard	stream_wrapper_restore	$protocol
+standard	stream_get_wrappers	
+standard	stream_get_transports	
+standard	stream_is_local	$stream,$context
+standard	get_headers	$url,$associative,$context
+standard	stream_set_timeout	$stream,$seconds,$microseconds,$microseconds
+standard	socket_set_timeout	$stream,$seconds,$microseconds,$microseconds
+standard	socket_get_status	$stream
+standard	realpath	$path
+standard	fnmatch	$pattern,$filename,$flags
+standard	fsockopen	$hostname,$port,$port,$error_code,$error_message,$timeout
+standard	pfsockopen	$hostname,$port,$port,$error_code,$error_message,$timeout
+standard	pack	$format,$values,$values
+standard	unpack	$format,$string,$offset
+standard	get_browser	$user_agent,$return_array
+standard	crypt	$string,$salt
+standard	crypt	$string,$salt
+standard	opendir	$directory,$context
+standard	closedir	$dir_handle
+standard	chdir	$directory
+standard	chroot	$directory
+standard	getcwd	
+standard	rewinddir	$dir_handle
+standard	readdir	$dir_handle
+standard	dir	$directory,$context
+standard	getdir	$directory,$context
+standard	scandir	$directory,$sorting_order,$context
+standard	glob	$pattern,$flags
+standard	fileatime	$filename
+standard	filectime	$filename
+standard	filegroup	$filename
+standard	fileinode	$filename
+standard	filemtime	$filename
+standard	fileowner	$filename
+standard	fileperms	$filename
+standard	filesize	$filename
+standard	filetype	$filename
+standard	file_exists	$filename
+standard	is_writable	$filename
+standard	is_writeable	$filename
+standard	is_readable	$filename
+standard	is_executable	$filename
+standard	is_file	$filename
+standard	is_dir	$filename
+standard	is_link	$filename
+standard	stat	$filename
+standard	lstat	$filename
+standard	chown	$filename,$user
+standard	chgrp	$filename,$group
+standard	lchown	$filename,$user
+standard	lchgrp	$filename,$group
+standard	chmod	$filename,$permissions
+standard	touch	$filename,$mtime,$atime
+standard	clearstatcache	$clear_realpath_cache,$filename
+standard	disk_total_space	$directory
+standard	disk_free_space	$directory
+standard	diskfreespace	$directory
+standard	mail	$to,$subject,$message,$additional_headers,$additional_params
+standard	ezmlm_hash	$addr
+standard	openlog	$prefix,$flags,$facility
+standard	syslog	$priority,$message
+standard	closelog	
+standard	header_register_callback	$callback
+standard	getimagesizefromstring	$string,$image_info
+standard	stream_set_chunk_size	$stream,$size
+standard	define_syslog_variables	
+standard	metaphone	$string,$max_phonemes
+standard	ob_start	$callback,$chunk_size,$flags
+standard	ob_flush	
+standard	ob_clean	
+standard	ob_end_flush	
+standard	ob_end_clean	
+standard	ob_get_flush	
+standard	ob_get_clean	
+standard	ob_get_length	
+standard	ob_get_level	
+standard	ob_get_status	$full_status
+standard	ob_get_contents	
+standard	ob_implicit_flush	$enable
+standard	ob_list_handlers	
+standard	ksort	$array,$flags
+standard	krsort	$array,$flags
+standard	natsort	$array
+standard	natcasesort	$array
+standard	asort	$array,$flags
+standard	arsort	$array,$flags
+standard	sort	$array,$flags
+standard	rsort	$array,$flags
+standard	usort	$array,$callback
+standard	uasort	$array,$callback
+standard	uksort	$array,$callback
+standard	shuffle	$array
+standard	array_walk	$array,$callback,$arg
+standard	array_walk_recursive	$array,$callback,$arg
+standard	count	$value,$mode
+standard	end	$array
+standard	prev	$array
+standard	next	$array
+standard	reset	$array
+standard	current	$array
+standard	key	$array
+standard	min	$value,$values,$values
+standard	max	$value,$values,$values
+standard	in_array	$needle,$haystack,$strict
+standard	array_search	$needle,$haystack,$strict
+standard	extract	$array,$flags,$prefix
+standard	compact	$var_name,$var_names,$var_names
+standard	array_fill	$start_index,$count,$value
+standard	array_fill_keys	$keys,$value
+standard	range	$start,$end,$step
+standard	array_multisort	$array,$sort_order,$sort_flags,$rest
+standard	array_push	$array,$values,$values
+standard	array_pop	$array
+standard	array_shift	$array
+standard	array_unshift	$array,$values,$values
+standard	array_splice	$array,$offset,$length,$replacement
+standard	array_slice	$array,$offset,$length,$preserve_keys
+standard	array_merge	$array,$arrays,$arrays
+standard	array_first	$array
+standard	array_last	$array
+standard	array_merge_recursive	$arr1,$arrays,$arrays
+standard	array_replace	$array,$replacements,$replacements
+standard	array_replace_recursive	$array,$replacements,$replacements
+standard	array_keys	$array,$filter_value,$strict
+standard	array_values	$array
+standard	array_count_values	$array
+standard	array_column	$array,$column_key,$index_key
+standard	array_reverse	$array,$preserve_keys
+standard	array_reduce	$array,$callback,$initial
+standard	array_pad	$array,$length,$value
+standard	array_flip	$array
+standard	array_change_key_case	$array,$case
+standard	array_rand	$array,$num
+standard	array_unique	$array,$flags
+standard	array_intersect	$array,$arrays,$arrays
+standard	array_intersect_key	$array,$arrays,$arrays
+standard	array_intersect_ukey	$array,$array2,$key_compare_func,$rest
+standard	array_uintersect	$array,$array2,$data_compare_func,$rest
+standard	array_intersect_assoc	$array,$arrays,$arrays
+standard	array_uintersect_assoc	$array,$array2,$data_compare_func,$rest
+standard	array_intersect_uassoc	$array,$array2,$key_compare_func,$rest
+standard	array_uintersect_uassoc	$array,$array2,$data_compare_func,$key_compare_func,$rest
+standard	array_diff	$array,$arrays,$arrays
+standard	array_diff_key	$array,$arrays,$arrays
+standard	array_diff_ukey	$array,$array2,$key_compare_func,$rest
+standard	array_udiff	$array,$array2,$data_compare_func,$rest
+standard	array_diff_assoc	$array,$arrays,$arrays
+standard	array_udiff_assoc	$array,$array2,$data_compare_func,$rest
+standard	array_diff_uassoc	$array,$array2,$key_compare_func,$rest
+standard	array_udiff_uassoc	$array,$array2,$data_compare_func,$key_compare_func,$rest
+standard	array_sum	$array
+standard	array_product	$array
+standard	array_filter	$array,$callback,$mode
+standard	array_map	$callback,$array,$arrays,$arrays
+standard	array_chunk	$array,$length,$preserve_keys
+standard	array_combine	$keys,$values
+standard	array_combine	$keys,$values
+standard	array_key_exists	$key,$array
+standard	array_key_first	$array
+standard	array_key_last	$array
+standard	array_is_list	$array
+standard	pos	$array
+standard	sizeof	$value,$mode
+standard	key_exists	$key,$array
+standard	assert	$assertion,$description
+standard	assert_options	$option,$value
+standard	version_compare	$version1,$version2,$operator
+standard	version_compare	$version1,$version2,$operator
+standard	ftok	$filename,$project_id
+standard	str_rot13	$string
+standard	stream_get_filters	
+standard	stream_isatty	$stream
+standard	stream_filter_register	$filter_name,$class
+standard	stream_bucket_make_writeable	$brigade
+standard	stream_bucket_prepend	$brigade,$bucket
+standard	stream_bucket_append	$brigade,$bucket
+standard	stream_bucket_new	$stream,$buffer
+standard	output_add_rewrite_var	$name,$value
+standard	output_reset_rewrite_vars	
+standard	sys_get_temp_dir	
+standard	realpath_cache_get	
+standard	realpath_cache_size	
+standard	get_mangled_object_vars	$object
+standard	get_debug_type	$value
+standard	get_resource_id	$resource
+standard	StreamException.getErrors	
+standard	StreamPollHandle.__construct	$stream
+standard	StreamPollHandle.getStream	
+standard	StreamPollHandle.isValid	
+standard	stream_clear_errors	
+standard	stream_last_errors	
+standard	stream_socket_get_crypto_status	$stream
+mbstring	mb_convert_case	$string,$mode,$encoding
+mbstring	mb_strtoupper	$string,$encoding
+mbstring	mb_strtolower	$string,$encoding
+mbstring	mb_language	$language
+mbstring	mb_internal_encoding	$encoding
+mbstring	mb_http_input	$type
+mbstring	mb_http_output	$encoding
+mbstring	mb_detect_order	$encoding
+mbstring	mb_substitute_character	$substitute_character
+mbstring	mb_parse_str	$string,$result
+mbstring	mb_parse_str	$string,$result
+mbstring	mb_output_handler	$string,$status
+mbstring	mb_preferred_mime_name	$encoding
+mbstring	mb_strlen	$string,$encoding
+mbstring	mb_strpos	$haystack,$needle,$offset,$encoding
+mbstring	mb_strrpos	$haystack,$needle,$offset,$encoding
+mbstring	mb_stripos	$haystack,$needle,$offset,$encoding
+mbstring	mb_strripos	$haystack,$needle,$offset,$encoding
+mbstring	mb_strstr	$haystack,$needle,$before_needle,$encoding
+mbstring	mb_strrchr	$haystack,$needle,$before_needle,$encoding
+mbstring	mb_stristr	$haystack,$needle,$before_needle,$encoding
+mbstring	mb_strrichr	$haystack,$needle,$before_needle,$encoding
+mbstring	mb_substr_count	$haystack,$needle,$encoding
+mbstring	mb_substr	$string,$start,$length,$encoding
+mbstring	mb_strcut	$string,$start,$length,$encoding
+mbstring	mb_strwidth	$string,$encoding
+mbstring	mb_strimwidth	$string,$start,$width,$trim_marker,$encoding
+mbstring	mb_convert_encoding	$string,$to_encoding,$from_encoding
+mbstring	mb_detect_encoding	$string,$encodings,$strict
+mbstring	mb_list_encodings	
+mbstring	mb_encoding_aliases	$encoding
+mbstring	mb_convert_kana	$string,$mode,$encoding
+mbstring	mb_encode_mimeheader	$string,$charset,$transfer_encoding,$newline,$indent
+mbstring	mb_decode_mimeheader	$string
+mbstring	mb_convert_variables	$to_encoding,$from_encoding,$vars,$var,$vars
+mbstring	mb_encode_numericentity	$string,$map,$encoding,$hex
+mbstring	mb_decode_numericentity	$string,$map,$encoding,$is_hex
+mbstring	mb_send_mail	$to,$subject,$message,$additional_headers,$additional_params
+mbstring	mb_get_info	$type
+mbstring	mb_check_encoding	$value,$encoding
+mbstring	mb_regex_encoding	$encoding
+mbstring	mb_regex_set_options	$options
+mbstring	mb_ereg	$pattern,$string,$matches
+mbstring	mb_eregi	$pattern,$string,$matches
+mbstring	mb_ereg_replace	$pattern,$replacement,$string,$options
+mbstring	mb_ereg_replace_callback	$pattern,$callback,$string,$options
+mbstring	mb_eregi_replace	$pattern,$replacement,$string,$options
+mbstring	mb_split	$pattern,$string,$limit
+mbstring	mb_ereg_match	$pattern,$string,$options
+mbstring	mb_ereg_search	$pattern,$options
+mbstring	mb_ereg_search_pos	$pattern,$options
+mbstring	mb_ereg_search_regs	$pattern,$options
+mbstring	mb_ereg_search_init	$string,$pattern,$options
+mbstring	mb_ereg_search_getregs	
+mbstring	mb_ereg_search_getpos	
+mbstring	mb_ereg_search_setpos	$offset
+mbstring	mbregex_encoding	$encoding
+mbstring	mbereg	$pattern,$string,$registers
+mbstring	mberegi	$pattern,$string,$registers
+mbstring	mbereg_replace	$pattern,$replacement,$string,$option
+mbstring	mberegi_replace	$pattern,$replacement,$string,$option
+mbstring	mbsplit	$pattern,$string,$limit
+mbstring	mbereg_match	$pattern,$string,$option
+mbstring	mbereg_search	$pattern,$option
+mbstring	mbereg_search_pos	$pattern,$option
+mbstring	mbereg_search_regs	$pattern,$option
+mbstring	mbereg_search_init	$string,$pattern,$option
+mbstring	mbereg_search_getregs	
+mbstring	mbereg_search_getpos	
+mbstring	mb_chr	$codepoint,$encoding
+mbstring	mb_ord	$string,$encoding
+mbstring	mb_scrub	$string,$encoding
+mbstring	mbereg_search_setpos	$position
+mbstring	mb_str_split	$string,$length,$encoding
+mbstring	mb_str_pad	$string,$length,$pad_string,$pad_type,$encoding
+mbstring	mb_ucfirst	$string,$encoding
+mbstring	mb_lcfirst	$string,$encoding
+mbstring	mb_trim	$string,$characters,$encoding
+mbstring	mb_ltrim	$string,$characters,$encoding
+mbstring	mb_rtrim	$string,$characters,$encoding

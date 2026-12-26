@@ -1,0 +1,63 @@
+PHP 8.5.12
+== captured by ob_start from echo, then fwrite and fputcsv on php://output
+'EOa,<b>
+'
+== a child php: fwrite on php://stdout inside ob_start, then what the buffer captured
+'S|captured=\'\''
+== basename('../../etc/passwd')
+'passwd'
+== basename('/var/www/up/../../x.php')
+'x.php'
+== basename('a\\..\\..\\b.php')
+'a\\..\\..\\b.php'
+== basename('x.php' . "\0" . '.jpg')
+'x.php' . "\0" . '.jpg'
+== basename('dir/')
+'dir'
+== pathinfo('../../etc/passwd')
+array (
+  'dirname' => '../../etc',
+  'basename' => 'passwd',
+  'filename' => 'passwd',
+)
+== realpath of an existing path holding .. (relative to the work dir)
+'/base/ok.txt'
+== realpath of a missing path
+false
+== realpath('base/../../') leaves the base directory: starts with the base?
+false
+== ZipArchive::open of slip.zip
+true
+== getNameIndex 0 and 1 (the names as stored)
+array (
+  0 => '../evil.txt',
+  1 => '/abs.txt',
+)
+== extractTo(out/)
+true
+== files under the work directory after extractTo
+array (
+  0 => 'base/ok.txt',
+  1 => 'out/abs.txt',
+  2 => 'out/evil.txt',
+  3 => 'slip.zip',
+)
+== gzcompress of 10 MiB of zeros: compressed bytes
+10196
+== gzuncompress: decompressed bytes
+10485760
+== gzuncompress with max_length 1024
+false
+== the warning it raises
+'gzuncompress(): insufficient memory'
+== tempnam created a file in the directory given
+true
+== tmpfile returns an open stream to a file
+array (
+  0 => 'stream',
+  1 => 'plainfile',
+)
+== is_uploaded_file of a plain file
+false
+== move_uploaded_file of a plain file
+false

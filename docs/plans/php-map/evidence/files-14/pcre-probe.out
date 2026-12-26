@@ -1,0 +1,42 @@
+(1) preg_match returns 1 when the pattern matches anywhere in the subject, 0 otherwise; anchored with ^...$ (or \A...\z) it checks the whole subject; $ also matches before a final newline
+    preg_match('/[a-z]+/', '../etc'): 1
+    preg_match('/^[a-z]+$/', '../etc'): 0
+    preg_match('/^[a-z]+$/', "abc\n"): 1
+    preg_match('/\A[a-z]+\z/', "abc\n"): 0
+    preg_match('/^[a-z]+$/D', "abc\n"): 0
+    the captures preg_match fills: array (   0 => '12-ab',   1 => '12',   2 => 'ab', )
+(2) preg_match_all returns the number of matches and fills every capture: extraction
+    count: 3
+    matches: array (   0 =>    array (     0 => '1',     1 => '2',     2 => '3',   ), )
+(3) preg_grep returns the array's elements that match (with PREG_GREP_INVERT, those that do not)
+    preg_grep: array (   0 => '1',   2 => '22', )
+    PREG_GREP_INVERT: array (   1 => 'x', )
+(4) the /e modifier was removed in 7.0: preg_replace with it fails and evaluates nothing
+    warning: preg_replace(): Unknown modifier 'e'
+    preg_replace('/x/e', 'strtoupper("y")', 'x'): NULL
+    preg_last_error_msg: 'Internal error'
+(5) preg_replace and preg_filter rewrite the subject; a replacement holds $n backreferences only
+    preg_replace: 'x[ba]y'
+    preg_filter (null when nothing matched): NULL
+    preg_replace removing ../ once: '../etc'
+(6) preg_replace_callback and preg_replace_callback_array call the program's callable with each match; preg_split splits
+    preg_replace_callback: 'a2b4'
+    preg_replace_callback with a function name string (implode): 'ab1'
+    preg_replace_callback_array: 'LN'
+    preg_split: array (   0 => 'a',   1 => 'b',   2 => 'c', )
+(7) preg_quote escapes the regex metacharacters of a string (and the delimiter given), so a value spliced into a pattern matches literally
+    preg_quote: 'a\\.b\\*c\\/\\(d\\)'
+    unquoted value in a pattern matches other text: 1
+    quoted value in a pattern: 0
+(8) a pattern taken from input: its delimiter and modifiers are the input's to choose; a catastrophic pattern hits pcre.backtrack_limit and returns false (ReDoS bounded, not prevented)
+    preg_match($user = '/x/i', 'X') (the input chose /i): 1
+    warning: preg_match(): Unknown modifier '/'
+    preg_match('/' . 'x/' . '/', 'X') (the input closed the pattern early): false
+    pcre.backtrack_limit: '1000000'
+    pcre.jit: '1'
+    nested quantifier on 40 a + b, jit off: false
+    preg_last_error_msg: 'Backtrack limit exhausted'
+    under 5 s: true
+    warning: preg_match(): Compilation failed: missing closing parenthesis at offset 1
+    an invalid pattern: false
+    preg_last_error: 1

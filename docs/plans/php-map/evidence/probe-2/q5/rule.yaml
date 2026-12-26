@@ -1,0 +1,20 @@
+rules:
+- id: fcc-regex
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $F(...)
+  - metavariable-regex:
+      metavariable: $F
+      regex: (?i)^\\?exec$
+- id: lit-exec
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: exec(...)
+- id: lit-qexec
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: \exec(...)

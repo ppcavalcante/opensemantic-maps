@@ -1,0 +1,3 @@
+new ReflectionMethod     autoload M1
+constant(C::X)           autoload M2
+call_user_func(C::m)     autoload M3

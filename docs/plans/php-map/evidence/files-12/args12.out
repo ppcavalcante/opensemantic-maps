@@ -1,0 +1,153 @@
+PDO.PDO	sink/net-outbound	0=$dsn	`new PDO($dsn, $user, $password, $options)` connects with the DSN given, its driver, host, port and database, 
+PDO.PDO.connect	sink/net-outbound	0=$dsn	the 8.4 static factory: connects with the DSN given, as new PDO, and returns the driver's subclass (Pdo\Sqlite
+PDO.PDO.exec	sink/sql	0=$statement	executes the SQL given and returns the affected row count; every ;-separated statement runs with the sqlite dr
+PDO.PDO.pgsqlCopyFromArray	sink/sql	0=$tableName 4=$fields	runs COPY … FROM STDIN on the table and column list given and sends the array's rows as the data: the table an
+PDO.PDO.pgsqlCopyFromFile	sink/sql	0=$tableName 4=$fields	COPY … FROM STDIN on the table and column list given: their names are part of the statement's text (gorm.io/go
+PDO.PDO.pgsqlCopyFromFile	sink/file-read	1=$filename	reads the rows from the file at the path given, on the PHP side (the stub's documentation; unprobed: needs a s
+PDO.PDO.pgsqlCopyToArray	sink/sql	0=$tableName 3=$fields	COPY … TO STDOUT on the table and column list given: their names are part of the statement's text (gorm.io/gor
+PDO.PDO.pgsqlCopyToFile	sink/sql	0=$tableName 4=$fields	COPY … TO STDOUT on the table and column list given: their names are part of the statement's text (gorm.io/gor
+PDO.PDO.pgsqlCopyToFile	sink/file-write	1=$filename	writes the table's rows to the file at the path given, on the PHP side (the stub's documentation; unprobed: ne
+PDO.PDO.prepare	sink/sql	0=$query	compiles the SQL TEXT of a statement, its first statement with the sqlite driver (files-12/pdo-probe.out (2));
+PDO.PDO.query	sink/sql	0=$query	executes the SQL given and returns its statement, whose fetches are the source; the first statement with the s
+PDO.PDO.quote	sanitizer/escape-sql	0=$string	returns the string as a quoted SQL literal for the connection's driver: sqlite gave 'it''s' (files-12/pdo-prob
+PDO.Pdo\Dblib	sink/net-outbound	0=$dsn	the 8.4 driver class: `new Pdo\Dblib($dsn, …)` connects as new PDO does, for its own driver only (Pdo\Mysql re
+PDO.Pdo\Firebird	sink/net-outbound	0=$dsn	the 8.4 driver class: `new Pdo\Firebird($dsn, …)` connects as new PDO does, for its own driver only (Pdo\Mysql
+PDO.Pdo\Mysql	sink/net-outbound	0=$dsn	the 8.4 driver class: `new Pdo\Mysql($dsn, …)` connects as new PDO does, for its own driver only (Pdo\Mysql re
+PDO.Pdo\Odbc	sink/net-outbound	0=$dsn	the 8.4 driver class: `new Pdo\Odbc($dsn, …)` connects as new PDO does, for its own driver only (Pdo\Mysql ref
+PDO.Pdo\Pgsql	sink/net-outbound	0=$dsn	the 8.4 driver class: `new Pdo\Pgsql($dsn, …)` connects as new PDO does, for its own driver only (Pdo\Mysql re
+PDO.Pdo\Pgsql.copyFromArray	sink/sql	0=$tableName 4=$fields	runs COPY … FROM STDIN on the table and column list given and sends the array's rows as the data: the table an
+PDO.Pdo\Pgsql.copyFromFile	sink/sql	0=$tableName 4=$fields	COPY … FROM STDIN on the table and column list given: their names are part of the statement's text (gorm.io/go
+PDO.Pdo\Pgsql.copyFromFile	sink/file-read	1=$filename	reads the rows from the file at the path given, on the PHP side (the stub's documentation; unprobed: needs a s
+PDO.Pdo\Pgsql.copyToArray	sink/sql	0=$tableName 3=$fields	COPY … TO STDOUT on the table and column list given: their names are part of the statement's text (gorm.io/gor
+PDO.Pdo\Pgsql.copyToFile	sink/sql	0=$tableName 4=$fields	COPY … TO STDOUT on the table and column list given: their names are part of the statement's text (gorm.io/gor
+PDO.Pdo\Pgsql.copyToFile	sink/file-write	1=$filename	writes the table's rows to the file at the path given, on the PHP side (the stub's documentation; unprobed: ne
+PDO.Pdo\Pgsql.escapeIdentifier	sanitizer/escape-sql	0=$input	returns the string quoted as a PostgreSQL identifier (the stub's documentation; unprobed: needs a server) (jav
+PDO.Pdo\Sqlite	sink/file-write	0=$dsn	the 8.4 sqlite driver class: `new Pdo\Sqlite('sqlite:path')` opens the database file by PATH, creating it when
+PDO.Pdo\Sqlite.loadExtension	sink/code-eval	0=$name	loads the native SQLite extension at the path given and runs its entry point: on 8.5.12, with sqlite3.extensio
+PDO.Pdo\Sqlite.setAuthorizer	guard/authz	0=$callback	installs the callback SQLite consults for every action while a statement is prepared: a DENY for a read refuse
+dba.dba_delete	sink/file-write	0=$key	removes the key given from the database file the handle was opened on: reopened, the file no longer returns it
+dba.dba_insert	sink/file-write	0=$key 1=$value	stores the value under the key given, unless the key is already there, in the database file the handle was ope
+dba.dba_open	sink/file-write	0=$path	opens the key-value database file at the path given with the handler named; mode c created it (files-12/dba-pr
+dba.dba_popen	sink/file-write	0=$path	opens persistently the key-value database file at the path given with the handler named; mode c created it (fi
+dba.dba_replace	sink/file-write	0=$key 1=$value	stores the value under the key given, replacing what is there, in the database file the handle was opened on: 
+ldap.ldap_add	sink/net-outbound	1=$dn 2=$entry	adds the entry given under the DN given: a directory request; ldap needs a server, so only bind and connect we
+ldap.ldap_add_ext	sink/net-outbound	1=$dn 2=$entry	adds the entry given under the DN given: a directory request; ldap needs a server, so only bind and connect we
+ldap.ldap_bind	sink/net-outbound	1=$dn 2=$password	sends a simple bind with the DN and password given: it connected and sent both in clear on a plain ldap:// con
+ldap.ldap_bind	guard/authn	1=$dn 2=$password	the directory checks the DN's password, and the result is how PHP programs authenticate a user against LDAP (d
+ldap.ldap_bind_ext	sink/net-outbound	1=$dn 2=$password	sends a simple bind with the DN and password given: it connected and sent both in clear on a plain ldap:// con
+ldap.ldap_bind_ext	guard/authn	1=$dn 2=$password	the directory checks the DN's password, and the result is how PHP programs authenticate a user against LDAP (d
+ldap.ldap_compare	sink/net-outbound	1=$dn 2=$attribute 3=$value	asks the server whether the entry's attribute holds the value given: a directory request; ldap needs a server,
+ldap.ldap_connect	sink/net-outbound	0=$uri 1=$port	a connection object for the LDAP URI given: it sent nothing, the first operation (ldap_bind) connected (files-
+ldap.ldap_delete	sink/net-outbound	1=$dn	deletes the entry at the DN given: a directory request; ldap needs a server, so only bind and connect were pro
+ldap.ldap_delete_ext	sink/net-outbound	1=$dn	deletes the entry at the DN given: a directory request; ldap needs a server, so only bind and connect were pro
+ldap.ldap_exop	sink/net-outbound	1=$request_oid 2=$request_data	sends the extended operation with the OID and data given: a directory request; ldap needs a server, so only bi
+ldap.ldap_exop_passwd	sink/net-outbound	1=$user 2=$old_password 3=$new_password	sends the password-modify extended operation for the user, with the old and new passwords given (javax.naming.
+ldap.ldap_exop_refresh	sink/net-outbound	1=$dn	sends a refresh extended operation for the dynamic entry given: a directory request; ldap needs a server, so o
+ldap.ldap_exop_sync	sink/net-outbound	1=$request_oid 2=$request_data	sends the extended operation with the OID and data given and waits for its reply (8.3): a directory request; l
+ldap.ldap_list	sink/net-outbound	1=$base 2=$filter	searches the level below the base DN given with the filter given: a directory request; ldap needs a server, so
+ldap.ldap_mod_add	sink/net-outbound	1=$dn 2=$entry	adds attribute values to the entry at the DN given: a directory request; ldap needs a server, so only bind and
+ldap.ldap_mod_add_ext	sink/net-outbound	1=$dn 2=$entry	adds attribute values to the entry at the DN given: a directory request; ldap needs a server, so only bind and
+ldap.ldap_mod_del	sink/net-outbound	1=$dn 2=$entry	removes attribute values from the entry at the DN given: a directory request; ldap needs a server, so only bin
+ldap.ldap_mod_del_ext	sink/net-outbound	1=$dn 2=$entry	removes attribute values from the entry at the DN given: a directory request; ldap needs a server, so only bin
+ldap.ldap_mod_replace	sink/net-outbound	1=$dn 2=$entry	replaces attribute values of the entry at the DN given: a directory request; ldap needs a server, so only bind
+ldap.ldap_mod_replace_ext	sink/net-outbound	1=$dn 2=$entry	replaces attribute values of the entry at the DN given: a directory request; ldap needs a server, so only bind
+ldap.ldap_modify	sink/net-outbound	1=$dn 2=$entry	replaces attributes of the entry at the DN given: a directory request; ldap needs a server, so only bind and c
+ldap.ldap_modify_batch	sink/net-outbound	1=$dn 2=$modifications_info	applies the modifications given to the entry at the DN given: a directory request; ldap needs a server, so onl
+ldap.ldap_parse_exop	source/network	2=$response_data 3=$response_oid	the data and OID of an extended operation's reply, as the directory returned it (classification response-is-ne
+ldap.ldap_parse_reference	source/network	2=$referrals	the referral URLs of a search reference, as the directory returned it (classification response-is-network; jav
+ldap.ldap_read	sink/net-outbound	1=$base 2=$filter	searches the entry at the base DN given with the filter given: a directory request; ldap needs a server, so on
+ldap.ldap_rename	sink/net-outbound	1=$dn 2=$new_rdn 3=$new_parent	renames or moves the entry at the DN given: a directory request; ldap needs a server, so only bind and connect
+ldap.ldap_rename_ext	sink/net-outbound	1=$dn 2=$new_rdn 3=$new_parent	renames or moves the entry at the DN given: a directory request; ldap needs a server, so only bind and connect
+ldap.ldap_sasl_bind	sink/net-outbound	1=$dn 2=$password 3=$mech 4=$realm 5=$authc_id 6=$authz_id	sends a SASL bind with the mechanism, realm, credentials and identities given; the props are local SASL securi
+ldap.ldap_sasl_bind	guard/authn	1=$dn 2=$password 4=$realm 5=$authc_id 6=$authz_id	the directory checks the credentials, realm and identities, as ldap_bind; the mechanism names how, and is no c
+ldap.ldap_search	sink/net-outbound	1=$base 2=$filter	searches the subtree below the base DN given with the filter given: a directory request; ldap needs a server, 
+mysqli.mysqli	sink/net-outbound	0=$hostname 4=$port 5=$socket	`new mysqli($host, $user, $password, $database, $port, $socket)` connects to the MySQL server at the host, por
+mysqli.mysqli.connect	sink/net-outbound	0=$hostname 4=$port 5=$socket	the alias of the constructor: connects to the MySQL server at the host, port or socket given, with the credent
+mysqli.mysqli.escape_string	sanitizer/escape-sql	0=$string	escapes the string for a SQL string literal in the connection's character set, adding no quotes (the stub's do
+mysqli.mysqli.execute_query	sink/sql	0=$query	prepares the SQL given, binds the values given and executes it (8.2): the values are bound (mysqli needs a ser
+mysqli.mysqli.multi_query	sink/sql	0=$query	executes the ;-separated statements given, every one (mysqli needs a server, unprobed): the SQL TEXT is the co
+mysqli.mysqli.prepare	sink/sql	0=$query	compiles the SQL TEXT of a statement (mysqli needs a server, unprobed): the SQL TEXT is the concern; values bo
+mysqli.mysqli.query	sink/sql	0=$query	executes the SQL given and returns its result, whose fetches are the source (mysqli needs a server, unprobed):
+mysqli.mysqli.quote_string	sanitizer/escape-sql	0=$string	returns the string escaped and quoted as a SQL string literal (8.6; the stub's documentation; unprobed: needs 
+mysqli.mysqli.real_connect	sink/net-outbound	0=$hostname 4=$port 5=$socket	on an object mysqli_init made: connects to the MySQL server at the host, port or socket given, with the creden
+mysqli.mysqli.real_escape_string	sanitizer/escape-sql	0=$string	escapes the string for a SQL string literal in the connection's character set, adding no quotes (the stub's do
+mysqli.mysqli.real_query	sink/sql	0=$query	executes the SQL given; store_result or use_result then reads its result (mysqli needs a server, unprobed): th
+mysqli.mysqli.ssl_set	config/tls	0=$key 1=$certificate 2=$ca_certificate 3=$ca_path 4=$cipher_algos	the client key, certificate, CA file, CA directory and cipher list the next connect uses for TLS (the stub's d
+mysqli.mysqli.ssl_set	sink/file-read	0=$key 1=$certificate 2=$ca_certificate 3=$ca_path	the client key, certificate, CA file and CA directory are paths the next connect opens; ssl_set itself returne
+mysqli.mysqli_connect	sink/net-outbound	0=$hostname 4=$port 5=$socket	the constructor's function form: connects to the MySQL server at the host, port or socket given, with the cred
+mysqli.mysqli_escape_string	sanitizer/escape-sql	1=$string	escapes the string for a SQL string literal in the connection's character set, adding no quotes (the stub's do
+mysqli.mysqli_execute_query	sink/sql	1=$query	execute_query's function form, the link first (mysqli needs a server, unprobed): the SQL TEXT is the concern; 
+mysqli.mysqli_multi_query	sink/sql	1=$query	multi_query's function form, the link first: executes every ;-separated statement given (mysqli needs a server
+mysqli.mysqli_prepare	sink/sql	1=$query	prepare's function form, the link first (mysqli needs a server, unprobed): the SQL TEXT is the concern; values
+mysqli.mysqli_query	sink/sql	1=$query	query's function form, the link first: executes the SQL given (mysqli needs a server, unprobed): the SQL TEXT 
+mysqli.mysqli_quote_string	sanitizer/escape-sql	1=$string	returns the string escaped and quoted as a SQL string literal (8.6; the stub's documentation; unprobed: needs 
+mysqli.mysqli_real_connect	sink/net-outbound	1=$hostname 5=$port 6=$socket	real_connect's function form, the link first: connects to the MySQL server at the host, port or socket given, 
+mysqli.mysqli_real_escape_string	sanitizer/escape-sql	1=$string	escapes the string for a SQL string literal in the connection's character set, adding no quotes (the stub's do
+mysqli.mysqli_real_query	sink/sql	1=$query	real_query's function form, the link first (mysqli needs a server, unprobed): the SQL TEXT is the concern; val
+mysqli.mysqli_ssl_set	config/tls	1=$key 2=$certificate 3=$ca_certificate 4=$ca_path 5=$cipher_algos	ssl_set's function form, the link first: the key, certificate, CA file, CA directory and cipher list of the ne
+mysqli.mysqli_ssl_set	sink/file-read	1=$key 2=$certificate 3=$ca_certificate 4=$ca_path	ssl_set's function form, the link first: the client key, certificate, CA file and CA directory are paths the n
+mysqli.mysqli_stmt	sink/sql	1=$query	`new mysqli_stmt($link, $query)` prepares the SQL text given, as mysqli::prepare (mysqli needs a server, unpro
+mysqli.mysqli_stmt.prepare	sink/sql	0=$query	compiles the SQL TEXT given into this statement (mysqli needs a server, unprobed): the SQL TEXT is the concern
+mysqli.mysqli_stmt_prepare	sink/sql	1=$query	mysqli_stmt::prepare's function form, the statement first (mysqli needs a server, unprobed): the SQL TEXT is t
+oci8.OCILob.export	sink/file-write	0=$filename	writes the large object's bytes to the file at the path given (oci8 is not in the pinned 8.5.12 (removed in 8.
+oci8.OCILob.import	sink/file-read	0=$filename	reads the file at the path given into the large object (oci8 is not in the pinned 8.5.12 (removed in 8.4), so 
+oci8.OCILob.savefile	sink/file-read	0=$filename	reads the file at the path given into the large object (oci8 is not in the pinned 8.5.12 (removed in 8.4), so 
+oci8.OCILob.writetofile	sink/file-write	0=$filename	writes the large object's bytes to the file at the path given (oci8 is not in the pinned 8.5.12 (removed in 8.
+oci8.OCI_Lob.export	sink/file-write	0=$filename	writes the large object's bytes to the file at the path given (oci8 is not in the pinned 8.5.12 (removed in 8.
+oci8.OCI_Lob.import	sink/file-read	0=$filename	reads the file at the path given into the large object (oci8 is not in the pinned 8.5.12 (removed in 8.4), so 
+oci8.OCI_Lob.savefile	sink/file-read	0=$filename	reads the file at the path given into the large object (oci8 is not in the pinned 8.5.12 (removed in 8.4), so 
+oci8.OCI_Lob.writetofile	sink/file-write	0=$filename	writes the large object's bytes to the file at the path given (oci8 is not in the pinned 8.5.12 (removed in 8.
+oci8.oci_connect	sink/net-outbound	2=$connection_string	connects to the Oracle database the connection string names (an Easy Connect string or a tnsnames entry) with 
+oci8.oci_fetch_all	source/database	1=$output	fills the array given by reference with every remaining row (oci8 is not in the pinned 8.5.12 (removed in 8.4)
+oci8.oci_new_connect	sink/net-outbound	2=$connection_string	connects to the Oracle database the connection string names (an Easy Connect string or a tnsnames entry) with 
+oci8.oci_parse	sink/sql	1=$sql_text	compiles the SQL or PL/SQL text given into a statement that oci_execute runs (oci8 is not in the pinned 8.5.12
+oci8.oci_pconnect	sink/net-outbound	2=$connection_string	connects to the Oracle database the connection string names (an Easy Connect string or a tnsnames entry) with 
+oci8.ocifetchinto	source/database	1=$result	fills the array given by reference with the next row (oci8 is not in the pinned 8.5.12 (removed in 8.4), so un
+oci8.ocifetchstatement	source/database	1=$output	oci_fetch_all's old alias: fills the array given by reference with every remaining row (oci8 is not in the pin
+oci8.ocilogon	sink/net-outbound	2=$connection_string	connects to the Oracle database the connection string names (an Easy Connect string or a tnsnames entry) with 
+oci8.ocinlogon	sink/net-outbound	2=$connection_string	connects to the Oracle database the connection string names (an Easy Connect string or a tnsnames entry) with 
+oci8.ociparse	sink/sql	1=$sql_text	oci_parse's old alias: compiles the SQL or PL/SQL text given into a statement that oci_execute runs (oci8 is n
+oci8.ociplogon	sink/net-outbound	2=$connection_string	connects to the Oracle database the connection string names (an Easy Connect string or a tnsnames entry) with 
+oci8.ocisavelobfile	sink/file-read	1=$filename	OCILob::saveFile's old function form: reads the file at the path given into the large object (oci8 is not in t
+oci8.ociwritelobtofile	sink/file-write	1=$filename	OCILob::writeToFile's old function form: writes the large object to the file at the path given (oci8 is not in
+odbc.odbc_connect	sink/net-outbound	0=$dsn	connects with the data source name or connection string given and the credentials; the driver it names decides
+odbc.odbc_do	sink/sql	1=$query	odbc_exec's alias: executes the SQL given (odbc needs a configured driver, unprobed): the SQL TEXT is the conc
+odbc.odbc_exec	sink/sql	1=$query	executes the SQL given and returns its result (odbc needs a configured driver, unprobed): the SQL TEXT is the 
+odbc.odbc_fetch_into	source/database	1=$array	fills the array given by reference with the next row: rows or values read back from the database (database/sql
+odbc.odbc_pconnect	sink/net-outbound	0=$dsn	connects persistently with the data source name or connection string given and the credentials; the driver it 
+odbc.odbc_prepare	sink/sql	1=$query	compiles the SQL TEXT of a statement that odbc_execute runs (odbc needs a configured driver, unprobed): the SQ
+pgsql.pg_connect	sink/net-outbound	0=$connection_string	connects with the connection string given (host, port, user, database, sslmode, …): pg_connect connected to th
+pgsql.pg_convert	sanitizer/escape-sql	2=$values	converts the array's values into forms suitable for a SQL statement on the table given, by its column types (t
+pgsql.pg_copy_from	sink/sql	1=$table_name	runs COPY … FROM STDIN on the table given and sends the array's lines as the data: the table name is part of t
+pgsql.pg_copy_to	sink/sql	1=$table_name	runs COPY … TO STDOUT on the table given: its name is part of the statement's text (pgsql needs a server, unpr
+pgsql.pg_delete	sink/sql	1=$table_name	builds and runs a DELETE from the table given, the array's keys as column names; the stub's documentation says
+pgsql.pg_escape_bytea	sanitizer/escape-sql	1=$string	escapes binary data for a bytea literal (the stub's documentation; pgsql needs a server, unprobed); the string
+pgsql.pg_escape_identifier	sanitizer/escape-sql	1=$string	returns the string escaped and quoted as a SQL identifier (the stub's documentation; pgsql needs a server, unp
+pgsql.pg_escape_literal	sanitizer/escape-sql	1=$string	returns the string escaped and quoted as a SQL literal; with no connection open it refused (files-12/net-db-pr
+pgsql.pg_escape_string	sanitizer/escape-sql	1=$string	escapes the string for a SQL string literal, adding no quotes: it gave it''s with no connection open, which is
+pgsql.pg_exec	sink/sql	1=$query	pg_query's old alias: executes the SQL given; the SQL is argument 1 with the connection, as 8.x writes it; wit
+pgsql.pg_insert	sink/sql	1=$table_name	builds and runs an INSERT into the table given, the array's keys as column names; the stub's documentation say
+pgsql.pg_lo_export	sink/file-write	2=$filename	writes the large object with the OID given to the file at the path given on the client; the path is argument 2
+pgsql.pg_lo_import	sink/file-read	1=$filename	reads the file at the path given on the client into a new large object; the path is argument 1 with the connec
+pgsql.pg_loexport	sink/file-write	2=$filename	pg_lo_export's old alias: writes the large object with the OID given to the file at the path given on the clie
+pgsql.pg_loimport	sink/file-read	1=$filename	pg_lo_import's old alias: reads the file at the path given on the client into a new large object; the path is 
+pgsql.pg_pconnect	sink/net-outbound	0=$connection_string	connects persistently with the connection string given (host, port, user, database, sslmode, …): pg_connect co
+pgsql.pg_prepare	sink/sql	2=$query	prepares the SQL given under the statement name given; the SQL is argument 2 with the connection, argument 1 w
+pgsql.pg_query	sink/sql	1=$query	executes the SQL given and returns its result; the SQL is argument 1 with the connection, as 8.x writes it; wi
+pgsql.pg_query_params	sink/sql	1=$query	executes the SQL given with the values given as parameters: the values are bound; the SQL is argument 1 with t
+pgsql.pg_select	sink/sql	1=$table_name	builds and runs a SELECT on the table given, the conditions array's keys as column names; the stub's documenta
+pgsql.pg_send_prepare	sink/sql	2=$query	prepares the SQL given under the statement name given, without waiting (pgsql needs a server, unprobed): the S
+pgsql.pg_send_query	sink/sql	1=$query	sends the SQL given without waiting for the result (pgsql needs a server, unprobed): the SQL TEXT is the conce
+pgsql.pg_send_query_params	sink/sql	1=$query	sends the SQL given with the values given as parameters, without waiting: the values are bound (pgsql needs a 
+pgsql.pg_trace	sink/file-write	0=$filename	writes a trace of the connection's protocol messages, its queries and their results, to the file at the path g
+pgsql.pg_unescape_bytea	propagator/copy	0=$string	decodes a bytea value's text form into its bytes (files-12/net-db-probe.out (5)): the encoding is undone (curl
+pgsql.pg_update	sink/sql	1=$table_name	builds and runs an UPDATE of the table given, the array's keys as column names; the stub's documentation says 
+sqlite3.SQLite3	sink/file-write	0=$filename	`new SQLite3($path)` opens the database file by PATH, creating it when missing; with SQLITE3_OPEN_READONLY a m
+sqlite3.SQLite3.escapeString	sanitizer/escape-sql	0=$string	doubles the single quotes of the string and adds none: it gave it''s (files-12/sqlite-probe.out (5)), so the c
+sqlite3.SQLite3.exec	sink/sql	0=$query	executes the SQL given, every ;-separated statement (files-12/sqlite-probe.out (2)); its text can also open an
+sqlite3.SQLite3.loadExtension	sink/code-eval	0=$name	loads the native SQLite extension of the name given and runs its entry point. On 8.5.12 it refused under -n wi
+sqlite3.SQLite3.open	sink/file-write	0=$filename	opens the database file at the path given on this object, as the constructor does (sqlite3.connect, python.yam
+sqlite3.SQLite3.prepare	sink/sql	0=$query	compiles the SQL TEXT of a statement; a value bindValue supplied matched no row as an injection string (files-
+sqlite3.SQLite3.query	sink/sql	0=$query	executes the SQL given and returns its result, whose fetches are the source; with the result used only the fir
+sqlite3.SQLite3.querySingle	sink/sql	0=$query	executes the SQL given: the SQL TEXT is the concern; values bound later are not text (database/sql.DB.Query, g
+sqlite3.SQLite3.setAuthorizer	guard/authz	0=$callback	installs the callback SQLite consults for every action while a statement is prepared: a DENY for a read refuse

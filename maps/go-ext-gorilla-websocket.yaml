@@ -1,0 +1,23 @@
+# Semantic map for github.com/gorilla/websocket v1.5.3 — a Go framework map (design §6.4).
+# Surface pinned in coverage/go-ext.yaml. Policy as the stdlib map (DECISIONS.md D18).
+
+lang: go
+surface: coverage/go-ext-gorilla-websocket-api-surface.txt
+
+entries:
+  # ── github.com/gorilla/websocket ────────────────────────────────
+  - {api: github.com/gorilla/websocket.Conn.NextReader, role: source, facet: http-request, returns: [1], via: [typed, var, ctor, import]}
+  - {api: github.com/gorilla/websocket.Conn.ReadJSON, role: source, facet: http-request, args: [0], via: [typed, var, ctor, import]}
+  - {api: github.com/gorilla/websocket.Conn.ReadMessage, role: source, facet: http-request, returns: [1], note: 'server side: a message from the client (client side via Dialer: a response)', via: [typed, var, ctor, import]}
+  - {api: github.com/gorilla/websocket.Conn.SetReadLimit, role: config, facet: header, args: [0], note: message size limit, via: [typed, var, ctor, import]}
+  - {api: github.com/gorilla/websocket.Dialer.Dial, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: github.com/gorilla/websocket.Dialer.DialContext, role: sink, facet: net-outbound, args: [1, 2]}
+  - {api: github.com/gorilla/websocket.ReadJSON, role: source, facet: http-request, args: [1]}
+  - {api: github.com/gorilla/websocket.Upgrade, role: entrypoint, facet: event, note: deprecated package-level upgrade}
+  - {api: github.com/gorilla/websocket.Upgrader, role: config, facet: cors, note: 'the literal: a nil CheckOrigin rejects cross-origin requests; a custom one decides'}
+  - {api: github.com/gorilla/websocket.Upgrader.CheckOrigin, role: config, facet: cors, note: 'field write: the cross-site WebSocket hijacking guard; returning true accepts any origin'}
+  - {api: github.com/gorilla/websocket.Upgrader.Upgrade, role: entrypoint, facet: event, args: [1], note: a WebSocket connection from a client, via: [typed, var, ctor, import]}
+
+exclusions:
+  # ── github.com/gorilla/websocket ────────────────────────────────
+  - {match: github.com/gorilla/websocket.*, as_of: v1.5.3, reason: 'reviewed at v1.5.3: the rest of the package — routing plumbing, types, option structs, errors and helpers with no role'}

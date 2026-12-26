@@ -1,0 +1,18 @@
+freshrss +overlay: group-15 sink points 0 in 0 functions (gd's 0); sink-sanitizer 324 as classified, 324 without them, only through them 0; 324 without gd's, only through them 0; source-sink 34 as classified, 34 without them, only through them 0; 34 without gd's, only through them 0
+freshrss map: group-15 sink points 0 in 0 functions (gd's 0); sink-sanitizer 256 as classified, 256 without them, only through them 0; 256 without gd's, only through them 0; source-sink 34 as classified, 34 without them, only through them 0; 34 without gd's, only through them 0
+cacti +overlay: group-15 sink points 19 in 4 functions (gd's 19); sink-sanitizer 987 as classified, 985 without them, only through them 2; 985 without gd's, only through them 2; source-sink 248 as classified, 247 without them, only through them 1; 247 without gd's, only through them 1
+  lib/functions.php:7673 get_classic_tabimage [not on sink-sanitizer]: 7718 gd.imagecreatefromgif file-read, 7718 gd.imagecreatefromgif deserialize, 7757 gd.imagettfbbox deserialize, 7757 gd.imagettfbbox file-read, 7774 gd.imagettfbbox file-read, 7774 gd.imagettfbbox deserialize, 7829 gd.imagettftext file-read, 7829 gd.imagettftext deserialize, 7841 gd.imagegif file-write
+  lib/reports.php:1916 png2gif [on sink-sanitizer]: 1928 gd.imagecreatefromstring deserialize, 1941 gd.imagegif file-write
+  lib/reports.php:1875 png2jpeg [on sink-sanitizer]: 1887 gd.imagecreatefromstring deserialize, 1900 gd.imagejpeg file-write
+  lib/rrd.php:5669 rrdtool_create_error_image [not on sink-sanitizer]: 5770 gd.imagecreatefrompng file-read, 5770 gd.imagecreatefrompng deserialize, 5817 gd.imagettftext file-read, 5817 gd.imagettftext deserialize, 5839 gd.imagepng file-write, 5842 gd.imagepng file-write
+  only through them, sink-sanitizer: lib/reports.php:1916 png2gif (gd's)
+  only through them, sink-sanitizer: lib/reports.php:1875 png2jpeg (gd's)
+  only through them, source-sink: lib/functions.php:7673 get_classic_tabimage (gd's)
+cacti map: group-15 sink points 19 in 4 functions (gd's 19); sink-sanitizer 983 as classified, 981 without them, only through them 2; 981 without gd's, only through them 2; source-sink 248 as classified, 247 without them, only through them 1; 247 without gd's, only through them 1
+  lib/functions.php:7673 get_classic_tabimage [not on sink-sanitizer]: 7718 gd.imagecreatefromgif file-read, 7718 gd.imagecreatefromgif deserialize, 7757 gd.imagettfbbox deserialize, 7757 gd.imagettfbbox file-read, 7774 gd.imagettfbbox file-read, 7774 gd.imagettfbbox deserialize, 7829 gd.imagettftext file-read, 7829 gd.imagettftext deserialize, 7841 gd.imagegif file-write
+  lib/reports.php:1916 png2gif [on sink-sanitizer]: 1928 gd.imagecreatefromstring deserialize, 1941 gd.imagegif file-write
+  lib/reports.php:1875 png2jpeg [on sink-sanitizer]: 1887 gd.imagecreatefromstring deserialize, 1900 gd.imagejpeg file-write
+  lib/rrd.php:5669 rrdtool_create_error_image [not on sink-sanitizer]: 5770 gd.imagecreatefrompng file-read, 5770 gd.imagecreatefrompng deserialize, 5817 gd.imagettftext file-read, 5817 gd.imagettftext deserialize, 5839 gd.imagepng file-write, 5842 gd.imagepng file-write
+  only through them, sink-sanitizer: lib/reports.php:1916 png2gif (gd's)
+  only through them, sink-sanitizer: lib/reports.php:1875 png2jpeg (gd's)
+  only through them, source-sink: lib/functions.php:7673 get_classic_tabimage (gd's)

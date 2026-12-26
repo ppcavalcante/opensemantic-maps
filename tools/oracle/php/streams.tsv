@@ -1,0 +1,41 @@
+# sha256 95bd4b021c6396d7ba24894056ab4c5e4b841619f88ad1c438a5529fd914051a
+# source php-8.5.12/bin/php c765f879cf8a3a41ae9575a6b4e2727172b1e08cd5892c76ae175354f07ddf3d
+# The stream URLs (php-map C13, C18, C36, C49): `<url>\t<kind>\t<evidence>`; each is the surface id `stream.<url>`,
+# kind stream. Wrappers and transports are what the pinned php above (its sha256 is phar.lock's) printed for
+# stream_get_wrappers() and stream_get_transports() under `env -i php -n` on 2026-11-11; its `php` wrapper is
+# listed as its targets, which php-src's php_fopen_wrapper.c names: each one the binary opened with fopen
+# (php://fd/1 and php://filter/read=string.toupper/resource=data:,x for the two prefixes), while php://nope and
+# php://fd were refused. Not read from php-src at the 8.6 tag (C14's re-pin moves the source).
+# Reviewed data: after an edit, the first line is `# sha256 ` and the sha256 of every byte after that line
+# (`tail -n +2 <file> | shasum -a 256`); build/surface_php.py and the oracle refuse a mismatch (C93).
+compress.bzip2://	wrapper	stream_get_wrappers() of the pinned php -n
+compress.zlib://	wrapper	stream_get_wrappers() of the pinned php -n
+data://	wrapper	stream_get_wrappers() of the pinned php -n
+file://	wrapper	stream_get_wrappers() of the pinned php -n
+ftp://	wrapper	stream_get_wrappers() of the pinned php -n
+ftps://	wrapper	stream_get_wrappers() of the pinned php -n
+glob://	wrapper	stream_get_wrappers() of the pinned php -n
+http://	wrapper	stream_get_wrappers() of the pinned php -n
+https://	wrapper	stream_get_wrappers() of the pinned php -n
+phar://	wrapper	stream_get_wrappers() of the pinned php -n
+php://fd/	php-target	a php-src ext/standard/php_fopen_wrapper.c target the pinned php -n opened with fopen
+php://filter/	php-target	a php-src ext/standard/php_fopen_wrapper.c target the pinned php -n opened with fopen
+php://input	php-target	a php-src ext/standard/php_fopen_wrapper.c target the pinned php -n opened with fopen
+php://memory	php-target	a php-src ext/standard/php_fopen_wrapper.c target the pinned php -n opened with fopen
+php://output	php-target	a php-src ext/standard/php_fopen_wrapper.c target the pinned php -n opened with fopen
+php://stderr	php-target	a php-src ext/standard/php_fopen_wrapper.c target the pinned php -n opened with fopen
+php://stdin	php-target	a php-src ext/standard/php_fopen_wrapper.c target the pinned php -n opened with fopen
+php://stdout	php-target	a php-src ext/standard/php_fopen_wrapper.c target the pinned php -n opened with fopen
+php://temp	php-target	a php-src ext/standard/php_fopen_wrapper.c target the pinned php -n opened with fopen
+ssl://	transport	stream_get_transports() of the pinned php -n
+sslv3://	transport	stream_get_transports() of the pinned php -n
+tcp://	transport	stream_get_transports() of the pinned php -n
+tls://	transport	stream_get_transports() of the pinned php -n
+tlsv1.0://	transport	stream_get_transports() of the pinned php -n
+tlsv1.1://	transport	stream_get_transports() of the pinned php -n
+tlsv1.2://	transport	stream_get_transports() of the pinned php -n
+tlsv1.3://	transport	stream_get_transports() of the pinned php -n
+udg://	transport	stream_get_transports() of the pinned php -n
+udp://	transport	stream_get_transports() of the pinned php -n
+unix://	transport	stream_get_transports() of the pinned php -n
+zip://	wrapper	stream_get_wrappers() of the pinned php -n

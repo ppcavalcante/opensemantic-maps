@@ -1,0 +1,125 @@
+curl.CURLFile	sink/file-read	0=$filename	names the local file at the path given as an upload: curl_exec reads it and sends its bytes (java.net.http.Htt
+curl.curl_escape	sanitizer/encode-url	1=$string	percent-encodes the string given for a URL (net/url.QueryEscape, go.yaml L903; urllib.parse.quote, python.yaml
+curl.curl_file_create	sink/file-read	0=$filename	new CURLFile's function form: names the local file at the path given as an upload, which curl_exec reads and s
+curl.curl_init	sink/net-outbound	0=$url	a handle for the URL given, whose one fate is a transfer by curl_exec: the destination is chosen here when the
+curl.curl_unescape	propagator/copy	1=$string	percent-decodes the string given: the encoding is undone (net/url.QueryUnescape, go.yaml L904; urllib.parse.un
+ftp.ftp_append	sink/net-outbound	1=$remote_filename	appends to the remote file named (ftplib.FTP.storbinary, python.yaml L793)
+ftp.ftp_append	sink/file-read	2=$local_filename	reads the local file at the path given to upload it (java.net.http.HttpRequest.BodyPublishers.ofFile, java.yam
+ftp.ftp_chmod	sink/net-outbound	1=$permissions 2=$filename	changes a remote file's permission bits by SITE CHMOD (ftplib.FTP.sendcmd, python.yaml L790)
+ftp.ftp_connect	sink/net-outbound	0=$hostname 1=$port	connects to the FTP server at the host and port given (ftplib.FTP.connect, python.yaml L774; net.Dial, go.yaml
+ftp.ftp_delete	sink/net-outbound	1=$filename	deletes the remote file named (ftplib.FTP.delete, python.yaml L775)
+ftp.ftp_exec	sink/net-outbound	1=$command	sends SITE EXEC with the command given, which a server that allows it runs (ftplib.FTP.sendcmd, python.yaml L7
+ftp.ftp_fget	sink/net-outbound	2=$remote_filename	retrieves the remote file named into an open stream; the stream's open carries its own label (ftplib.FTP.retrb
+ftp.ftp_fput	sink/net-outbound	1=$remote_filename	stores an open stream's bytes on the server under the remote name given (ftplib.FTP.storbinary, python.yaml L7
+ftp.ftp_get	sink/net-outbound	2=$remote_filename	retrieves the remote file named (ftplib.FTP.retrbinary, python.yaml L787)
+ftp.ftp_get	sink/file-write	1=$local_filename	writes the retrieved bytes to the local path given (urllib.request.urlretrieve, python.yaml L2323)
+ftp.ftp_mkdir	sink/net-outbound	1=$directory	creates the remote directory named (ftplib.FTP.mkd, python.yaml L780)
+ftp.ftp_nb_fget	sink/net-outbound	2=$remote_filename	starts retrieving the remote file named into an open stream, without blocking (ftplib.FTP.retrbinary, python.y
+ftp.ftp_nb_fput	sink/net-outbound	1=$remote_filename	starts storing an open stream's bytes under the remote name given, without blocking (ftplib.FTP.storbinary, py
+ftp.ftp_nb_get	sink/net-outbound	2=$remote_filename	starts retrieving the remote file named, without blocking (ftplib.FTP.retrbinary, python.yaml L787)
+ftp.ftp_nb_get	sink/file-write	1=$local_filename	writes the retrieved bytes to the local path given (urllib.request.urlretrieve, python.yaml L2323)
+ftp.ftp_nb_put	sink/net-outbound	1=$remote_filename	starts storing a file on the server under the remote name given, without blocking (ftplib.FTP.storbinary, pyth
+ftp.ftp_nb_put	sink/file-read	2=$local_filename	reads the local file at the path given to upload it (java.net.http.HttpRequest.BodyPublishers.ofFile, java.yam
+ftp.ftp_put	sink/net-outbound	1=$remote_filename	stores a file on the server under the remote name given (ftplib.FTP.storbinary, python.yaml L793)
+ftp.ftp_put	sink/file-read	2=$local_filename	reads the local file at the path given to upload it (java.net.http.HttpRequest.BodyPublishers.ofFile, java.yam
+ftp.ftp_raw	sink/net-outbound	1=$command	sends the raw FTP command given and returns the reply lines (ftplib.FTP.sendcmd, python.yaml L790)
+ftp.ftp_rename	sink/net-outbound	1=$from 2=$to	renames a remote file (ftplib.FTP.rename, python.yaml L786)
+ftp.ftp_rmdir	sink/net-outbound	1=$directory	removes the remote directory named (ftplib.FTP.rmd, python.yaml L789)
+ftp.ftp_site	sink/net-outbound	1=$command	sends the SITE command given (ftplib.FTP.sendcmd, python.yaml L790)
+ftp.ftp_ssl_connect	sink/net-outbound	0=$hostname 1=$port	connects to the FTP server at the host and port given over explicit TLS (ftplib.FTP_TLS, python.yaml L798)
+imap.imap_append	sink/net-outbound	1=$folder 2=$message	appends the message given to the mailbox named (imaplib.IMAP4.append, python.yaml L932)
+imap.imap_base64	propagator/copy	0=$string	decodes base64 text: the encoding is undone (email.base64mime.decode, python.yaml L563; encoding/base64.Encodi
+imap.imap_clearflag_full	sink/net-outbound	1=$sequence 2=$flag	clears flags on messages (imaplib.IMAP4.store, python.yaml L952)
+imap.imap_create	sink/net-outbound	1=$mailbox	imap_createmailbox's alias: creates the mailbox named (imaplib.IMAP4.create, python.yaml L934)
+imap.imap_createmailbox	sink/net-outbound	1=$mailbox	creates the mailbox named (imaplib.IMAP4.create, python.yaml L934)
+imap.imap_delete	sink/net-outbound	1=$message_nums	marks messages for deletion (imaplib.IMAP4.store, python.yaml L952)
+imap.imap_deletemailbox	sink/net-outbound	1=$mailbox	deletes the mailbox named (imaplib.IMAP4.delete, python.yaml L935)
+imap.imap_mail	sink/net-outbound	0=$to 1=$subject 2=$message 3=$additional_headers 4=$cc 5=$bcc 6=$return_path	sends an email to the recipients given with the headers given (smtplib.SMTP.sendmail, python.yaml L1890; net/s
+imap.imap_mail_copy	sink/net-outbound	1=$message_nums 2=$mailbox	copies messages to the mailbox named (imaplib.IMAP4.copy, python.yaml L933)
+imap.imap_mail_move	sink/net-outbound	1=$message_nums 2=$mailbox	moves messages to the mailbox named (imaplib.IMAP4.copy and store, python.yaml L933, L952)
+imap.imap_open	sink/net-outbound	0=$mailbox	opens the mailbox the {host:port/flags}mailbox string names, connecting to its server; the flags (/ssl, /noval
+imap.imap_rename	sink/net-outbound	1=$from 2=$to	imap_renamemailbox's alias: renames a mailbox (imaplib.IMAP4.rename, python.yaml L945)
+imap.imap_renamemailbox	sink/net-outbound	1=$from 2=$to	renames a mailbox (imaplib.IMAP4.rename, python.yaml L945)
+imap.imap_reopen	sink/net-outbound	1=$mailbox	reopens the stream on the mailbox string given, which can name another server (imaplib.IMAP4.open, python.yaml
+imap.imap_rfc822_parse_adrlist	sanitizer/allowlist	0=$string	parses an address list by the RFC 822 grammar (net/mail.ParseAddressList, go.yaml L834; email.utils.getaddress
+imap.imap_rfc822_parse_headers	sink/deserialize	0=$headers	parses an RFC 822 header block into an object (email.parser.HeaderParser.parsestr, python.yaml L574; net/mail.
+imap.imap_savebody	sink/file-write	1=$file	fetches a message part and writes it to the path or stream given (urllib.request.urlretrieve, python.yaml L232
+imap.imap_set_quota	sink/net-outbound	1=$quota_root 2=$mailbox_size	sets a quota root's limit (imaplib.IMAP4.setquota, python.yaml L950)
+imap.imap_setacl	sink/net-outbound	1=$mailbox 2=$user_id 3=$rights	grants the user given rights on the mailbox named (imaplib.IMAP4.setacl, python.yaml L948)
+imap.imap_setannotation	sink/net-outbound	1=$mailbox 2=$entry 3=$attr 4=$value	sets an annotation on the mailbox named (imaplib.IMAP4.setannotation, python.yaml L949)
+imap.imap_setflag_full	sink/net-outbound	1=$sequence 2=$flag	sets flags on messages (imaplib.IMAP4.store, python.yaml L952)
+imap.imap_undelete	sink/net-outbound	1=$message_nums	clears messages' deletion mark (imaplib.IMAP4.store, python.yaml L952)
+mbstring.mb_send_mail	sink/net-outbound	0=$to 1=$subject 2=$message 3=$additional_headers	mail() with the subject and body encoded for the current language: hands the message to the mail program for t
+mbstring.mb_send_mail	sink/process-exec	4=$additional_params	runs sendmail_path on every call, as mail() does, and puts additional_params on its command line: -f and -X re
+snmp.SNMP	sink/net-outbound	1=$hostname	`new SNMP($version, $host, $community)` makes a session for the agent given, whose one fate is get, walk and s
+snmp.SNMP.get	sink/net-outbound	0=$object_id	sends a GET for the OIDs given to the session's agent (imaplib.IMAP4.fetch, python.yaml L938, a request on a s
+snmp.SNMP.getnext	sink/net-outbound	0=$object_id	sends a GETNEXT for the OIDs given to the session's agent (judgement call 14)
+snmp.SNMP.set	sink/net-outbound	0=$object_id 2=$value	sends a SET of the value given to the OID given on the session's agent: a write to the device (imaplib.IMAP4.s
+snmp.SNMP.walk	sink/net-outbound	0=$object_id	walks the subtree of the OID given on the session's agent (judgement call 14)
+snmp.snmp2_get	sink/net-outbound	0=$hostname 2=$object_id	an SNMPv2c GET to the agent at the host given (judgement call 14)
+snmp.snmp2_getnext	sink/net-outbound	0=$hostname 2=$object_id	an SNMPv2c GETNEXT to the agent at the host given (judgement call 14)
+snmp.snmp2_real_walk	sink/net-outbound	0=$hostname 2=$object_id	an SNMPv2c walk returning OIDs and values, on the agent at the host given (judgement call 14)
+snmp.snmp2_set	sink/net-outbound	0=$hostname 2=$object_id 4=$value	an SNMPv2c SET of the value given on the agent at the host given: a write to the device (imaplib.IMAP4.store, 
+snmp.snmp2_walk	sink/net-outbound	0=$hostname 2=$object_id	an SNMPv2c walk of the subtree given on the agent at the host given (judgement call 14)
+snmp.snmp3_get	sink/net-outbound	0=$hostname 7=$object_id	an SNMPv3 GET to the agent at the host given, with the security name, level, protocols and passphrases given (
+snmp.snmp3_getnext	sink/net-outbound	0=$hostname 7=$object_id	an SNMPv3 GETNEXT to the agent at the host given (judgement call 14)
+snmp.snmp3_real_walk	sink/net-outbound	0=$hostname 7=$object_id	an SNMPv3 walk returning OIDs and values, on the agent at the host given (judgement call 14)
+snmp.snmp3_set	sink/net-outbound	0=$hostname 7=$object_id 9=$value	an SNMPv3 SET of the value given on the agent at the host given: a write to the device (imaplib.IMAP4.store, p
+snmp.snmp3_walk	sink/net-outbound	0=$hostname 7=$object_id	an SNMPv3 walk of the subtree given on the agent at the host given (judgement call 14)
+snmp.snmp_read_mib	sink/file-read	0=$filename	reads and parses the MIB file at the path given (os.ReadFile, go.yaml L942)
+snmp.snmpget	sink/net-outbound	0=$hostname 2=$object_id	an SNMPv1 GET to the agent at the host given (net.Dial, go.yaml L635; judgement call 14)
+snmp.snmpgetnext	sink/net-outbound	0=$hostname 2=$object_id	an SNMPv1 GETNEXT to the agent at the host given (judgement call 14)
+snmp.snmprealwalk	sink/net-outbound	0=$hostname 2=$object_id	an SNMPv1 walk returning OIDs and values, on the agent at the host given (judgement call 14)
+snmp.snmpset	sink/net-outbound	0=$hostname 2=$object_id 4=$value	an SNMPv1 SET of the value given on the agent at the host given: a write to the device (imaplib.IMAP4.store, p
+snmp.snmpwalk	sink/net-outbound	0=$hostname 2=$object_id	an SNMPv1 walk of the subtree given on the agent at the host given (judgement call 14)
+snmp.snmpwalkoid	sink/net-outbound	0=$hostname 2=$object_id	snmprealwalk's alias (judgement call 14)
+soap.SoapClient	sink/net-outbound	0=$wsdl 1=$options	`new SoapClient($wsdl, $options)` fetches the WSDL at the URL given at once (files-11/net-probe.out (6)); with
+soap.SoapClient.__call	sink/net-outbound	0=$name 1=$args	sends a SOAP request for the operation and arguments given; `$client->Op($x)` reaches it implicitly, which the
+soap.SoapClient.__doRequest	sink/net-outbound	0=$request 1=$location	posts the request XML given to the location given (xmlrpc.client.Transport.single_request, python.yaml L2556)
+soap.SoapClient.__setLocation	sink/net-outbound	0=$location	sets the endpoint URL of the later calls: decides where they go (http.client.HTTPConnection.set_tunnel, python
+soap.SoapClient.__soapCall	sink/net-outbound	0=$name 1=$args	sends a SOAP request for the operation and arguments given to the endpoint (xmlrpc.client.Transport.request, p
+sockets.socket_addrinfo_lookup	sink/net-outbound	0=$host 1=$service	resolves the host and service given (socket.getaddrinfo, python.yaml L1910; net.LookupHost, go.yaml L668)
+sockets.socket_bind	entrypoint/event	1=$address 2=$port	binds the socket to the local address and port given: for a datagram socket the only step before it receives (
+sockets.socket_connect	sink/net-outbound	1=$address 2=$port	connects the socket to the address and port given (socket.SocketType.connect, python.yaml L1896; net.Dial, go.
+sockets.socket_create_listen	entrypoint/event	0=$port	a socket listening on the port given (socket.create_server, python.yaml L1909; net.Listen, go.yaml L656; judge
+sockets.socket_sendmsg	sink/net-outbound	1=$message	sends the message given, whose name entry is the destination address (socket.SocketType.sendmsg, python.yaml L
+sockets.socket_sendto	sink/net-outbound	1=$data 4=$address 5=$port	sends the data given to the address and port given (socket.SocketType.sendto, python.yaml L1907; dgram.Socket.
+standard.checkdnsrr	sink/net-outbound	0=$hostname	queries DNS for a record of the type given for the host given (net.LookupMX, go.yaml L670; dns.resolve, javasc
+standard.dns_check_record	sink/net-outbound	0=$hostname	checkdnsrr's alias (net.LookupMX, go.yaml L670)
+standard.dns_get_mx	sink/net-outbound	0=$hostname	getmxrr's alias (net.LookupMX, go.yaml L670)
+standard.dns_get_record	sink/net-outbound	0=$hostname	queries DNS for the host name given (net.LookupTXT, go.yaml L674; dns.resolveTxt, javascript.yaml L261; judgem
+standard.fsockopen	sink/net-outbound	0=$hostname 1=$port	opens a socket connection to the host and port given; the host can carry a transport scheme: tcp:// connected 
+standard.get_headers	sink/net-outbound	0=$url	sends a GET (files-11/net-probe.out (3)) to the URL given (net/http.Head, go.yaml L729; urllib.request.urlopen
+standard.get_meta_tags	sink/file-read	0=$filename	opens the file at the path given (os.ReadFile, go.yaml L942; judgement call 12)
+standard.get_meta_tags	sink/net-outbound	0=$filename	or, with allow_url_fopen, fetches the page at the URL given, its usual use (javax.imageio.ImageIO.read, java.y
+standard.gethostbyaddr	sink/net-outbound	0=$ip	a reverse lookup of the address given (socket.gethostbyaddr, python.yaml L1912; net.LookupAddr, go.yaml L666)
+standard.gethostbyname	sink/net-outbound	0=$hostname	resolves the host name given to an IPv4 address (socket.gethostbyname, python.yaml L1913; net.LookupHost, go.y
+standard.gethostbynamel	sink/net-outbound	0=$hostname	resolves the host name given to its IPv4 addresses (socket.gethostbyname_ex, python.yaml L1914; net.LookupHost
+standard.getmxrr	sink/net-outbound	0=$hostname	queries DNS for the host's MX records (net.LookupMX, go.yaml L670; dns.resolveMx, javascript.yaml L247)
+standard.getservbyname	sink/net-outbound	0=$service 1=$protocol	the port of the service and protocol given, from the services database (socket.getservbyname, python.yaml L191
+standard.getservbyport	sink/net-outbound	0=$port 1=$protocol	the service name of the port and protocol given, from the services database (socket.getservbyport, python.yaml
+standard.http_build_query	sanitizer/encode-url	0=$data	builds a query string from the array or object given, its keys and values percent-encoded (net/url.Values.Enco
+standard.mail	sink/net-outbound	0=$to 1=$subject 2=$message 3=$additional_headers	hands a message to the mail program for the recipients, subject, body and extra headers given; a CR LF in the 
+standard.mail	sink/process-exec	4=$additional_params	runs sendmail_path through a shell on every call, with or without a fifth argument (files-11/mail-shell.out; m
+standard.pfsockopen	sink/net-outbound	0=$hostname 1=$port	fsockopen kept open across requests: connects to the host and port given (net.Dial, go.yaml L635; judgement ca
+standard.rawurldecode	propagator/copy	0=$string	decodes percent-encoding: the encoding is undone (net/url.PathUnescape, go.yaml L902; urllib.parse.unquote, py
+standard.rawurlencode	sanitizer/encode-url	0=$string	percent-encodes the string by RFC 3986 (net/url.PathEscape, go.yaml L901; urllib.parse.quote, python.yaml L228
+standard.stream_context_create	config/tls	0=$options	a context from the option array given, whose ssl options (verify_peer, verify_peer_name, allow_self_signed, ca
+standard.stream_context_get_default	config/tls	0=$options	returns the default context, first setting the option array given, ssl options included, on it; every call is 
+standard.stream_context_set_default	config/tls	0=$options	sets the option array given, ssl options included, on the default context streams without one use: stream_sock
+standard.stream_context_set_option	config/tls	1=$options|$wrapper_or_options	sets an option, ssl ones included, on a context or stream. args [1] is the wrapper name (ssl, http) in the fou
+standard.stream_context_set_options	config/tls	1=$options	sets the option array given, ssl options included, on a context (8.3) (https.Agent, javascript.yaml L765; judg
+standard.stream_context_set_params	config/tls	1=$params	sets a context's parameters: its notification callback and, under the options key, its options, ssl ones inclu
+standard.stream_socket_client	sink/net-outbound	0=$address	connects to the transport://host:port address given (net.Dial, go.yaml L635; crypto/tls.Dial, go.yaml L215; ju
+standard.stream_socket_enable_crypto	config/tls	1=$enable 2=$crypto_method	turns TLS on or off on a connected stream, with the crypto method given (TLS versions); the peer check comes f
+standard.stream_socket_sendto	sink/net-outbound	1=$data 3=$address	sends the data given to the address given, or to the connected peer when none is given (socket.SocketType.send
+standard.stream_socket_server	entrypoint/event	0=$address	listens on (or, for udp, binds) the transport://host:port address given: every accepted connection or datagram
+standard.urldecode	propagator/copy	0=$string	decodes percent-encoding and + to a space: the encoding is undone (net/url.QueryUnescape, go.yaml L904; urllib
+standard.urlencode	sanitizer/encode-url	0=$string	percent-encodes the string for a query component, a space as + (net/url.QueryEscape, go.yaml L903; urllib.pars
+uri.Uri\Rfc3986\Uri	propagator/concat	0=$uri 1=$baseUrl	`new Uri($uri, $baseUrl)` parses the URI by RFC 3986 and resolves it against the base given, and an absolute o
+uri.Uri\Rfc3986\Uri.parse	propagator/concat	0=$uri 1=$baseUrl	the static form of the constructor, null on a parse error: resolves the URI against the base given (url.URL.pa
+uri.Uri\Rfc3986\Uri.resolve	propagator/concat	0=$uri	resolves the reference given against this URI: a scheme-relative reference REPLACES the host (files-11/net-pro
+uri.Uri\WhatWg\Url	propagator/concat	0=$uri 1=$baseUrl	`new Url($uri, $baseUrl)` parses the URL by the WHATWG URL Standard and resolves it against the base given, th
+uri.Uri\WhatWg\Url.parse	propagator/concat	0=$uri 1=$baseUrl	the static form of the constructor, null on a parse error (url.URL.parse, javascript.yaml L943; judgement call
+uri.Uri\WhatWg\Url.resolve	propagator/concat	0=$uri	resolves the reference given against this URL: a scheme-relative reference REPLACES the host (files-11/net-pro
+uri.Uri\WhatWg\url_percent_encode	sanitizer/encode-url	0=$input	percent-encodes the string by the WHATWG percent-encode set given (8.6) (encodeURIComponent, javascript.yaml L

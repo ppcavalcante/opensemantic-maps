@@ -1,0 +1,10 @@
+freshrss header lines 176, naming location 11
+freshrss print_r lines 5, with return=true 4
+freshrss var_export lines 7, with return=true 7
+freshrss exit/die lines 115, with an operand that is not an integer 68
+freshrss htmlspecialchars/htmlentities lines 87, ENT_NOQUOTES 35, ENT_COMPAT 43
+cacti header lines 553, naming location 468
+cacti print_r lines 6, with return=true 3
+cacti var_export lines 47, with return=true 47
+cacti exit/die lines 1079, with an operand that is not an integer 56
+cacti htmlspecialchars/htmlentities lines 20, ENT_NOQUOTES 0, ENT_COMPAT 0

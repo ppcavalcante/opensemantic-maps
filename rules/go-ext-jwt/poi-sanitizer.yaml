@@ -1,0 +1,110 @@
+# GENERATED from maps/go-ext-jwt.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-sanitizer-allowlist--github-com_golang-jwt_jwt_v5-WithAudience
+  message: 'sanitizer/allowlist: github.com/golang-jwt/jwt/v5.WithAudience'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: github.com/golang-jwt/jwt/v5.WithAudience
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.WithAudience(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-sanitizer-allowlist--github-com_golang-jwt_jwt_v5-WithExpirationRequired
+  message: 'sanitizer/allowlist: github.com/golang-jwt/jwt/v5.WithExpirationRequired'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: github.com/golang-jwt/jwt/v5.WithExpirationRequired
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.WithExpirationRequired(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-sanitizer-allowlist--github-com_golang-jwt_jwt_v5-WithIssuer
+  message: 'sanitizer/allowlist: github.com/golang-jwt/jwt/v5.WithIssuer'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: github.com/golang-jwt/jwt/v5.WithIssuer
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.WithIssuer(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-sanitizer-allowlist--github-com_golang-jwt_jwt_v5-WithSubject
+  message: 'sanitizer/allowlist: github.com/golang-jwt/jwt/v5.WithSubject'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: github.com/golang-jwt/jwt/v5.WithSubject
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.WithSubject(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-sanitizer-allowlist--github-com_golang-jwt_jwt_v5-WithValidMethods
+  message: 'sanitizer/allowlist: github.com/golang-jwt/jwt/v5.WithValidMethods'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: github.com/golang-jwt/jwt/v5.WithValidMethods
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    note: 'pins the algorithm: the alg-confusion guard'
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.WithValidMethods(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...

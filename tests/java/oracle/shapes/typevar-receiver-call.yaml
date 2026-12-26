@@ -1,0 +1,12 @@
+# The receiver-call shapes for the bound's type: a generator knows the id's type,
+# not the name a project gives its type variable.
+rules:
+  - id: typevar-receiver-call
+    languages: [java]
+    severity: INFO
+    message: typevar-receiver-call
+    pattern-either:
+      - pattern: (java.lang.CharSequence $X).length(...)
+      - pattern: (CharSequence $X).length(...)
+      - pattern: (java.lang.CharSequence $X).charAt(...)
+      - pattern: (CharSequence $X).charAt(...)

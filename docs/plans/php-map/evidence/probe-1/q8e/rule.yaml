@@ -1,0 +1,3 @@
+rules:
+- {id: exec, languages: [php], severity: INFO, message: x, pattern: exec(...)}
+- {id: fcc-regex, languages: [php], severity: INFO, message: x, pattern-regex: '\bstrlen\(\.\.\.\)'}

@@ -1,0 +1,13 @@
+# Canonical nested names only, as the surface spells them (C14).
+rules:
+  - id: c14-nested
+    languages: [java]
+    severity: INFO
+    message: c14-nested
+    pattern-either:
+      - pattern: (java.util.Map.Entry $X).getKey(...)
+      - pattern: (java.util.Map.Entry<$A, $B> $X).getKey(...)
+      - pattern: java.lang.Thread.State.NEW
+      - pattern: java.lang.Thread.State.RUNNABLE
+      - pattern: java.lang.Thread.State.BLOCKED
+      - pattern: java.util.Map.Entry.comparingByKey(...)

@@ -1,0 +1,5191 @@
+# GENERATED from maps/go.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-sanitizer-path-normalize--archive_tar-ErrInsecurePath
+  message: 'sanitizer/path-normalize: archive/tar.ErrInsecurePath'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: archive/tar.ErrInsecurePath
+    pkg: archive/tar
+    symbol_kind: var
+    since: go1.20
+    map: maps/go.yaml
+  patterns:
+  - pattern: tar.ErrInsecurePath
+  - pattern-inside: |
+      import "archive/tar"
+      ...
+- id: poi-go-sanitizer-path-normalize--archive_zip-ErrInsecurePath
+  message: 'sanitizer/path-normalize: archive/zip.ErrInsecurePath'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: archive/zip.ErrInsecurePath
+    pkg: archive/zip
+    symbol_kind: var
+    since: go1.20
+    note: comparing against it is the Go 1.20+ traversal check for entry names
+    map: maps/go.yaml
+  patterns:
+  - pattern: zip.ErrInsecurePath
+  - pattern-inside: |
+      import "archive/zip"
+      ...
+- id: poi-go-sanitizer-allowlist--encoding_json-Decoder-DisallowUnknownFields
+  message: 'sanitizer/allowlist: encoding/json.Decoder.DisallowUnknownFields'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: encoding/json.Decoder.DisallowUnknownFields
+    pkg: encoding/json
+    symbol_kind: method
+    since: go1.10
+    note: 'strict decoding: unknown fields are an error — the mass-assignment guard'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *json.Decoder).DisallowUnknownFields(...)'
+    - pattern: '($X : json.Decoder).DisallowUnknownFields(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := json.NewDecoder(...)
+            ...
+        - pattern-inside: |
+            $X = json.NewDecoder(...)
+            ...
+        - pattern-inside: |
+            var $X = json.NewDecoder(...)
+            ...
+      - pattern: $X.DisallowUnknownFields(...)
+    - pattern: json.NewDecoder(...).DisallowUnknownFields(...)
+    - pattern: json.NewDecoder(...).$M1(...).DisallowUnknownFields(...)
+    - pattern: json.NewDecoder(...).$M1(...).$M2(...).DisallowUnknownFields(...)
+  - pattern-inside: |
+      import "encoding/json"
+      ...
+- id: poi-go-sanitizer-escape-html--encoding_json-Encoder-SetEscapeHTML
+  message: 'sanitizer/escape-html: encoding/json.Encoder.SetEscapeHTML'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: encoding/json.Encoder.SetEscapeHTML
+    pkg: encoding/json
+    symbol_kind: method
+    since: go1.7
+    args:
+    - 0
+    note: 'the escaping switch: false stops escaping <, >, & — JSON embedded in HTML becomes XSS'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *json.Encoder).SetEscapeHTML(...)'
+    - pattern: '($X : json.Encoder).SetEscapeHTML(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := json.NewEncoder(...)
+            ...
+        - pattern-inside: |
+            $X = json.NewEncoder(...)
+            ...
+        - pattern-inside: |
+            var $X = json.NewEncoder(...)
+            ...
+      - pattern: $X.SetEscapeHTML(...)
+    - pattern: json.NewEncoder(...).SetEscapeHTML(...)
+    - pattern: json.NewEncoder(...).$M1(...).SetEscapeHTML(...)
+    - pattern: json.NewEncoder(...).$M1(...).$M2(...).SetEscapeHTML(...)
+  - pattern-inside: |
+      import "encoding/json"
+      ...
+- id: poi-go-sanitizer-escape-html--encoding_json-HTMLEscape
+  message: 'sanitizer/escape-html: encoding/json.HTMLEscape'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: encoding/json.HTMLEscape
+    pkg: encoding/json
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: json.HTMLEscape(...)
+  - pattern-inside: |
+      import "encoding/json"
+      ...
+- id: poi-go-sanitizer-allowlist--encoding_json-Valid
+  message: 'sanitizer/allowlist: encoding/json.Valid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: encoding/json.Valid
+    pkg: encoding/json
+    symbol_kind: func
+    since: go1.9
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: json.Valid(...)
+  - pattern-inside: |
+      import "encoding/json"
+      ...
+- id: poi-go-sanitizer-escape-html--encoding_xml-Escape
+  message: 'sanitizer/escape-html: encoding/xml.Escape'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: encoding/xml.Escape
+    pkg: encoding/xml
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: xml.Escape(...)
+  - pattern-inside: |
+      import "encoding/xml"
+      ...
+- id: poi-go-sanitizer-escape-html--encoding_xml-EscapeText
+  message: 'sanitizer/escape-html: encoding/xml.EscapeText'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: encoding/xml.EscapeText
+    pkg: encoding/xml
+    symbol_kind: func
+    since: go1.1
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: xml.EscapeText(...)
+  - pattern-inside: |
+      import "encoding/xml"
+      ...
+- id: poi-go-sanitizer-escape-html--html-EscapeString
+  message: 'sanitizer/escape-html: html.EscapeString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: html.EscapeString
+    pkg: html
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: html.EscapeString(...)
+  - pattern-inside: |
+      import "html"
+      ...
+- id: poi-go-sanitizer-escape-html--html_template-HTMLEscape
+  message: 'sanitizer/escape-html: html/template.HTMLEscape'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: html/template.HTMLEscape
+    pkg: html/template
+    symbol_kind: func
+    since: go1
+    note: explicit escaping — needed in text/template, redundant in html/template
+    map: maps/go.yaml
+  patterns:
+  - pattern: template.HTMLEscape(...)
+  - pattern-inside: |
+      import "html/template"
+      ...
+  - pattern-not-inside: |
+      import "text/template"
+      ...
+- id: poi-go-sanitizer-escape-html--html_template-HTMLEscapeString
+  message: 'sanitizer/escape-html: html/template.HTMLEscapeString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: html/template.HTMLEscapeString
+    pkg: html/template
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: template.HTMLEscapeString(...)
+  - pattern-inside: |
+      import "html/template"
+      ...
+  - pattern-not-inside: |
+      import "text/template"
+      ...
+- id: poi-go-sanitizer-escape-html--html_template-HTMLEscaper
+  message: 'sanitizer/escape-html: html/template.HTMLEscaper'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: html/template.HTMLEscaper
+    pkg: html/template
+    symbol_kind: func
+    since: go1
+    note: explicit escaping — needed in text/template, redundant in html/template
+    map: maps/go.yaml
+  patterns:
+  - pattern: template.HTMLEscaper(...)
+  - pattern-inside: |
+      import "html/template"
+      ...
+  - pattern-not-inside: |
+      import "text/template"
+      ...
+- id: poi-go-sanitizer-escape-html--html_template-JSEscape
+  message: 'sanitizer/escape-html: html/template.JSEscape'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: html/template.JSEscape
+    pkg: html/template
+    symbol_kind: func
+    since: go1
+    note: explicit escaping — needed in text/template, redundant in html/template
+    map: maps/go.yaml
+  patterns:
+  - pattern: template.JSEscape(...)
+  - pattern-inside: |
+      import "html/template"
+      ...
+  - pattern-not-inside: |
+      import "text/template"
+      ...
+- id: poi-go-sanitizer-escape-html--html_template-JSEscapeString
+  message: 'sanitizer/escape-html: html/template.JSEscapeString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: html/template.JSEscapeString
+    pkg: html/template
+    symbol_kind: func
+    since: go1
+    note: explicit escaping — needed in text/template, redundant in html/template
+    map: maps/go.yaml
+  patterns:
+  - pattern: template.JSEscapeString(...)
+  - pattern-inside: |
+      import "html/template"
+      ...
+  - pattern-not-inside: |
+      import "text/template"
+      ...
+- id: poi-go-sanitizer-escape-html--html_template-JSEscaper
+  message: 'sanitizer/escape-html: html/template.JSEscaper'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: html/template.JSEscaper
+    pkg: html/template
+    symbol_kind: func
+    since: go1
+    note: explicit escaping — needed in text/template, redundant in html/template
+    map: maps/go.yaml
+  patterns:
+  - pattern: template.JSEscaper(...)
+  - pattern-inside: |
+      import "html/template"
+      ...
+  - pattern-not-inside: |
+      import "text/template"
+      ...
+- id: poi-go-sanitizer-encode-url--html_template-URLQueryEscaper
+  message: 'sanitizer/encode-url: html/template.URLQueryEscaper'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: html/template.URLQueryEscaper
+    pkg: html/template
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: template.URLQueryEscaper(...)
+  - pattern-inside: |
+      import "html/template"
+      ...
+  - pattern-not-inside: |
+      import "text/template"
+      ...
+- id: poi-go-sanitizer-allowlist--image-DecodeConfig
+  message: 'sanitizer/allowlist: image.DecodeConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: image.DecodeConfig
+    pkg: image
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: 'reads dimensions without decoding pixels: the decompression-bomb guard'
+    map: maps/go.yaml
+  patterns:
+  - pattern: image.DecodeConfig(...)
+  - pattern-inside: |
+      import "image"
+      ...
+- id: poi-go-sanitizer-allowlist--image_gif-DecodeConfig
+  message: 'sanitizer/allowlist: image/gif.DecodeConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: image/gif.DecodeConfig
+    pkg: image/gif
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: 'reads dimensions without decoding pixels: the decompression-bomb guard'
+    map: maps/go.yaml
+  patterns:
+  - pattern: gif.DecodeConfig(...)
+  - pattern-inside: |
+      import "image/gif"
+      ...
+- id: poi-go-sanitizer-allowlist--image_jpeg-DecodeConfig
+  message: 'sanitizer/allowlist: image/jpeg.DecodeConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: image/jpeg.DecodeConfig
+    pkg: image/jpeg
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: 'reads dimensions without decoding pixels: the decompression-bomb guard'
+    map: maps/go.yaml
+  patterns:
+  - pattern: jpeg.DecodeConfig(...)
+  - pattern-inside: |
+      import "image/jpeg"
+      ...
+- id: poi-go-sanitizer-allowlist--image_png-DecodeConfig
+  message: 'sanitizer/allowlist: image/png.DecodeConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: image/png.DecodeConfig
+    pkg: image/png
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: 'reads dimensions without decoding pixels: the decompression-bomb guard'
+    map: maps/go.yaml
+  patterns:
+  - pattern: png.DecodeConfig(...)
+  - pattern-inside: |
+      import "image/png"
+      ...
+- id: poi-go-sanitizer-path-normalize--io_fs-ValidPath
+  message: 'sanitizer/path-normalize: io/fs.ValidPath'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: io/fs.ValidPath
+    pkg: io/fs
+    symbol_kind: func
+    since: go1.16
+    args:
+    - 0
+    note: rejects .., empty and rooted paths
+    map: maps/go.yaml
+  patterns:
+  - pattern: fs.ValidPath(...)
+  - pattern-inside: |
+      import "io/fs"
+      ...
+- id: poi-go-sanitizer-allowlist--net-IP-IsGlobalUnicast
+  message: 'sanitizer/allowlist: net.IP.IsGlobalUnicast'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net.IP.IsGlobalUnicast
+    pkg: net
+    symbol_kind: method
+    since: go1
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *net.IP).IsGlobalUnicast(...)'
+    - pattern: '($X : net.IP).IsGlobalUnicast(...)'
+    - pattern: net.IPv4allrouter.IsGlobalUnicast(...)
+    - pattern: net.IPv4allsys.IsGlobalUnicast(...)
+    - pattern: net.IPv4bcast.IsGlobalUnicast(...)
+    - pattern: net.IPv4zero.IsGlobalUnicast(...)
+    - pattern: net.IPv6interfacelocalallnodes.IsGlobalUnicast(...)
+    - pattern: net.IPv6linklocalallnodes.IsGlobalUnicast(...)
+    - pattern: net.IPv6linklocalallrouters.IsGlobalUnicast(...)
+    - pattern: net.IPv6loopback.IsGlobalUnicast(...)
+    - pattern: net.IPv6unspecified.IsGlobalUnicast(...)
+    - pattern: net.IPv6zero.IsGlobalUnicast(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X := net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            var $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X := net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            $X = net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            var $X = net.ParseIP(...)
+            ...
+      - pattern: $X.IsGlobalUnicast(...)
+    - pattern: '($Y : *net.IP).Mask(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).$M2(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *net.IP).To16(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).$M2(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *net.IP).To4(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).$M2(...).IsGlobalUnicast(...)'
+    - pattern: net.IPv4(...).IsGlobalUnicast(...)
+    - pattern: net.IPv4(...).$M1(...).IsGlobalUnicast(...)
+    - pattern: net.IPv4(...).$M1(...).$M2(...).IsGlobalUnicast(...)
+    - pattern: net.ParseIP(...).IsGlobalUnicast(...)
+    - pattern: net.ParseIP(...).$M1(...).IsGlobalUnicast(...)
+    - pattern: net.ParseIP(...).$M1(...).$M2(...).IsGlobalUnicast(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv6zero
+            ...
+      - pattern: $X.IsGlobalUnicast(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-sanitizer-allowlist--net-IP-IsInterfaceLocalMulticast
+  message: 'sanitizer/allowlist: net.IP.IsInterfaceLocalMulticast'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net.IP.IsInterfaceLocalMulticast
+    pkg: net
+    symbol_kind: method
+    since: go1
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *net.IP).IsInterfaceLocalMulticast(...)'
+    - pattern: '($X : net.IP).IsInterfaceLocalMulticast(...)'
+    - pattern: net.IPv4allrouter.IsInterfaceLocalMulticast(...)
+    - pattern: net.IPv4allsys.IsInterfaceLocalMulticast(...)
+    - pattern: net.IPv4bcast.IsInterfaceLocalMulticast(...)
+    - pattern: net.IPv4zero.IsInterfaceLocalMulticast(...)
+    - pattern: net.IPv6interfacelocalallnodes.IsInterfaceLocalMulticast(...)
+    - pattern: net.IPv6linklocalallnodes.IsInterfaceLocalMulticast(...)
+    - pattern: net.IPv6linklocalallrouters.IsInterfaceLocalMulticast(...)
+    - pattern: net.IPv6loopback.IsInterfaceLocalMulticast(...)
+    - pattern: net.IPv6unspecified.IsInterfaceLocalMulticast(...)
+    - pattern: net.IPv6zero.IsInterfaceLocalMulticast(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X := net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            var $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X := net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            $X = net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            var $X = net.ParseIP(...)
+            ...
+      - pattern: $X.IsInterfaceLocalMulticast(...)
+    - pattern: '($Y : *net.IP).Mask(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).To16(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).To4(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)'
+    - pattern: net.IPv4(...).IsInterfaceLocalMulticast(...)
+    - pattern: net.IPv4(...).$M1(...).IsInterfaceLocalMulticast(...)
+    - pattern: net.IPv4(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)
+    - pattern: net.ParseIP(...).IsInterfaceLocalMulticast(...)
+    - pattern: net.ParseIP(...).$M1(...).IsInterfaceLocalMulticast(...)
+    - pattern: net.ParseIP(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv6zero
+            ...
+      - pattern: $X.IsInterfaceLocalMulticast(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-sanitizer-allowlist--net-IP-IsLinkLocalMulticast
+  message: 'sanitizer/allowlist: net.IP.IsLinkLocalMulticast'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net.IP.IsLinkLocalMulticast
+    pkg: net
+    symbol_kind: method
+    since: go1
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *net.IP).IsLinkLocalMulticast(...)'
+    - pattern: '($X : net.IP).IsLinkLocalMulticast(...)'
+    - pattern: net.IPv4allrouter.IsLinkLocalMulticast(...)
+    - pattern: net.IPv4allsys.IsLinkLocalMulticast(...)
+    - pattern: net.IPv4bcast.IsLinkLocalMulticast(...)
+    - pattern: net.IPv4zero.IsLinkLocalMulticast(...)
+    - pattern: net.IPv6interfacelocalallnodes.IsLinkLocalMulticast(...)
+    - pattern: net.IPv6linklocalallnodes.IsLinkLocalMulticast(...)
+    - pattern: net.IPv6linklocalallrouters.IsLinkLocalMulticast(...)
+    - pattern: net.IPv6loopback.IsLinkLocalMulticast(...)
+    - pattern: net.IPv6unspecified.IsLinkLocalMulticast(...)
+    - pattern: net.IPv6zero.IsLinkLocalMulticast(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X := net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            var $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X := net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            $X = net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            var $X = net.ParseIP(...)
+            ...
+      - pattern: $X.IsLinkLocalMulticast(...)
+    - pattern: '($Y : *net.IP).Mask(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).To16(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).To4(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)'
+    - pattern: net.IPv4(...).IsLinkLocalMulticast(...)
+    - pattern: net.IPv4(...).$M1(...).IsLinkLocalMulticast(...)
+    - pattern: net.IPv4(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)
+    - pattern: net.ParseIP(...).IsLinkLocalMulticast(...)
+    - pattern: net.ParseIP(...).$M1(...).IsLinkLocalMulticast(...)
+    - pattern: net.ParseIP(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv6zero
+            ...
+      - pattern: $X.IsLinkLocalMulticast(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-sanitizer-allowlist--net-IP-IsLinkLocalUnicast
+  message: 'sanitizer/allowlist: net.IP.IsLinkLocalUnicast'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net.IP.IsLinkLocalUnicast
+    pkg: net
+    symbol_kind: method
+    since: go1
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *net.IP).IsLinkLocalUnicast(...)'
+    - pattern: '($X : net.IP).IsLinkLocalUnicast(...)'
+    - pattern: net.IPv4allrouter.IsLinkLocalUnicast(...)
+    - pattern: net.IPv4allsys.IsLinkLocalUnicast(...)
+    - pattern: net.IPv4bcast.IsLinkLocalUnicast(...)
+    - pattern: net.IPv4zero.IsLinkLocalUnicast(...)
+    - pattern: net.IPv6interfacelocalallnodes.IsLinkLocalUnicast(...)
+    - pattern: net.IPv6linklocalallnodes.IsLinkLocalUnicast(...)
+    - pattern: net.IPv6linklocalallrouters.IsLinkLocalUnicast(...)
+    - pattern: net.IPv6loopback.IsLinkLocalUnicast(...)
+    - pattern: net.IPv6unspecified.IsLinkLocalUnicast(...)
+    - pattern: net.IPv6zero.IsLinkLocalUnicast(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X := net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            var $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X := net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            $X = net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            var $X = net.ParseIP(...)
+            ...
+      - pattern: $X.IsLinkLocalUnicast(...)
+    - pattern: '($Y : *net.IP).Mask(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *net.IP).To16(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *net.IP).To4(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)'
+    - pattern: net.IPv4(...).IsLinkLocalUnicast(...)
+    - pattern: net.IPv4(...).$M1(...).IsLinkLocalUnicast(...)
+    - pattern: net.IPv4(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)
+    - pattern: net.ParseIP(...).IsLinkLocalUnicast(...)
+    - pattern: net.ParseIP(...).$M1(...).IsLinkLocalUnicast(...)
+    - pattern: net.ParseIP(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv6zero
+            ...
+      - pattern: $X.IsLinkLocalUnicast(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-sanitizer-allowlist--net-IP-IsLoopback
+  message: 'sanitizer/allowlist: net.IP.IsLoopback'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net.IP.IsLoopback
+    pkg: net
+    symbol_kind: method
+    since: go1
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *net.IP).IsLoopback(...)'
+    - pattern: '($X : net.IP).IsLoopback(...)'
+    - pattern: net.IPv4allrouter.IsLoopback(...)
+    - pattern: net.IPv4allsys.IsLoopback(...)
+    - pattern: net.IPv4bcast.IsLoopback(...)
+    - pattern: net.IPv4zero.IsLoopback(...)
+    - pattern: net.IPv6interfacelocalallnodes.IsLoopback(...)
+    - pattern: net.IPv6linklocalallnodes.IsLoopback(...)
+    - pattern: net.IPv6linklocalallrouters.IsLoopback(...)
+    - pattern: net.IPv6loopback.IsLoopback(...)
+    - pattern: net.IPv6unspecified.IsLoopback(...)
+    - pattern: net.IPv6zero.IsLoopback(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X := net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            var $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X := net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            $X = net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            var $X = net.ParseIP(...)
+            ...
+      - pattern: $X.IsLoopback(...)
+    - pattern: '($Y : *net.IP).Mask(...).IsLoopback(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).IsLoopback(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).$M2(...).IsLoopback(...)'
+    - pattern: '($Y : *net.IP).To16(...).IsLoopback(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).IsLoopback(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).$M2(...).IsLoopback(...)'
+    - pattern: '($Y : *net.IP).To4(...).IsLoopback(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).IsLoopback(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).$M2(...).IsLoopback(...)'
+    - pattern: net.IPv4(...).IsLoopback(...)
+    - pattern: net.IPv4(...).$M1(...).IsLoopback(...)
+    - pattern: net.IPv4(...).$M1(...).$M2(...).IsLoopback(...)
+    - pattern: net.ParseIP(...).IsLoopback(...)
+    - pattern: net.ParseIP(...).$M1(...).IsLoopback(...)
+    - pattern: net.ParseIP(...).$M1(...).$M2(...).IsLoopback(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv6zero
+            ...
+      - pattern: $X.IsLoopback(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-sanitizer-allowlist--net-IP-IsMulticast
+  message: 'sanitizer/allowlist: net.IP.IsMulticast'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net.IP.IsMulticast
+    pkg: net
+    symbol_kind: method
+    since: go1
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *net.IP).IsMulticast(...)'
+    - pattern: '($X : net.IP).IsMulticast(...)'
+    - pattern: net.IPv4allrouter.IsMulticast(...)
+    - pattern: net.IPv4allsys.IsMulticast(...)
+    - pattern: net.IPv4bcast.IsMulticast(...)
+    - pattern: net.IPv4zero.IsMulticast(...)
+    - pattern: net.IPv6interfacelocalallnodes.IsMulticast(...)
+    - pattern: net.IPv6linklocalallnodes.IsMulticast(...)
+    - pattern: net.IPv6linklocalallrouters.IsMulticast(...)
+    - pattern: net.IPv6loopback.IsMulticast(...)
+    - pattern: net.IPv6unspecified.IsMulticast(...)
+    - pattern: net.IPv6zero.IsMulticast(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X := net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            var $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X := net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            $X = net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            var $X = net.ParseIP(...)
+            ...
+      - pattern: $X.IsMulticast(...)
+    - pattern: '($Y : *net.IP).Mask(...).IsMulticast(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).IsMulticast(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).$M2(...).IsMulticast(...)'
+    - pattern: '($Y : *net.IP).To16(...).IsMulticast(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).IsMulticast(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).$M2(...).IsMulticast(...)'
+    - pattern: '($Y : *net.IP).To4(...).IsMulticast(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).IsMulticast(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).$M2(...).IsMulticast(...)'
+    - pattern: net.IPv4(...).IsMulticast(...)
+    - pattern: net.IPv4(...).$M1(...).IsMulticast(...)
+    - pattern: net.IPv4(...).$M1(...).$M2(...).IsMulticast(...)
+    - pattern: net.ParseIP(...).IsMulticast(...)
+    - pattern: net.ParseIP(...).$M1(...).IsMulticast(...)
+    - pattern: net.ParseIP(...).$M1(...).$M2(...).IsMulticast(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv6zero
+            ...
+      - pattern: $X.IsMulticast(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-sanitizer-allowlist--net-IP-IsPrivate
+  message: 'sanitizer/allowlist: net.IP.IsPrivate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net.IP.IsPrivate
+    pkg: net
+    symbol_kind: method
+    since: go1.17
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *net.IP).IsPrivate(...)'
+    - pattern: '($X : net.IP).IsPrivate(...)'
+    - pattern: net.IPv4allrouter.IsPrivate(...)
+    - pattern: net.IPv4allsys.IsPrivate(...)
+    - pattern: net.IPv4bcast.IsPrivate(...)
+    - pattern: net.IPv4zero.IsPrivate(...)
+    - pattern: net.IPv6interfacelocalallnodes.IsPrivate(...)
+    - pattern: net.IPv6linklocalallnodes.IsPrivate(...)
+    - pattern: net.IPv6linklocalallrouters.IsPrivate(...)
+    - pattern: net.IPv6loopback.IsPrivate(...)
+    - pattern: net.IPv6unspecified.IsPrivate(...)
+    - pattern: net.IPv6zero.IsPrivate(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X := net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            var $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X := net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            $X = net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            var $X = net.ParseIP(...)
+            ...
+      - pattern: $X.IsPrivate(...)
+    - pattern: '($Y : *net.IP).Mask(...).IsPrivate(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).IsPrivate(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).$M2(...).IsPrivate(...)'
+    - pattern: '($Y : *net.IP).To16(...).IsPrivate(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).IsPrivate(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).$M2(...).IsPrivate(...)'
+    - pattern: '($Y : *net.IP).To4(...).IsPrivate(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).IsPrivate(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).$M2(...).IsPrivate(...)'
+    - pattern: net.IPv4(...).IsPrivate(...)
+    - pattern: net.IPv4(...).$M1(...).IsPrivate(...)
+    - pattern: net.IPv4(...).$M1(...).$M2(...).IsPrivate(...)
+    - pattern: net.ParseIP(...).IsPrivate(...)
+    - pattern: net.ParseIP(...).$M1(...).IsPrivate(...)
+    - pattern: net.ParseIP(...).$M1(...).$M2(...).IsPrivate(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv6zero
+            ...
+      - pattern: $X.IsPrivate(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-sanitizer-allowlist--net-IP-IsUnspecified
+  message: 'sanitizer/allowlist: net.IP.IsUnspecified'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net.IP.IsUnspecified
+    pkg: net
+    symbol_kind: method
+    since: go1
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *net.IP).IsUnspecified(...)'
+    - pattern: '($X : net.IP).IsUnspecified(...)'
+    - pattern: net.IPv4allrouter.IsUnspecified(...)
+    - pattern: net.IPv4allsys.IsUnspecified(...)
+    - pattern: net.IPv4bcast.IsUnspecified(...)
+    - pattern: net.IPv4zero.IsUnspecified(...)
+    - pattern: net.IPv6interfacelocalallnodes.IsUnspecified(...)
+    - pattern: net.IPv6linklocalallnodes.IsUnspecified(...)
+    - pattern: net.IPv6linklocalallrouters.IsUnspecified(...)
+    - pattern: net.IPv6loopback.IsUnspecified(...)
+    - pattern: net.IPv6unspecified.IsUnspecified(...)
+    - pattern: net.IPv6zero.IsUnspecified(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).Mask(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To16(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *net.IP).To4(...)
+            ...
+        - pattern-inside: |
+            $X := net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            var $X = net.IPv4(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = net.ParseCIDR(...)
+            ...
+        - pattern-inside: |
+            $X := net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            $X = net.ParseIP(...)
+            ...
+        - pattern-inside: |
+            var $X = net.ParseIP(...)
+            ...
+      - pattern: $X.IsUnspecified(...)
+    - pattern: '($Y : *net.IP).Mask(...).IsUnspecified(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).IsUnspecified(...)'
+    - pattern: '($Y : *net.IP).Mask(...).$M1(...).$M2(...).IsUnspecified(...)'
+    - pattern: '($Y : *net.IP).To16(...).IsUnspecified(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).IsUnspecified(...)'
+    - pattern: '($Y : *net.IP).To16(...).$M1(...).$M2(...).IsUnspecified(...)'
+    - pattern: '($Y : *net.IP).To4(...).IsUnspecified(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).IsUnspecified(...)'
+    - pattern: '($Y : *net.IP).To4(...).$M1(...).$M2(...).IsUnspecified(...)'
+    - pattern: net.IPv4(...).IsUnspecified(...)
+    - pattern: net.IPv4(...).$M1(...).IsUnspecified(...)
+    - pattern: net.IPv4(...).$M1(...).$M2(...).IsUnspecified(...)
+    - pattern: net.ParseIP(...).IsUnspecified(...)
+    - pattern: net.ParseIP(...).$M1(...).IsUnspecified(...)
+    - pattern: net.ParseIP(...).$M1(...).$M2(...).IsUnspecified(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allrouter
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X = net.IPv4allsys
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X = net.IPv4bcast
+            ...
+        - pattern-inside: |
+            $X := *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv4zero
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6interfacelocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallnodes
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X = net.IPv6linklocalallrouters
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X = net.IPv6loopback
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X = net.IPv6unspecified
+            ...
+        - pattern-inside: |
+            $X := *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = *net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X := net.IPv6zero
+            ...
+        - pattern-inside: |
+            $X = net.IPv6zero
+            ...
+      - pattern: $X.IsUnspecified(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-sanitizer-allowlist--net-IPNet-Contains
+  message: 'sanitizer/allowlist: net.IPNet.Contains'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net.IPNet.Contains
+    pkg: net
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *net.IPNet).Contains(...)'
+    - pattern: '($X : net.IPNet).Contains(...)'
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-sanitizer-allowlist--net_mail-AddressParser-Parse
+  message: 'sanitizer/allowlist: net/mail.AddressParser.Parse'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net/mail.AddressParser.Parse
+    pkg: net/mail
+    symbol_kind: method
+    since: go1.5
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *mail.AddressParser).Parse(...)'
+    - pattern: '($X : mail.AddressParser).Parse(...)'
+  - pattern-inside: |
+      import "net/mail"
+      ...
+- id: poi-go-sanitizer-allowlist--net_mail-AddressParser-ParseList
+  message: 'sanitizer/allowlist: net/mail.AddressParser.ParseList'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net/mail.AddressParser.ParseList
+    pkg: net/mail
+    symbol_kind: method
+    since: go1.5
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *mail.AddressParser).ParseList(...)'
+    - pattern: '($X : mail.AddressParser).ParseList(...)'
+  - pattern-inside: |
+      import "net/mail"
+      ...
+- id: poi-go-sanitizer-allowlist--net_mail-ParseAddress
+  message: 'sanitizer/allowlist: net/mail.ParseAddress'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net/mail.ParseAddress
+    pkg: net/mail
+    symbol_kind: func
+    since: go1.1
+    args:
+    - 0
+    note: the email-validation idiom
+    map: maps/go.yaml
+  patterns:
+  - pattern: mail.ParseAddress(...)
+  - pattern-inside: |
+      import "net/mail"
+      ...
+- id: poi-go-sanitizer-allowlist--net_mail-ParseAddressList
+  message: 'sanitizer/allowlist: net/mail.ParseAddressList'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net/mail.ParseAddressList
+    pkg: net/mail
+    symbol_kind: func
+    since: go1.1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: mail.ParseAddressList(...)
+  - pattern-inside: |
+      import "net/mail"
+      ...
+- id: poi-go-sanitizer-allowlist--net_netip-Addr-IsGlobalUnicast
+  message: 'sanitizer/allowlist: net/netip.Addr.IsGlobalUnicast'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net/netip.Addr.IsGlobalUnicast
+    pkg: net/netip
+    symbol_kind: method
+    since: go1.18
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *netip.Addr).IsGlobalUnicast(...)'
+    - pattern: '($X : netip.Addr).IsGlobalUnicast(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.ParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.ParseAddr(...)
+            ...
+      - pattern: $X.IsGlobalUnicast(...)
+    - pattern: '($Y : *netip.Addr).Next(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).$M2(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).$M2(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).$M2(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).$M2(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).$M2(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).IsGlobalUnicast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).$M2(...).IsGlobalUnicast(...)'
+    - pattern: netip.AddrFrom16(...).IsGlobalUnicast(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).IsGlobalUnicast(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).$M2(...).IsGlobalUnicast(...)
+    - pattern: netip.AddrFrom4(...).IsGlobalUnicast(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).IsGlobalUnicast(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).$M2(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv4Unspecified(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).$M2(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).$M2(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).$M2(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv6Loopback(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).$M2(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv6Unspecified(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).IsGlobalUnicast(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).$M2(...).IsGlobalUnicast(...)
+    - pattern: netip.MustParseAddr(...).IsGlobalUnicast(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).IsGlobalUnicast(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).$M2(...).IsGlobalUnicast(...)
+  - pattern-inside: |
+      import "net/netip"
+      ...
+- id: poi-go-sanitizer-allowlist--net_netip-Addr-IsInterfaceLocalMulticast
+  message: 'sanitizer/allowlist: net/netip.Addr.IsInterfaceLocalMulticast'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net/netip.Addr.IsInterfaceLocalMulticast
+    pkg: net/netip
+    symbol_kind: method
+    since: go1.18
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *netip.Addr).IsInterfaceLocalMulticast(...)'
+    - pattern: '($X : netip.Addr).IsInterfaceLocalMulticast(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.ParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.ParseAddr(...)
+            ...
+      - pattern: $X.IsInterfaceLocalMulticast(...)
+    - pattern: '($Y : *netip.Addr).Next(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).IsInterfaceLocalMulticast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)'
+    - pattern: netip.AddrFrom16(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.AddrFrom4(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv4Unspecified(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv6Loopback(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv6Unspecified(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.MustParseAddr(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).IsInterfaceLocalMulticast(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).$M2(...).IsInterfaceLocalMulticast(...)
+  - pattern-inside: |
+      import "net/netip"
+      ...
+- id: poi-go-sanitizer-allowlist--net_netip-Addr-IsLinkLocalMulticast
+  message: 'sanitizer/allowlist: net/netip.Addr.IsLinkLocalMulticast'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net/netip.Addr.IsLinkLocalMulticast
+    pkg: net/netip
+    symbol_kind: method
+    since: go1.18
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *netip.Addr).IsLinkLocalMulticast(...)'
+    - pattern: '($X : netip.Addr).IsLinkLocalMulticast(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.ParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.ParseAddr(...)
+            ...
+      - pattern: $X.IsLinkLocalMulticast(...)
+    - pattern: '($Y : *netip.Addr).Next(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).IsLinkLocalMulticast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)'
+    - pattern: netip.AddrFrom16(...).IsLinkLocalMulticast(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).IsLinkLocalMulticast(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)
+    - pattern: netip.AddrFrom4(...).IsLinkLocalMulticast(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).IsLinkLocalMulticast(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv4Unspecified(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv6Loopback(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv6Unspecified(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).IsLinkLocalMulticast(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)
+    - pattern: netip.MustParseAddr(...).IsLinkLocalMulticast(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).IsLinkLocalMulticast(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).$M2(...).IsLinkLocalMulticast(...)
+  - pattern-inside: |
+      import "net/netip"
+      ...
+- id: poi-go-sanitizer-allowlist--net_netip-Addr-IsLinkLocalUnicast
+  message: 'sanitizer/allowlist: net/netip.Addr.IsLinkLocalUnicast'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net/netip.Addr.IsLinkLocalUnicast
+    pkg: net/netip
+    symbol_kind: method
+    since: go1.18
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *netip.Addr).IsLinkLocalUnicast(...)'
+    - pattern: '($X : netip.Addr).IsLinkLocalUnicast(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.ParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.ParseAddr(...)
+            ...
+      - pattern: $X.IsLinkLocalUnicast(...)
+    - pattern: '($Y : *netip.Addr).Next(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).IsLinkLocalUnicast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)'
+    - pattern: netip.AddrFrom16(...).IsLinkLocalUnicast(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).IsLinkLocalUnicast(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)
+    - pattern: netip.AddrFrom4(...).IsLinkLocalUnicast(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).IsLinkLocalUnicast(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv4Unspecified(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv6Loopback(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv6Unspecified(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).IsLinkLocalUnicast(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)
+    - pattern: netip.MustParseAddr(...).IsLinkLocalUnicast(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).IsLinkLocalUnicast(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).$M2(...).IsLinkLocalUnicast(...)
+  - pattern-inside: |
+      import "net/netip"
+      ...
+- id: poi-go-sanitizer-allowlist--net_netip-Addr-IsLoopback
+  message: 'sanitizer/allowlist: net/netip.Addr.IsLoopback'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net/netip.Addr.IsLoopback
+    pkg: net/netip
+    symbol_kind: method
+    since: go1.18
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *netip.Addr).IsLoopback(...)'
+    - pattern: '($X : netip.Addr).IsLoopback(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.ParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.ParseAddr(...)
+            ...
+      - pattern: $X.IsLoopback(...)
+    - pattern: '($Y : *netip.Addr).Next(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).$M2(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).$M2(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).$M2(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).$M2(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).$M2(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).IsLoopback(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).$M2(...).IsLoopback(...)'
+    - pattern: netip.AddrFrom16(...).IsLoopback(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).IsLoopback(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).$M2(...).IsLoopback(...)
+    - pattern: netip.AddrFrom4(...).IsLoopback(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).IsLoopback(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).$M2(...).IsLoopback(...)
+    - pattern: netip.IPv4Unspecified(...).IsLoopback(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).IsLoopback(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).$M2(...).IsLoopback(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).IsLoopback(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).IsLoopback(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).$M2(...).IsLoopback(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).IsLoopback(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).IsLoopback(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).$M2(...).IsLoopback(...)
+    - pattern: netip.IPv6Loopback(...).IsLoopback(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).IsLoopback(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).$M2(...).IsLoopback(...)
+    - pattern: netip.IPv6Unspecified(...).IsLoopback(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).IsLoopback(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).$M2(...).IsLoopback(...)
+    - pattern: netip.MustParseAddr(...).IsLoopback(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).IsLoopback(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).$M2(...).IsLoopback(...)
+  - pattern-inside: |
+      import "net/netip"
+      ...
+- id: poi-go-sanitizer-allowlist--net_netip-Addr-IsMulticast
+  message: 'sanitizer/allowlist: net/netip.Addr.IsMulticast'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net/netip.Addr.IsMulticast
+    pkg: net/netip
+    symbol_kind: method
+    since: go1.18
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *netip.Addr).IsMulticast(...)'
+    - pattern: '($X : netip.Addr).IsMulticast(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.ParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.ParseAddr(...)
+            ...
+      - pattern: $X.IsMulticast(...)
+    - pattern: '($Y : *netip.Addr).Next(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).$M2(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).$M2(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).$M2(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).$M2(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).$M2(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).IsMulticast(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).$M2(...).IsMulticast(...)'
+    - pattern: netip.AddrFrom16(...).IsMulticast(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).IsMulticast(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).$M2(...).IsMulticast(...)
+    - pattern: netip.AddrFrom4(...).IsMulticast(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).IsMulticast(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).$M2(...).IsMulticast(...)
+    - pattern: netip.IPv4Unspecified(...).IsMulticast(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).IsMulticast(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).$M2(...).IsMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).IsMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).IsMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).$M2(...).IsMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).IsMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).IsMulticast(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).$M2(...).IsMulticast(...)
+    - pattern: netip.IPv6Loopback(...).IsMulticast(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).IsMulticast(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).$M2(...).IsMulticast(...)
+    - pattern: netip.IPv6Unspecified(...).IsMulticast(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).IsMulticast(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).$M2(...).IsMulticast(...)
+    - pattern: netip.MustParseAddr(...).IsMulticast(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).IsMulticast(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).$M2(...).IsMulticast(...)
+  - pattern-inside: |
+      import "net/netip"
+      ...
+- id: poi-go-sanitizer-allowlist--net_netip-Addr-IsPrivate
+  message: 'sanitizer/allowlist: net/netip.Addr.IsPrivate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net/netip.Addr.IsPrivate
+    pkg: net/netip
+    symbol_kind: method
+    since: go1.18
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *netip.Addr).IsPrivate(...)'
+    - pattern: '($X : netip.Addr).IsPrivate(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.ParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.ParseAddr(...)
+            ...
+      - pattern: $X.IsPrivate(...)
+    - pattern: '($Y : *netip.Addr).Next(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).$M2(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).$M2(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).$M2(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).$M2(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).$M2(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).IsPrivate(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).$M2(...).IsPrivate(...)'
+    - pattern: netip.AddrFrom16(...).IsPrivate(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).IsPrivate(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).$M2(...).IsPrivate(...)
+    - pattern: netip.AddrFrom4(...).IsPrivate(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).IsPrivate(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).$M2(...).IsPrivate(...)
+    - pattern: netip.IPv4Unspecified(...).IsPrivate(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).IsPrivate(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).$M2(...).IsPrivate(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).IsPrivate(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).IsPrivate(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).$M2(...).IsPrivate(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).IsPrivate(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).IsPrivate(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).$M2(...).IsPrivate(...)
+    - pattern: netip.IPv6Loopback(...).IsPrivate(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).IsPrivate(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).$M2(...).IsPrivate(...)
+    - pattern: netip.IPv6Unspecified(...).IsPrivate(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).IsPrivate(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).$M2(...).IsPrivate(...)
+    - pattern: netip.MustParseAddr(...).IsPrivate(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).IsPrivate(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).$M2(...).IsPrivate(...)
+  - pattern-inside: |
+      import "net/netip"
+      ...
+- id: poi-go-sanitizer-allowlist--net_netip-Addr-IsUnspecified
+  message: 'sanitizer/allowlist: net/netip.Addr.IsUnspecified'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net/netip.Addr.IsUnspecified
+    pkg: net/netip
+    symbol_kind: method
+    since: go1.18
+    note: 'address-class check: the SSRF-defence idiom'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *netip.Addr).IsUnspecified(...)'
+    - pattern: '($X : netip.Addr).IsUnspecified(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Next(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Prev(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).Unmap(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Addr).WithZone(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.AddrPort).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Prefix).Addr(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom16(...)
+            ...
+        - pattern-inside: |
+            $X := netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.AddrFrom4(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.AddrFromSlice(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv4Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllNodes(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6LinkLocalAllRouters(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Loopback(...)
+            ...
+        - pattern-inside: |
+            $X := netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.IPv6Unspecified(...)
+            ...
+        - pattern-inside: |
+            $X := netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.MustParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.ParseAddr(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.ParseAddr(...)
+            ...
+      - pattern: $X.IsUnspecified(...)
+    - pattern: '($Y : *netip.Addr).Next(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.Addr).Next(...).$M1(...).$M2(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.Addr).Prev(...).$M1(...).$M2(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.Addr).Unmap(...).$M1(...).$M2(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.Addr).WithZone(...).$M1(...).$M2(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.AddrPort).Addr(...).$M1(...).$M2(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).IsUnspecified(...)'
+    - pattern: '($Y : *netip.Prefix).Addr(...).$M1(...).$M2(...).IsUnspecified(...)'
+    - pattern: netip.AddrFrom16(...).IsUnspecified(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).IsUnspecified(...)
+    - pattern: netip.AddrFrom16(...).$M1(...).$M2(...).IsUnspecified(...)
+    - pattern: netip.AddrFrom4(...).IsUnspecified(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).IsUnspecified(...)
+    - pattern: netip.AddrFrom4(...).$M1(...).$M2(...).IsUnspecified(...)
+    - pattern: netip.IPv4Unspecified(...).IsUnspecified(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).IsUnspecified(...)
+    - pattern: netip.IPv4Unspecified(...).$M1(...).$M2(...).IsUnspecified(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).IsUnspecified(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).IsUnspecified(...)
+    - pattern: netip.IPv6LinkLocalAllNodes(...).$M1(...).$M2(...).IsUnspecified(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).IsUnspecified(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).IsUnspecified(...)
+    - pattern: netip.IPv6LinkLocalAllRouters(...).$M1(...).$M2(...).IsUnspecified(...)
+    - pattern: netip.IPv6Loopback(...).IsUnspecified(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).IsUnspecified(...)
+    - pattern: netip.IPv6Loopback(...).$M1(...).$M2(...).IsUnspecified(...)
+    - pattern: netip.IPv6Unspecified(...).IsUnspecified(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).IsUnspecified(...)
+    - pattern: netip.IPv6Unspecified(...).$M1(...).$M2(...).IsUnspecified(...)
+    - pattern: netip.MustParseAddr(...).IsUnspecified(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).IsUnspecified(...)
+    - pattern: netip.MustParseAddr(...).$M1(...).$M2(...).IsUnspecified(...)
+  - pattern-inside: |
+      import "net/netip"
+      ...
+- id: poi-go-sanitizer-allowlist--net_netip-Prefix-Contains
+  message: 'sanitizer/allowlist: net/netip.Prefix.Contains'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net/netip.Prefix.Contains
+    pkg: net/netip
+    symbol_kind: method
+    since: go1.18
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *netip.Prefix).Contains(...)'
+    - pattern: '($X : netip.Prefix).Contains(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *netip.Addr).Prefix(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *netip.Addr).Prefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *netip.Prefix).Masked(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *netip.Prefix).Masked(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *netip.Prefix).Masked(...)
+            ...
+        - pattern-inside: |
+            $X := netip.MustParsePrefix(...)
+            ...
+        - pattern-inside: |
+            $X = netip.MustParsePrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.MustParsePrefix(...)
+            ...
+        - pattern-inside: |
+            $X, $E := netip.ParsePrefix(...)
+            ...
+        - pattern-inside: |
+            $X, $E = netip.ParsePrefix(...)
+            ...
+        - pattern-inside: |
+            $X := netip.PrefixFrom(...)
+            ...
+        - pattern-inside: |
+            $X = netip.PrefixFrom(...)
+            ...
+        - pattern-inside: |
+            var $X = netip.PrefixFrom(...)
+            ...
+      - pattern: $X.Contains(...)
+    - pattern: '($Y : *netip.Prefix).Masked(...).Contains(...)'
+    - pattern: '($Y : *netip.Prefix).Masked(...).$M1(...).Contains(...)'
+    - pattern: '($Y : *netip.Prefix).Masked(...).$M1(...).$M2(...).Contains(...)'
+    - pattern: netip.MustParsePrefix(...).Contains(...)
+    - pattern: netip.MustParsePrefix(...).$M1(...).Contains(...)
+    - pattern: netip.MustParsePrefix(...).$M1(...).$M2(...).Contains(...)
+    - pattern: netip.PrefixFrom(...).Contains(...)
+    - pattern: netip.PrefixFrom(...).$M1(...).Contains(...)
+    - pattern: netip.PrefixFrom(...).$M1(...).$M2(...).Contains(...)
+  - pattern-inside: |
+      import "net/netip"
+      ...
+- id: poi-go-sanitizer-encode-url--net_url-PathEscape
+  message: 'sanitizer/encode-url: net/url.PathEscape'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: net/url.PathEscape
+    pkg: net/url
+    symbol_kind: func
+    since: go1.8
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: url.PathEscape(...)
+  - pattern-inside: |
+      import "net/url"
+      ...
+- id: poi-go-sanitizer-encode-url--net_url-QueryEscape
+  message: 'sanitizer/encode-url: net/url.QueryEscape'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: net/url.QueryEscape
+    pkg: net/url
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: url.QueryEscape(...)
+  - pattern-inside: |
+      import "net/url"
+      ...
+- id: poi-go-sanitizer-encode-url--net_url-Values-Encode
+  message: 'sanitizer/encode-url: net/url.Values.Encode'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: net/url.Values.Encode
+    pkg: net/url
+    symbol_kind: method
+    since: go1
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *url.Values).Encode(...)'
+    - pattern: '($X : url.Values).Encode(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *url.URL).Query(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *url.URL).Query(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *url.URL).Query(...)
+            ...
+        - pattern-inside: |
+            $X, $E := url.ParseQuery(...)
+            ...
+        - pattern-inside: |
+            $X, $E = url.ParseQuery(...)
+            ...
+      - pattern: $X.Encode(...)
+    - pattern: '($Y : *url.URL).Query(...).Encode(...)'
+    - pattern: '($Y : *url.URL).Query(...).$M1(...).Encode(...)'
+    - pattern: '($Y : *url.URL).Query(...).$M1(...).$M2(...).Encode(...)'
+  - pattern-inside: |
+      import "net/url"
+      ...
+- id: poi-go-sanitizer-path-normalize--os-OpenInRoot
+  message: 'sanitizer/path-normalize: os.OpenInRoot'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: os.OpenInRoot
+    pkg: os
+    symbol_kind: func
+    since: go1.24
+    args:
+    - 1
+    note: confined to the root, symlinks included
+    map: maps/go.yaml
+  patterns:
+  - pattern: os.OpenInRoot(...)
+  - pattern-inside: |
+      import "os"
+      ...
+- id: poi-go-sanitizer-path-normalize--os-OpenRoot
+  message: 'sanitizer/path-normalize: os.OpenRoot'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: os.OpenRoot
+    pkg: os
+    symbol_kind: func
+    since: go1.24
+    args:
+    - 0
+    note: 'returns an os.Root: every operation through it is confined to the directory'
+    map: maps/go.yaml
+  patterns:
+  - pattern: os.OpenRoot(...)
+  - pattern-inside: |
+      import "os"
+      ...
+- id: poi-go-sanitizer-path-normalize--path-Base
+  message: 'sanitizer/path-normalize: path.Base'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: path.Base
+    pkg: path
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: path.Base(...)
+  - pattern-inside: |
+      import "path"
+      ...
+- id: poi-go-sanitizer-path-normalize--path-Clean
+  message: 'sanitizer/path-normalize: path.Clean'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: path.Clean
+    pkg: path
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: path.Clean(...)
+  - pattern-inside: |
+      import "path"
+      ...
+- id: poi-go-sanitizer-path-normalize--path_filepath-Abs
+  message: 'sanitizer/path-normalize: path/filepath.Abs'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: path/filepath.Abs
+    pkg: path/filepath
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    note: cleans and anchors to cwd; does NOT confine
+    map: maps/go.yaml
+  patterns:
+  - pattern: filepath.Abs(...)
+  - pattern-inside: |
+      import "path/filepath"
+      ...
+- id: poi-go-sanitizer-path-normalize--path_filepath-Base
+  message: 'sanitizer/path-normalize: path/filepath.Base'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: path/filepath.Base
+    pkg: path/filepath
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    note: strips directories — a common traversal mitigation
+    map: maps/go.yaml
+  patterns:
+  - pattern: filepath.Base(...)
+  - pattern-inside: |
+      import "path/filepath"
+      ...
+- id: poi-go-sanitizer-path-normalize--path_filepath-Clean
+  message: 'sanitizer/path-normalize: path/filepath.Clean'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: path/filepath.Clean
+    pkg: path/filepath
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    note: does NOT confine to a root; `..` survives at the front of a relative path
+    map: maps/go.yaml
+  patterns:
+  - pattern: filepath.Clean(...)
+  - pattern-inside: |
+      import "path/filepath"
+      ...
+- id: poi-go-sanitizer-path-normalize--path_filepath-EvalSymlinks
+  message: 'sanitizer/path-normalize: path/filepath.EvalSymlinks'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: path/filepath.EvalSymlinks
+    pkg: path/filepath
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    note: resolves symlinks — used before containment checks
+    map: maps/go.yaml
+  patterns:
+  - pattern: filepath.EvalSymlinks(...)
+  - pattern-inside: |
+      import "path/filepath"
+      ...
+- id: poi-go-sanitizer-path-normalize--path_filepath-HasPrefix
+  message: 'sanitizer/path-normalize: path/filepath.HasPrefix'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: path/filepath.HasPrefix
+    pkg: path/filepath
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    deprecated: go1.16
+    note: deprecated and WRONG for containment (/a/bc has prefix /a/b)
+    map: maps/go.yaml
+  patterns:
+  - pattern: filepath.HasPrefix(...)
+  - pattern-inside: |
+      import "path/filepath"
+      ...
+- id: poi-go-sanitizer-path-normalize--path_filepath-IsLocal
+  message: 'sanitizer/path-normalize: path/filepath.IsLocal'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: path/filepath.IsLocal
+    pkg: path/filepath
+    symbol_kind: func
+    since: go1.20
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: filepath.IsLocal(...)
+  - pattern-inside: |
+      import "path/filepath"
+      ...
+- id: poi-go-sanitizer-path-normalize--path_filepath-Localize
+  message: 'sanitizer/path-normalize: path/filepath.Localize'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: path/filepath.Localize
+    pkg: path/filepath
+    symbol_kind: func
+    since: go1.23
+    args:
+    - 0
+    returns:
+    - 0
+    note: rejects paths that are not local
+    map: maps/go.yaml
+  patterns:
+  - pattern: filepath.Localize(...)
+  - pattern-inside: |
+      import "path/filepath"
+      ...
+- id: poi-go-sanitizer-path-normalize--path_filepath-Rel
+  message: 'sanitizer/path-normalize: path/filepath.Rel'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: path/filepath.Rel
+    pkg: path/filepath
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    returns:
+    - 0
+    note: 'containment check idiom: Rel then reject a `..` prefix'
+    map: maps/go.yaml
+  patterns:
+  - pattern: filepath.Rel(...)
+  - pattern-inside: |
+      import "path/filepath"
+      ...
+- id: poi-go-sanitizer-allowlist--regexp-Match
+  message: 'sanitizer/allowlist: regexp.Match'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: regexp.Match
+    pkg: regexp
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    note: 'validation: a pattern without ^…$ anchors lets surrounding input through'
+    map: maps/go.yaml
+  patterns:
+  - pattern: regexp.Match(...)
+  - pattern-inside: |
+      import "regexp"
+      ...
+- id: poi-go-sanitizer-allowlist--regexp-MatchReader
+  message: 'sanitizer/allowlist: regexp.MatchReader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: regexp.MatchReader
+    pkg: regexp
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    note: 'validation: a pattern without ^…$ anchors lets surrounding input through'
+    map: maps/go.yaml
+  patterns:
+  - pattern: regexp.MatchReader(...)
+  - pattern-inside: |
+      import "regexp"
+      ...
+- id: poi-go-sanitizer-allowlist--regexp-MatchString
+  message: 'sanitizer/allowlist: regexp.MatchString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: regexp.MatchString
+    pkg: regexp
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    note: 'validation: a pattern without ^…$ anchors lets surrounding input through'
+    map: maps/go.yaml
+  patterns:
+  - pattern: regexp.MatchString(...)
+  - pattern-inside: |
+      import "regexp"
+      ...
+- id: poi-go-sanitizer-allowlist--regexp-Regexp-Match
+  message: 'sanitizer/allowlist: regexp.Regexp.Match'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: regexp.Regexp.Match
+    pkg: regexp
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    note: 'validation: a pattern without ^…$ anchors lets surrounding input through'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *regexp.Regexp).Match(...)'
+    - pattern: '($X : regexp.Regexp).Match(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := regexp.Compile(...)
+            ...
+        - pattern-inside: |
+            $X, $E = regexp.Compile(...)
+            ...
+        - pattern-inside: |
+            $X, $E := regexp.CompilePOSIX(...)
+            ...
+        - pattern-inside: |
+            $X, $E = regexp.CompilePOSIX(...)
+            ...
+        - pattern-inside: |
+            $X := regexp.MustCompile(...)
+            ...
+        - pattern-inside: |
+            $X = regexp.MustCompile(...)
+            ...
+        - pattern-inside: |
+            var $X = regexp.MustCompile(...)
+            ...
+        - pattern-inside: |
+            $X := regexp.MustCompilePOSIX(...)
+            ...
+        - pattern-inside: |
+            $X = regexp.MustCompilePOSIX(...)
+            ...
+        - pattern-inside: |
+            var $X = regexp.MustCompilePOSIX(...)
+            ...
+      - pattern: $X.Match(...)
+    - pattern: regexp.MustCompile(...).Match(...)
+    - pattern: regexp.MustCompile(...).$M1(...).Match(...)
+    - pattern: regexp.MustCompile(...).$M1(...).$M2(...).Match(...)
+    - pattern: regexp.MustCompilePOSIX(...).Match(...)
+    - pattern: regexp.MustCompilePOSIX(...).$M1(...).Match(...)
+    - pattern: regexp.MustCompilePOSIX(...).$M1(...).$M2(...).Match(...)
+  - pattern-inside: |
+      import "regexp"
+      ...
+- id: poi-go-sanitizer-allowlist--regexp-Regexp-MatchReader
+  message: 'sanitizer/allowlist: regexp.Regexp.MatchReader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: regexp.Regexp.MatchReader
+    pkg: regexp
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    note: 'validation: a pattern without ^…$ anchors lets surrounding input through'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *regexp.Regexp).MatchReader(...)'
+    - pattern: '($X : regexp.Regexp).MatchReader(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := regexp.Compile(...)
+            ...
+        - pattern-inside: |
+            $X, $E = regexp.Compile(...)
+            ...
+        - pattern-inside: |
+            $X, $E := regexp.CompilePOSIX(...)
+            ...
+        - pattern-inside: |
+            $X, $E = regexp.CompilePOSIX(...)
+            ...
+        - pattern-inside: |
+            $X := regexp.MustCompile(...)
+            ...
+        - pattern-inside: |
+            $X = regexp.MustCompile(...)
+            ...
+        - pattern-inside: |
+            var $X = regexp.MustCompile(...)
+            ...
+        - pattern-inside: |
+            $X := regexp.MustCompilePOSIX(...)
+            ...
+        - pattern-inside: |
+            $X = regexp.MustCompilePOSIX(...)
+            ...
+        - pattern-inside: |
+            var $X = regexp.MustCompilePOSIX(...)
+            ...
+      - pattern: $X.MatchReader(...)
+    - pattern: regexp.MustCompile(...).MatchReader(...)
+    - pattern: regexp.MustCompile(...).$M1(...).MatchReader(...)
+    - pattern: regexp.MustCompile(...).$M1(...).$M2(...).MatchReader(...)
+    - pattern: regexp.MustCompilePOSIX(...).MatchReader(...)
+    - pattern: regexp.MustCompilePOSIX(...).$M1(...).MatchReader(...)
+    - pattern: regexp.MustCompilePOSIX(...).$M1(...).$M2(...).MatchReader(...)
+  - pattern-inside: |
+      import "regexp"
+      ...
+- id: poi-go-sanitizer-allowlist--regexp-Regexp-MatchString
+  message: 'sanitizer/allowlist: regexp.Regexp.MatchString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: regexp.Regexp.MatchString
+    pkg: regexp
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    note: 'validation: a pattern without ^…$ anchors lets surrounding input through'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *regexp.Regexp).MatchString(...)'
+    - pattern: '($X : regexp.Regexp).MatchString(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := regexp.Compile(...)
+            ...
+        - pattern-inside: |
+            $X, $E = regexp.Compile(...)
+            ...
+        - pattern-inside: |
+            $X, $E := regexp.CompilePOSIX(...)
+            ...
+        - pattern-inside: |
+            $X, $E = regexp.CompilePOSIX(...)
+            ...
+        - pattern-inside: |
+            $X := regexp.MustCompile(...)
+            ...
+        - pattern-inside: |
+            $X = regexp.MustCompile(...)
+            ...
+        - pattern-inside: |
+            var $X = regexp.MustCompile(...)
+            ...
+        - pattern-inside: |
+            $X := regexp.MustCompilePOSIX(...)
+            ...
+        - pattern-inside: |
+            $X = regexp.MustCompilePOSIX(...)
+            ...
+        - pattern-inside: |
+            var $X = regexp.MustCompilePOSIX(...)
+            ...
+      - pattern: $X.MatchString(...)
+    - pattern: regexp.MustCompile(...).MatchString(...)
+    - pattern: regexp.MustCompile(...).$M1(...).MatchString(...)
+    - pattern: regexp.MustCompile(...).$M1(...).$M2(...).MatchString(...)
+    - pattern: regexp.MustCompilePOSIX(...).MatchString(...)
+    - pattern: regexp.MustCompilePOSIX(...).$M1(...).MatchString(...)
+    - pattern: regexp.MustCompilePOSIX(...).$M1(...).$M2(...).MatchString(...)
+  - pattern-inside: |
+      import "regexp"
+      ...
+- id: poi-go-sanitizer-type-coerce--strconv-Atoi
+  message: 'sanitizer/type-coerce: strconv.Atoi'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: strconv.Atoi
+    pkg: strconv
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: strconv.Atoi(...)
+  - pattern-inside: |
+      import "strconv"
+      ...
+- id: poi-go-sanitizer-type-coerce--strconv-ParseBool
+  message: 'sanitizer/type-coerce: strconv.ParseBool'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: strconv.ParseBool
+    pkg: strconv
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: strconv.ParseBool(...)
+  - pattern-inside: |
+      import "strconv"
+      ...
+- id: poi-go-sanitizer-type-coerce--strconv-ParseComplex
+  message: 'sanitizer/type-coerce: strconv.ParseComplex'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: strconv.ParseComplex
+    pkg: strconv
+    symbol_kind: func
+    since: go1.15
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: strconv.ParseComplex(...)
+  - pattern-inside: |
+      import "strconv"
+      ...
+- id: poi-go-sanitizer-type-coerce--strconv-ParseFloat
+  message: 'sanitizer/type-coerce: strconv.ParseFloat'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: strconv.ParseFloat
+    pkg: strconv
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: strconv.ParseFloat(...)
+  - pattern-inside: |
+      import "strconv"
+      ...
+- id: poi-go-sanitizer-type-coerce--strconv-ParseInt
+  message: 'sanitizer/type-coerce: strconv.ParseInt'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: strconv.ParseInt
+    pkg: strconv
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: strconv.ParseInt(...)
+  - pattern-inside: |
+      import "strconv"
+      ...
+- id: poi-go-sanitizer-type-coerce--strconv-ParseUint
+  message: 'sanitizer/type-coerce: strconv.ParseUint'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: strconv.ParseUint
+    pkg: strconv
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: strconv.ParseUint(...)
+  - pattern-inside: |
+      import "strconv"
+      ...
+- id: poi-go-sanitizer-escape-html--text_template-HTMLEscape
+  message: 'sanitizer/escape-html: text/template.HTMLEscape'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: text/template.HTMLEscape
+    pkg: text/template
+    symbol_kind: func
+    since: go1
+    note: explicit escaping — needed in text/template, redundant in html/template
+    map: maps/go.yaml
+  patterns:
+  - pattern: template.HTMLEscape(...)
+  - pattern-inside: |
+      import "text/template"
+      ...
+  - pattern-not-inside: |
+      import "html/template"
+      ...
+- id: poi-go-sanitizer-escape-html--text_template-HTMLEscapeString
+  message: 'sanitizer/escape-html: text/template.HTMLEscapeString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: text/template.HTMLEscapeString
+    pkg: text/template
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: template.HTMLEscapeString(...)
+  - pattern-inside: |
+      import "text/template"
+      ...
+  - pattern-not-inside: |
+      import "html/template"
+      ...
+- id: poi-go-sanitizer-escape-html--text_template-HTMLEscaper
+  message: 'sanitizer/escape-html: text/template.HTMLEscaper'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: text/template.HTMLEscaper
+    pkg: text/template
+    symbol_kind: func
+    since: go1
+    note: explicit escaping — needed in text/template, redundant in html/template
+    map: maps/go.yaml
+  patterns:
+  - pattern: template.HTMLEscaper(...)
+  - pattern-inside: |
+      import "text/template"
+      ...
+  - pattern-not-inside: |
+      import "html/template"
+      ...
+- id: poi-go-sanitizer-escape-html--text_template-JSEscape
+  message: 'sanitizer/escape-html: text/template.JSEscape'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: text/template.JSEscape
+    pkg: text/template
+    symbol_kind: func
+    since: go1
+    note: explicit escaping — needed in text/template, redundant in html/template
+    map: maps/go.yaml
+  patterns:
+  - pattern: template.JSEscape(...)
+  - pattern-inside: |
+      import "text/template"
+      ...
+  - pattern-not-inside: |
+      import "html/template"
+      ...
+- id: poi-go-sanitizer-escape-html--text_template-JSEscapeString
+  message: 'sanitizer/escape-html: text/template.JSEscapeString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: text/template.JSEscapeString
+    pkg: text/template
+    symbol_kind: func
+    since: go1
+    note: explicit escaping — needed in text/template, redundant in html/template
+    map: maps/go.yaml
+  patterns:
+  - pattern: template.JSEscapeString(...)
+  - pattern-inside: |
+      import "text/template"
+      ...
+  - pattern-not-inside: |
+      import "html/template"
+      ...
+- id: poi-go-sanitizer-escape-html--text_template-JSEscaper
+  message: 'sanitizer/escape-html: text/template.JSEscaper'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: text/template.JSEscaper
+    pkg: text/template
+    symbol_kind: func
+    since: go1
+    note: explicit escaping — needed in text/template, redundant in html/template
+    map: maps/go.yaml
+  patterns:
+  - pattern: template.JSEscaper(...)
+  - pattern-inside: |
+      import "text/template"
+      ...
+  - pattern-not-inside: |
+      import "html/template"
+      ...
+- id: poi-go-sanitizer-encode-url--text_template-URLQueryEscaper
+  message: 'sanitizer/encode-url: text/template.URLQueryEscaper'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: text/template.URLQueryEscaper
+    pkg: text/template
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: template.URLQueryEscaper(...)
+  - pattern-inside: |
+      import "text/template"
+      ...
+  - pattern-not-inside: |
+      import "html/template"
+      ...

@@ -1,0 +1,23 @@
+rules:
+- id: bare-exec
+  languages: [php]
+  severity: INFO
+  message: exec
+  pattern: exec(...)
+- id: qualified-exec
+  languages: [php]
+  severity: INFO
+  message: \exec
+  pattern: \exec(...)
+- id: guarded-exec
+  languages: [php]
+  severity: INFO
+  message: guarded
+  patterns:
+  - pattern: exec(...)
+  - pattern-not-inside: |
+      use function $F;
+      ...
+  - pattern-not-inside: |
+      function exec(...) { ... }
+      ...

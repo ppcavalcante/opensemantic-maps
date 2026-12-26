@@ -1,0 +1,8 @@
+# php-map slice 2 (P28): the include constructs with skip_literal [0] (C61), over the pinned surface
+lang: php
+surface: coverage/php-api-surface.txt
+entries:
+  - {api: language.include, role: sink, facet: code-eval, skip_literal: [0]}
+  - {api: language.include_once, role: sink, facet: code-eval, skip_literal: [0]}
+  - {api: language.require, role: sink, facet: code-eval, skip_literal: [0]}
+  - {api: language.require_once, role: sink, facet: code-eval, skip_literal: [0]}

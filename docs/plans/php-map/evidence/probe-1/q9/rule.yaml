@@ -1,0 +1,96 @@
+rules:
+- id: fifty
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern-either:
+  - pattern: exec(...)
+  - pattern: system(...)
+  - pattern: passthru(...)
+  - pattern: shell_exec(...)
+  - pattern: popen(...)
+  - pattern: proc_open(...)
+  - pattern: file_get_contents(...)
+  - pattern: file_put_contents(...)
+  - pattern: fopen(...)
+  - pattern: unlink(...)
+  - pattern: rename(...)
+  - pattern: copy(...)
+  - pattern: mkdir(...)
+  - pattern: rmdir(...)
+  - pattern: unserialize(...)
+  - pattern: md5(...)
+  - pattern: sha1(...)
+  - pattern: base64_decode(...)
+  - pattern: curl_exec(...)
+  - pattern: curl_init(...)
+  - pattern: mail(...)
+  - pattern: header(...)
+  - pattern: setcookie(...)
+  - pattern: move_uploaded_file(...)
+  - pattern: readfile(...)
+  - pattern: include_path(...)
+  - pattern: parse_str(...)
+  - pattern: extract(...)
+  - pattern: preg_replace(...)
+  - pattern: assert(...)
+  - pattern: new PDO(...)
+  - pattern: new ZipArchive(...)
+  - pattern: new SplFileObject(...)
+  - pattern: new DateTime(...)
+  - pattern: new mysqli(...)
+  - pattern: new SoapClient(...)
+  - pattern: new DOMDocument(...)
+  - pattern: new SimpleXMLElement(...)
+  - pattern: new ReflectionClass(...)
+  - pattern: new PharData(...)
+  - patterns:
+    - pattern: $X->query(...)
+    - metavariable-type:
+        metavariable: $X
+        type: PDO
+  - patterns:
+    - pattern: $X->exec(...)
+    - metavariable-type:
+        metavariable: $X
+        type: PDO
+  - patterns:
+    - pattern: $X->prepare(...)
+    - metavariable-type:
+        metavariable: $X
+        type: PDO
+  - patterns:
+    - pattern: $X->query(...)
+    - metavariable-type:
+        metavariable: $X
+        type: mysqli
+  - patterns:
+    - pattern: $X->extractTo(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ZipArchive
+  - patterns:
+    - pattern: $X->fwrite(...)
+    - metavariable-type:
+        metavariable: $X
+        type: SplFileObject
+  - patterns:
+    - pattern: $X->loadXML(...)
+    - metavariable-type:
+        metavariable: $X
+        type: DOMDocument
+  - patterns:
+    - pattern: $X->__call(...)
+    - metavariable-type:
+        metavariable: $X
+        type: SoapClient
+  - patterns:
+    - pattern: $X->newInstance(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ReflectionClass
+  - patterns:
+    - pattern: $X->extractTo(...)
+    - metavariable-type:
+        metavariable: $X
+        type: PharData

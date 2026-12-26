@@ -1,0 +1,675 @@
+{
+ "_generated": "by build/coverage.py from coverage/javascript-api-surface.txt \u2014 do not edit",
+ "lang": "javascript",
+ "surface": "coverage/javascript-api-surface.txt",
+ "summary": {
+  "symbols": 17120,
+  "mapped": 950,
+  "excluded": 16170,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 60,
+  "packages_done": 60,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "class": {
+   "excluded": 85,
+   "mapped": 26
+  },
+  "event": {
+   "excluded": 425,
+   "mapped": 90
+  },
+  "function": {
+   "excluded": 405,
+   "mapped": 406
+  },
+  "interface": {
+   "excluded": 1075
+  },
+  "method": {
+   "excluded": 5389,
+   "mapped": 282
+  },
+  "property": {
+   "excluded": 7745,
+   "mapped": 127
+  },
+  "variable": {
+   "excluded": 1046,
+   "mapped": 19
+  }
+ },
+ "packages": {
+  "assert": {
+   "symbols": 58,
+   "mapped": 1,
+   "excluded": 57,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 1
+   }
+  },
+  "assert/strict": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "async_hooks": {
+   "symbols": 95,
+   "mapped": 2,
+   "excluded": 93,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2
+   }
+  },
+  "buffer": {
+   "symbols": 49,
+   "mapped": 0,
+   "excluded": 49,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "child_process": {
+   "symbols": 503,
+   "mapped": 26,
+   "excluded": 477,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 12,
+    "source": 18
+   }
+  },
+  "cluster": {
+   "symbols": 101,
+   "mapped": 11,
+   "excluded": 90,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 2,
+    "sink": 7,
+    "source": 2
+   }
+  },
+  "console": {
+   "symbols": 31,
+   "mapped": 13,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 13
+   }
+  },
+  "crypto": {
+   "symbols": 2125,
+   "mapped": 114,
+   "excluded": 2011,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 109,
+    "guard": 4,
+    "sink": 1
+   }
+  },
+  "dgram": {
+   "symbols": 78,
+   "mapped": 8,
+   "excluded": 70,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 4,
+    "sink": 3,
+    "source": 1
+   }
+  },
+  "diagnostics_channel": {
+   "symbols": 56,
+   "mapped": 0,
+   "excluded": 56,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "dns": {
+   "symbols": 212,
+   "mapped": 48,
+   "excluded": 164,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 48,
+    "source": 2
+   }
+  },
+  "dns/promises": {
+   "symbols": 65,
+   "mapped": 32,
+   "excluded": 33,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 32,
+    "source": 4
+   }
+  },
+  "domain": {
+   "symbols": 25,
+   "mapped": 0,
+   "excluded": 25,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "events": {
+   "symbols": 111,
+   "mapped": 0,
+   "excluded": 111,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "ffi": {
+   "symbols": 115,
+   "mapped": 34,
+   "excluded": 81,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 34
+   }
+  },
+  "fs": {
+   "symbols": 782,
+   "mapped": 118,
+   "excluded": 664,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 18,
+    "sanitizer": 3,
+    "sink": 92,
+    "source": 17
+   }
+  },
+  "fs/promises": {
+   "symbols": 125,
+   "mapped": 43,
+   "excluded": 82,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 6,
+    "sanitizer": 1,
+    "sink": 31,
+    "source": 11
+   }
+  },
+  "globalThis": {
+   "symbols": 3273,
+   "mapped": 156,
+   "excluded": 3117,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 7,
+    "crypto": 20,
+    "entrypoint": 35,
+    "guard": 1,
+    "propagator": 14,
+    "sanitizer": 10,
+    "sink": 61,
+    "source": 10
+   }
+  },
+  "http": {
+   "symbols": 708,
+   "mapped": 47,
+   "excluded": 661,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 15,
+    "entrypoint": 9,
+    "sanitizer": 2,
+    "sink": 6,
+    "source": 24
+   }
+  },
+  "http2": {
+   "symbols": 1456,
+   "mapped": 63,
+   "excluded": 1393,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 17,
+    "entrypoint": 17,
+    "sink": 7,
+    "source": 26
+   }
+  },
+  "https": {
+   "symbols": 284,
+   "mapped": 27,
+   "excluded": 257,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 15,
+    "entrypoint": 10,
+    "sink": 2
+   }
+  },
+  "inspector": {
+   "symbols": 729,
+   "mapped": 2,
+   "excluded": 727,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "sink": 2
+   }
+  },
+  "inspector/promises": {
+   "symbols": 62,
+   "mapped": 1,
+   "excluded": 61,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "module": {
+   "symbols": 102,
+   "mapped": 6,
+   "excluded": 96,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 6
+   }
+  },
+  "net": {
+   "symbols": 319,
+   "mapped": 13,
+   "excluded": 306,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "entrypoint": 4,
+    "sanitizer": 4,
+    "sink": 3,
+    "source": 1
+   }
+  },
+  "os": {
+   "symbols": 216,
+   "mapped": 0,
+   "excluded": 216,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "path": {
+   "symbols": 26,
+   "mapped": 6,
+   "excluded": 20,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3,
+    "sanitizer": 4
+   }
+  },
+  "perf_hooks": {
+   "symbols": 274,
+   "mapped": 0,
+   "excluded": 274,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "process": {
+   "symbols": 130,
+   "mapped": 0,
+   "excluded": 130,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "punycode": {
+   "symbols": 8,
+   "mapped": 2,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2
+   }
+  },
+  "querystring": {
+   "symbols": 13,
+   "mapped": 4,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 3
+   }
+  },
+  "quic": {
+   "symbols": 308,
+   "mapped": 8,
+   "excluded": 300,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 3,
+    "entrypoint": 1,
+    "guard": 1,
+    "sink": 1,
+    "source": 3
+   }
+  },
+  "readline": {
+   "symbols": 75,
+   "mapped": 4,
+   "excluded": 71,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 4
+   }
+  },
+  "readline/promises": {
+   "symbols": 49,
+   "mapped": 2,
+   "excluded": 47,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 2
+   }
+  },
+  "repl": {
+   "symbols": 106,
+   "mapped": 7,
+   "excluded": 99,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4,
+    "source": 4
+   }
+  },
+  "sea": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "sqlite": {
+   "symbols": 159,
+   "mapped": 20,
+   "excluded": 139,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 5,
+    "guard": 1,
+    "sink": 11,
+    "source": 6
+   }
+  },
+  "stream": {
+   "symbols": 518,
+   "mapped": 2,
+   "excluded": 516,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2
+   }
+  },
+  "stream/consumers": {
+   "symbols": 6,
+   "mapped": 6,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 5,
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "stream/iter": {
+   "symbols": 177,
+   "mapped": 10,
+   "excluded": 167,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 10
+   }
+  },
+  "stream/promises": {
+   "symbols": 11,
+   "mapped": 1,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1
+   }
+  },
+  "stream/web": {
+   "symbols": 180,
+   "mapped": 1,
+   "excluded": 179,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1
+   }
+  },
+  "string_decoder": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "test": {
+   "symbols": 424,
+   "mapped": 1,
+   "excluded": 423,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "test/reporters": {
+   "symbols": 158,
+   "mapped": 0,
+   "excluded": 158,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "timers": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "timers/promises": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "tls": {
+   "symbols": 462,
+   "mapped": 31,
+   "excluded": 431,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 19,
+    "entrypoint": 5,
+    "guard": 2,
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "trace_events": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "tty": {
+   "symbols": 253,
+   "mapped": 2,
+   "excluded": 251,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "url": {
+   "symbols": 157,
+   "mapped": 9,
+   "excluded": 148,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 7,
+    "sanitizer": 2
+   }
+  },
+  "util": {
+   "symbols": 183,
+   "mapped": 6,
+   "excluded": 177,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 4,
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "util/types": {
+   "symbols": 43,
+   "mapped": 0,
+   "excluded": 43,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "v8": {
+   "symbols": 144,
+   "mapped": 8,
+   "excluded": 136,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3,
+    "sink": 5,
+    "source": 3
+   }
+  },
+  "vfs": {
+   "symbols": 21,
+   "mapped": 1,
+   "excluded": 20,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "vm": {
+   "symbols": 141,
+   "mapped": 12,
+   "excluded": 129,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 12
+   }
+  },
+  "wasi": {
+   "symbols": 17,
+   "mapped": 3,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "sink": 2
+   }
+  },
+  "worker_threads": {
+   "symbols": 149,
+   "mapped": 1,
+   "excluded": 148,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "zlib": {
+   "symbols": 1181,
+   "mapped": 30,
+   "excluded": 1151,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 30
+   }
+  },
+  "zlib/iter": {
+   "symbols": 40,
+   "mapped": 8,
+   "excluded": 32,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 8
+   }
+  }
+ }
+}

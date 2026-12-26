@@ -1,0 +1,2806 @@
+# GENERATED from maps/go-ext-echo.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-Add
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.Add'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.Add
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    - 2
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).Add(...)'
+    - pattern: '($X : echo.Echo).Add(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.Add(...)
+    - pattern: '($Y : *echo.Context).Echo(...).Add(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).Add(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).Add(...)'
+    - pattern: echo.New(...).Add(...)
+    - pattern: echo.New(...).$M1(...).Add(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).Add(...)
+    - pattern: echo.NewVirtualHostHandler(...).Add(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).Add(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).Add(...)
+    - pattern: echo.NewWithConfig(...).Add(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).Add(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).Add(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-AddRoute
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.AddRoute'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.AddRoute
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: route registration (a Route value)
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).AddRoute(...)'
+    - pattern: '($X : echo.Echo).AddRoute(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.AddRoute(...)
+      - pattern-not: echo.AddRoute(...)
+      - pattern-not: middleware.AddRoute(...)
+      - pattern-not: '($X : *echo.Group).AddRoute(...)'
+      - pattern-not: '($X : echo.Group).AddRoute(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.AddRoute(...)
+    - pattern: '($Y : *echo.Context).Echo(...).AddRoute(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).AddRoute(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).AddRoute(...)'
+    - pattern: echo.New(...).AddRoute(...)
+    - pattern: echo.New(...).$M1(...).AddRoute(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).AddRoute(...)
+    - pattern: echo.NewVirtualHostHandler(...).AddRoute(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).AddRoute(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).AddRoute(...)
+    - pattern: echo.NewWithConfig(...).AddRoute(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).AddRoute(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).AddRoute(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-Any
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.Any'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.Any
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).Any(...)'
+    - pattern: '($X : echo.Echo).Any(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.Any(...)
+      - pattern-not: echo.Any(...)
+      - pattern-not: middleware.Any(...)
+      - pattern-not: '($X : *echo.Group).Any(...)'
+      - pattern-not: '($X : echo.Group).Any(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.Any(...)
+    - pattern: '($Y : *echo.Context).Echo(...).Any(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).Any(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).Any(...)'
+    - pattern: echo.New(...).Any(...)
+    - pattern: echo.New(...).$M1(...).Any(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).Any(...)
+    - pattern: echo.NewVirtualHostHandler(...).Any(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).Any(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).Any(...)
+    - pattern: echo.NewWithConfig(...).Any(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).Any(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).Any(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-CONNECT
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.CONNECT'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.CONNECT
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).CONNECT(...)'
+    - pattern: '($X : echo.Echo).CONNECT(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.CONNECT(...)
+      - pattern-not: echo.CONNECT(...)
+      - pattern-not: middleware.CONNECT(...)
+      - pattern-not: '($X : *echo.Group).CONNECT(...)'
+      - pattern-not: '($X : echo.Group).CONNECT(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.CONNECT(...)
+    - pattern: '($Y : *echo.Context).Echo(...).CONNECT(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).CONNECT(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).CONNECT(...)'
+    - pattern: echo.New(...).CONNECT(...)
+    - pattern: echo.New(...).$M1(...).CONNECT(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).CONNECT(...)
+    - pattern: echo.NewVirtualHostHandler(...).CONNECT(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).CONNECT(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).CONNECT(...)
+    - pattern: echo.NewWithConfig(...).CONNECT(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).CONNECT(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).CONNECT(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-DELETE
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.DELETE'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.DELETE
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).DELETE(...)'
+    - pattern: '($X : echo.Echo).DELETE(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.DELETE(...)
+      - pattern-not: echo.DELETE(...)
+      - pattern-not: middleware.DELETE(...)
+      - pattern-not: '($X : *echo.Group).DELETE(...)'
+      - pattern-not: '($X : echo.Group).DELETE(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.DELETE(...)
+    - pattern: '($Y : *echo.Context).Echo(...).DELETE(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: echo.New(...).DELETE(...)
+    - pattern: echo.New(...).$M1(...).DELETE(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).DELETE(...)
+    - pattern: echo.NewVirtualHostHandler(...).DELETE(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).DELETE(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).DELETE(...)
+    - pattern: echo.NewWithConfig(...).DELETE(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).DELETE(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).DELETE(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-File
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.File'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.File
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).File(...)'
+    - pattern: '($X : echo.Echo).File(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.File(...)
+      - pattern-not: echo.File(...)
+      - pattern-not: middleware.File(...)
+      - pattern-not: '($X : *echo.Context).File(...)'
+      - pattern-not: '($X : echo.Context).File(...)'
+      - pattern-not: '($X : *echo.Group).File(...)'
+      - pattern-not: '($X : echo.Group).File(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.File(...)
+    - pattern: '($Y : *echo.Context).Echo(...).File(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).File(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).File(...)'
+    - pattern: echo.New(...).File(...)
+    - pattern: echo.New(...).$M1(...).File(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).File(...)
+    - pattern: echo.NewVirtualHostHandler(...).File(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).File(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).File(...)
+    - pattern: echo.NewWithConfig(...).File(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).File(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).File(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-FileFS
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.FileFS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.FileFS
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).FileFS(...)'
+    - pattern: '($X : echo.Echo).FileFS(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.FileFS(...)
+      - pattern-not: echo.FileFS(...)
+      - pattern-not: middleware.FileFS(...)
+      - pattern-not: '($X : *echo.Context).FileFS(...)'
+      - pattern-not: '($X : echo.Context).FileFS(...)'
+      - pattern-not: '($X : *echo.Group).FileFS(...)'
+      - pattern-not: '($X : echo.Group).FileFS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.FileFS(...)
+    - pattern: '($Y : *echo.Context).Echo(...).FileFS(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).FileFS(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).FileFS(...)'
+    - pattern: echo.New(...).FileFS(...)
+    - pattern: echo.New(...).$M1(...).FileFS(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).FileFS(...)
+    - pattern: echo.NewVirtualHostHandler(...).FileFS(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).FileFS(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).FileFS(...)
+    - pattern: echo.NewWithConfig(...).FileFS(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).FileFS(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).FileFS(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-GET
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.GET'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.GET
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).GET(...)'
+    - pattern: '($X : echo.Echo).GET(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.GET(...)
+      - pattern-not: echo.GET(...)
+      - pattern-not: middleware.GET(...)
+      - pattern-not: '($X : *echo.Group).GET(...)'
+      - pattern-not: '($X : echo.Group).GET(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.GET(...)
+    - pattern: '($Y : *echo.Context).Echo(...).GET(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).GET(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).GET(...)'
+    - pattern: echo.New(...).GET(...)
+    - pattern: echo.New(...).$M1(...).GET(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).GET(...)
+    - pattern: echo.NewVirtualHostHandler(...).GET(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).GET(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).GET(...)
+    - pattern: echo.NewWithConfig(...).GET(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).GET(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).GET(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-HEAD
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.HEAD'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.HEAD
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).HEAD(...)'
+    - pattern: '($X : echo.Echo).HEAD(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.HEAD(...)
+      - pattern-not: echo.HEAD(...)
+      - pattern-not: middleware.HEAD(...)
+      - pattern-not: '($X : *echo.Group).HEAD(...)'
+      - pattern-not: '($X : echo.Group).HEAD(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.HEAD(...)
+    - pattern: '($Y : *echo.Context).Echo(...).HEAD(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: echo.New(...).HEAD(...)
+    - pattern: echo.New(...).$M1(...).HEAD(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).HEAD(...)
+    - pattern: echo.NewVirtualHostHandler(...).HEAD(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).HEAD(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).HEAD(...)
+    - pattern: echo.NewWithConfig(...).HEAD(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).HEAD(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).HEAD(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-Match
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.Match'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.Match
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    - 2
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).Match(...)'
+    - pattern: '($X : echo.Echo).Match(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.Match(...)
+    - pattern: '($Y : *echo.Context).Echo(...).Match(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).Match(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).Match(...)'
+    - pattern: echo.New(...).Match(...)
+    - pattern: echo.New(...).$M1(...).Match(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).Match(...)
+    - pattern: echo.NewVirtualHostHandler(...).Match(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).Match(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).Match(...)
+    - pattern: echo.NewWithConfig(...).Match(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).Match(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).Match(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-OPTIONS
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.OPTIONS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.OPTIONS
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).OPTIONS(...)'
+    - pattern: '($X : echo.Echo).OPTIONS(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.OPTIONS(...)
+      - pattern-not: echo.OPTIONS(...)
+      - pattern-not: middleware.OPTIONS(...)
+      - pattern-not: '($X : *echo.Group).OPTIONS(...)'
+      - pattern-not: '($X : echo.Group).OPTIONS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.OPTIONS(...)
+    - pattern: '($Y : *echo.Context).Echo(...).OPTIONS(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: echo.New(...).OPTIONS(...)
+    - pattern: echo.New(...).$M1(...).OPTIONS(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).OPTIONS(...)
+    - pattern: echo.NewVirtualHostHandler(...).OPTIONS(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).OPTIONS(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).OPTIONS(...)
+    - pattern: echo.NewWithConfig(...).OPTIONS(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).OPTIONS(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).OPTIONS(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-PATCH
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.PATCH'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.PATCH
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).PATCH(...)'
+    - pattern: '($X : echo.Echo).PATCH(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.PATCH(...)
+      - pattern-not: echo.PATCH(...)
+      - pattern-not: middleware.PATCH(...)
+      - pattern-not: '($X : *echo.Group).PATCH(...)'
+      - pattern-not: '($X : echo.Group).PATCH(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.PATCH(...)
+    - pattern: '($Y : *echo.Context).Echo(...).PATCH(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: echo.New(...).PATCH(...)
+    - pattern: echo.New(...).$M1(...).PATCH(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).PATCH(...)
+    - pattern: echo.NewVirtualHostHandler(...).PATCH(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).PATCH(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).PATCH(...)
+    - pattern: echo.NewWithConfig(...).PATCH(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).PATCH(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).PATCH(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-POST
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.POST'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.POST
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).POST(...)'
+    - pattern: '($X : echo.Echo).POST(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.POST(...)
+      - pattern-not: echo.POST(...)
+      - pattern-not: middleware.POST(...)
+      - pattern-not: '($X : *echo.Group).POST(...)'
+      - pattern-not: '($X : echo.Group).POST(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.POST(...)
+    - pattern: '($Y : *echo.Context).Echo(...).POST(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).POST(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).POST(...)'
+    - pattern: echo.New(...).POST(...)
+    - pattern: echo.New(...).$M1(...).POST(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).POST(...)
+    - pattern: echo.NewVirtualHostHandler(...).POST(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).POST(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).POST(...)
+    - pattern: echo.NewWithConfig(...).POST(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).POST(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).POST(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-PUT
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.PUT'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.PUT
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).PUT(...)'
+    - pattern: '($X : echo.Echo).PUT(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.PUT(...)
+      - pattern-not: echo.PUT(...)
+      - pattern-not: middleware.PUT(...)
+      - pattern-not: '($X : *echo.Group).PUT(...)'
+      - pattern-not: '($X : echo.Group).PUT(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.PUT(...)
+    - pattern: '($Y : *echo.Context).Echo(...).PUT(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: echo.New(...).PUT(...)
+    - pattern: echo.New(...).$M1(...).PUT(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).PUT(...)
+    - pattern: echo.NewVirtualHostHandler(...).PUT(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).PUT(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).PUT(...)
+    - pattern: echo.NewWithConfig(...).PUT(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).PUT(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).PUT(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-QUERY
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.QUERY'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.QUERY
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).QUERY(...)'
+    - pattern: '($X : echo.Echo).QUERY(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.QUERY(...)
+      - pattern-not: echo.QUERY(...)
+      - pattern-not: middleware.QUERY(...)
+      - pattern-not: '($X : *echo.Group).QUERY(...)'
+      - pattern-not: '($X : echo.Group).QUERY(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.QUERY(...)
+    - pattern: '($Y : *echo.Context).Echo(...).QUERY(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).QUERY(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).QUERY(...)'
+    - pattern: echo.New(...).QUERY(...)
+    - pattern: echo.New(...).$M1(...).QUERY(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).QUERY(...)
+    - pattern: echo.NewVirtualHostHandler(...).QUERY(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).QUERY(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).QUERY(...)
+    - pattern: echo.NewWithConfig(...).QUERY(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).QUERY(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).QUERY(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-RouteNotFound
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.RouteNotFound'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.RouteNotFound
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).RouteNotFound(...)'
+    - pattern: '($X : echo.Echo).RouteNotFound(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.RouteNotFound(...)
+      - pattern-not: echo.RouteNotFound(...)
+      - pattern-not: middleware.RouteNotFound(...)
+      - pattern-not: '($X : *echo.Group).RouteNotFound(...)'
+      - pattern-not: '($X : echo.Group).RouteNotFound(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.RouteNotFound(...)
+    - pattern: '($Y : *echo.Context).Echo(...).RouteNotFound(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).RouteNotFound(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).RouteNotFound(...)'
+    - pattern: echo.New(...).RouteNotFound(...)
+    - pattern: echo.New(...).$M1(...).RouteNotFound(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).RouteNotFound(...)
+    - pattern: echo.NewVirtualHostHandler(...).RouteNotFound(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).RouteNotFound(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).RouteNotFound(...)
+    - pattern: echo.NewWithConfig(...).RouteNotFound(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).RouteNotFound(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).RouteNotFound(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-Start
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.Start'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.Start
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).Start(...)'
+    - pattern: '($X : echo.Echo).Start(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.Start(...)
+    - pattern: '($Y : *echo.Context).Echo(...).Start(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).Start(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).Start(...)'
+    - pattern: echo.New(...).Start(...)
+    - pattern: echo.New(...).$M1(...).Start(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).Start(...)
+    - pattern: echo.NewVirtualHostHandler(...).Start(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).Start(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).Start(...)
+    - pattern: echo.NewWithConfig(...).Start(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).Start(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).Start(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-Static
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.Static'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.Static
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).Static(...)'
+    - pattern: '($X : echo.Echo).Static(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.Static(...)
+      - pattern-not: echo.Static(...)
+      - pattern-not: middleware.Static(...)
+      - pattern-not: '($X : *echo.Group).Static(...)'
+      - pattern-not: '($X : echo.Group).Static(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.Static(...)
+    - pattern: '($Y : *echo.Context).Echo(...).Static(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).Static(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).Static(...)'
+    - pattern: echo.New(...).Static(...)
+    - pattern: echo.New(...).$M1(...).Static(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).Static(...)
+    - pattern: echo.NewVirtualHostHandler(...).Static(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).Static(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).Static(...)
+    - pattern: echo.NewWithConfig(...).Static(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).Static(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).Static(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-StaticFS
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.StaticFS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.StaticFS
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).StaticFS(...)'
+    - pattern: '($X : echo.Echo).StaticFS(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.StaticFS(...)
+      - pattern-not: echo.StaticFS(...)
+      - pattern-not: middleware.StaticFS(...)
+      - pattern-not: '($X : *echo.Group).StaticFS(...)'
+      - pattern-not: '($X : echo.Group).StaticFS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.StaticFS(...)
+    - pattern: '($Y : *echo.Context).Echo(...).StaticFS(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: echo.New(...).StaticFS(...)
+    - pattern: echo.New(...).$M1(...).StaticFS(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).StaticFS(...)
+    - pattern: echo.NewVirtualHostHandler(...).StaticFS(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).StaticFS(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).StaticFS(...)
+    - pattern: echo.NewWithConfig(...).StaticFS(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).StaticFS(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).StaticFS(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Echo-TRACE
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Echo.TRACE'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Echo.TRACE
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Echo).TRACE(...)'
+    - pattern: '($X : echo.Echo).TRACE(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/labstack/echo/v5"
+          ...
+      - pattern: $X.TRACE(...)
+      - pattern-not: echo.TRACE(...)
+      - pattern-not: middleware.TRACE(...)
+      - pattern-not: '($X : *echo.Group).TRACE(...)'
+      - pattern-not: '($X : echo.Group).TRACE(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Context).Echo(...)
+            ...
+        - pattern-inside: |
+            $X := echo.New(...)
+            ...
+        - pattern-inside: |
+            $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.New(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewVirtualHostHandler(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewWithConfig(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewWithConfig(...)
+            ...
+      - pattern: $X.TRACE(...)
+    - pattern: '($Y : *echo.Context).Echo(...).TRACE(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).TRACE(...)'
+    - pattern: '($Y : *echo.Context).Echo(...).$M1(...).$M2(...).TRACE(...)'
+    - pattern: echo.New(...).TRACE(...)
+    - pattern: echo.New(...).$M1(...).TRACE(...)
+    - pattern: echo.New(...).$M1(...).$M2(...).TRACE(...)
+    - pattern: echo.NewVirtualHostHandler(...).TRACE(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).TRACE(...)
+    - pattern: echo.NewVirtualHostHandler(...).$M1(...).$M2(...).TRACE(...)
+    - pattern: echo.NewWithConfig(...).TRACE(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).TRACE(...)
+    - pattern: echo.NewWithConfig(...).$M1(...).$M2(...).TRACE(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-Add
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.Add'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.Add
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    - 2
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).Add(...)'
+    - pattern: '($X : echo.Group).Add(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.Add(...)
+    - pattern: '($Y : *echo.Echo).Group(...).Add(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).Add(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).Add(...)'
+    - pattern: '($Y : *echo.Group).Group(...).Add(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).Add(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).Add(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-AddRoute
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.AddRoute'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.AddRoute
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: route registration (a Route value)
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).AddRoute(...)'
+    - pattern: '($X : echo.Group).AddRoute(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.AddRoute(...)
+    - pattern: '($Y : *echo.Echo).Group(...).AddRoute(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).AddRoute(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).AddRoute(...)'
+    - pattern: '($Y : *echo.Group).Group(...).AddRoute(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).AddRoute(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).AddRoute(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-Any
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.Any'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.Any
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).Any(...)'
+    - pattern: '($X : echo.Group).Any(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.Any(...)
+    - pattern: '($Y : *echo.Echo).Group(...).Any(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).Any(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *echo.Group).Group(...).Any(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).Any(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).Any(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-CONNECT
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.CONNECT'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.CONNECT
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).CONNECT(...)'
+    - pattern: '($X : echo.Group).CONNECT(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.CONNECT(...)
+    - pattern: '($Y : *echo.Echo).Group(...).CONNECT(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).CONNECT(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).CONNECT(...)'
+    - pattern: '($Y : *echo.Group).Group(...).CONNECT(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).CONNECT(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).CONNECT(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-DELETE
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.DELETE'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.DELETE
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).DELETE(...)'
+    - pattern: '($X : echo.Group).DELETE(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.DELETE(...)
+    - pattern: '($Y : *echo.Echo).Group(...).DELETE(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *echo.Group).Group(...).DELETE(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).DELETE(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-File
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.File'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.File
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).File(...)'
+    - pattern: '($X : echo.Group).File(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.File(...)
+    - pattern: '($Y : *echo.Echo).Group(...).File(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).File(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).File(...)'
+    - pattern: '($Y : *echo.Group).Group(...).File(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).File(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).File(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-FileFS
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.FileFS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.FileFS
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).FileFS(...)'
+    - pattern: '($X : echo.Group).FileFS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.FileFS(...)
+    - pattern: '($Y : *echo.Echo).Group(...).FileFS(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).FileFS(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).FileFS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).FileFS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).FileFS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).FileFS(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-GET
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.GET'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.GET
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).GET(...)'
+    - pattern: '($X : echo.Group).GET(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.GET(...)
+    - pattern: '($Y : *echo.Echo).Group(...).GET(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).GET(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *echo.Group).Group(...).GET(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).GET(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).GET(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-HEAD
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.HEAD'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.HEAD
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).HEAD(...)'
+    - pattern: '($X : echo.Group).HEAD(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.HEAD(...)
+    - pattern: '($Y : *echo.Echo).Group(...).HEAD(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *echo.Group).Group(...).HEAD(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).HEAD(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-Match
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.Match'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.Match
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 1
+    - 2
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).Match(...)'
+    - pattern: '($X : echo.Group).Match(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.Match(...)
+    - pattern: '($Y : *echo.Echo).Group(...).Match(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).Match(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *echo.Group).Group(...).Match(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).Match(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).Match(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-OPTIONS
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.OPTIONS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.OPTIONS
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).OPTIONS(...)'
+    - pattern: '($X : echo.Group).OPTIONS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.OPTIONS(...)
+    - pattern: '($Y : *echo.Echo).Group(...).OPTIONS(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).OPTIONS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).OPTIONS(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-PATCH
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.PATCH'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.PATCH
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).PATCH(...)'
+    - pattern: '($X : echo.Group).PATCH(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.PATCH(...)
+    - pattern: '($Y : *echo.Echo).Group(...).PATCH(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *echo.Group).Group(...).PATCH(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).PATCH(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-POST
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.POST'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.POST
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).POST(...)'
+    - pattern: '($X : echo.Group).POST(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.POST(...)
+    - pattern: '($Y : *echo.Echo).Group(...).POST(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).POST(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *echo.Group).Group(...).POST(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).POST(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).POST(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-PUT
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.PUT'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.PUT
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).PUT(...)'
+    - pattern: '($X : echo.Group).PUT(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.PUT(...)
+    - pattern: '($Y : *echo.Echo).Group(...).PUT(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *echo.Group).Group(...).PUT(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).PUT(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-QUERY
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.QUERY'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.QUERY
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).QUERY(...)'
+    - pattern: '($X : echo.Group).QUERY(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.QUERY(...)
+    - pattern: '($Y : *echo.Echo).Group(...).QUERY(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).QUERY(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).QUERY(...)'
+    - pattern: '($Y : *echo.Group).Group(...).QUERY(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).QUERY(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).QUERY(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-RouteNotFound
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.RouteNotFound'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.RouteNotFound
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).RouteNotFound(...)'
+    - pattern: '($X : echo.Group).RouteNotFound(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.RouteNotFound(...)
+    - pattern: '($Y : *echo.Echo).Group(...).RouteNotFound(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).RouteNotFound(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).RouteNotFound(...)'
+    - pattern: '($Y : *echo.Group).Group(...).RouteNotFound(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).RouteNotFound(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).RouteNotFound(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-Static
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.Static'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.Static
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).Static(...)'
+    - pattern: '($X : echo.Group).Static(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.Static(...)
+    - pattern: '($Y : *echo.Echo).Group(...).Static(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).Static(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *echo.Group).Group(...).Static(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).Static(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).Static(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-StaticFS
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.StaticFS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.StaticFS
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).StaticFS(...)'
+    - pattern: '($X : echo.Group).StaticFS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.StaticFS(...)
+    - pattern: '($Y : *echo.Echo).Group(...).StaticFS(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).StaticFS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).StaticFS(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-Group-TRACE
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.Group.TRACE'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.Group.TRACE
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Group).TRACE(...)'
+    - pattern: '($X : echo.Group).TRACE(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Group).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Group).Group(...)
+            ...
+      - pattern: $X.TRACE(...)
+    - pattern: '($Y : *echo.Echo).Group(...).TRACE(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).TRACE(...)'
+    - pattern: '($Y : *echo.Echo).Group(...).$M1(...).$M2(...).TRACE(...)'
+    - pattern: '($Y : *echo.Group).Group(...).TRACE(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).TRACE(...)'
+    - pattern: '($Y : *echo.Group).Group(...).$M1(...).$M2(...).TRACE(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-HandlerFunc
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.HandlerFunc'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.HandlerFunc
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: type
+    since: v5.3.1
+    note: 'matched as a SIGNATURE: any func/method/literal taking (*echo.Context)'
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: func $F($P0 *echo.Context) { ... }
+    - pattern: func ($S $T) $F($P0 *echo.Context) { ... }
+    - pattern: func ($T) $F($P0 *echo.Context) { ... }
+    - pattern: func($P0 *echo.Context) { ... }
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-StartConfig-Start
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.StartConfig.Start'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.StartConfig.Start
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    note: server start
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.StartConfig).Start(...)'
+    - pattern: '($X : echo.StartConfig).Start(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_labstack_echo_v5-StartConfig-StartTLS
+  message: 'entrypoint/http-handler: github.com/labstack/echo/v5.StartConfig.StartTLS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/labstack/echo/v5.StartConfig.StartTLS
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    note: server start
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.StartConfig).StartTLS(...)'
+    - pattern: '($X : echo.StartConfig).StartTLS(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...

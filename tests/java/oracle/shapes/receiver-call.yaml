@@ -1,0 +1,90 @@
+# A generator emits, for an id t.m, a typed receiver of t in every written form
+# of t: the qualified name; the simple name, for java.lang alone and otherwise
+# guarded by an import of t (single-type or on-demand), which a for-each, final
+# or instanceof-pattern variable needs; the raw type and the parameterised
+# forms; a class literal for Class; an array element; a catch-clause receiver
+# for an exception type; and a classic-for-header local (with and without an
+# update clause) (ENGINE-NOTES §9b).
+rules:
+  - id: receiver-call
+    languages: [java]
+    severity: INFO
+    message: receiver-call
+    pattern-either:
+      - pattern: (java.lang.String $X).trim(...)
+      - pattern: (String $X).trim(...)
+      - pattern: (java.lang.String[] $A)[$I].trim(...)
+      - pattern: (String[] $A)[$I].trim(...)
+      - pattern: (java.util.List $X).add(...)
+      - pattern: (java.util.List<$A> $X).add(...)
+      - pattern: (java.util.List $X).get(...)
+      - pattern: (java.util.List<$A> $X).get(...)
+      - pattern: (java.util.List<? extends $A> $X).get(...)
+      - pattern: (java.util.List<? super $A> $X).get(...)
+      - pattern: (java.util.List<?> $X).get(...)
+      - pattern: (java.util.Map<?, ?> $X).entrySet(...)
+      - pattern: (java.util.Map<$A, $B> $X).entrySet(...)
+      - pattern: (java.util.Map $X).entrySet(...)
+      - pattern: (Class<?>[] $A)[$I].getName(...)
+      - pattern: (java.util.regex.Pattern $X).matcher(...)
+      - pattern: (java.util.regex.Pattern[] $A)[$I].matcher(...)
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  import java.util.regex.Pattern;
+                  ...
+              - pattern-inside: |
+                  import java.util.regex.*;
+                  ...
+          - pattern-either:
+              - pattern: (Pattern $X).matcher(...)
+              - pattern: (Pattern[] $A)[$I].matcher(...)
+      - patterns:
+          - pattern-inside: |
+              for (java.util.regex.Pattern $X = $E; ...; ...) ...
+          - pattern: $X.matcher(...)
+      - patterns:
+          - pattern-inside: |
+              for (java.util.Iterator<$A> $X = $E; ...;) ...
+          - pattern-either:
+              - pattern: $X.hasNext(...)
+              - pattern: $X.next(...)
+      - pattern: (java.util.Map.Entry<$A, $B> $X).getKey(...)
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  import java.util.Map;
+                  ...
+              - pattern-inside: |
+                  import java.util.*;
+                  ...
+          - pattern: (Map.Entry<$A, $B> $X).getKey(...)
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  import java.util.Map.Entry;
+                  ...
+              - pattern-inside: |
+                  import java.util.Map.*;
+                  ...
+          - pattern: (Entry<$A, $B> $X).getKey(...)
+      - pattern: (java.util.Map $X).put(...)
+      - pattern: (java.util.Map<$A, $B> $X).put(...)
+      - pattern: (java.lang.StringBuilder $X).append(...)
+      - pattern: (StringBuilder $X).append(...)
+      - pattern: (java.util.logging.Logger $X).info(...)
+      - pattern: (java.lang.Class $X).getName(...)
+      - pattern: (Class $X).getName(...)
+      - pattern: (Class<$A> $X).getName(...)
+      - pattern: (Class<?> $X).getName(...)
+      - pattern: $T.class.getName(...)
+      - pattern: (Class $X).isAssignableFrom(...)
+      - pattern: (Class<$A> $X).isAssignableFrom(...)
+      - pattern: (Class<?> $X).isAssignableFrom(...)
+      - pattern: $T.class.isAssignableFrom(...)
+      - pattern: (java.io.BufferedReader $X).readLine(...)
+      - pattern: (java.net.URISyntaxException $X).getInput(...)
+      - patterns:
+          - pattern-inside: |
+              catch (java.net.URISyntaxException $X) { ... }
+          - pattern: $X.getInput(...)

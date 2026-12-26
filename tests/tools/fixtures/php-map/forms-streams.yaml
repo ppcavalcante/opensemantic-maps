@@ -1,0 +1,6 @@
+# php-map slice 2 (P29): the stream form, with both php:// and php://input mapped (C90)
+lang: php
+surface: tests/tools/fixtures/php-map/streams-surface.txt
+entries:
+  - {api: 'stream.php://input', role: source, facet: http-request}
+  - {api: 'stream.php://', role: source, facet: ipc}

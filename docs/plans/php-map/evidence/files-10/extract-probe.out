@@ -1,0 +1,44 @@
+PHP 8.5.12; libzip 1.12.1
+== PharData tar, member name ../evil.txt
+  open: ok; count() 1; offsetExists(stored name): true
+  extractTo(box/out): no exception
+  files under box/: ["box\/out\/evil.txt"]
+== PharData tar, member name sub/../../evil2.txt
+  open: ok; count() 1; offsetExists(stored name): true
+  extractTo(box/out): no exception
+  files under box/: ["box\/out\/evil2.txt"]
+== PharData tar, member name <W>/box/abs.txt
+  open: ok; count() 1; offsetExists(stored name): true
+  extractTo(box/out): no exception
+  files under box/: ["box\/out<W>\/box\/abs.txt"]
+== Phar tar (with .phar/stub.php and .phar/signature.bin members), member name ../evil.txt
+  open: ok; count() 2; offsetExists(stored name): true
+  extractTo(box/out): no exception
+  files under box/: ["box\/out\/evil.txt"]
+== Phar tar (with .phar/stub.php and .phar/signature.bin members), member name sub/../../evil2.txt
+  open: ok; count() 2; offsetExists(stored name): true
+  extractTo(box/out): no exception
+  files under box/: ["box\/out\/evil2.txt"]
+== Phar tar (with .phar/stub.php and .phar/signature.bin members), member name <W>/box/abs.txt
+  open: ok; count() 2; offsetExists(stored name): true
+  extractTo(box/out): no exception
+  files under box/: ["box\/out<W>\/box\/abs.txt"]
+== PharData tar, symlink member up -> .. then up/evil3.txt
+  open: ok; count() 2
+  warning: PharData::extractTo(<W>/box/out/up/evil3.txt): Failed to open stream: No such file or directory
+  extractTo(box/out): PharException: Extraction from phar "<W>/tl.tar" failed: Cannot extract "up/evil3.txt", could not open for writing "<W>/box/out/up/evil3.txt"
+  files under box/ (links listed as files): ["box\/out\/up"]
+  box/out/up: file
+  box/evil3.txt: absent
+== ZipArchive zip, member name ../evil.txt
+  open: ok; getNameIndex(0): "..\/evil.txt"
+  extractTo(box/out): true
+  files under box/: ["box\/out\/evil.txt"]
+== ZipArchive zip, member name sub/../../evil2.txt
+  open: ok; getNameIndex(0): "sub\/..\/..\/evil2.txt"
+  extractTo(box/out): true
+  files under box/: ["box\/out\/evil2.txt"]
+== ZipArchive zip, member name <W>/box/abs.txt
+  open: ok; getNameIndex(0): "<W>\/box\/abs.txt"
+  extractTo(box/out): true
+  files under box/: ["box\/out<W>\/box\/abs.txt"]

@@ -1,0 +1,330 @@
+# GENERATED from maps/go.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-guard-authn--crypto_hmac-Equal
+  message: 'guard/authn: crypto/hmac.Equal'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: crypto/hmac.Equal
+    pkg: crypto/hmac
+    symbol_kind: func
+    since: go1.1
+    args:
+    - 0
+    - 1
+    note: constant-time MAC comparison — absence where MACs are compared with == is the concern
+    map: maps/go.yaml
+  patterns:
+  - pattern: hmac.Equal(...)
+  - pattern-inside: |
+      import "crypto/hmac"
+      ...
+- id: poi-go-guard-authn--crypto_subtle-ConstantTimeCompare
+  message: 'guard/authn: crypto/subtle.ConstantTimeCompare'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: crypto/subtle.ConstantTimeCompare
+    pkg: crypto/subtle
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: subtle.ConstantTimeCompare(...)
+  - pattern-inside: |
+      import "crypto/subtle"
+      ...
+- id: poi-go-guard-authn--crypto_tls-Conn-VerifyHostname
+  message: 'guard/authn: crypto/tls.Conn.VerifyHostname'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: crypto/tls.Conn.VerifyHostname
+    pkg: crypto/tls
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *tls.Conn).VerifyHostname(...)'
+    - pattern: '($X : tls.Conn).VerifyHostname(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := tls.Client(...)
+            ...
+        - pattern-inside: |
+            $X = tls.Client(...)
+            ...
+        - pattern-inside: |
+            var $X = tls.Client(...)
+            ...
+        - pattern-inside: |
+            $X, $E := tls.Dial(...)
+            ...
+        - pattern-inside: |
+            $X, $E = tls.Dial(...)
+            ...
+        - pattern-inside: |
+            $X, $E := tls.DialWithDialer(...)
+            ...
+        - pattern-inside: |
+            $X, $E = tls.DialWithDialer(...)
+            ...
+        - pattern-inside: |
+            $X := tls.Server(...)
+            ...
+        - pattern-inside: |
+            $X = tls.Server(...)
+            ...
+        - pattern-inside: |
+            var $X = tls.Server(...)
+            ...
+      - pattern: $X.VerifyHostname(...)
+    - pattern: tls.Client(...).VerifyHostname(...)
+    - pattern: tls.Client(...).$M1(...).VerifyHostname(...)
+    - pattern: tls.Client(...).$M1(...).$M2(...).VerifyHostname(...)
+    - pattern: tls.Server(...).VerifyHostname(...)
+    - pattern: tls.Server(...).$M1(...).VerifyHostname(...)
+    - pattern: tls.Server(...).$M1(...).$M2(...).VerifyHostname(...)
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-guard-authn--crypto_x509-Certificate-Verify
+  message: 'guard/authn: crypto/x509.Certificate.Verify'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: crypto/x509.Certificate.Verify
+    pkg: crypto/x509
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    note: 'chain verification: the VerifyOptions decide what is trusted'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *x509.Certificate).Verify(...)'
+    - pattern: '($X : x509.Certificate).Verify(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+      - pattern: $X.Verify(...)
+    - pattern: '($Y : *httptest.Server).Certificate(...).Verify(...)'
+    - pattern: '($Y : *httptest.Server).Certificate(...).$M1(...).Verify(...)'
+    - pattern: '($Y : *httptest.Server).Certificate(...).$M1(...).$M2(...).Verify(...)'
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-guard-authn--crypto_x509-Certificate-VerifyHostname
+  message: 'guard/authn: crypto/x509.Certificate.VerifyHostname'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: crypto/x509.Certificate.VerifyHostname
+    pkg: crypto/x509
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *x509.Certificate).VerifyHostname(...)'
+    - pattern: '($X : x509.Certificate).VerifyHostname(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+      - pattern: $X.VerifyHostname(...)
+    - pattern: '($Y : *httptest.Server).Certificate(...).VerifyHostname(...)'
+    - pattern: '($Y : *httptest.Server).Certificate(...).$M1(...).VerifyHostname(...)'
+    - pattern: '($Y : *httptest.Server).Certificate(...).$M1(...).$M2(...).VerifyHostname(...)'
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-guard-csrf--net_http-CrossOriginProtection-Check
+  message: 'guard/csrf: net/http.CrossOriginProtection.Check'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: csrf
+    api: net/http.CrossOriginProtection.Check
+    pkg: net/http
+    symbol_kind: method
+    since: go1.25
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *http.CrossOriginProtection).Check(...)'
+    - pattern: '($X : http.CrossOriginProtection).Check(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := http.NewCrossOriginProtection(...)
+            ...
+        - pattern-inside: |
+            $X = http.NewCrossOriginProtection(...)
+            ...
+        - pattern-inside: |
+            var $X = http.NewCrossOriginProtection(...)
+            ...
+      - pattern: $X.Check(...)
+    - pattern: http.NewCrossOriginProtection(...).Check(...)
+    - pattern: http.NewCrossOriginProtection(...).$M1(...).Check(...)
+    - pattern: http.NewCrossOriginProtection(...).$M1(...).$M2(...).Check(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-guard-csrf--net_http-CrossOriginProtection-Handler
+  message: 'guard/csrf: net/http.CrossOriginProtection.Handler'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: csrf
+    api: net/http.CrossOriginProtection.Handler
+    pkg: net/http
+    symbol_kind: method
+    since: go1.25
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *http.CrossOriginProtection).Handler(...)'
+    - pattern: '($X : http.CrossOriginProtection).Handler(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := http.NewCrossOriginProtection(...)
+            ...
+        - pattern-inside: |
+            $X = http.NewCrossOriginProtection(...)
+            ...
+        - pattern-inside: |
+            var $X = http.NewCrossOriginProtection(...)
+            ...
+      - pattern: $X.Handler(...)
+    - pattern: http.NewCrossOriginProtection(...).Handler(...)
+    - pattern: http.NewCrossOriginProtection(...).$M1(...).Handler(...)
+    - pattern: http.NewCrossOriginProtection(...).$M1(...).$M2(...).Handler(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-guard-csrf--net_http-NewCrossOriginProtection
+  message: 'guard/csrf: net/http.NewCrossOriginProtection'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: csrf
+    api: net/http.NewCrossOriginProtection
+    pkg: net/http
+    symbol_kind: func
+    since: go1.25
+    map: maps/go.yaml
+  patterns:
+  - pattern: http.NewCrossOriginProtection(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-guard-authn--syscall-CertVerifyCertificateChainPolicy
+  message: 'guard/authn: syscall.CertVerifyCertificateChainPolicy'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: syscall.CertVerifyCertificateChainPolicy
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.CertVerifyCertificateChainPolicy(...)
+  - pattern-inside: |
+      import "syscall"
+      ...

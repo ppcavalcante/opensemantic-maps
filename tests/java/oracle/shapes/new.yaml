@@ -1,0 +1,19 @@
+# A generator emits `new T(...)` in every written form of T: the qualified name,
+# the simple name for java.lang, raw, diamond and parameterised.
+rules:
+  - id: new
+    languages: [java]
+    severity: INFO
+    message: new
+    pattern-either:
+      - pattern: new java.io.File(...)
+      - pattern: new java.io.FileInputStream(...)
+      - pattern: new java.io.IOException(...)
+      - pattern: new java.lang.StringBuilder(...)
+      - pattern: new StringBuilder(...)
+      - pattern: new java.util.ArrayList(...)
+      - pattern: new java.util.ArrayList<>(...)
+      - pattern: new java.util.ArrayList<$A>(...)
+      - pattern: new java.util.HashMap(...)
+      - pattern: new java.util.HashMap<>(...)
+      - pattern: new java.util.HashMap<$A, $B>(...)

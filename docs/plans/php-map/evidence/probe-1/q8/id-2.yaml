@@ -1,0 +1,2 @@
+rules:
+- {id: 'poi-php-source-$_GET', languages: [php], severity: INFO, message: x, pattern: exec(...)}

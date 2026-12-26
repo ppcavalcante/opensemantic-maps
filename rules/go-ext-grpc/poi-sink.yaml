@@ -1,0 +1,247 @@
+# GENERATED from maps/go-ext-grpc.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-sink-net-outbound--google-golang-org_grpc-ClientConn-Invoke
+  message: 'sink/net-outbound: google.golang.org/grpc.ClientConn.Invoke'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: google.golang.org/grpc.ClientConn.Invoke
+    pkg: google.golang.org/grpc
+    symbol_kind: method
+    since: v1.83.1
+    args:
+    - 1
+    - 2
+    note: 'a unary RPC: method name and request message'
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.ClientConn).Invoke(...)'
+    - pattern: '($X : grpc.ClientConn).Invoke(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := grpc.NewClient(...)
+            ...
+        - pattern-inside: |
+            $X, $E = grpc.NewClient(...)
+            ...
+      - pattern: $X.Invoke(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-sink-net-outbound--google-golang-org_grpc-ClientConn-NewStream
+  message: 'sink/net-outbound: google.golang.org/grpc.ClientConn.NewStream'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: google.golang.org/grpc.ClientConn.NewStream
+    pkg: google.golang.org/grpc
+    symbol_kind: method
+    since: v1.83.1
+    args:
+    - 2
+    note: opens a streaming RPC
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.ClientConn).NewStream(...)'
+    - pattern: '($X : grpc.ClientConn).NewStream(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := grpc.NewClient(...)
+            ...
+        - pattern-inside: |
+            $X, $E = grpc.NewClient(...)
+            ...
+      - pattern: $X.NewStream(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-sink-net-outbound--google-golang-org_grpc-ClientConnInterface-Invoke
+  message: 'sink/net-outbound: google.golang.org/grpc.ClientConnInterface.Invoke'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: google.golang.org/grpc.ClientConnInterface.Invoke
+    pkg: google.golang.org/grpc
+    symbol_kind: imethod
+    since: v1.83.1
+    args:
+    - 1
+    - 2
+    note: 'a unary RPC: method name and request message'
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.ClientConnInterface).Invoke(...)'
+    - pattern: '($X : grpc.ClientConnInterface).Invoke(...)'
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-sink-net-outbound--google-golang-org_grpc-ClientConnInterface-NewStream
+  message: 'sink/net-outbound: google.golang.org/grpc.ClientConnInterface.NewStream'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: google.golang.org/grpc.ClientConnInterface.NewStream
+    pkg: google.golang.org/grpc
+    symbol_kind: imethod
+    since: v1.83.1
+    args:
+    - 2
+    note: opens a streaming RPC
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.ClientConnInterface).NewStream(...)'
+    - pattern: '($X : grpc.ClientConnInterface).NewStream(...)'
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-sink-net-outbound--google-golang-org_grpc-Dial
+  message: 'sink/net-outbound: google.golang.org/grpc.Dial'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: google.golang.org/grpc.Dial
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    deprecated: v1.83.1
+    note: a connection to a target; its one fate is RPCs
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.Dial(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-sink-net-outbound--google-golang-org_grpc-DialContext
+  message: 'sink/net-outbound: google.golang.org/grpc.DialContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: google.golang.org/grpc.DialContext
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 1
+    deprecated: v1.83.1
+    note: a connection to a target; its one fate is RPCs
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.DialContext(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-sink-net-outbound--google-golang-org_grpc-Invoke
+  message: 'sink/net-outbound: google.golang.org/grpc.Invoke'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: google.golang.org/grpc.Invoke
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 1
+    - 2
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.Invoke(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-sink-net-outbound--google-golang-org_grpc-NewClient
+  message: 'sink/net-outbound: google.golang.org/grpc.NewClient'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: google.golang.org/grpc.NewClient
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    note: a connection to a target; its one fate is RPCs
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.NewClient(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-sink-net-outbound--google-golang-org_grpc-NewClientStream
+  message: 'sink/net-outbound: google.golang.org/grpc.NewClientStream'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: google.golang.org/grpc.NewClientStream
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 3
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.NewClientStream(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...

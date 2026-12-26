@@ -1,0 +1,333 @@
+freshrss +overlay: group-14 sink points 31 in 25 functions (json_decode's 21); sink-sanitizer 326 as classified, 314 without them, only through them 12; 321 without json_decode's, only through them 5; source-sink 34 as classified, 33 without them, only through them 1; 33 without json_decode's, only through them 1
+  app/Controllers/extensionController.php:47 getAvailableExtensionList [on sink-sanitizer]: 78 json.json_decode deserialize
+  app/Controllers/feedController.php:149 addAction [on sink-sanitizer]: 222 json.json_decode deserialize
+  app/Controllers/importExportController.php:403 importJson [not on sink-sanitizer]: 404 json.json_decode deserialize
+  app/Controllers/importExportController.php:350 ttrssXmlToJson [on sink-sanitizer]: 351 SimpleXML.simplexml_load_string deserialize, 373 json.json_decode deserialize
+  app/Controllers/subscriptionController.php:96 feedAction [not on sink-sanitizer]: 209 json.json_decode deserialize
+  app/Models/AttributesTrait.php:51 _attributes [on sink-sanitizer]: 53 json.json_decode deserialize
+  app/Models/CategoryDAO.php:22 addColumn [on sink-sanitizer]: 51 json.json_decode deserialize, 53 json.json_decode deserialize
+  app/Models/Entry.php:317 enclosures [on sink-sanitizer]: 330 dom.DOMDocument.loadHTML deserialize
+  app/Models/Entry.php:65 fromArray [on sink-sanitizer]: 74 json.json_decode deserialize
+  app/Models/Entry.php:925 getContentByParsing [on sink-sanitizer]: 956 dom.DOMDocument.loadHTML deserialize, 1039 dom.DOMDocument.loadHTML deserialize
+  app/Models/Entry.php:1069 loadCompleteContent [on sink-sanitizer]: 1115 dom.DOMDocument.loadHTML deserialize
+  app/Models/Feed.php:1023 extractJsonFromHtml [on sink-sanitizer]: 1032 dom.DOMDocument.loadHTML deserialize, 1051 json.json_decode deserialize
+  app/Models/Feed.php:1100 loadHtmlXpath [not on sink-sanitizer]: 1149 dom.DOMDocument.loadHTML deserialize, 1152 dom.DOMDocument.loadXML deserialize
+  app/Models/Feed.php:1061 loadJson [on sink-sanitizer]: 1084 json.json_decode deserialize
+  app/Models/Feed.php:1442 pubSubHubbubError [on sink-sanitizer]: 1446 json.json_decode deserialize
+  app/Models/Feed.php:1461 pubSubHubbubPrepare [on sink-sanitizer]: 1471 json.json_decode deserialize
+  app/Models/Feed.php:1407 pubSubHubbubState [on sink-sanitizer]: 1416 json.json_decode deserialize
+  app/Models/Feed.php:1526 pubSubHubbubSubscribe [not on sink-sanitizer]: 1541 json.json_decode deserialize, 1588 json.json_decode deserialize
+  app/Models/Themes.php:42 get_infos [on sink-sanitizer]: 48 json.json_decode deserialize
+  app/Utils/httpUtil.php:236 enforceHtmlBase [on sink-sanitizer]: 238 dom.DOMDocument.loadHTML deserialize
+  lib/Minz/ExtensionManager.php:57 init [on sink-sanitizer]: 86 json.json_decode deserialize
+  lib/Minz/Request.php:568 initJSON [on sink-sanitizer]: 576 json.json_decode deserialize
+  lib/Minz/Url.php:142 unserialize [on sink-sanitizer]: 143 json.json_decode deserialize
+  lib/favicons.php:28 searchFavicon [on sink-sanitizer]: 36 dom.DOMDocument.loadHTML deserialize
+  p/api/pshb.php:1 <file> [not on sink-sanitizer]: 50 json.json_decode deserialize
+  only through them, sink-sanitizer: app/Controllers/feedController.php:149 addAction (json_decode's)
+  only through them, sink-sanitizer: app/Controllers/importExportController.php:350 ttrssXmlToJson
+  only through them, sink-sanitizer: app/Models/AttributesTrait.php:51 _attributes (json_decode's)
+  only through them, sink-sanitizer: app/Models/Entry.php:317 enclosures
+  only through them, sink-sanitizer: app/Models/Entry.php:65 fromArray (json_decode's)
+  only through them, sink-sanitizer: app/Models/Entry.php:925 getContentByParsing
+  only through them, sink-sanitizer: app/Models/Entry.php:1069 loadCompleteContent
+  only through them, sink-sanitizer: app/Models/Feed.php:1023 extractJsonFromHtml
+  only through them, sink-sanitizer: app/Models/Feed.php:1061 loadJson (json_decode's)
+  only through them, sink-sanitizer: app/Utils/httpUtil.php:236 enforceHtmlBase
+  only through them, sink-sanitizer: lib/Minz/Url.php:142 unserialize (json_decode's)
+  only through them, sink-sanitizer: lib/favicons.php:28 searchFavicon
+  only through them, source-sink: app/Controllers/subscriptionController.php:96 feedAction (json_decode's)
+freshrss map: group-14 sink points 31 in 25 functions (json_decode's 21); sink-sanitizer 258 as classified, 245 without them, only through them 13; 252 without json_decode's, only through them 6; source-sink 34 as classified, 33 without them, only through them 1; 33 without json_decode's, only through them 1
+  app/Controllers/extensionController.php:47 getAvailableExtensionList [on sink-sanitizer]: 78 json.json_decode deserialize
+  app/Controllers/feedController.php:149 addAction [on sink-sanitizer]: 222 json.json_decode deserialize
+  app/Controllers/importExportController.php:403 importJson [not on sink-sanitizer]: 404 json.json_decode deserialize
+  app/Controllers/importExportController.php:350 ttrssXmlToJson [on sink-sanitizer]: 351 SimpleXML.simplexml_load_string deserialize, 373 json.json_decode deserialize
+  app/Controllers/subscriptionController.php:96 feedAction [not on sink-sanitizer]: 209 json.json_decode deserialize
+  app/Models/AttributesTrait.php:51 _attributes [on sink-sanitizer]: 53 json.json_decode deserialize
+  app/Models/CategoryDAO.php:22 addColumn [on sink-sanitizer]: 51 json.json_decode deserialize, 53 json.json_decode deserialize
+  app/Models/Entry.php:317 enclosures [on sink-sanitizer]: 330 dom.DOMDocument.loadHTML deserialize
+  app/Models/Entry.php:65 fromArray [on sink-sanitizer]: 74 json.json_decode deserialize
+  app/Models/Entry.php:925 getContentByParsing [on sink-sanitizer]: 956 dom.DOMDocument.loadHTML deserialize, 1039 dom.DOMDocument.loadHTML deserialize
+  app/Models/Entry.php:1069 loadCompleteContent [on sink-sanitizer]: 1115 dom.DOMDocument.loadHTML deserialize
+  app/Models/Feed.php:1023 extractJsonFromHtml [on sink-sanitizer]: 1032 dom.DOMDocument.loadHTML deserialize, 1051 json.json_decode deserialize
+  app/Models/Feed.php:1100 loadHtmlXpath [not on sink-sanitizer]: 1149 dom.DOMDocument.loadHTML deserialize, 1152 dom.DOMDocument.loadXML deserialize
+  app/Models/Feed.php:1061 loadJson [on sink-sanitizer]: 1084 json.json_decode deserialize
+  app/Models/Feed.php:1442 pubSubHubbubError [on sink-sanitizer]: 1446 json.json_decode deserialize
+  app/Models/Feed.php:1461 pubSubHubbubPrepare [on sink-sanitizer]: 1471 json.json_decode deserialize
+  app/Models/Feed.php:1407 pubSubHubbubState [on sink-sanitizer]: 1416 json.json_decode deserialize
+  app/Models/Feed.php:1526 pubSubHubbubSubscribe [not on sink-sanitizer]: 1541 json.json_decode deserialize, 1588 json.json_decode deserialize
+  app/Models/Themes.php:42 get_infos [on sink-sanitizer]: 48 json.json_decode deserialize
+  app/Utils/httpUtil.php:236 enforceHtmlBase [on sink-sanitizer]: 238 dom.DOMDocument.loadHTML deserialize
+  lib/Minz/ExtensionManager.php:57 init [on sink-sanitizer]: 86 json.json_decode deserialize
+  lib/Minz/Request.php:568 initJSON [on sink-sanitizer]: 576 json.json_decode deserialize
+  lib/Minz/Url.php:142 unserialize [on sink-sanitizer]: 143 json.json_decode deserialize
+  lib/favicons.php:28 searchFavicon [on sink-sanitizer]: 36 dom.DOMDocument.loadHTML deserialize
+  p/api/pshb.php:1 <file> [not on sink-sanitizer]: 50 json.json_decode deserialize
+  only through them, sink-sanitizer: app/Controllers/feedController.php:149 addAction (json_decode's)
+  only through them, sink-sanitizer: app/Controllers/importExportController.php:350 ttrssXmlToJson
+  only through them, sink-sanitizer: app/Models/AttributesTrait.php:51 _attributes (json_decode's)
+  only through them, sink-sanitizer: app/Models/CategoryDAO.php:22 addColumn (json_decode's)
+  only through them, sink-sanitizer: app/Models/Entry.php:317 enclosures
+  only through them, sink-sanitizer: app/Models/Entry.php:65 fromArray (json_decode's)
+  only through them, sink-sanitizer: app/Models/Entry.php:925 getContentByParsing
+  only through them, sink-sanitizer: app/Models/Entry.php:1069 loadCompleteContent
+  only through them, sink-sanitizer: app/Models/Feed.php:1023 extractJsonFromHtml
+  only through them, sink-sanitizer: app/Models/Feed.php:1061 loadJson (json_decode's)
+  only through them, sink-sanitizer: app/Utils/httpUtil.php:236 enforceHtmlBase
+  only through them, sink-sanitizer: lib/Minz/Url.php:142 unserialize (json_decode's)
+  only through them, sink-sanitizer: lib/favicons.php:28 searchFavicon
+  only through them, source-sink: app/Controllers/subscriptionController.php:96 feedAction (json_decode's)
+cacti +overlay: group-14 sink points 105 in 91 functions (json_decode's 71); sink-sanitizer 1045 as classified, 1014 without them, only through them 31; 1030 without json_decode's, only through them 15; source-sink 247 as classified, 243 without them, only through them 4; 244 without json_decode's, only through them 3
+  automation_graph_rules.php:221 automation_import_process [on sink-sanitizer]: 222 json.json_decode deserialize
+  automation_networks.php:180 automation_import_process [on sink-sanitizer]: 181 json.json_decode deserialize
+  automation_snmp.php:225 automation_import_process [on sink-sanitizer]: 226 json.json_decode deserialize
+  automation_templates.php:276 automation_import_process [on sink-sanitizer]: 277 json.json_decode deserialize
+  automation_tree_rules.php:229 automation_import_process [on sink-sanitizer]: 230 json.json_decode deserialize
+  cli/add_site.php:430 geocodeAddress [not on sink-sanitizer]: 466 json.json_decode deserialize
+  cli/audit_database.php:232 upgrade_database [on sink-sanitizer]: 297 standard.parse_ini_file file-read
+  cli/genmanifest.php:1 <file> [not on sink-sanitizer]: 144 SimpleXML.simplexml_load_string deserialize
+  cli/input_whitelist.php:1 <file> [on sink-sanitizer]: 109 json.json_decode deserialize, 159 json.json_decode deserialize
+  cli/install_cacti.php:314 get_install_option [not on sink-sanitizer]: 345 json.json_decode deserialize, 365 standard.parse_ini_file file-read
+  cli/rrdresize.php:1 <file> [on sink-sanitizer]: 565 json.json_decode deserialize, 565 SimpleXML.simplexml_load_string deserialize
+  cmd_realtime.php:1 <file> [not on sink-sanitizer]: 176 json.json_decode deserialize
+  data_source_profiles.php:387 profile_import_process [on sink-sanitizer]: 388 json.json_decode deserialize
+  data_source_profiles.php:428 profile_validate_upload [on sink-sanitizer]: 476 json.json_decode deserialize
+  graph_json.php:1 <file> [not on sink-sanitizer]: 238 json.json_decode deserialize
+  graphs_new.php:305 create_graphs_new_filter [on sink-sanitizer]: 425 dom.DOMDocument.loadHTML deserialize
+  host.php:732 create_host_edit_filter [on sink-sanitizer]: 827 dom.DOMDocument.loadHTML deserialize
+  include/auth.php:1 <file> [not on sink-sanitizer]: 164 json.json_decode deserialize
+  install/functions.php:942 install_setup_get_templates [on sink-sanitizer]: 994 SimpleXML.simplexml_load_string deserialize, 1019 json.json_decode deserialize
+  install/step_json.php:1 <file> [on sink-sanitizer]: 91 json.json_decode deserialize
+  lib/Auth/AbstractLoginProvider.php:40 __construct [on sink-sanitizer]: 52 json.json_decode deserialize
+  lib/Auth/AbstractLoginProvider.php:97 existingParameter [on sink-sanitizer]: 102 json.json_decode deserialize
+  lib/Auth/AbstractLoginProvider.php:342 loadAutoAssignmentRules [on sink-sanitizer]: 356 json.json_decode deserialize
+  lib/Auth/AbstractLoginProvider.php:406 purgeAutoAssignments [on sink-sanitizer]: 419 json.json_decode deserialize
+  lib/Auth/OpenIdLoginProvider.php:96 complete [not on sink-sanitizer]: 141 json.json_decode deserialize, 163 json.json_decode deserialize
+  lib/Auth/OpenIdLoginProvider.php:257 discover [on sink-sanitizer]: 270 json.json_decode deserialize
+  lib/Auth/OpenIdLoginProvider.php:203 verifyIdToken [on sink-sanitizer]: 210 json.json_decode deserialize
+  lib/PackageListFilter.php:103 decodeSelectedIds [not on sink-sanitizer]: 109 json.json_decode deserialize
+  lib/api_automation.php:4314 automation_get_dns_from_ip [on sink-sanitizer]: 4390 standard.unpack deserialize, 4405 standard.unpack deserialize
+  lib/api_automation.php:5475 automation_validate_upload [on sink-sanitizer]: 5529 json.json_decode deserialize
+  lib/cache.php:562 decode [on sink-sanitizer]: 577 standard.unserialize deserialize
+  lib/cache.php:138 load [on sink-sanitizer]: 151 json.json_decode deserialize
+  lib/cache.php:277 read [on sink-sanitizer]: 299 standard.unpack deserialize
+  lib/csp_report_endpoint.php:87 csp_report_validate_payload [on sink-sanitizer]: 104 json.json_decode deserialize
+  lib/data_query.php:1029 query_snmp_host [not on sink-sanitizer]: 1552 standard.unpack deserialize
+  lib/data_query.php:43 run_data_query [on sink-sanitizer]: 91 json.json_decode deserialize
+  lib/functions.php:10896 cacti_unserialize [on sink-sanitizer]: 10897 standard.unserialize deserialize
+  lib/functions.php:10357 debounce_run_notification [on sink-sanitizer]: 10370 json.json_decode deserialize
+  lib/functions.php:7269 get_dns_from_ip [on sink-sanitizer]: 7351 standard.unpack deserialize, 7366 standard.unpack deserialize
+  lib/functions.php:6083 sanitize_unserialize_selected_graphs [not on sink-sanitizer]: 6091 standard.unserialize deserialize
+  lib/functions.php:6043 sanitize_unserialize_selected_items [not on sink-sanitizer]: 6051 standard.unserialize deserialize
+  lib/graph_variables.php:37 nth_percentile [on sink-sanitizer]: 39 json.json_decode deserialize
+  lib/html_filter.php:1669 filter_layouts_decode [on sink-sanitizer]: 1674 json.json_decode deserialize
+  lib/html_utility.php:422 form_process_visible_display_text [on sink-sanitizer]: 445 json.json_decode deserialize, 458 json.json_decode deserialize
+  lib/html_utility.php:251 form_selectable_cell [on sink-sanitizer]: 259 json.json_decode deserialize
+  lib/html_utility.php:366 form_selectable_vcell [on sink-sanitizer]: 376 json.json_decode deserialize
+  lib/import.php:443 import_package_get_details [on sink-sanitizer]: 448 SimpleXML.simplexml_load_string deserialize
+  lib/import.php:583 import_read_package_data [on sink-sanitizer]: 651 SimpleXML.simplexml_load_string deserialize
+  lib/installer.php:4647 disableInvalidPlugins [on sink-sanitizer]: 4679 standard.parse_ini_file file-read
+  lib/package.php:106 check_get_author_info [on sink-sanitizer]: 108 standard.parse_ini_file file-read
+  lib/ping.php:110 get_checksum [on sink-sanitizer]: 115 standard.unpack deserialize
+  lib/plugins.php:312 api_plugin_get_dependencies [on sink-sanitizer]: 318 standard.parse_ini_file file-read
+  lib/plugins.php:371 api_plugin_remote_capabilities [on sink-sanitizer]: 382 standard.parse_ini_file file-read
+  lib/plugins.php:2026 plugin_load_info_file [on sink-sanitizer]: 2031 standard.parse_ini_file file-read
+  lib/plugins.php:2415 plugin_make_github_request [on sink-sanitizer]: 2462 json.json_decode deserialize, 2475 json.json_decode deserialize
+  lib/poller.php:1321 update_resource_cache [not on sink-sanitizer]: 1394 standard.parse_ini_file file-read
+  lib/remote_agent_transport.php:84 remote_graph_json_envelope [not on sink-sanitizer]: 86 json.json_decode deserialize
+  lib/reports.php:806 reports_generate_history_html [on sink-sanitizer]: 859 json.json_decode deserialize
+  lib/reports.php:2178 reports_log_and_notify [on sink-sanitizer]: 2206 json.json_decode deserialize
+  lib/reports.php:38 reports_unserialize_selected_items [not on sink-sanitizer]: 49 standard.unserialize deserialize
+  lib/rrd.php:5320 rrd_append_compute_ds [on sink-sanitizer]: 5335 dom.DOMDocument.loadXML deserialize
+  lib/rrd.php:5259 rrd_append_ds [on sink-sanitizer]: 5274 dom.DOMDocument.loadXML deserialize
+  lib/rrd.php:4987 rrdtool_dump_document [on sink-sanitizer]: 5005 dom.DOMDocument.loadXML deserialize
+  lib/rrd.php:5028 rrdtool_restore_document [not on sink-sanitizer]: 5048 dom.DOMDocument.save file-write
+  lib/template.php:2601 graph_template_whitelist_check [on sink-sanitizer]: 2617 json.json_decode deserialize
+  lib/template.php:2579 verify_data_input_whitelist [on sink-sanitizer]: 2588 json.json_decode deserialize
+  lib/utility.php:1062 data_input_whitelist_check [on sink-sanitizer]: 1084 json.json_decode deserialize
+  lib/utility.php:2317 utility_php_extensions [on sink-sanitizer]: 2325 json.json_decode deserialize
+  lib/utility.php:2509 utility_php_optionals [on sink-sanitizer]: 2516 json.json_decode deserialize
+  lib/utility.php:2378 utility_php_recommends [on sink-sanitizer]: 2383 json.json_decode deserialize
+  lib/utility.php:2427 utility_php_verify_recommends [on sink-sanitizer]: 2445 standard.parse_ini_file file-read
+  lib/xml.php:104 rrdxport2array [on sink-sanitizer]: 139 xml.xml_parse_into_struct deserialize
+  lib/xml.php:32 xml2array [on sink-sanitizer]: 44 xml.xml_parse_into_struct deserialize
+  login_providers.php:201 provider_edit [on sink-sanitizer]: 218 json.json_decode deserialize
+  logout.php:1 <file> [on sink-sanitizer]: 33 json.json_decode deserialize
+  package.php:141 export [on sink-sanitizer]: 219 json.json_decode deserialize
+  package_import.php:101 form_actions [not on sink-sanitizer]: 143 json.json_decode deserialize, 269 json.json_decode deserialize, 286 json.json_decode deserialize
+  package_import.php:482 form_save [on sink-sanitizer]: 543 json.json_decode deserialize, 572 json.json_decode deserialize
+  package_import.php:897 package_accept_key [not on sink-sanitizer]: 913 json.json_decode deserialize
+  package_import.php:619 package_file_get_contents [not on sink-sanitizer]: 623 json.json_decode deserialize
+  package_import.php:961 package_get_details [not on sink-sanitizer]: 969 json.json_decode deserialize
+  package_import.php:1544 package_import [on sink-sanitizer]: 1690 json.json_decode deserialize
+  package_import.php:783 package_verify_key [not on sink-sanitizer]: 791 json.json_decode deserialize
+  poller_boost.php:1549 boost_log_statistics [on sink-sanitizer]: 1587 json.json_decode deserialize
+  poller_maintenance.php:212 unlock_cacti [on sink-sanitizer]: 216 json.json_decode deserialize
+  scripts/ss_net_snmp_disk_bytes.php:83 ss_net_snmp_disk_bytes [not on sink-sanitizer]: 128 json.json_decode deserialize, 132 json.json_decode deserialize
+  scripts/ss_net_snmp_disk_io.php:82 ss_net_snmp_disk_io [not on sink-sanitizer]: 129 json.json_decode deserialize, 133 json.json_decode deserialize
+  support.php:2009 show_tech_environment [on sink-sanitizer]: 2025 json.json_decode deserialize
+  support.php:1282 show_tech_summary [not on sink-sanitizer]: 1382 json.json_decode deserialize
+  templates_import.php:56 form_save [on sink-sanitizer]: 104 json.json_decode deserialize
+  user_group_admin.php:1759 user_group_auto_assignment_inject_fields [on sink-sanitizer]: 1763 json.json_decode deserialize
+  only through them, sink-sanitizer: graphs_new.php:305 create_graphs_new_filter
+  only through them, sink-sanitizer: host.php:732 create_host_edit_filter
+  only through them, sink-sanitizer: lib/Auth/AbstractLoginProvider.php:40 __construct (json_decode's)
+  only through them, sink-sanitizer: lib/Auth/AbstractLoginProvider.php:97 existingParameter (json_decode's)
+  only through them, sink-sanitizer: lib/Auth/AbstractLoginProvider.php:342 loadAutoAssignmentRules (json_decode's)
+  only through them, sink-sanitizer: lib/Auth/AbstractLoginProvider.php:406 purgeAutoAssignments (json_decode's)
+  only through them, sink-sanitizer: lib/Auth/OpenIdLoginProvider.php:257 discover (json_decode's)
+  only through them, sink-sanitizer: lib/Auth/OpenIdLoginProvider.php:203 verifyIdToken (json_decode's)
+  only through them, sink-sanitizer: lib/cache.php:562 decode
+  only through them, sink-sanitizer: lib/cache.php:277 read
+  only through them, sink-sanitizer: lib/csp_report_endpoint.php:87 csp_report_validate_payload (json_decode's)
+  only through them, sink-sanitizer: lib/functions.php:10896 cacti_unserialize
+  only through them, sink-sanitizer: lib/functions.php:10357 debounce_run_notification (json_decode's)
+  only through them, sink-sanitizer: lib/graph_variables.php:37 nth_percentile (json_decode's)
+  only through them, sink-sanitizer: lib/html_filter.php:1669 filter_layouts_decode (json_decode's)
+  only through them, sink-sanitizer: lib/html_utility.php:422 form_process_visible_display_text (json_decode's)
+  only through them, sink-sanitizer: lib/installer.php:4647 disableInvalidPlugins
+  only through them, sink-sanitizer: lib/ping.php:110 get_checksum
+  only through them, sink-sanitizer: lib/plugins.php:312 api_plugin_get_dependencies
+  only through them, sink-sanitizer: lib/plugins.php:371 api_plugin_remote_capabilities
+  only through them, sink-sanitizer: lib/plugins.php:2026 plugin_load_info_file
+  only through them, sink-sanitizer: lib/reports.php:806 reports_generate_history_html (json_decode's)
+  only through them, sink-sanitizer: lib/rrd.php:5320 rrd_append_compute_ds
+  only through them, sink-sanitizer: lib/rrd.php:5259 rrd_append_ds
+  only through them, sink-sanitizer: lib/rrd.php:4987 rrdtool_dump_document
+  only through them, sink-sanitizer: lib/utility.php:2427 utility_php_verify_recommends
+  only through them, sink-sanitizer: lib/xml.php:104 rrdxport2array
+  only through them, sink-sanitizer: lib/xml.php:32 xml2array
+  only through them, sink-sanitizer: poller_boost.php:1549 boost_log_statistics (json_decode's)
+  only through them, sink-sanitizer: poller_maintenance.php:212 unlock_cacti (json_decode's)
+  only through them, sink-sanitizer: user_group_admin.php:1759 user_group_auto_assignment_inject_fields (json_decode's)
+  only through them, source-sink: lib/cache.php:277 read
+  only through them, source-sink: lib/utility.php:2317 utility_php_extensions (json_decode's)
+  only through them, source-sink: lib/utility.php:2509 utility_php_optionals (json_decode's)
+  only through them, source-sink: lib/utility.php:2378 utility_php_recommends (json_decode's)
+cacti map: group-14 sink points 105 in 91 functions (json_decode's 71); sink-sanitizer 1041 as classified, 1010 without them, only through them 31; 1026 without json_decode's, only through them 15; source-sink 247 as classified, 243 without them, only through them 4; 244 without json_decode's, only through them 3
+  automation_graph_rules.php:221 automation_import_process [on sink-sanitizer]: 222 json.json_decode deserialize
+  automation_networks.php:180 automation_import_process [on sink-sanitizer]: 181 json.json_decode deserialize
+  automation_snmp.php:225 automation_import_process [on sink-sanitizer]: 226 json.json_decode deserialize
+  automation_templates.php:276 automation_import_process [on sink-sanitizer]: 277 json.json_decode deserialize
+  automation_tree_rules.php:229 automation_import_process [on sink-sanitizer]: 230 json.json_decode deserialize
+  cli/add_site.php:430 geocodeAddress [not on sink-sanitizer]: 466 json.json_decode deserialize
+  cli/audit_database.php:232 upgrade_database [on sink-sanitizer]: 297 standard.parse_ini_file file-read
+  cli/genmanifest.php:1 <file> [not on sink-sanitizer]: 144 SimpleXML.simplexml_load_string deserialize
+  cli/input_whitelist.php:1 <file> [on sink-sanitizer]: 109 json.json_decode deserialize, 159 json.json_decode deserialize
+  cli/install_cacti.php:314 get_install_option [not on sink-sanitizer]: 345 json.json_decode deserialize, 365 standard.parse_ini_file file-read
+  cli/rrdresize.php:1 <file> [on sink-sanitizer]: 565 json.json_decode deserialize, 565 SimpleXML.simplexml_load_string deserialize
+  cmd_realtime.php:1 <file> [not on sink-sanitizer]: 176 json.json_decode deserialize
+  data_source_profiles.php:387 profile_import_process [on sink-sanitizer]: 388 json.json_decode deserialize
+  data_source_profiles.php:428 profile_validate_upload [on sink-sanitizer]: 476 json.json_decode deserialize
+  graph_json.php:1 <file> [not on sink-sanitizer]: 238 json.json_decode deserialize
+  graphs_new.php:305 create_graphs_new_filter [on sink-sanitizer]: 425 dom.DOMDocument.loadHTML deserialize
+  host.php:732 create_host_edit_filter [on sink-sanitizer]: 827 dom.DOMDocument.loadHTML deserialize
+  include/auth.php:1 <file> [not on sink-sanitizer]: 164 json.json_decode deserialize
+  install/functions.php:942 install_setup_get_templates [on sink-sanitizer]: 994 SimpleXML.simplexml_load_string deserialize, 1019 json.json_decode deserialize
+  install/step_json.php:1 <file> [on sink-sanitizer]: 91 json.json_decode deserialize
+  lib/Auth/AbstractLoginProvider.php:40 __construct [on sink-sanitizer]: 52 json.json_decode deserialize
+  lib/Auth/AbstractLoginProvider.php:97 existingParameter [on sink-sanitizer]: 102 json.json_decode deserialize
+  lib/Auth/AbstractLoginProvider.php:342 loadAutoAssignmentRules [on sink-sanitizer]: 356 json.json_decode deserialize
+  lib/Auth/AbstractLoginProvider.php:406 purgeAutoAssignments [on sink-sanitizer]: 419 json.json_decode deserialize
+  lib/Auth/OpenIdLoginProvider.php:96 complete [not on sink-sanitizer]: 141 json.json_decode deserialize, 163 json.json_decode deserialize
+  lib/Auth/OpenIdLoginProvider.php:257 discover [on sink-sanitizer]: 270 json.json_decode deserialize
+  lib/Auth/OpenIdLoginProvider.php:203 verifyIdToken [on sink-sanitizer]: 210 json.json_decode deserialize
+  lib/PackageListFilter.php:103 decodeSelectedIds [not on sink-sanitizer]: 109 json.json_decode deserialize
+  lib/api_automation.php:4314 automation_get_dns_from_ip [on sink-sanitizer]: 4390 standard.unpack deserialize, 4405 standard.unpack deserialize
+  lib/api_automation.php:5475 automation_validate_upload [on sink-sanitizer]: 5529 json.json_decode deserialize
+  lib/cache.php:562 decode [on sink-sanitizer]: 577 standard.unserialize deserialize
+  lib/cache.php:138 load [on sink-sanitizer]: 151 json.json_decode deserialize
+  lib/cache.php:277 read [on sink-sanitizer]: 299 standard.unpack deserialize
+  lib/csp_report_endpoint.php:87 csp_report_validate_payload [on sink-sanitizer]: 104 json.json_decode deserialize
+  lib/data_query.php:1029 query_snmp_host [not on sink-sanitizer]: 1552 standard.unpack deserialize
+  lib/data_query.php:43 run_data_query [on sink-sanitizer]: 91 json.json_decode deserialize
+  lib/functions.php:10896 cacti_unserialize [on sink-sanitizer]: 10897 standard.unserialize deserialize
+  lib/functions.php:10357 debounce_run_notification [on sink-sanitizer]: 10370 json.json_decode deserialize
+  lib/functions.php:7269 get_dns_from_ip [on sink-sanitizer]: 7351 standard.unpack deserialize, 7366 standard.unpack deserialize
+  lib/functions.php:6083 sanitize_unserialize_selected_graphs [not on sink-sanitizer]: 6091 standard.unserialize deserialize
+  lib/functions.php:6043 sanitize_unserialize_selected_items [not on sink-sanitizer]: 6051 standard.unserialize deserialize
+  lib/graph_variables.php:37 nth_percentile [on sink-sanitizer]: 39 json.json_decode deserialize
+  lib/html_filter.php:1669 filter_layouts_decode [on sink-sanitizer]: 1674 json.json_decode deserialize
+  lib/html_utility.php:422 form_process_visible_display_text [on sink-sanitizer]: 445 json.json_decode deserialize, 458 json.json_decode deserialize
+  lib/html_utility.php:251 form_selectable_cell [on sink-sanitizer]: 259 json.json_decode deserialize
+  lib/html_utility.php:366 form_selectable_vcell [on sink-sanitizer]: 376 json.json_decode deserialize
+  lib/import.php:443 import_package_get_details [on sink-sanitizer]: 448 SimpleXML.simplexml_load_string deserialize
+  lib/import.php:583 import_read_package_data [on sink-sanitizer]: 651 SimpleXML.simplexml_load_string deserialize
+  lib/installer.php:4647 disableInvalidPlugins [on sink-sanitizer]: 4679 standard.parse_ini_file file-read
+  lib/package.php:106 check_get_author_info [on sink-sanitizer]: 108 standard.parse_ini_file file-read
+  lib/ping.php:110 get_checksum [on sink-sanitizer]: 115 standard.unpack deserialize
+  lib/plugins.php:312 api_plugin_get_dependencies [on sink-sanitizer]: 318 standard.parse_ini_file file-read
+  lib/plugins.php:371 api_plugin_remote_capabilities [on sink-sanitizer]: 382 standard.parse_ini_file file-read
+  lib/plugins.php:2026 plugin_load_info_file [on sink-sanitizer]: 2031 standard.parse_ini_file file-read
+  lib/plugins.php:2415 plugin_make_github_request [on sink-sanitizer]: 2462 json.json_decode deserialize, 2475 json.json_decode deserialize
+  lib/poller.php:1321 update_resource_cache [not on sink-sanitizer]: 1394 standard.parse_ini_file file-read
+  lib/remote_agent_transport.php:84 remote_graph_json_envelope [not on sink-sanitizer]: 86 json.json_decode deserialize
+  lib/reports.php:806 reports_generate_history_html [on sink-sanitizer]: 859 json.json_decode deserialize
+  lib/reports.php:2178 reports_log_and_notify [on sink-sanitizer]: 2206 json.json_decode deserialize
+  lib/reports.php:38 reports_unserialize_selected_items [not on sink-sanitizer]: 49 standard.unserialize deserialize
+  lib/rrd.php:5320 rrd_append_compute_ds [on sink-sanitizer]: 5335 dom.DOMDocument.loadXML deserialize
+  lib/rrd.php:5259 rrd_append_ds [on sink-sanitizer]: 5274 dom.DOMDocument.loadXML deserialize
+  lib/rrd.php:4987 rrdtool_dump_document [on sink-sanitizer]: 5005 dom.DOMDocument.loadXML deserialize
+  lib/rrd.php:5028 rrdtool_restore_document [not on sink-sanitizer]: 5048 dom.DOMDocument.save file-write
+  lib/template.php:2601 graph_template_whitelist_check [on sink-sanitizer]: 2617 json.json_decode deserialize
+  lib/template.php:2579 verify_data_input_whitelist [on sink-sanitizer]: 2588 json.json_decode deserialize
+  lib/utility.php:1062 data_input_whitelist_check [on sink-sanitizer]: 1084 json.json_decode deserialize
+  lib/utility.php:2317 utility_php_extensions [on sink-sanitizer]: 2325 json.json_decode deserialize
+  lib/utility.php:2509 utility_php_optionals [on sink-sanitizer]: 2516 json.json_decode deserialize
+  lib/utility.php:2378 utility_php_recommends [on sink-sanitizer]: 2383 json.json_decode deserialize
+  lib/utility.php:2427 utility_php_verify_recommends [on sink-sanitizer]: 2445 standard.parse_ini_file file-read
+  lib/xml.php:104 rrdxport2array [on sink-sanitizer]: 139 xml.xml_parse_into_struct deserialize
+  lib/xml.php:32 xml2array [on sink-sanitizer]: 44 xml.xml_parse_into_struct deserialize
+  login_providers.php:201 provider_edit [on sink-sanitizer]: 218 json.json_decode deserialize
+  logout.php:1 <file> [on sink-sanitizer]: 33 json.json_decode deserialize
+  package.php:141 export [on sink-sanitizer]: 219 json.json_decode deserialize
+  package_import.php:101 form_actions [not on sink-sanitizer]: 143 json.json_decode deserialize, 269 json.json_decode deserialize, 286 json.json_decode deserialize
+  package_import.php:482 form_save [on sink-sanitizer]: 543 json.json_decode deserialize, 572 json.json_decode deserialize
+  package_import.php:897 package_accept_key [not on sink-sanitizer]: 913 json.json_decode deserialize
+  package_import.php:619 package_file_get_contents [not on sink-sanitizer]: 623 json.json_decode deserialize
+  package_import.php:961 package_get_details [not on sink-sanitizer]: 969 json.json_decode deserialize
+  package_import.php:1544 package_import [on sink-sanitizer]: 1690 json.json_decode deserialize
+  package_import.php:783 package_verify_key [not on sink-sanitizer]: 791 json.json_decode deserialize
+  poller_boost.php:1549 boost_log_statistics [on sink-sanitizer]: 1587 json.json_decode deserialize
+  poller_maintenance.php:212 unlock_cacti [on sink-sanitizer]: 216 json.json_decode deserialize
+  scripts/ss_net_snmp_disk_bytes.php:83 ss_net_snmp_disk_bytes [not on sink-sanitizer]: 128 json.json_decode deserialize, 132 json.json_decode deserialize
+  scripts/ss_net_snmp_disk_io.php:82 ss_net_snmp_disk_io [not on sink-sanitizer]: 129 json.json_decode deserialize, 133 json.json_decode deserialize
+  support.php:2009 show_tech_environment [on sink-sanitizer]: 2025 json.json_decode deserialize
+  support.php:1282 show_tech_summary [not on sink-sanitizer]: 1382 json.json_decode deserialize
+  templates_import.php:56 form_save [on sink-sanitizer]: 104 json.json_decode deserialize
+  user_group_admin.php:1759 user_group_auto_assignment_inject_fields [on sink-sanitizer]: 1763 json.json_decode deserialize
+  only through them, sink-sanitizer: graphs_new.php:305 create_graphs_new_filter
+  only through them, sink-sanitizer: host.php:732 create_host_edit_filter
+  only through them, sink-sanitizer: lib/Auth/AbstractLoginProvider.php:40 __construct (json_decode's)
+  only through them, sink-sanitizer: lib/Auth/AbstractLoginProvider.php:97 existingParameter (json_decode's)
+  only through them, sink-sanitizer: lib/Auth/AbstractLoginProvider.php:342 loadAutoAssignmentRules (json_decode's)
+  only through them, sink-sanitizer: lib/Auth/AbstractLoginProvider.php:406 purgeAutoAssignments (json_decode's)
+  only through them, sink-sanitizer: lib/Auth/OpenIdLoginProvider.php:257 discover (json_decode's)
+  only through them, sink-sanitizer: lib/Auth/OpenIdLoginProvider.php:203 verifyIdToken (json_decode's)
+  only through them, sink-sanitizer: lib/cache.php:562 decode
+  only through them, sink-sanitizer: lib/cache.php:277 read
+  only through them, sink-sanitizer: lib/csp_report_endpoint.php:87 csp_report_validate_payload (json_decode's)
+  only through them, sink-sanitizer: lib/functions.php:10896 cacti_unserialize
+  only through them, sink-sanitizer: lib/functions.php:10357 debounce_run_notification (json_decode's)
+  only through them, sink-sanitizer: lib/graph_variables.php:37 nth_percentile (json_decode's)
+  only through them, sink-sanitizer: lib/html_filter.php:1669 filter_layouts_decode (json_decode's)
+  only through them, sink-sanitizer: lib/html_utility.php:422 form_process_visible_display_text (json_decode's)
+  only through them, sink-sanitizer: lib/installer.php:4647 disableInvalidPlugins
+  only through them, sink-sanitizer: lib/ping.php:110 get_checksum
+  only through them, sink-sanitizer: lib/plugins.php:312 api_plugin_get_dependencies
+  only through them, sink-sanitizer: lib/plugins.php:371 api_plugin_remote_capabilities
+  only through them, sink-sanitizer: lib/plugins.php:2026 plugin_load_info_file
+  only through them, sink-sanitizer: lib/reports.php:806 reports_generate_history_html (json_decode's)
+  only through them, sink-sanitizer: lib/rrd.php:5320 rrd_append_compute_ds
+  only through them, sink-sanitizer: lib/rrd.php:5259 rrd_append_ds
+  only through them, sink-sanitizer: lib/rrd.php:4987 rrdtool_dump_document
+  only through them, sink-sanitizer: lib/utility.php:2427 utility_php_verify_recommends
+  only through them, sink-sanitizer: lib/xml.php:104 rrdxport2array
+  only through them, sink-sanitizer: lib/xml.php:32 xml2array
+  only through them, sink-sanitizer: poller_boost.php:1549 boost_log_statistics (json_decode's)
+  only through them, sink-sanitizer: poller_maintenance.php:212 unlock_cacti (json_decode's)
+  only through them, sink-sanitizer: user_group_admin.php:1759 user_group_auto_assignment_inject_fields (json_decode's)
+  only through them, source-sink: lib/cache.php:277 read
+  only through them, source-sink: lib/utility.php:2317 utility_php_extensions (json_decode's)
+  only through them, source-sink: lib/utility.php:2509 utility_php_optionals (json_decode's)
+  only through them, source-sink: lib/utility.php:2378 utility_php_recommends (json_decode's)

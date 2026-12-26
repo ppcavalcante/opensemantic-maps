@@ -1,0 +1,92 @@
+# GENERATED from maps/go-ext-echo.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-sanitizer-allowlist--github-com_labstack_echo_v5-Context-Validate
+  message: 'sanitizer/allowlist: github.com/labstack/echo/v5.Context.Validate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: github.com/labstack/echo/v5.Context.Validate
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: runs the registered Validator over a bound value
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Context).Validate(...)'
+    - pattern: '($X : echo.Context).Validate(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).AcquireContext(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *echo.Echo).NewContext(...)
+            ...
+        - pattern-inside: |
+            $X := echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            $X = echo.NewContext(...)
+            ...
+        - pattern-inside: |
+            var $X = echo.NewContext(...)
+            ...
+      - pattern: $X.Validate(...)
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).Validate(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).Validate(...)'
+    - pattern: '($Y : *echo.Echo).AcquireContext(...).$M1(...).$M2(...).Validate(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).Validate(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).Validate(...)'
+    - pattern: '($Y : *echo.Echo).NewContext(...).$M1(...).$M2(...).Validate(...)'
+    - pattern: echo.NewContext(...).Validate(...)
+    - pattern: echo.NewContext(...).$M1(...).Validate(...)
+    - pattern: echo.NewContext(...).$M1(...).$M2(...).Validate(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...
+- id: poi-go-sanitizer-allowlist--github-com_labstack_echo_v5-Validator-Validate
+  message: 'sanitizer/allowlist: github.com/labstack/echo/v5.Validator.Validate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: github.com/labstack/echo/v5.Validator.Validate
+    pkg: github.com/labstack/echo/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *echo.Validator).Validate(...)'
+    - pattern: '($X : echo.Validator).Validate(...)'
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5"
+      ...

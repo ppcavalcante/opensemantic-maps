@@ -1,0 +1,26 @@
+# corpus/ is materialised by tools/fetch-corpus.sh, pinned in corpus.yaml.
+# (git has no trailing comments: a "# …" after a pattern becomes part of it.)
+corpus/
+scan-results/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.venv-oracle/
+# Java corpora's dependency jars, fetched by `make java-deps` from the reviewed locks
+.java-deps/
+# the JS/TS tool package's tree, installed by `make js-tool` from the committed lock
+tools/oracle/javascript/node_modules/
+# JS/TS corpora's dependency trees, fetched by `make js-deps` from the reviewed locks
+.js-deps/
+# the pinned phpstan.phar and its .asc, fetched or verified by `make php-tool` against phar.lock (php-map C56)
+.php-tool/
+# PHP corpora's dependency trees, fetched by `make php-deps` from the reviewed locks (php-map C35, C56)
+.php-deps/
+
+# Local agent tooling (Software Factory bundle); not part of this project.
+.claude/
+
+# Agent workflow state and QA drafts under docs/plans/ (release C22 (1), C70): not evidence.
+docs/plans/**/.gate-*
+docs/plans/**/*.tmp

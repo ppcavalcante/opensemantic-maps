@@ -1,0 +1,10 @@
+rules:
+- id: alt1
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $X->$M(...)
+  - metavariable-regex:
+      metavariable: $M
+      regex: (?i)^(extractTo|query|exec|prepare|newInstance|loadXML|fwrite|__call|open|addFile|getFromName|getStream|execute|fetch|fetchAll|bindParam|bindValue|beginTransaction|commit|rollBack|real_query|multi_query|send_query|select_db|store_result|loadHTML|loadHTMLFile|load|xpath|asXML|saveXML|getContents|setOption|request|get|post|put|delete|invoke|invokeArgs|call|__soapCall|evaluate|transform|importStylesheet|decrypt|encrypt|sign|verify|unserialize)$

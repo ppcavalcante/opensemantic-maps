@@ -1,0 +1,6 @@
+rules:
+  - id: c44-enclosing-context
+    languages: [java]
+    severity: INFO
+    message: c44-enclosing-context
+    pattern: java.util.logging.Logger.getLogger(...)

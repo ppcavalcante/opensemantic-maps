@@ -1,0 +1,102 @@
+# GENERATED from maps/go-ext-gorilla-websocket.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-config-header--github-com_gorilla_websocket-Conn-SetReadLimit
+  message: 'config/header: github.com/gorilla/websocket.Conn.SetReadLimit'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gorilla/websocket.Conn.SetReadLimit
+    pkg: github.com/gorilla/websocket
+    symbol_kind: method
+    since: v1.5.3
+    args:
+    - 0
+    note: message size limit
+    map: maps/go-ext-gorilla-websocket.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *websocket.Conn).SetReadLimit(...)'
+    - pattern: '($X : websocket.Conn).SetReadLimit(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gorilla/websocket"
+          ...
+      - pattern: $X.SetReadLimit(...)
+      - pattern-not: websocket.SetReadLimit(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E1, $E2 := ($Y : *websocket.Dialer).Dial(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = ($Y : *websocket.Dialer).Dial(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := ($Y : *websocket.Dialer).DialContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = ($Y : *websocket.Dialer).DialContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *websocket.Upgrader).Upgrade(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *websocket.Upgrader).Upgrade(...)
+            ...
+      - pattern: $X.SetReadLimit(...)
+  - pattern-inside: |
+      import "github.com/gorilla/websocket"
+      ...
+- id: poi-go-config-cors--github-com_gorilla_websocket-Upgrader
+  message: 'config/cors: github.com/gorilla/websocket.Upgrader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cors
+    api: github.com/gorilla/websocket.Upgrader
+    pkg: github.com/gorilla/websocket
+    symbol_kind: type
+    since: v1.5.3
+    note: 'the literal: a nil CheckOrigin rejects cross-origin requests; a custom one decides'
+    map: maps/go-ext-gorilla-websocket.yaml
+  patterns:
+  - pattern: websocket.Upgrader{...}
+  - pattern-inside: |
+      import "github.com/gorilla/websocket"
+      ...
+- id: poi-go-config-cors--github-com_gorilla_websocket-Upgrader-CheckOrigin
+  message: 'config/cors: github.com/gorilla/websocket.Upgrader.CheckOrigin'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cors
+    api: github.com/gorilla/websocket.Upgrader.CheckOrigin
+    pkg: github.com/gorilla/websocket
+    symbol_kind: field
+    since: v1.5.3
+    note: 'field write: the cross-site WebSocket hijacking guard; returning true accepts any origin'
+    map: maps/go-ext-gorilla-websocket.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'websocket.Upgrader{..., CheckOrigin: $V, ...}'
+    - pattern: '($X : *websocket.Upgrader).CheckOrigin = $V'
+    - pattern: '($X : websocket.Upgrader).CheckOrigin = $V'
+  - pattern-inside: |
+      import "github.com/gorilla/websocket"
+      ...

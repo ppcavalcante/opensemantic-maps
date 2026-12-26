@@ -1,0 +1,54 @@
+freshrss map group-14 sites 257 found 257 extra 0
+    json.json_encode propagator 127/127 extra 0
+    pcre.preg_match sanitizer 88/88 extra 0
+    json.json_decode sink 21/21 extra 0
+    dom.DOMDocument.loadHTML sink 8/8 extra 0
+    dom.DOMDocument.saveHTML propagator 6/6 extra 0
+    standard.base64_decode propagator 3/3 extra 0
+    standard.hex2bin propagator 2/2 extra 0
+    SimpleXML.simplexml_load_string sink 1/1 extra 0
+    dom.DOMDocument.loadXML sink 1/1 extra 0
+freshrss overlay group-14 sites 257 found 257 extra 0
+    json.json_encode propagator 127/127 extra 0
+    pcre.preg_match sanitizer 88/88 extra 0
+    json.json_decode sink 21/21 extra 0
+    dom.DOMDocument.loadHTML sink 8/8 extra 0
+    dom.DOMDocument.saveHTML propagator 6/6 extra 0
+    standard.base64_decode propagator 3/3 extra 0
+    standard.hex2bin propagator 2/2 extra 0
+    SimpleXML.simplexml_load_string sink 1/1 extra 0
+    dom.DOMDocument.loadXML sink 1/1 extra 0
+cacti map group-14 sites 744 found 741 extra 0
+    dom.DOMDocument.saveXML propagator 3/0 extra 0
+    pcre.preg_match sanitizer 386/386 extra 0
+    json.json_encode propagator 187/187 extra 0
+    json.json_decode sink 71/71 extra 0
+    standard.base64_decode propagator 38/38 extra 0
+    standard.serialize propagator 15/15 extra 0
+    standard.parse_ini_file sink 9/9 extra 0
+    standard.parse_ini_file source 9/9 extra 0
+    standard.unpack sink 7/7 extra 0
+    SimpleXML.simplexml_load_string sink 5/5 extra 0
+    standard.unserialize sink 5/5 extra 0
+    dom.DOMDocument.loadXML sink 3/3 extra 0
+    dom.DOMDocument.loadHTML sink 2/2 extra 0
+    xml.xml_parse_into_struct sink 2/2 extra 0
+    dom.DOMDocument.save sink 1/1 extra 0
+    json.json_validate sanitizer 1/1 extra 0
+cacti overlay group-14 sites 744 found 744 extra 0
+    pcre.preg_match sanitizer 386/386 extra 0
+    json.json_encode propagator 187/187 extra 0
+    json.json_decode sink 71/71 extra 0
+    standard.base64_decode propagator 38/38 extra 0
+    standard.serialize propagator 15/15 extra 0
+    standard.parse_ini_file sink 9/9 extra 0
+    standard.parse_ini_file source 9/9 extra 0
+    standard.unpack sink 7/7 extra 0
+    SimpleXML.simplexml_load_string sink 5/5 extra 0
+    standard.unserialize sink 5/5 extra 0
+    dom.DOMDocument.loadXML sink 3/3 extra 0
+    dom.DOMDocument.saveXML propagator 3/3 extra 0
+    dom.DOMDocument.loadHTML sink 2/2 extra 0
+    xml.xml_parse_into_struct sink 2/2 extra 0
+    dom.DOMDocument.save sink 1/1 extra 0
+    json.json_validate sanitizer 1/1 extra 0

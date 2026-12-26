@@ -1,0 +1,6 @@
+rules:
+  - id: execsync
+    languages: [javascript, typescript]
+    severity: INFO
+    message: execSync call
+    pattern: $C.execSync(...)

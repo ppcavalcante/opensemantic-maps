@@ -1,0 +1,12 @@
+# php-map slice 2 (P22): the superglobal form, over the pinned surface
+lang: php
+surface: coverage/php-api-surface.txt
+entries:
+  - {api: superglobals.$_SESSION, role: source, facet: http-request}
+  - {api: superglobals.$_POST, role: source, facet: http-request}
+  - {api: superglobals.$_GET, role: source, facet: http-request}
+  - {api: superglobals.$GLOBALS, role: source, facet: http-request}
+  - {api: superglobals.$_SERVER, role: source, facet: http-request}
+  - {api: superglobals.$_COOKIE, role: source, facet: http-request}
+  - {api: superglobals.$_REQUEST, role: source, facet: http-request}
+  - {api: superglobals.$_FILES, role: source, facet: http-request}

@@ -1,0 +1,8 @@
+rules:
+- id: newrx
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: new ZipArchive(...)
+  - pattern-not-regex: (?msi)\A(?=.*^\s*namespace\s+[A-Za-z_])(?!.*^\s*use\s+(?:[^;]*,\s*)?\\?ZipArchive\s*(?:[,;]|as\b)).*\z

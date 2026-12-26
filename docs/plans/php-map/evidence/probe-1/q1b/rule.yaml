@@ -1,0 +1,64 @@
+rules:
+- id: upper-pattern
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: EXEC(...)
+- id: other-exec
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: Other\exec(...)
+- id: other-exec-fq
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: \Other\exec(...)
+- id: either-exec
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern-either:
+  - pattern: exec(...)
+  - pattern: \exec(...)
+- id: guard-specific
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: exec(...)
+  - pattern-not-inside: |
+      use function $F;
+      ...
+- id: guard-ns-exec
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: exec(...)
+  - pattern-not-inside: |
+      use function $NS\exec;
+      ...
+- id: fcc
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: exec(...)(...)
+- id: fcc-regex
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $F(...)
+  - metavariable-regex:
+      metavariable: $F
+      regex: (?i)^\\?exec$
+- id: ns-guard-any
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: exec(...)
+  - pattern-not-inside: |
+      namespace $N;
+      ...

@@ -1,0 +1,73 @@
+rules:
+- id: method-case
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $X->query(...)
+  - metavariable-type:
+      metavariable: $X
+      type: PDO
+- id: method-regex-ci
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $X->$M(...)
+  - metavariable-type:
+      metavariable: $X
+      type: PDO
+  - metavariable-regex:
+      metavariable: $M
+      regex: (?i)^query$
+- id: zip
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern-either:
+  - pattern: new ZipArchive(...)
+  - pattern: new \ZipArchive(...)
+- id: zip-noparen
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: new ZipArchive
+- id: spl
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern-either:
+  - pattern: new SplFileObject(...)
+  - pattern: new \SplFileObject(...)
+- id: anon-extends
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: new class extends Foo { ... }
+- id: anon-extends-args
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: new class(...) extends Foo { ... }
+- id: class-extends
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: class $C extends Foo { ... }
+- id: prop-mods
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $db; ... }
+  - pattern: $this->db->query(...)
+- id: zip-member
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $Z->extractTo(...)
+  - metavariable-type:
+      metavariable: $Z
+      type: ZipArchive

@@ -1,0 +1,739 @@
+mysqli	mysqli_sql_exception.getSqlState	
+mysqli	mysqli.__construct	$hostname,$username,$password,$database,$port,$socket
+mysqli	mysqli.autocommit	$enable
+mysqli	mysqli.begin_transaction	$flags,$name
+mysqli	mysqli.change_user	$username,$password,$database
+mysqli	mysqli.character_set_name	
+mysqli	mysqli.client_encoding	
+mysqli	mysqli.close	
+mysqli	mysqli.commit	$flags,$name
+mysqli	mysqli.connect	$hostname,$username,$password,$database,$port,$socket
+mysqli	mysqli.dump_debug_info	
+mysqli	mysqli.debug	$options
+mysqli	mysqli.get_charset	
+mysqli	mysqli.execute_query	$query,$params
+mysqli	mysqli.get_client_info	
+mysqli	mysqli.get_connection_stats	
+mysqli	mysqli.get_server_info	
+mysqli	mysqli.get_warnings	
+mysqli	mysqli.init	
+mysqli	mysqli.kill	$process_id
+mysqli	mysqli.multi_query	$query
+mysqli	mysqli.mysqli	$host,$username,$password,$database,$port,$socket
+mysqli	mysqli.more_results	
+mysqli	mysqli.next_result	
+mysqli	mysqli.options	$option,$value
+mysqli	mysqli.ping	
+mysqli	mysqli.prepare	$query
+mysqli	mysqli.query	$query,$result_mode
+mysqli	mysqli.real_connect	$hostname,$username,$password,$database,$port,$socket,$flags
+mysqli	mysqli.real_escape_string	$string
+mysqli	mysqli.poll	$read,$error,$reject,$seconds,$microseconds
+mysqli	mysqli.reap_async_query	
+mysqli	mysqli.escape_string	$string
+mysqli	mysqli.real_query	$query
+mysqli	mysqli.release_savepoint	$name
+mysqli	mysqli.rollback	$flags,$name
+mysqli	mysqli.savepoint	$name
+mysqli	mysqli.select_db	$database
+mysqli	mysqli.set_charset	$charset
+mysqli	mysqli.set_opt	$option,$value
+mysqli	mysqli.ssl_set	$key,$certificate,$ca_certificate,$ca_path,$cipher_algos
+mysqli	mysqli.stat	
+mysqli	mysqli.stmt_init	
+mysqli	mysqli.store_result	$mode
+mysqli	mysqli.thread_safe	
+mysqli	mysqli.use_result	
+mysqli	mysqli.refresh	$flags
+mysqli	mysqli.quote_string	$string
+mysqli	mysqli_warning.__construct	
+mysqli	mysqli_warning.__construct	
+mysqli	mysqli_warning.next	
+mysqli	mysqli_result.__construct	$mysql,$result_mode
+mysqli	mysqli_result.close	
+mysqli	mysqli_result.free	
+mysqli	mysqli_result.data_seek	$offset
+mysqli	mysqli_result.fetch_field	
+mysqli	mysqli_result.fetch_fields	
+mysqli	mysqli_result.fetch_field_direct	$index
+mysqli	mysqli_result.fetch_all	$mode
+mysqli	mysqli_result.fetch_array	$mode
+mysqli	mysqli_result.fetch_assoc	
+mysqli	mysqli_result.fetch_object	$class,$constructor_args
+mysqli	mysqli_result.fetch_row	
+mysqli	mysqli_result.fetch_column	$column
+mysqli	mysqli_result.field_seek	$index
+mysqli	mysqli_result.free_result	
+mysqli	mysqli_result.getIterator	
+mysqli	mysqli_stmt.__construct	$mysql,$query
+mysqli	mysqli_stmt.attr_get	$attribute
+mysqli	mysqli_stmt.attr_set	$attribute,$value
+mysqli	mysqli_stmt.bind_param	$types,$var1,$_
+mysqli	mysqli_stmt.bind_result	$var1,$_
+mysqli	mysqli_stmt.close	
+mysqli	mysqli_stmt.data_seek	$offset
+mysqli	mysqli_stmt.execute	$params
+mysqli	mysqli_stmt.fetch	
+mysqli	mysqli_stmt.get_warnings	
+mysqli	mysqli_stmt.result_metadata	
+mysqli	mysqli_stmt.more_results	
+mysqli	mysqli_stmt.next_result	
+mysqli	mysqli_stmt.num_rows	
+mysqli	mysqli_stmt.send_long_data	$param_num,$data
+mysqli	mysqli_stmt.stmt	
+mysqli	mysqli_stmt.free_result	
+mysqli	mysqli_stmt.reset	
+mysqli	mysqli_stmt.prepare	$query
+mysqli	mysqli_stmt.store_result	
+mysqli	mysqli_stmt.get_result	
+mysqli	mysqli_affected_rows	$mysql
+mysqli	mysqli_autocommit	$mysql,$enable
+mysqli	mysqli_begin_transaction	$mysql,$flags,$name
+mysqli	mysqli_change_user	$mysql,$username,$password,$database
+mysqli	mysqli_character_set_name	$mysql
+mysqli	mysqli_close	$mysql
+mysqli	mysqli_commit	$mysql,$flags,$name
+mysqli	mysqli_connect	$hostname,$username,$password,$database,$port,$socket
+mysqli	mysqli_connect_errno	
+mysqli	mysqli_connect_error	
+mysqli	mysqli_data_seek	$result,$offset
+mysqli	mysqli_dump_debug_info	$mysql
+mysqli	mysqli_debug	$options
+mysqli	mysqli_errno	$mysql
+mysqli	mysqli_error_list	$mysql
+mysqli	mysqli_stmt_error_list	$statement
+mysqli	mysqli_error	$mysql
+mysqli	mysqli_stmt_execute	$statement,$params
+mysqli	mysqli_execute	$statement,$params
+mysqli	mysqli_execute_query	$mysql,$query,$params
+mysqli	mysqli_fetch_field	$result
+mysqli	mysqli_fetch_fields	$result
+mysqli	mysqli_fetch_field_direct	$result,$index
+mysqli	mysqli_fetch_lengths	$result
+mysqli	mysqli_fetch_all	$result,$mode
+mysqli	mysqli_fetch_array	$result,$mode
+mysqli	mysqli_fetch_assoc	$result
+mysqli	mysqli_fetch_object	$result,$class,$constructor_args
+mysqli	mysqli_fetch_row	$result
+mysqli	mysqli_fetch_column	$result,$column
+mysqli	mysqli_field_count	$mysql
+mysqli	mysqli_field_seek	$result,$index
+mysqli	mysqli_field_tell	$result
+mysqli	mysqli_free_result	$result
+mysqli	mysqli_get_cache_stats	$mysql
+mysqli	mysqli_get_connection_stats	$mysql
+mysqli	mysqli_get_client_stats	
+mysqli	mysqli_get_charset	$mysql
+mysqli	mysqli_get_client_info	$mysql,$mysql
+mysqli	mysqli_get_client_version	$link
+mysqli	mysqli_get_host_info	$mysql
+mysqli	mysqli_get_links_stats	
+mysqli	mysqli_get_proto_info	$mysql
+mysqli	mysqli_get_server_info	$mysql
+mysqli	mysqli_get_server_version	$mysql
+mysqli	mysqli_get_warnings	$mysql
+mysqli	mysqli_init	
+mysqli	mysqli_info	$mysql
+mysqli	mysqli_insert_id	$mysql
+mysqli	mysqli_kill	$mysql,$process_id
+mysqli	mysqli_set_local_infile_default	$mysql
+mysqli	mysqli_set_local_infile_handler	$mysql,$read_func
+mysqli	mysqli_more_results	$mysql
+mysqli	mysqli_multi_query	$mysql,$query,$query,$query
+mysqli	mysqli_next_result	$mysql
+mysqli	mysqli_num_fields	$result
+mysqli	mysqli_num_rows	$result
+mysqli	mysqli_options	$mysql,$option,$value
+mysqli	mysqli_ping	$mysql
+mysqli	mysqli_poll	$read,$error,$reject,$seconds,$microseconds
+mysqli	mysqli_prepare	$mysql,$query
+mysqli	mysqli_report	$flags
+mysqli	mysqli_query	$mysql,$query,$result_mode
+mysqli	mysqli_real_connect	$mysql,$hostname,$username,$password,$database,$port,$socket,$flags
+mysqli	mysqli_real_escape_string	$mysql,$string
+mysqli	mysqli_real_query	$mysql,$query,$query,$query
+mysqli	mysqli_reap_async_query	$mysql
+mysqli	mysqli_release_savepoint	$mysql,$name
+mysqli	mysqli_rollback	$mysql,$flags,$name
+mysqli	mysqli_savepoint	$mysql,$name
+mysqli	mysqli_select_db	$mysql,$database
+mysqli	mysqli_set_charset	$mysql,$charset
+mysqli	mysqli_stmt_affected_rows	$statement
+mysqli	mysqli_stmt_attr_get	$statement,$attribute
+mysqli	mysqli_stmt_attr_set	$statement,$attribute,$value
+mysqli	mysqli_stmt_field_count	$statement
+mysqli	mysqli_stmt_init	$mysql
+mysqli	mysqli_stmt_prepare	$statement,$query
+mysqli	mysqli_stmt_result_metadata	$statement
+mysqli	mysqli_stmt_send_long_data	$statement,$param_num,$data
+mysqli	mysqli_stmt_bind_param	$statement,$types,$vars,$vars
+mysqli	mysqli_stmt_bind_result	$statement,$vars,$vars
+mysqli	mysqli_stmt_fetch	$statement
+mysqli	mysqli_stmt_free_result	$statement
+mysqli	mysqli_stmt_get_result	$statement
+mysqli	mysqli_stmt_get_warnings	$statement
+mysqli	mysqli_stmt_insert_id	$statement
+mysqli	mysqli_stmt_reset	$statement
+mysqli	mysqli_stmt_param_count	$statement
+mysqli	mysqli_sqlstate	$mysql
+mysqli	mysqli_stat	$mysql
+mysqli	mysqli_ssl_set	$mysql,$key,$certificate,$ca_certificate,$ca_path,$cipher_algos
+mysqli	mysqli_stmt_close	$statement
+mysqli	mysqli_stmt_data_seek	$statement,$offset
+mysqli	mysqli_stmt_errno	$statement
+mysqli	mysqli_stmt_error	$statement
+mysqli	mysqli_stmt_more_results	$statement
+mysqli	mysqli_stmt_next_result	$statement
+mysqli	mysqli_stmt_num_rows	$statement
+mysqli	mysqli_stmt_sqlstate	$statement
+mysqli	mysqli_stmt_store_result	$statement
+mysqli	mysqli_store_result	$mysql,$mode
+mysqli	mysqli_thread_id	$mysql
+mysqli	mysqli_thread_safe	
+mysqli	mysqli_use_result	$mysql
+mysqli	mysqli_warning_count	$mysql
+mysqli	mysqli_refresh	$mysql,$flags
+mysqli	mysqli_bind_param	$statement,$types
+mysqli	mysqli_bind_result	$statement,$types,$var1
+mysqli	mysqli_client_encoding	$mysql
+mysqli	mysqli_escape_string	$mysql,$string,$resultmode
+mysqli	mysqli_fetch	$statement
+mysqli	mysqli_param_count	$statement
+mysqli	mysqli_get_metadata	$statement
+mysqli	mysqli_send_long_data	$statement,$param_num,$data
+mysqli	mysqli_set_opt	$mysql,$option,$value
+mysqli	mysqli_quote_string	$mysql,$string
+oci8	OCI_Lob.load	
+oci8	OCI_Lob.tell	
+oci8	OCI_Lob.truncate	$length
+oci8	OCI_Lob.erase	$offset,$length
+oci8	OCI_Lob.flush	$flag
+oci8	OCI_Lob.setbuffering	$on_off
+oci8	OCI_Lob.getbuffering	
+oci8	OCI_Lob.rewind	
+oci8	OCI_Lob.read	$length
+oci8	OCI_Lob.eof	
+oci8	OCI_Lob.seek	$offset,$whence
+oci8	OCI_Lob.write	$data,$length
+oci8	OCI_Lob.append	$lob_from
+oci8	OCI_Lob.size	
+oci8	OCI_Lob.writetofile	$filename,$start,$length
+oci8	OCI_Lob.export	$filename,$start,$length
+oci8	OCI_Lob.import	$filename
+oci8	OCI_Lob.writeTemporary	$data,$lob_type
+oci8	OCI_Lob.close	
+oci8	OCI_Lob.save	$data,$offset
+oci8	OCI_Lob.savefile	$filename
+oci8	OCI_Lob.free	
+oci8	OCI_Collection.append	$value
+oci8	OCI_Collection.getelem	$index
+oci8	OCI_Collection.assignelem	$index,$value
+oci8	OCI_Collection.assign	$from
+oci8	OCI_Collection.size	
+oci8	OCI_Collection.max	
+oci8	OCI_Collection.trim	$num
+oci8	OCI_Collection.free	
+oci8	oci_register_taf_callback	$connection,$callbackFn
+oci8	oci_unregister_taf_callback	$connection
+oci8	oci_define_by_name	$statement,$column_name,$variable,$type
+oci8	oci_bind_by_name	$statement,$bv_name,$variable,$maxlength,$type
+oci8	oci_bind_array_by_name	$statement,$name,$var_array,$max_table_length,$max_item_length,$type
+oci8	oci_field_is_null	$statement,$field
+oci8	oci_field_name	$statement,$field
+oci8	oci_field_size	$statement,$field
+oci8	oci_field_scale	$statement,$field
+oci8	oci_field_precision	$statement,$field
+oci8	oci_field_type	$statement,$field
+oci8	oci_field_type_raw	$statement,$field
+oci8	oci_execute	$statement,$mode
+oci8	oci_cancel	$statement
+oci8	oci_fetch	$statement
+oci8	oci_fetch_object	$statement,$mode
+oci8	oci_fetch_row	$statement
+oci8	oci_fetch_assoc	$statement
+oci8	oci_fetch_array	$statement,$mode
+oci8	ocifetchinto	$statement_resource,$result,$mode
+oci8	oci_fetch_all	$statement,$output,$skip,$maxrows,$flags
+oci8	oci_free_statement	$statement
+oci8	oci_internal_debug	$onoff
+oci8	oci_num_fields	$statement
+oci8	oci_parse	$connection,$sql_text
+oci8	oci_get_implicit_resultset	$statement
+oci8	oci_new_cursor	$connection
+oci8	oci_result	$statement,$field
+oci8	oci_client_version	
+oci8	oci_server_version	$connection
+oci8	oci_statement_type	$statement
+oci8	oci_num_rows	$statement
+oci8	oci_close	$connection
+oci8	oci_connect	$username,$password,$connection_string,$character_set,$session_mode
+oci8	oci_new_connect	$username,$password,$connection_string,$character_set,$session_mode
+oci8	oci_pconnect	$username,$password,$connection_string,$encoding,$session_mode
+oci8	oci_error	$resource
+oci8	oci_free_descriptor	$descriptor
+oci8	oci_lob_is_equal	$lob1,$lob2
+oci8	oci_lob_copy	$lob_to,$lob_from,$length
+oci8	oci_commit	$connection
+oci8	oci_rollback	$connection
+oci8	oci_new_descriptor	$connection,$type
+oci8	oci_set_prefetch	$statement,$rows
+oci8	oci_set_client_identifier	$connection,$client_identifier
+oci8	oci_set_edition	$edition
+oci8	oci_set_module_name	$connection,$module_name
+oci8	oci_set_action	$connection,$action_name
+oci8	oci_set_client_info	$connection,$client_info
+oci8	oci_password_change	$connection,$username,$old_password,$new_password
+oci8	oci_new_collection	$connection,$tdo,$schema
+oci8	oci_free_cursor	$statement_resource
+oci8	ocifreecursor	$statement_resource
+oci8	ocibindbyname	$statement,$column_name,$variable,$maximum_length,$type
+oci8	ocidefinebyname	$statement,$column_name,$variable,$type
+oci8	ocicolumnisnull	$statement,$column_number_or_name
+oci8	ocicolumnname	$statement,$column_number
+oci8	ocicolumnsize	$statement,$column_number_or_name
+oci8	ocicolumnscale	$statement_resource,$column_number
+oci8	ocicolumnprecision	$statement_resource,$column_number
+oci8	ocicolumntype	$statement_resource,$column_number
+oci8	ocicolumntyperaw	$statement_resource,$column_number
+oci8	ociexecute	$statement_resource,$mode
+oci8	ocicancel	$statement_resource
+oci8	ocifetch	$statement_resource
+oci8	ocifetchstatement	$statement_resource,$output,$skip,$maximum_rows,$flags
+oci8	ocifreestatement	$statement_resource
+oci8	ociinternaldebug	$mode
+oci8	ocinumcols	$statement_resource
+oci8	ociparse	$connection_resource,$sql_text
+oci8	ocinewcursor	$connection_resource
+oci8	ociresult	$statement_resource,$column_number_or_name
+oci8	ociserverversion	$connection_resource
+oci8	ocistatementtype	$statement_resource
+oci8	ocirowcount	$statement_resource
+oci8	ocilogoff	$connection_resource
+oci8	ocilogon	$username,$password,$connection_string,$character_set,$session_mode
+oci8	ocinlogon	$username,$password,$connection_string,$character_set,$session_mode
+oci8	ociplogon	$username,$password,$connection_string,$character_set,$session_mode
+oci8	ocierror	$connection_or_statement_resource
+oci8	ocifreedesc	$lob_descriptor
+oci8	ocisavelob	$lob_descriptor,$data,$offset
+oci8	ocisavelobfile	$lob_descriptor,$filename
+oci8	ociwritelobtofile	$lob_descriptor,$filename,$start,$length
+oci8	ociloadlob	$lob_descriptor
+oci8	ocicommit	$connection_resource
+oci8	ocirollback	$connection_resource
+oci8	ocinewdescriptor	$connection_resource,$type
+oci8	ocisetprefetch	$statement_resource,$number_of_rows
+oci8	ocipasswordchange	$connection_resource_or_connection_string_or_dbname,$username,$old_password,$new_password
+oci8	ocifreecollection	$collection
+oci8	ocinewcollection	$connection_resource,$tdo,$schema
+oci8	ocicollappend	$collection,$value
+oci8	ocicollgetelem	$collection,$index
+oci8	ocicollassignelem	$collection,$index,$value
+oci8	ocicollsize	$collection
+oci8	ocicollmax	$collection
+oci8	ocicolltrim	$collection,$number
+oci8	ociwritetemporarylob	$lob_descriptor,$data,$lob_type
+oci8	ocicloselob	$lob_descriptor
+oci8	ocicollassign	$to,$from
+oci8	OCILob.load	
+oci8	OCILob.tell	
+oci8	OCILob.truncate	$length
+oci8	OCILob.erase	$offset,$length
+oci8	OCILob.flush	$flag
+oci8	OCILob.setbuffering	$on_off
+oci8	OCILob.getbuffering	
+oci8	OCILob.rewind	
+oci8	OCILob.read	$length
+oci8	OCILob.eof	
+oci8	OCILob.seek	$offset,$whence
+oci8	OCILob.write	$data,$length
+oci8	OCILob.append	$lob_from
+oci8	OCILob.size	
+oci8	OCILob.writetofile	$filename,$start,$length
+oci8	OCILob.export	$filename,$start,$length
+oci8	OCILob.import	$filename
+oci8	OCILob.writeTemporary	$data,$lob_type
+oci8	OCILob.close	
+oci8	OCILob.save	$data,$offset
+oci8	OCILob.savefile	$filename
+oci8	OCILob.free	
+oci8	OCICollection.append	$value
+oci8	OCICollection.getelem	$index
+oci8	OCICollection.assignelem	$index,$value
+oci8	OCICollection.assign	$from
+oci8	OCICollection.size	
+oci8	OCICollection.max	
+oci8	OCICollection.trim	$num
+oci8	OCICollection.free	
+oci8	oci_set_call_timeout	$connection,$time_out
+oci8	oci_set_db_operation	$connection,$dbop
+oci8	oci_set_prefetch_lob	$statement,$prefetch_lob_size
+pgsql	pg_connect	$connection_string,$flags,$host,$port,$options,$tty,$dbname
+pgsql	pg_pconnect	$connection_string,$flags,$host,$port,$options,$tty,$dbname
+pgsql	pg_close	$connection
+pgsql	pg_connect_poll	$connection,$connection
+pgsql	pg_connection_status	$connection
+pgsql	pg_connection_busy	$connection
+pgsql	pg_connection_reset	$connection
+pgsql	pg_socket	$connection
+pgsql	pg_host	$connection
+pgsql	pg_dbname	$connection
+pgsql	pg_port	$connection
+pgsql	pg_tty	$connection
+pgsql	pg_options	$connection
+pgsql	pg_version	$connection
+pgsql	pg_ping	$connection
+pgsql	pg_parameter_status	$connection,$name
+pgsql	pg_transaction_status	$connection
+pgsql	pg_query	$connection,$connection,$query
+pgsql	pg_query_params	$connection,$connection,$query,$query,$params
+pgsql	pg_prepare	$connection,$connection,$statement_name,$statement_name,$query
+pgsql	pg_execute	$connection,$connection,$statement_name,$statement_name,$params
+pgsql	pg_send_query	$connection,$query
+pgsql	pg_send_query_params	$connection,$query,$params
+pgsql	pg_send_prepare	$connection,$statement_name,$query
+pgsql	pg_send_execute	$connection,$statement_name,$params
+pgsql	pg_cancel_query	$connection
+pgsql	pg_fetch_result	$result,$row,$row,$field
+pgsql	pg_fetch_row	$result,$row,$mode
+pgsql	pg_fetch_assoc	$result,$row
+pgsql	pg_fetch_array	$result,$row,$mode
+pgsql	pg_fetch_object	$result,$row,$class,$l,$constructor_args
+pgsql	pg_fetch_all	$result,$mode
+pgsql	pg_fetch_all_columns	$result,$field
+pgsql	pg_affected_rows	$result
+pgsql	pg_get_result	$connection
+pgsql	pg_result_seek	$result,$row
+pgsql	pg_result_status	$result,$mode
+pgsql	pg_free_result	$result
+pgsql	pg_last_oid	$result
+pgsql	pg_num_rows	$result
+pgsql	pg_num_fields	$result
+pgsql	pg_field_name	$result,$field
+pgsql	pg_field_num	$result,$field
+pgsql	pg_field_size	$result,$field
+pgsql	pg_field_type	$result,$field
+pgsql	pg_field_type_oid	$result,$field
+pgsql	pg_field_prtlen	$result,$row,$row,$field
+pgsql	pg_field_is_null	$result,$row,$row,$field
+pgsql	pg_field_table	$result,$field,$oid_only
+pgsql	pg_get_notify	$connection,$connection,$mode
+pgsql	pg_get_pid	$connection,$connection
+pgsql	pg_result_error	$result
+pgsql	pg_result_error_field	$result,$field_code
+pgsql	pg_last_error	$connection
+pgsql	pg_last_notice	$connection,$mode
+pgsql	pg_put_line	$connection,$connection,$query
+pgsql	pg_end_copy	$connection
+pgsql	pg_copy_to	$connection,$table_name,$separator,$null_as
+pgsql	pg_copy_from	$connection,$table_name,$rows,$separator,$null_as
+pgsql	pg_trace	$filename,$mode,$connection,$trace_mode
+pgsql	pg_untrace	$connection
+pgsql	pg_lo_create	$connection,$oid
+pgsql	pg_lo_unlink	$connection,$connection,$oid
+pgsql	pg_lo_open	$connection,$connection,$oid,$mode
+pgsql	pg_lo_close	$lob
+pgsql	pg_lo_read	$lob,$length
+pgsql	pg_lo_write	$lob,$data,$length
+pgsql	pg_lo_read_all	$lob
+pgsql	pg_lo_import	$connection,$connection,$filename,$oid
+pgsql	pg_lo_export	$connection,$connection,$oid,$filename
+pgsql	pg_lo_seek	$lob,$offset,$whence
+pgsql	pg_lo_tell	$lob
+pgsql	pg_lo_truncate	$lob,$size,$size
+pgsql	pg_escape_string	$connection,$connection,$string
+pgsql	pg_escape_bytea	$connection,$connection,$string
+pgsql	pg_escape_identifier	$connection,$connection,$string
+pgsql	pg_escape_literal	$connection,$connection,$string
+pgsql	pg_unescape_bytea	$string
+pgsql	pg_set_error_verbosity	$connection,$connection,$verbosity
+pgsql	pg_client_encoding	$connection
+pgsql	pg_set_client_encoding	$connection,$connection,$encoding
+pgsql	pg_meta_data	$connection,$table_name,$extended
+pgsql	pg_convert	$connection,$table_name,$values,$flags
+pgsql	pg_insert	$connection,$table_name,$values,$flags
+pgsql	pg_update	$connection,$table_name,$values,$conditions,$flags
+pgsql	pg_delete	$connection,$table_name,$conditions,$flags
+pgsql	pg_select	$connection,$table_name,$conditions,$flags,$mode
+pgsql	pg_exec	$connection,$connection,$query
+pgsql	pg_getlastoid	$result
+pgsql	pg_cmdtuples	$result
+pgsql	pg_errormessage	$connection
+pgsql	pg_numrows	$result
+pgsql	pg_numfields	$result
+pgsql	pg_fieldname	$result,$field
+pgsql	pg_fieldsize	$result,$field
+pgsql	pg_fieldtype	$result,$field
+pgsql	pg_fieldnum	$result,$field
+pgsql	pg_fieldprtlen	$result,$row,$row,$field
+pgsql	pg_fieldisnull	$result,$row,$row,$field
+pgsql	pg_freeresult	$result
+pgsql	pg_result	$connection,$result,$row,$field
+pgsql	pg_loreadall	$lob
+pgsql	pg_locreate	$connection,$oid
+pgsql	pg_lounlink	$connection,$connection,$oid
+pgsql	pg_loopen	$connection,$connection,$oid,$mode
+pgsql	pg_loclose	$lob
+pgsql	pg_loread	$lob,$length
+pgsql	pg_lowrite	$lob,$data,$length
+pgsql	pg_loimport	$connection,$connection,$filename,$oid
+pgsql	pg_loexport	$connection,$connection,$oid,$filename
+pgsql	pg_clientencoding	$connection
+pgsql	pg_setclientencoding	$connection,$connection,$encoding
+pgsql	pg_consume_input	$connection
+pgsql	pg_flush	$connection
+pgsql	pg_set_error_context_visibility	$connection,$visibility
+pgsql	pg_result_memory_size	$result
+pgsql	pg_change_password	$connection,$user,$password
+pgsql	pg_put_copy_data	$connection,$cmd
+pgsql	pg_socket_poll	$socket,$read,$write,$timeout
+pgsql	pg_set_chunked_rows_size	$connection,$size
+pgsql	pg_put_copy_end	$connection,$error
+pgsql	pg_close_stmt	$connection,$statement_name
+pgsql	pg_jit	$connection
+PDO	PDO.__construct	$dsn,$username,$password,$options
+PDO	PDO.prepare	$query,$options
+PDO	PDO.beginTransaction	
+PDO	PDO.commit	
+PDO	PDO.rollBack	
+PDO	PDO.inTransaction	
+PDO	PDO.setAttribute	$attribute,$value
+PDO	PDO.exec	$statement
+PDO	PDO.query	$query,$fetchMode,$arg3,$ctorargs
+PDO	PDO.query	$query,$fetchMode,$fetchModeArgs
+PDO	PDO.lastInsertId	$name
+PDO	PDO.errorCode	
+PDO	PDO.errorInfo	
+PDO	PDO.getAttribute	$attribute
+PDO	PDO.quote	$string,$type
+PDO	PDO.__wakeup	
+PDO	PDO.__sleep	
+PDO	PDO.getAvailableDrivers	
+PDO	PDO.sqliteCreateAggregate	$function_name,$step_func,$finalize_func,$num_args
+PDO	PDO.sqliteCreateCollation	$name,$callback
+PDO	PDO.sqliteCreateFunction	$function_name,$callback,$num_args,$flags
+PDO	PDO.pgsqlCopyFromArray	$tableName,$rows,$separator,$nullAs,$fields
+PDO	PDO.pgsqlCopyFromFile	$tableName,$filename,$separator,$nullAs,$fields
+PDO	PDO.pgsqlCopyToArray	$tableName,$separator,$nullAs,$fields
+PDO	PDO.pgsqlCopyToFile	$tableName,$filename,$separator,$nullAs,$fields
+PDO	PDO.pgsqlLOBCreate	
+PDO	PDO.pgsqlLOBOpen	$oid,$mode
+PDO	PDO.pgsqlLOBUnlink	$oid
+PDO	PDO.pgsqlGetNotify	$fetchMode,$timeoutMilliseconds
+PDO	PDO.pgsqlGetPid	
+PDO	PDO.connect	$dsn,$username,$password,$options
+PDO	PDOStatement.execute	$params
+PDO	PDOStatement.fetch	$mode,$cursorOrientation,$cursorOffset
+PDO	PDOStatement.bindParam	$param,$var,$type,$maxLength,$driverOptions
+PDO	PDOStatement.bindColumn	$column,$var,$type,$maxLength,$driverOptions
+PDO	PDOStatement.bindValue	$param,$value,$type
+PDO	PDOStatement.rowCount	
+PDO	PDOStatement.fetchColumn	$column
+PDO	PDOStatement.fetchAll	$mode,$fetch_argument,$args
+PDO	PDOStatement.fetchObject	$class,$constructorArgs
+PDO	PDOStatement.errorCode	
+PDO	PDOStatement.errorInfo	
+PDO	PDOStatement.setAttribute	$attribute,$value
+PDO	PDOStatement.getAttribute	$name
+PDO	PDOStatement.columnCount	
+PDO	PDOStatement.getColumnMeta	$column
+PDO	PDOStatement.setFetchMode	$mode,$args
+PDO	PDOStatement.nextRowset	
+PDO	PDOStatement.closeCursor	
+PDO	PDOStatement.debugDumpParams	
+PDO	PDOStatement.__wakeup	
+PDO	PDOStatement.__sleep	
+PDO	PDOStatement.getIterator	
+PDO	PDOStatement.connect	
+PDO	pdo_drivers	
+PDO	confirm_pdo_ibm_compiled	
+PDO	Sqlite.createAggregate	$name,$step,$finalize,$numArgs
+PDO	Sqlite.createCollation	$name,$callback
+PDO	Sqlite.createFunction	$function_name,$callback,$num_args,$flags
+PDO	Sqlite.loadExtension	$name
+PDO	Sqlite.openBlob	$table,$column,$rowid,$dbname,$flags
+PDO	Sqlite.setAuthorizer	$callback
+PDO	Mysql.getWarningCount	
+PDO	Pgsql.copyFromArray	$tableName,$rows,$separator,$nullAs,$fields
+PDO	Pgsql.copyFromFile	$tableName,$filename,$separator,$nullAs,$fields
+PDO	Pgsql.copyToArray	$tableName,$separator,$nullAs,$fields
+PDO	Pgsql.copyToFile	$tableName,$filename,$separator,$nullAs,$fields
+PDO	Pgsql.escapeIdentifier	$input
+PDO	Pgsql.getNotify	$fetchMode,$timeoutMilliseconds
+PDO	Pgsql.getPid	
+PDO	Pgsql.lobCreate	
+PDO	Pgsql.lobOpen	$oid,$mode
+PDO	Pgsql.lobUnlink	$oid
+PDO	Pgsql.setNoticeCallback	$callback
+PDO	Firebird.getApiVersion	
+ldap	ldap_exop_passwd	$ldap,$user,$user,$user,$old_password,$old_password,$old_password,$new_password,$new_password,$new_password,$controls
+ldap	ldap_exop_refresh	$ldap,$dn,$ttl
+ldap	ldap_exop_whoami	$ldap
+ldap	ldap_exop	$ldap,$request_oid,$request_data,$controls,$response_data,$response_oid
+ldap	ldap_parse_exop	$ldap,$result,$response_data,$response_data,$response_oid,$response_oid
+ldap	ldap_8859_to_t61	$value
+ldap	ldap_t61_to_8859	$value
+ldap	ldap_connect	$uri,$port
+ldap	ldap_close	$ldap
+ldap	ldap_bind	$ldap,$dn,$password
+ldap	ldap_bind_ext	$ldap,$dn,$password,$controls
+ldap	ldap_sasl_bind	$ldap,$dn,$password,$mech,$realm,$authc_id,$authz_id,$props
+ldap	ldap_unbind	$ldap
+ldap	ldap_read	$ldap,$base,$filter,$attributes,$attributes_only,$sizelimit,$timelimit,$deref,$controls
+ldap	ldap_list	$ldap,$base,$filter,$attributes,$attributes_only,$sizelimit,$timelimit,$deref,$controls
+ldap	ldap_search	$ldap,$base,$filter,$attributes,$attributes_only,$sizelimit,$timelimit,$deref,$controls
+ldap	ldap_free_result	$ldap,$result
+ldap	ldap_count_entries	$ldap,$result
+ldap	ldap_first_entry	$ldap,$result
+ldap	ldap_next_entry	$ldap,$entry
+ldap	ldap_get_entries	$ldap,$result
+ldap	ldap_first_attribute	$ldap,$entry
+ldap	ldap_next_attribute	$ldap,$entry
+ldap	ldap_get_attributes	$ldap,$entry
+ldap	ldap_get_values	$ldap,$entry,$attribute
+ldap	ldap_get_values_len	$ldap,$entry,$attribute
+ldap	ldap_get_dn	$ldap,$entry
+ldap	ldap_explode_dn	$dn,$with_attrib
+ldap	ldap_dn2ufn	$dn
+ldap	ldap_add	$ldap,$dn,$entry,$controls
+ldap	ldap_add_ext	$ldap,$dn,$entry,$controls
+ldap	ldap_delete	$ldap,$dn,$controls
+ldap	ldap_delete_ext	$ldap,$dn,$controls
+ldap	ldap_modify	$ldap,$dn,$entry,$controls
+ldap	ldap_mod_add	$ldap,$dn,$entry,$controls
+ldap	ldap_mod_add_ext	$ldap,$dn,$entry,$controls
+ldap	ldap_mod_replace	$ldap,$dn,$entry,$controls
+ldap	ldap_mod_replace_ext	$ldap,$dn,$entry,$controls
+ldap	ldap_mod_del	$ldap,$dn,$entry,$controls
+ldap	ldap_mod_del_ext	$ldap,$dn,$entry,$controls
+ldap	ldap_errno	$ldap
+ldap	ldap_err2str	$errno
+ldap	ldap_error	$ldap
+ldap	ldap_compare	$ldap,$dn,$attribute,$value,$controls
+ldap	ldap_sort	$ldap,$result,$sortfilter
+ldap	ldap_rename	$ldap,$dn,$new_rdn,$new_parent,$delete_old_rdn,$controls
+ldap	ldap_rename_ext	$ldap,$dn,$new_rdn,$new_parent,$delete_old_rdn,$controls
+ldap	ldap_get_option	$ldap,$option,$value,$value
+ldap	ldap_set_option	$ldap,$option,$value
+ldap	ldap_first_reference	$ldap,$result
+ldap	ldap_next_reference	$ldap,$entry
+ldap	ldap_parse_reference	$ldap,$entry,$referrals
+ldap	ldap_parse_result	$ldap,$result,$error_code,$matched_dn,$error_message,$referrals,$controls
+ldap	ldap_start_tls	$ldap
+ldap	ldap_set_rebind_proc	$ldap,$callback
+ldap	ldap_control_paged_result	$ldap,$pagesize,$iscritical,$cookie
+ldap	ldap_control_paged_result_response	$ldap,$result,$cookie,$estimated
+ldap	ldap_escape	$value,$ignore,$flags
+ldap	ldap_modify_batch	$ldap,$dn,$modifications_info,$controls
+ldap	ldap_count_references	$ldap,$result
+ldap	ldap_exop_sync	$ldap,$request_oid,$request_data,$controls,$response_data,$response_oid
+odbc	odbc_autocommit	$odbc,$enable,$enable
+odbc	odbc_binmode	$statement,$mode
+odbc	odbc_close	$odbc
+odbc	odbc_close_all	
+odbc	odbc_columns	$odbc,$catalog,$schema,$table,$column
+odbc	odbc_commit	$odbc
+odbc	odbc_connect	$dsn,$user,$user,$password,$password,$cursor_option
+odbc	odbc_cursor	$statement
+odbc	odbc_data_source	$odbc,$fetch_type
+odbc	odbc_execute	$statement,$params
+odbc	odbc_error	$odbc
+odbc	odbc_errormsg	$odbc
+odbc	odbc_exec	$odbc,$query,$flags
+odbc	odbc_fetch_array	$statement,$row,$row
+odbc	odbc_fetch_object	$statement,$row,$row
+odbc	odbc_fetch_row	$statement,$row
+odbc	odbc_fetch_into	$statement,$array,$row,$row
+odbc	odbc_field_len	$statement,$field
+odbc	odbc_field_scale	$statement,$field
+odbc	odbc_field_name	$statement,$field
+odbc	odbc_field_type	$statement,$field
+odbc	odbc_field_num	$statement,$field
+odbc	odbc_free_result	$statement
+odbc	odbc_gettypeinfo	$odbc,$data_type
+odbc	odbc_longreadlen	$statement,$length
+odbc	odbc_next_result	$statement
+odbc	odbc_num_fields	$statement
+odbc	odbc_num_rows	$statement
+odbc	odbc_pconnect	$dsn,$user,$user,$password,$password,$cursor_option
+odbc	odbc_prepare	$odbc,$query
+odbc	odbc_result	$statement,$field
+odbc	odbc_result_all	$statement,$format
+odbc	odbc_rollback	$odbc
+odbc	odbc_setoption	$odbc,$which,$option,$value
+odbc	odbc_specialcolumns	$odbc,$type,$catalog,$schema,$table,$scope,$nullable
+odbc	odbc_statistics	$odbc,$catalog,$schema,$table,$unique,$accuracy
+odbc	odbc_tables	$odbc,$catalog,$schema,$table,$types
+odbc	odbc_primarykeys	$odbc,$catalog,$schema,$table
+odbc	odbc_columnprivileges	$odbc,$catalog,$schema,$table,$column
+odbc	odbc_tableprivileges	$odbc,$catalog,$schema,$table
+odbc	odbc_foreignkeys	$odbc,$pk_catalog,$pk_schema,$pk_table,$fk_catalog,$fk_schema,$fk_table
+odbc	odbc_procedures	$odbc,$catalog,$schema,$procedure
+odbc	odbc_procedurecolumns	$odbc,$catalog,$schema,$procedure,$column
+odbc	odbc_do	$odbc,$query
+odbc	odbc_field_precision	$statement,$field
+odbc	odbc_connection_string_is_quoted	$str
+odbc	odbc_connection_string_should_quote	$str
+odbc	odbc_connection_string_quote	$str
+sqlite3	SQLite3.open	$filename,$flags,$encryptionKey,$flags,$encryptionKey
+sqlite3	SQLite3.close	
+sqlite3	SQLite3.exec	$query
+sqlite3	SQLite3.version	
+sqlite3	SQLite3.lastInsertRowID	
+sqlite3	SQLite3.lastErrorCode	
+sqlite3	SQLite3.lastErrorMsg	
+sqlite3	SQLite3.busyTimeout	$milliseconds
+sqlite3	SQLite3.loadExtension	$name
+sqlite3	SQLite3.changes	
+sqlite3	SQLite3.escapeString	$string
+sqlite3	SQLite3.prepare	$query
+sqlite3	SQLite3.query	$query
+sqlite3	SQLite3.querySingle	$query,$entireRow
+sqlite3	SQLite3.createFunction	$name,$callback,$argCount,$flags
+sqlite3	SQLite3.createAggregate	$name,$stepCallback,$finalCallback,$argCount
+sqlite3	SQLite3.createCollation	$name,$callback
+sqlite3	SQLite3.openBlob	$table,$column,$rowid,$database,$flags
+sqlite3	SQLite3.enableExceptions	$enable,$enable
+sqlite3	SQLite3.__construct	$filename,$flags,$encryptionKey,$flags,$encryptionKey
+sqlite3	SQLite3.lastExtendedErrorCode	
+sqlite3	SQLite3.enableExtendedResultCodes	$enable,$enable
+sqlite3	SQLite3.backup	$destination,$sourceDatabase,$destinationDatabase
+sqlite3	SQLite3.setAuthorizer	$callback
+sqlite3	SQLite3Stmt.paramCount	
+sqlite3	SQLite3Stmt.close	
+sqlite3	SQLite3Stmt.reset	
+sqlite3	SQLite3Stmt.clear	
+sqlite3	SQLite3Stmt.execute	
+sqlite3	SQLite3Stmt.bindParam	$param,$var,$type
+sqlite3	SQLite3Stmt.bindValue	$param,$value,$type
+sqlite3	SQLite3Stmt.readOnly	
+sqlite3	SQLite3Stmt.__construct	$sqlite3,$query
+sqlite3	SQLite3Stmt.getSQL	$expand
+sqlite3	SQLite3Stmt.busy	
+sqlite3	SQLite3Stmt.explain	
+sqlite3	SQLite3Stmt.setExplain	$mode
+sqlite3	SQLite3Result.numColumns	
+sqlite3	SQLite3Result.columnName	$column
+sqlite3	SQLite3Result.columnType	$column
+sqlite3	SQLite3Result.fetchArray	$mode
+sqlite3	SQLite3Result.reset	
+sqlite3	SQLite3Result.finalize	
+sqlite3	SQLite3Result.__construct	
+sqlite3	SQLite3Result.fetchAll	$mode
+dba	dba_open	$path,$mode,$handler,$handler_params
+dba	dba_open	$path,$mode,$handler,$permission,$map_size,$flags
+dba	dba_popen	$path,$mode,$handler,$handler_params
+dba	dba_popen	$path,$mode,$handler,$permission,$map_size,$flags
+dba	dba_close	$dba
+dba	dba_delete	$key,$dba
+dba	dba_exists	$key,$dba
+dba	dba_fetch	$key,$handle
+dba	dba_fetch	$key,$skip,$dba
+dba	dba_insert	$key,$value,$dba
+dba	dba_replace	$key,$value,$dba
+dba	dba_firstkey	$dba
+dba	dba_nextkey	$dba
+dba	dba_optimize	$dba
+dba	dba_sync	$dba
+dba	dba_handlers	$full_info
+dba	dba_list	
+dba	dba_key_split	$key

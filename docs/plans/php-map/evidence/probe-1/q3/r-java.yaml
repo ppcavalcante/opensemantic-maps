@@ -1,0 +1,6 @@
+rules:
+- id: typed-java
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: (PDO $X)->query(...)

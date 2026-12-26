@@ -1,0 +1,80 @@
+== output_add_rewrite_var
+'<a href="page.php?k=%22%3E%3Cscript%3Ex%3C%2Fscript%3E">l</a><form action="f.php"><input type="hidden" name="k" value="&quot;&gt;&lt;script&gt;x&lt;/script&gt;" /></form>'
+== print_r writes
+'Array
+(
+    [<b>x</b>] => a\'"<i>
+)
+'
+== print_r return=true writes nothing, returns
+array (
+  0 => '',
+  1 => 'Array
+(
+    [<b>x</b>] => a\'"<i>
+)
+',
+)
+== var_export writes
+'array (
+  \'<b>x</b>\' => \'a\\\'"<i>\',
+)'
+== var_dump writes
+'array(1) {
+  ["<b>x</b>"]=>
+  string(6) "a\'"<i>"
+}
+'
+== debug_zval_dump writes
+'array(1) refcount(5){
+  ["<b>x</b>"]=>
+  string(6) "a\'"<i>" refcount(1)
+}
+'
+== debug_print_backtrace writes
+'#0 <repo>/docs/plans/php-map/evidence/output-9/probe.php(23): inner(\'pa$$word\')
+#1 <repo>/docs/plans/php-map/evidence/output-9/probe.php(5): {closure:<repo>/docs/plans/php-map/evidence/output-9/probe.php:23}()
+#2 <repo>/docs/plans/php-map/evidence/output-9/probe.php(23): cap(Object(Closure))
+'
+== printf writes
+'<<b>>'
+== vprintf writes
+'<<b>>'
+== fprintf php://output writes
+'<<b>>'
+== sprintf writes nothing, returns
+array (
+  0 => '',
+  1 => '<<b>>',
+)
+== highlight_string writes
+'<pre><code style="color: #000000"><span style="color: #0000BB">&lt;?php </span><span style="color: #007700">echo </span><span style="color: #DD0000">"&lt;script&gt;"</span><span style="color: #007700">; </span><span style="color: #0000BB">?&gt;</span></code></pre>'
+== htmlspecialchars default
+'&lt;a href=&#039;x&#039; title=&quot;y&quot;&gt;&amp;amp;'
+== htmlspecialchars ENT_NOQUOTES
+'&lt;a href=\'x\'&gt;'
+== htmlspecialchars ENT_COMPAT (the default before 8.1)
+'&lt;a href=\'x\' title=&quot;y&quot;&gt;'
+== htmlentities
+'&lt;&eacute; &#039;&quot;&gt;'
+== html_entity_decode
+'<script>\''
+== htmlspecialchars_decode
+'<script>'
+== strip_tags text
+'axbc'
+== strip_tags keeps quotes and >
+'" onmouseover="x" > & '
+== strip_tags allowed tag keeps attributes
+'<b onclick="x">t</b>'
+== nl2br escapes nothing
+'<i>a<br />
+b'
+== exit string
+'<b>bye</b>'
+== exit int
+NULL
+== header CRLF
+'
+Warning: Header may not contain more than a single header, new line detected in Command line code on line 1
+after'

@@ -1,0 +1,5 @@
+# php-map slice 2 (P9, a stream name outside C36's pattern): validate exits 1 naming the id
+lang: php
+surface: tests/tools/fixtures/php-map/streams-bad.txt
+entries:
+  - {api: standard.exec, role: sink, facet: process-exec}

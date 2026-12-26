@@ -1,0 +1,54 @@
+PHP 8.5.12, phar.readonly=0
+== file_exists phar://
+  returns true
+== is_file phar://
+  returns true
+== filesize phar://
+  returns 5
+== stat phar://
+  returns true
+== file_get_contents phar://
+  returns 'hello'
+== fopen phar://
+  returns true
+== opendir phar://
+  returns true
+== file_exists phar:// (tar)
+  returns true
+== new Phar
+  returns 1
+== new PharData
+  returns 2
+== Phar::loadPhar
+  returns true
+== new PharFileInfo
+  returns 5
+== Phar::hasMetadata
+  returns true
+== PharFileInfo::getContent
+  returns 'hello'
+== Phar::getMetadata
+  WAKEUP
+  DESTRUCT
+  returns 'Gadget'
+== PharData::getMetadata
+  WAKEUP
+  DESTRUCT
+  returns 'Gadget'
+== PharFileInfo::getMetadata
+  WAKEUP
+  DESTRUCT
+  returns 'Gadget'
+== Phar::getMetadata allowed_classes false
+  returns '__PHP_Incomplete_Class'
+== Phar::addFromString('../evil.txt') then extractTo(out/)
+  addFromString(../evil.txt): accepted
+  addFromString(sub/../../evil2.txt): BadMethodCallException: Entry sub/../../evil2.txt does not exist and cannot be created: phar error: invalid path "sub/../../evil2.txt" contains upper directory reference
+  addFromString(/abs.txt): accepted
+  isset($phar['../evil.txt']): true
+  isset($phar['evil.txt']): false
+  isset($phar['/abs.txt']): false
+  isset($phar['abs.txt']): true
+  count 2, iterated: /abs.txt
+  extractTo(out/): no exception
+  files under the work directory: out/abs.txt out/evil.txt slip.phar x.phar x.tar

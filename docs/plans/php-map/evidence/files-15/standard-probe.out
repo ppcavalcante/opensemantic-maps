@@ -1,0 +1,151 @@
+(1) array_map, array_filter, array_walk, usort, uasort, array_reduce and array_find call a string callable by its name: a name from input runs that function, system() included
+ran-through-array_map
+    array_map: array (   0 => 'ran-through-array_map', )
+ran-through-array_filter
+    array_filter: array (   0 => 'echo ran-through-array_filter', )
+    warning: system(): Argument #2 ($result_code) must be passed by reference, value given
+ran-through-array_walk
+    array_walk: true
+    warning: system(): Argument #2 ($result_code) must be passed by reference, value given
+ran-through-usort-1
+    usort: true
+    warning: system(): Argument #2 ($result_code) must be passed by reference, value given
+ran-through-uasort-1
+    uasort: true
+    warning: system(): Argument #2 ($result_code) must be passed by reference, value given
+ran-through-array_reduce
+    array_reduce (the carry is the first argument): 'ran-through-array_reduce'
+    warning: system(): Argument #2 ($result_code) must be passed by reference, value given
+ran-through-array_find
+    array_find: 'echo ran-through-array_find'
+(2) 'Class::method' strings and [class, method] arrays call a static method by name; a private one is refused from outside its class
+    [Probe::stat ran with 1]
+    array_map Class::method: array (   0 => 1, )
+    [Probe::stat ran with 2]
+    array_map [Class, method]: array (   0 => 2, )
+    TypeError: array_map(): Argument #1 ($callback) must be a valid callback or null, cannot access private method Probe::hidden()
+(3) is_callable: a name test; a 'Class::method' string with an unknown class runs the registered autoloaders
+    is_callable system: true
+    [autoloader ran for Unknown15]
+    is_callable Unknown15::m: false
+    is_callable no such function: false
+(4) compact reads the local variables named by its strings, whatever name it is given
+    compact($name): array (   'secret' => 's3cr3t', )
+    compact(array of names): array (   'title' => 't',   'secret' => 's3cr3t', )
+    warning: compact(): Undefined variable $nope
+    compact(unknown): array ( )
+(5) intval, floatval, boolval and (int) on strings: each returns a number or a bool, never the input
+    " 42"                      intval 42  floatval 42.0  boolval true  intval(s, 0) 42
+    "42 "                      intval 42  floatval 42.0  boolval true  intval(s, 0) 42
+    "42\n"                     intval 42  floatval 42.0  boolval true  intval(s, 0) 42
+    "1e3"                      intval 1000  floatval 1000.0  boolval true  intval(s, 0) 1
+    "0x1A"                     intval 0  floatval 0.0  boolval true  intval(s, 0) 26
+    "012"                      intval 12  floatval 12.0  boolval true  intval(s, 0) 10
+    "4 2"                      intval 4  floatval 4.0  boolval true  intval(s, 0) 4
+    "42abc"                    intval 42  floatval 42.0  boolval true  intval(s, 0) 42
+    ""                         intval 0  floatval 0.0  boolval false  intval(s, 0) 0
+    "-1"                       intval -1  floatval -1.0  boolval true  intval(s, 0) -1
+    "+1"                       intval 1  floatval 1.0  boolval true  intval(s, 0) 1
+    "1.5"                      intval 1  floatval 1.5  boolval true  intval(s, 0) 1
+    " "                        intval 0  floatval 0.0  boolval true  intval(s, 0) 0
+    "abc"                      intval 0  floatval 0.0  boolval true  intval(s, 0) 0
+    "9999999999999999999999"   intval 9223372036854775807  floatval 1.0E+22  boolval true  intval(s, 0) 9223372036854775807
+(5b) hexdec, octdec and bindec read the digits of their base and skip any other character, with a deprecation warning (counted); base_convert returns a string
+    "1A"                   hexdec 26  octdec 1  bindec 1  warnings 2
+    "0x1A"                 hexdec 26  octdec 1  bindec 1  warnings 2
+    "zz1A"                 hexdec 26  octdec 1  bindec 1  warnings 3
+    "1A; rm -rf \/"        hexdec 431  octdec 1  bindec 1  warnings 3
+    ""                     hexdec 0  octdec 0  bindec 0  warnings 0
+    "ffffffffffffffffff"   hexdec 4.722366482869645E+21  octdec 0  bindec 0  warnings 2
+    base_convert('1A', 16, 2): '11010'
+(6) settype converts the variable in place to the type named by the string
+    settype 42abc integer: 42
+    settype 1 array: array (   0 => '1', )
+    ValueError: settype(): Argument #2 ($type) must be a valid type
+(7) is_numeric, is_int, ctype_digit, ctype_alnum and ctype_xdigit return a bool and leave the string as it was
+    " 42"                      is_numeric true  is_int false  ctype_digit false  ctype_alnum false  ctype_xdigit false
+    "42 "                      is_numeric true  is_int false  ctype_digit false  ctype_alnum false  ctype_xdigit false
+    "42\n"                     is_numeric true  is_int false  ctype_digit false  ctype_alnum false  ctype_xdigit false
+    "1e3"                      is_numeric true  is_int false  ctype_digit false  ctype_alnum true  ctype_xdigit true
+    "0x1A"                     is_numeric false  is_int false  ctype_digit false  ctype_alnum true  ctype_xdigit false
+    "012"                      is_numeric true  is_int false  ctype_digit true  ctype_alnum true  ctype_xdigit true
+    "4 2"                      is_numeric false  is_int false  ctype_digit false  ctype_alnum false  ctype_xdigit false
+    "42abc"                    is_numeric false  is_int false  ctype_digit false  ctype_alnum true  ctype_xdigit true
+    ""                         is_numeric false  is_int false  ctype_digit false  ctype_alnum false  ctype_xdigit false
+    "-1"                       is_numeric true  is_int false  ctype_digit false  ctype_alnum false  ctype_xdigit false
+    "+1"                       is_numeric true  is_int false  ctype_digit false  ctype_alnum false  ctype_xdigit false
+    "1.5"                      is_numeric true  is_int false  ctype_digit false  ctype_alnum false  ctype_xdigit false
+    " "                        is_numeric false  is_int false  ctype_digit false  ctype_alnum false  ctype_xdigit false
+    "abc"                      is_numeric false  is_int false  ctype_digit false  ctype_alnum true  ctype_xdigit true
+    "9999999999999999999999"   is_numeric true  is_int false  ctype_digit true  ctype_alnum true  ctype_xdigit true
+    warning: ctype_digit(): Argument of type int will be interpreted as string in the future
+    ctype_digit(42) (an int is read as a character code before 8.1; deprecated): false
+(8) in_array, array_search and array_keys compare loosely unless strict is given
+    in_array('abc', [0]): false
+    in_array('1e1', ['10']): true
+    in_array('1e1', ['10'], true): false
+    in_array('0x1A', ['26']): false
+    in_array(' 1', ['1']): true
+    in_array('1 ', ['1']): true
+    in_array(null, ['']): true
+    in_array('abc', [true]): true
+    in_array(0, ['a']): false
+    in_array('admin', ['admin']): true
+    array_search('1e1', ['a' => '10']): 'a'
+    array_keys(['a' => '10', 'b' => 'x'], '1e1'): array (   0 => 'a', )
+    array_key_exists('1', [1 => 'x']): true
+    array_key_exists('01', [1 => 'x']): false
+    version_compare('1.0', '1.0.0'): -1
+(9) setlocale is process-wide: later locale-aware formatting follows it; (string) of a float and strtolower do not
+    current: 'C/C.UTF-8/C/C/C/C'
+    setlocale de_DE: 'de_DE.UTF-8'
+    sprintf('%.1f', 1.5): '1,5'
+    sprintf('%.1F', 1.5): '1.5'
+    (string) 1.5: '1.5'
+    strtoupper('été'): 'éTé'
+    localeconv decimal_point: ','
+    setlocale unknown: false
+(10) addslashes puts a backslash before ' " \ and NUL; SQLite (standard SQL) does not read a backslash as an escape
+    addslashes: 'O\\\'Re\\"il\\\\ly\\0'
+    query with addslashes: 'SELECT count(*) FROM t WHERE name = \'x\\\' OR 1=1 -- \''
+    rows: 2
+    query with SQLite3::escapeString: 'SELECT count(*) FROM t WHERE name = \'x\'\' OR 1=1 -- \''
+    rows: 0
+(11) addslashes works on bytes: in GBK, 0xBF 0x27 becomes 0xBF 0x5C 0x27, and 0xBF 0x5C is one character, so the quote stands bare
+    bytes: 'bf5c27204f5220313d31'
+    the GBK characters: array (   0 => 'bf5c',   1 => '27',   2 => '20',   3 => '4f',   4 => '52',   5 => '20',   6 => '31',   7 => '3d',   8 => '31', )
+    mysqli_real_escape_string: 'unprobed: needs a server'
+(12) stripslashes and stripcslashes undo escapes: a backslash-quote becomes a bare quote, C escapes become their bytes
+    stripslashes("x\\' OR 1=1"): 'x\' OR 1=1'
+    stripcslashes('\\x3cscript\\x3e'): '<script>'
+    stripcslashes('\\047'): '\''
+(13) quotemeta, addcslashes and str_rot13
+    quotemeta: '1\\+1=2\\? \\(a\\.b\\)\\*\\[c\\]\\^\\$\\\\'
+    addcslashes("foo[BAR]\n", 'A..Z'): 'foo[\\B\\A\\R] '
+    addcslashes("a'b", "'"): 'a\\\'b'
+    str_rot13: '<fpevcg>'
+(14) strval and the string functions return the input's text, changed or not
+    strval 1.5: '1.5'
+    str_replace: '&lt;b>'
+    trim: '<x>'
+    implode: 'a,<b>'
+    sscanf: array (   0 => 42,   1 => 'bob', )
+    number_format: '1,234.50'
+    warning: Function utf8_decode() is deprecated since 8.2, visit the php.net documentation for various alternatives
+    utf8_decode of a non-Latin-1 character: '?'
+    warning: Function utf8_encode() is deprecated since 8.2, visit the php.net documentation for various alternatives
+    utf8_encode: 'c3a9'
+(15) Generator::send and throw resume the generator the program wrote, with the value given
+    [generator got "v"]
+    send: 2
+(16) process facts: getrusage, memory_get_usage, sys_getloadavg, gettimeofday, microtime, hrtime return numbers about this process or host
+    getrusage keys: 'array of 17 counters'
+    memory_get_usage type: 'integer'
+    sys_getloadavg: '3 floats'
+    gettimeofday keys: array (   0 => 'sec',   1 => 'usec',   2 => 'minuteswest',   3 => 'dsttime', )
+    microtime(true) type: 'double'
+    hrtime(true) type: 'integer'
+(17) getimagesizefromstring reads the image header from bytes; image_type_to_mime_type maps a constant
+    getimagesizefromstring: array (   0 => 1,   1 => 1,   2 => 3,   3 => 'width="1" height="1"',   'bits' => 8,   'mime' => 'image/png',   'width_unit' => 'px',   'height_unit' => 'px', )
+    getimagesizefromstring garbage: false
+    image_type_to_mime_type: 'image/png'

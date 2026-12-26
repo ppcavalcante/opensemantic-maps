@@ -1,0 +1,19 @@
+# PHP fixture surface (php-map slice 2, P29: a bare php:// row beside php://input, which the pinned
+# surface does not have, C90), in build/surface_php.py's row format
+# split: module
+# package SPL SPL
+# package hash hash
+# package standard standard
+# package stream stream
+# package zip zip
+SPL.SplFileObject	class	php7.4	-	-
+SPL.SplFileObject.__construct	method	php7.4	-	path=0
+hash.hash_file	function	php7.4	-	path=1
+standard.copy	function	php7.4	-	path=0,1
+standard.file_get_contents	function	php7.4	-	path=0
+standard.fopen	function	php7.4	-	path=0
+standard.strlen	function	php7.4	-	-
+stream.php://	stream	php7.4	-	-
+stream.php://input	stream	php7.4	-	-
+zip.ZipArchive	class	php7.4	-	-
+zip.ZipArchive.open	method	php7.4	-	path=0

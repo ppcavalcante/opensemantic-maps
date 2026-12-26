@@ -1,0 +1,71 @@
+# GENERATED from maps/go-ext-gin.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-guard-authn--github-com_gin-gonic_gin-BasicAuth
+  message: 'guard/authn: github.com/gin-gonic/gin.BasicAuth'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/gin-gonic/gin.BasicAuth
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: func
+    since: v1.12.0
+    args:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern: gin.BasicAuth(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-guard-authn--github-com_gin-gonic_gin-BasicAuthForProxy
+  message: 'guard/authn: github.com/gin-gonic/gin.BasicAuthForProxy'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/gin-gonic/gin.BasicAuthForProxy
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: func
+    since: v1.12.0
+    args:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern: gin.BasicAuthForProxy(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-guard-authn--github-com_gin-gonic_gin-BasicAuthForRealm
+  message: 'guard/authn: github.com/gin-gonic/gin.BasicAuthForRealm'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/gin-gonic/gin.BasicAuthForRealm
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: func
+    since: v1.12.0
+    args:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern: gin.BasicAuthForRealm(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...

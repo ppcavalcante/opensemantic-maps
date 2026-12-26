@@ -1,0 +1,8 @@
+# php-map slice 2 (P5, C23): three ids whose text the engine's rule-id alphabet lacks (`://`,
+# a namespace `\`, a `$`), over the pinned surface
+lang: php
+surface: coverage/php-api-surface.txt
+entries:
+  - {api: 'stream.php://input', role: source, facet: http-request}
+  - {api: 'random.Random\Randomizer.getInt', role: crypto, facet: rng}
+  - {api: 'superglobals.$_GET', role: source, facet: http-request}

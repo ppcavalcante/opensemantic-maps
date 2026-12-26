@@ -1,0 +1,4 @@
+(1) group 14: 958 ids; mapped 98, excluded 860, unreviewed 0
+(2) 105 globs, each walked over the whole surface; globs covering each group: {'8': 59, '12': 8, '10': 19, '14': 12, '11': 7}
+(3) ids outside group 14 whose disposition, labels or reason changed: []
+(4) group-14 entries with the seed marker: 0

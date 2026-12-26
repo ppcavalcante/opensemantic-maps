@@ -1,0 +1,213 @@
+# GENERATED from maps/go-ext-gorilla-mux.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-config-cors--github-com_gorilla_mux-CORSMethodMiddleware
+  message: 'config/cors: github.com/gorilla/mux.CORSMethodMiddleware'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cors
+    api: github.com/gorilla/mux.CORSMethodMiddleware
+    pkg: github.com/gorilla/mux
+    symbol_kind: func
+    since: v1.8.1
+    map: maps/go-ext-gorilla-mux.yaml
+  patterns:
+  - pattern: mux.CORSMethodMiddleware(...)
+  - pattern-inside: |
+      import "github.com/gorilla/mux"
+      ...
+- id: poi-go-config-header--github-com_gorilla_mux-Router-SkipClean
+  message: 'config/header: github.com/gorilla/mux.Router.SkipClean'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gorilla/mux.Router.SkipClean
+    pkg: github.com/gorilla/mux
+    symbol_kind: method
+    since: v1.8.1
+    args:
+    - 0
+    note: 'true disables path cleaning: ../ reaches handlers'
+    map: maps/go-ext-gorilla-mux.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *mux.Router).SkipClean(...)'
+    - pattern: '($X : mux.Router).SkipClean(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gorilla/mux"
+          ...
+      - pattern: $X.SkipClean(...)
+      - pattern-not: mux.SkipClean(...)
+      - pattern-not: '($X : *mux.Route).SkipClean(...)'
+      - pattern-not: '($X : mux.Route).SkipClean(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Subrouter(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Subrouter(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Subrouter(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).SkipClean(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).SkipClean(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).SkipClean(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).StrictSlash(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).StrictSlash(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).StrictSlash(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).UseEncodedPath(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).UseEncodedPath(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).UseEncodedPath(...)
+            ...
+        - pattern-inside: |
+            $X := mux.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = mux.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = mux.NewRouter(...)
+            ...
+      - pattern: $X.SkipClean(...)
+    - pattern: '($Y : *mux.Route).Subrouter(...).SkipClean(...)'
+    - pattern: '($Y : *mux.Route).Subrouter(...).$M1(...).SkipClean(...)'
+    - pattern: '($Y : *mux.Route).Subrouter(...).$M1(...).$M2(...).SkipClean(...)'
+    - pattern: '($Y : *mux.Router).SkipClean(...).SkipClean(...)'
+    - pattern: '($Y : *mux.Router).SkipClean(...).$M1(...).SkipClean(...)'
+    - pattern: '($Y : *mux.Router).SkipClean(...).$M1(...).$M2(...).SkipClean(...)'
+    - pattern: '($Y : *mux.Router).StrictSlash(...).SkipClean(...)'
+    - pattern: '($Y : *mux.Router).StrictSlash(...).$M1(...).SkipClean(...)'
+    - pattern: '($Y : *mux.Router).StrictSlash(...).$M1(...).$M2(...).SkipClean(...)'
+    - pattern: '($Y : *mux.Router).UseEncodedPath(...).SkipClean(...)'
+    - pattern: '($Y : *mux.Router).UseEncodedPath(...).$M1(...).SkipClean(...)'
+    - pattern: '($Y : *mux.Router).UseEncodedPath(...).$M1(...).$M2(...).SkipClean(...)'
+    - pattern: mux.NewRouter(...).SkipClean(...)
+    - pattern: mux.NewRouter(...).$M1(...).SkipClean(...)
+    - pattern: mux.NewRouter(...).$M1(...).$M2(...).SkipClean(...)
+  - pattern-inside: |
+      import "github.com/gorilla/mux"
+      ...
+- id: poi-go-config-header--github-com_gorilla_mux-Router-UseEncodedPath
+  message: 'config/header: github.com/gorilla/mux.Router.UseEncodedPath'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gorilla/mux.Router.UseEncodedPath
+    pkg: github.com/gorilla/mux
+    symbol_kind: method
+    since: v1.8.1
+    note: 'matches on the ENCODED path: %2F no longer separates segments'
+    map: maps/go-ext-gorilla-mux.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *mux.Router).UseEncodedPath(...)'
+    - pattern: '($X : mux.Router).UseEncodedPath(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gorilla/mux"
+          ...
+      - pattern: $X.UseEncodedPath(...)
+      - pattern-not: mux.UseEncodedPath(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *mux.Route).Subrouter(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Route).Subrouter(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Route).Subrouter(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).SkipClean(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).SkipClean(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).SkipClean(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).StrictSlash(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).StrictSlash(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).StrictSlash(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *mux.Router).UseEncodedPath(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mux.Router).UseEncodedPath(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mux.Router).UseEncodedPath(...)
+            ...
+        - pattern-inside: |
+            $X := mux.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = mux.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = mux.NewRouter(...)
+            ...
+      - pattern: $X.UseEncodedPath(...)
+    - pattern: '($Y : *mux.Route).Subrouter(...).UseEncodedPath(...)'
+    - pattern: '($Y : *mux.Route).Subrouter(...).$M1(...).UseEncodedPath(...)'
+    - pattern: '($Y : *mux.Route).Subrouter(...).$M1(...).$M2(...).UseEncodedPath(...)'
+    - pattern: '($Y : *mux.Router).SkipClean(...).UseEncodedPath(...)'
+    - pattern: '($Y : *mux.Router).SkipClean(...).$M1(...).UseEncodedPath(...)'
+    - pattern: '($Y : *mux.Router).SkipClean(...).$M1(...).$M2(...).UseEncodedPath(...)'
+    - pattern: '($Y : *mux.Router).StrictSlash(...).UseEncodedPath(...)'
+    - pattern: '($Y : *mux.Router).StrictSlash(...).$M1(...).UseEncodedPath(...)'
+    - pattern: '($Y : *mux.Router).StrictSlash(...).$M1(...).$M2(...).UseEncodedPath(...)'
+    - pattern: '($Y : *mux.Router).UseEncodedPath(...).UseEncodedPath(...)'
+    - pattern: '($Y : *mux.Router).UseEncodedPath(...).$M1(...).UseEncodedPath(...)'
+    - pattern: '($Y : *mux.Router).UseEncodedPath(...).$M1(...).$M2(...).UseEncodedPath(...)'
+    - pattern: mux.NewRouter(...).UseEncodedPath(...)
+    - pattern: mux.NewRouter(...).$M1(...).UseEncodedPath(...)
+    - pattern: mux.NewRouter(...).$M1(...).$M2(...).UseEncodedPath(...)
+  - pattern-inside: |
+      import "github.com/gorilla/mux"
+      ...

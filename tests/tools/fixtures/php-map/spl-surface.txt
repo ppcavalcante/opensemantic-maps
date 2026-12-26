@@ -1,0 +1,11 @@
+# PHP fixture surface (php-map slice 2, P8, P33b: SplTempFileObject redeclaring fgets, which the pinned stubs do not), in build/surface_php.py's row format
+# split: module
+# package SPL SPL
+# package standard standard
+standard.exec	function	php7.4	-	-
+SPL.SplFileInfo	class	php7.4	-	-
+SPL.SplFileObject	class	php7.4	-	bases=SPL.SplFileInfo
+SPL.SplFileObject.fgets	method	php7.4	-	-
+SPL.SplFileObject.fread	method	php7.4	-	-
+SPL.SplTempFileObject	class	php7.4	-	bases=SPL.SplFileObject
+SPL.SplTempFileObject.fgets	method	php7.4	-	-

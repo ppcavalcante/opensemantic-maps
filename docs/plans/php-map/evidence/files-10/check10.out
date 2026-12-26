@@ -1,0 +1,4 @@
+(1) group 10: 590 ids; mapped 144, excluded 446, unreviewed 0
+(2) 78 globs, each walked over the whole surface; globs covering each group: {'8': 59, '10': 19}
+(3) ids outside group 10 whose disposition, labels or reason changed: ['language.exit', 'standard.fprintf', 'standard.vfprintf']
+(4) group-10 entries with the seed marker: 0

@@ -1,0 +1,14 @@
+// Copies every project's external compileClasspath jars (no project outputs) into one directory.
+allprojects {
+    afterEvaluate { p ->
+        def cfg = p.configurations.findByName("compileClasspath")
+        if (cfg != null) {
+            p.tasks.register("probeCopyDeps", Copy) {
+                from(cfg.incoming.artifactView {
+                    componentFilter { it instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier }
+                }.files)
+                into("/tmp/java-oracle-probe/jars/jmeter/" + p.path.replace(':', '_'))
+            }
+        }
+    }
+}

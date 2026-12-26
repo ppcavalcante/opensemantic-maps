@@ -1,0 +1,751 @@
+# GENERATED from maps/go-ext-httprouter.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Handle
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Handle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Handle
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: type
+    since: v1.3.0
+    note: 'matched as a SIGNATURE: any func/method/literal taking (ResponseWriter, *Request, Params)'
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - pattern: func $F($P0 http.ResponseWriter, $P1 *http.Request, $P2 httprouter.Params) { ... }
+    - pattern: func ($S $T) $F($P0 http.ResponseWriter, $P1 *http.Request, $P2 httprouter.Params) { ...
+        }
+    - pattern: func ($T) $F($P0 http.ResponseWriter, $P1 *http.Request, $P2 httprouter.Params) { ... }
+    - pattern: func($P0 http.ResponseWriter, $P1 *http.Request, $P2 httprouter.Params) { ... }
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Router-DELETE
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Router.DELETE'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Router.DELETE
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: method
+    since: v1.3.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *httprouter.Router).DELETE(...)'
+    - pattern: '($X : httprouter.Router).DELETE(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/julienschmidt/httprouter"
+          ...
+      - pattern: $X.DELETE(...)
+      - pattern-not: httprouter.DELETE(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := httprouter.New(...)
+            ...
+        - pattern-inside: |
+            $X = httprouter.New(...)
+            ...
+        - pattern-inside: |
+            var $X = httprouter.New(...)
+            ...
+      - pattern: $X.DELETE(...)
+    - pattern: httprouter.New(...).DELETE(...)
+    - pattern: httprouter.New(...).$M1(...).DELETE(...)
+    - pattern: httprouter.New(...).$M1(...).$M2(...).DELETE(...)
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Router-GET
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Router.GET'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Router.GET
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: method
+    since: v1.3.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *httprouter.Router).GET(...)'
+    - pattern: '($X : httprouter.Router).GET(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/julienschmidt/httprouter"
+          ...
+      - pattern: $X.GET(...)
+      - pattern-not: httprouter.GET(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := httprouter.New(...)
+            ...
+        - pattern-inside: |
+            $X = httprouter.New(...)
+            ...
+        - pattern-inside: |
+            var $X = httprouter.New(...)
+            ...
+      - pattern: $X.GET(...)
+    - pattern: httprouter.New(...).GET(...)
+    - pattern: httprouter.New(...).$M1(...).GET(...)
+    - pattern: httprouter.New(...).$M1(...).$M2(...).GET(...)
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Router-GlobalOPTIONS
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Router.GlobalOPTIONS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Router.GlobalOPTIONS
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: field
+    since: v1.3.0
+    note: handler for every OPTIONS request
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern-either:
+        - pattern: '($X : *httprouter.Router).GlobalOPTIONS'
+        - pattern: '($X : httprouter.Router).GlobalOPTIONS'
+        - patterns:
+          - pattern-either:
+            - pattern-inside: |
+                $X := httprouter.New(...)
+                ...
+            - pattern-inside: |
+                $X = httprouter.New(...)
+                ...
+            - pattern-inside: |
+                var $X = httprouter.New(...)
+                ...
+          - pattern: $X.GlobalOPTIONS
+        - pattern: httprouter.New(...).GlobalOPTIONS
+        - pattern: httprouter.New(...).$M1(...).GlobalOPTIONS
+        - pattern: httprouter.New(...).$M1(...).$M2(...).GlobalOPTIONS
+      - pattern-not-inside: $GX.GlobalOPTIONS = $GV
+    - patterns:
+      - pattern: $Y.GlobalOPTIONS = $R
+      - metavariable-pattern:
+          metavariable: $R
+          pattern-either:
+          - pattern: '($X : *httprouter.Router).GlobalOPTIONS'
+          - pattern: '($X : httprouter.Router).GlobalOPTIONS'
+          - patterns:
+            - pattern-either:
+              - pattern-inside: |
+                  $X := httprouter.New(...)
+                  ...
+              - pattern-inside: |
+                  $X = httprouter.New(...)
+                  ...
+              - pattern-inside: |
+                  var $X = httprouter.New(...)
+                  ...
+            - pattern: $X.GlobalOPTIONS
+          - pattern: httprouter.New(...).GlobalOPTIONS
+          - pattern: httprouter.New(...).$M1(...).GlobalOPTIONS
+          - pattern: httprouter.New(...).$M1(...).$M2(...).GlobalOPTIONS
+      - focus-metavariable: $R
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Router-HEAD
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Router.HEAD'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Router.HEAD
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: method
+    since: v1.3.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *httprouter.Router).HEAD(...)'
+    - pattern: '($X : httprouter.Router).HEAD(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/julienschmidt/httprouter"
+          ...
+      - pattern: $X.HEAD(...)
+      - pattern-not: httprouter.HEAD(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := httprouter.New(...)
+            ...
+        - pattern-inside: |
+            $X = httprouter.New(...)
+            ...
+        - pattern-inside: |
+            var $X = httprouter.New(...)
+            ...
+      - pattern: $X.HEAD(...)
+    - pattern: httprouter.New(...).HEAD(...)
+    - pattern: httprouter.New(...).$M1(...).HEAD(...)
+    - pattern: httprouter.New(...).$M1(...).$M2(...).HEAD(...)
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Router-Handle
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Router.Handle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Router.Handle
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: method
+    since: v1.3.0
+    args:
+    - 1
+    - 2
+    note: route registration
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *httprouter.Router).Handle(...)'
+    - pattern: '($X : httprouter.Router).Handle(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/julienschmidt/httprouter"
+          ...
+      - pattern: $X.Handle(...)
+      - pattern-not: httprouter.Handle(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := httprouter.New(...)
+            ...
+        - pattern-inside: |
+            $X = httprouter.New(...)
+            ...
+        - pattern-inside: |
+            var $X = httprouter.New(...)
+            ...
+      - pattern: $X.Handle(...)
+    - pattern: httprouter.New(...).Handle(...)
+    - pattern: httprouter.New(...).$M1(...).Handle(...)
+    - pattern: httprouter.New(...).$M1(...).$M2(...).Handle(...)
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Router-Handler
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Router.Handler'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Router.Handler
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: method
+    since: v1.3.0
+    args:
+    - 1
+    - 2
+    note: route registration
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *httprouter.Router).Handler(...)'
+    - pattern: '($X : httprouter.Router).Handler(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/julienschmidt/httprouter"
+          ...
+      - pattern: $X.Handler(...)
+      - pattern-not: httprouter.Handler(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := httprouter.New(...)
+            ...
+        - pattern-inside: |
+            $X = httprouter.New(...)
+            ...
+        - pattern-inside: |
+            var $X = httprouter.New(...)
+            ...
+      - pattern: $X.Handler(...)
+    - pattern: httprouter.New(...).Handler(...)
+    - pattern: httprouter.New(...).$M1(...).Handler(...)
+    - pattern: httprouter.New(...).$M1(...).$M2(...).Handler(...)
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Router-HandlerFunc
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Router.HandlerFunc'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Router.HandlerFunc
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: method
+    since: v1.3.0
+    args:
+    - 1
+    - 2
+    note: route registration
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *httprouter.Router).HandlerFunc(...)'
+    - pattern: '($X : httprouter.Router).HandlerFunc(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/julienschmidt/httprouter"
+          ...
+      - pattern: $X.HandlerFunc(...)
+      - pattern-not: httprouter.HandlerFunc(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := httprouter.New(...)
+            ...
+        - pattern-inside: |
+            $X = httprouter.New(...)
+            ...
+        - pattern-inside: |
+            var $X = httprouter.New(...)
+            ...
+      - pattern: $X.HandlerFunc(...)
+    - pattern: httprouter.New(...).HandlerFunc(...)
+    - pattern: httprouter.New(...).$M1(...).HandlerFunc(...)
+    - pattern: httprouter.New(...).$M1(...).$M2(...).HandlerFunc(...)
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Router-MethodNotAllowed
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Router.MethodNotAllowed'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Router.MethodNotAllowed
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: field
+    since: v1.3.0
+    note: handler for wrong-method requests
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern-either:
+        - pattern: '($X : *httprouter.Router).MethodNotAllowed'
+        - pattern: '($X : httprouter.Router).MethodNotAllowed'
+        - patterns:
+          - pattern-either:
+            - pattern-inside: |
+                $X := httprouter.New(...)
+                ...
+            - pattern-inside: |
+                $X = httprouter.New(...)
+                ...
+            - pattern-inside: |
+                var $X = httprouter.New(...)
+                ...
+          - pattern: $X.MethodNotAllowed
+        - pattern: httprouter.New(...).MethodNotAllowed
+        - pattern: httprouter.New(...).$M1(...).MethodNotAllowed
+        - pattern: httprouter.New(...).$M1(...).$M2(...).MethodNotAllowed
+      - pattern-not-inside: $GX.MethodNotAllowed = $GV
+    - patterns:
+      - pattern: $Y.MethodNotAllowed = $R
+      - metavariable-pattern:
+          metavariable: $R
+          pattern-either:
+          - pattern: '($X : *httprouter.Router).MethodNotAllowed'
+          - pattern: '($X : httprouter.Router).MethodNotAllowed'
+          - patterns:
+            - pattern-either:
+              - pattern-inside: |
+                  $X := httprouter.New(...)
+                  ...
+              - pattern-inside: |
+                  $X = httprouter.New(...)
+                  ...
+              - pattern-inside: |
+                  var $X = httprouter.New(...)
+                  ...
+            - pattern: $X.MethodNotAllowed
+          - pattern: httprouter.New(...).MethodNotAllowed
+          - pattern: httprouter.New(...).$M1(...).MethodNotAllowed
+          - pattern: httprouter.New(...).$M1(...).$M2(...).MethodNotAllowed
+      - focus-metavariable: $R
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Router-NotFound
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Router.NotFound'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Router.NotFound
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: field
+    since: v1.3.0
+    note: handler for every unmatched path
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern-either:
+        - pattern: '($X : *httprouter.Router).NotFound'
+        - pattern: '($X : httprouter.Router).NotFound'
+        - patterns:
+          - pattern-either:
+            - pattern-inside: |
+                $X := httprouter.New(...)
+                ...
+            - pattern-inside: |
+                $X = httprouter.New(...)
+                ...
+            - pattern-inside: |
+                var $X = httprouter.New(...)
+                ...
+          - pattern: $X.NotFound
+        - pattern: httprouter.New(...).NotFound
+        - pattern: httprouter.New(...).$M1(...).NotFound
+        - pattern: httprouter.New(...).$M1(...).$M2(...).NotFound
+      - pattern-not-inside: $GX.NotFound = $GV
+    - patterns:
+      - pattern: $Y.NotFound = $R
+      - metavariable-pattern:
+          metavariable: $R
+          pattern-either:
+          - pattern: '($X : *httprouter.Router).NotFound'
+          - pattern: '($X : httprouter.Router).NotFound'
+          - patterns:
+            - pattern-either:
+              - pattern-inside: |
+                  $X := httprouter.New(...)
+                  ...
+              - pattern-inside: |
+                  $X = httprouter.New(...)
+                  ...
+              - pattern-inside: |
+                  var $X = httprouter.New(...)
+                  ...
+            - pattern: $X.NotFound
+          - pattern: httprouter.New(...).NotFound
+          - pattern: httprouter.New(...).$M1(...).NotFound
+          - pattern: httprouter.New(...).$M1(...).$M2(...).NotFound
+      - focus-metavariable: $R
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Router-OPTIONS
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Router.OPTIONS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Router.OPTIONS
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: method
+    since: v1.3.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *httprouter.Router).OPTIONS(...)'
+    - pattern: '($X : httprouter.Router).OPTIONS(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/julienschmidt/httprouter"
+          ...
+      - pattern: $X.OPTIONS(...)
+      - pattern-not: httprouter.OPTIONS(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := httprouter.New(...)
+            ...
+        - pattern-inside: |
+            $X = httprouter.New(...)
+            ...
+        - pattern-inside: |
+            var $X = httprouter.New(...)
+            ...
+      - pattern: $X.OPTIONS(...)
+    - pattern: httprouter.New(...).OPTIONS(...)
+    - pattern: httprouter.New(...).$M1(...).OPTIONS(...)
+    - pattern: httprouter.New(...).$M1(...).$M2(...).OPTIONS(...)
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Router-PATCH
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Router.PATCH'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Router.PATCH
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: method
+    since: v1.3.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *httprouter.Router).PATCH(...)'
+    - pattern: '($X : httprouter.Router).PATCH(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/julienschmidt/httprouter"
+          ...
+      - pattern: $X.PATCH(...)
+      - pattern-not: httprouter.PATCH(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := httprouter.New(...)
+            ...
+        - pattern-inside: |
+            $X = httprouter.New(...)
+            ...
+        - pattern-inside: |
+            var $X = httprouter.New(...)
+            ...
+      - pattern: $X.PATCH(...)
+    - pattern: httprouter.New(...).PATCH(...)
+    - pattern: httprouter.New(...).$M1(...).PATCH(...)
+    - pattern: httprouter.New(...).$M1(...).$M2(...).PATCH(...)
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Router-POST
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Router.POST'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Router.POST
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: method
+    since: v1.3.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *httprouter.Router).POST(...)'
+    - pattern: '($X : httprouter.Router).POST(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/julienschmidt/httprouter"
+          ...
+      - pattern: $X.POST(...)
+      - pattern-not: httprouter.POST(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := httprouter.New(...)
+            ...
+        - pattern-inside: |
+            $X = httprouter.New(...)
+            ...
+        - pattern-inside: |
+            var $X = httprouter.New(...)
+            ...
+      - pattern: $X.POST(...)
+    - pattern: httprouter.New(...).POST(...)
+    - pattern: httprouter.New(...).$M1(...).POST(...)
+    - pattern: httprouter.New(...).$M1(...).$M2(...).POST(...)
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Router-PUT
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Router.PUT'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Router.PUT
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: method
+    since: v1.3.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *httprouter.Router).PUT(...)'
+    - pattern: '($X : httprouter.Router).PUT(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/julienschmidt/httprouter"
+          ...
+      - pattern: $X.PUT(...)
+      - pattern-not: httprouter.PUT(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := httprouter.New(...)
+            ...
+        - pattern-inside: |
+            $X = httprouter.New(...)
+            ...
+        - pattern-inside: |
+            var $X = httprouter.New(...)
+            ...
+      - pattern: $X.PUT(...)
+    - pattern: httprouter.New(...).PUT(...)
+    - pattern: httprouter.New(...).$M1(...).PUT(...)
+    - pattern: httprouter.New(...).$M1(...).$M2(...).PUT(...)
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_julienschmidt_httprouter-Router-ServeFiles
+  message: 'entrypoint/http-handler: github.com/julienschmidt/httprouter.Router.ServeFiles'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/julienschmidt/httprouter.Router.ServeFiles
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: method
+    since: v1.3.0
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *httprouter.Router).ServeFiles(...)'
+    - pattern: '($X : httprouter.Router).ServeFiles(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/julienschmidt/httprouter"
+          ...
+      - pattern: $X.ServeFiles(...)
+      - pattern-not: httprouter.ServeFiles(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := httprouter.New(...)
+            ...
+        - pattern-inside: |
+            $X = httprouter.New(...)
+            ...
+        - pattern-inside: |
+            var $X = httprouter.New(...)
+            ...
+      - pattern: $X.ServeFiles(...)
+    - pattern: httprouter.New(...).ServeFiles(...)
+    - pattern: httprouter.New(...).$M1(...).ServeFiles(...)
+    - pattern: httprouter.New(...).$M1(...).$M2(...).ServeFiles(...)
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...

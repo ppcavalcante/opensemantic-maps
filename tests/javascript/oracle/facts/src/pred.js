@@ -1,0 +1,15 @@
+const { stderr } = require('node:process');
+stderr.write('x');
+const cp = require('node:child_process');
+const run = cp.execFileSync;
+run('ls');
+const path = require('node:path');
+const p = path;
+p.basename('x');
+const fs = require('node:fs');
+const rf = fs.promises.readFile;
+rf('x');
+const s = cp['spawn'];
+s('ls');
+const cp2 = cp;
+cp2.exec('ls');

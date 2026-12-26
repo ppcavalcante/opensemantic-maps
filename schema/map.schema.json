@@ -1,0 +1,498 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opensemantic-maps/schema/map.schema.json",
+  "title": "Semantic map for one language",
+  "description": "Structure only. Role/facet membership (schema/roles.yaml) and api-in-surface are checked by build/validate.py, which names the offending entry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lang",
+    "surface",
+    "entries"
+  ],
+  "properties": {
+    "lang": {
+      "type": "string",
+      "enum": [
+        "go",
+        "python",
+        "java",
+        "javascript",
+        "php"
+      ]
+    },
+    "surface": {
+      "description": "Path, relative to the repo root, of the enumerated API surface this map classifies.",
+      "type": "string"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exclusion"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lang": {
+            "const": "python"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "properties": {
+                "api": {
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)+$"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "differs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "skip_literal"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "exclusions": {
+            "items": {
+              "properties": {
+                "as_of": {
+                  "pattern": "^mypy\\d+\\.\\d+\\.\\d+$"
+                },
+                "kinds": {
+                  "items": {
+                    "enum": [
+                      "function",
+                      "class",
+                      "variable",
+                      "alias",
+                      "method",
+                      "attribute",
+                      "property"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lang": {
+            "const": "java"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "properties": {
+                "api": {
+                  "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*(\\.[A-Za-z_$][A-Za-z0-9_$]*)+$"
+                }
+              },
+              "not": {
+                "required": [
+                  "skip_literal"
+                ]
+              }
+            }
+          },
+          "exclusions": {
+            "items": {
+              "properties": {
+                "as_of": {
+                  "pattern": "^jdk\\d+$"
+                },
+                "kinds": {
+                  "items": {
+                    "enum": [
+                      "class",
+                      "interface",
+                      "enum",
+                      "record",
+                      "annotation",
+                      "method",
+                      "field",
+                      "enum-constant"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lang": {
+            "const": "go"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "properties": {
+                "api": {
+                  "pattern": "^[A-Za-z0-9_./~-]+\\.[A-Z][A-Za-z0-9_]*(\\.[A-Z][A-Za-z0-9_]*)?$"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "differs"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "skip_literal"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "exclusions": {
+            "items": {
+              "properties": {
+                "as_of": {
+                  "pattern": "^(go1(\\.\\d+)?|v\\d+\\.\\d+\\.\\d+\\S*)$"
+                },
+                "kinds": {
+                  "items": {
+                    "enum": [
+                      "func",
+                      "method",
+                      "field",
+                      "type",
+                      "imethod",
+                      "var"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lang": {
+            "const": "javascript"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "properties": {
+                "api": {
+                  "description": "js-map C40: <module>.<path>; a module may hold '/', a member '$', an event key ':' and '%'-escapes; never a glob (*, ?, [)",
+                  "pattern": "^[A-Za-z_$][A-Za-z0-9_$-]*(/[A-Za-z0-9_$-]+)*(\\.[A-Za-z0-9_$:%-]+)+$"
+                }
+              }
+            }
+          },
+          "exclusions": {
+            "items": {
+              "properties": {
+                "as_of": {
+                  "description": "express-map 03: a Node surface version (nodeN) or an Express major (expressN)",
+                  "pattern": "^(node|express)[0-9]+$"
+                },
+                "kinds": {
+                  "items": {
+                    "enum": [
+                      "function",
+                      "class",
+                      "interface",
+                      "method",
+                      "property",
+                      "variable",
+                      "event"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lang": {
+            "const": "php"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "properties": {
+                "api": {
+                  "description": "php-map C22, C41, C43, C74: <module>.<name> or <module>.<Class>.<member>, a name holding '\\' between namespace segments; superglobals.$<name>; language.<construct>; stream.<url> (C36); never a glob (*, ?, [)",
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_]*\\.(?:[A-Za-z_][A-Za-z0-9_]*(?:\\\\[A-Za-z_][A-Za-z0-9_]*)*(?:\\.[A-Za-z_][A-Za-z0-9_]*)?|\\$[A-Za-z_][A-Za-z0-9_]*|[a-z][a-z0-9.+-]*://[A-Za-z0-9/._-]*)$"
+                }
+              }
+            }
+          },
+          "exclusions": {
+            "items": {
+              "properties": {
+                "as_of": {
+                  "description": "php-map 03: a PHP version of the surface (php<major>.<minor>)",
+                  "pattern": "^php\\d+\\.\\d+$"
+                },
+                "kinds": {
+                  "items": {
+                    "enum": [
+                      "function",
+                      "class",
+                      "interface",
+                      "trait",
+                      "enum",
+                      "method",
+                      "property",
+                      "variable",
+                      "construct",
+                      "stream"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "api": {
+      "description": "Canonical symbol id exactly as in the surface file. Go: <pkgpath>.<Name> or <pkgpath>.<Type>.<Member>; Python: <module>.<name> or <module>.<Class>.<member>. Java: the canonical dotted name, <package>.<Type>[.<Nested>].<member>. The per-language pattern is in the top-level allOf branches.",
+      "type": "string"
+    },
+    "indices": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "uniqueItems": true
+    },
+    "labels": {
+      "type": "object",
+      "required": [
+        "role",
+        "facet"
+      ],
+      "properties": {
+        "role": {
+          "type": "string"
+        },
+        "facet": {
+          "type": "string"
+        },
+        "args": {
+          "$ref": "#/$defs/indices",
+          "description": "Parameter indices that carry the interesting value (receiver excluded)."
+        },
+        "returns": {
+          "$ref": "#/$defs/indices",
+          "description": "Result indices that carry the interesting value."
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "api"
+      ],
+      "properties": {
+        "api": {
+          "$ref": "#/$defs/api"
+        },
+        "role": {
+          "type": "string"
+        },
+        "facet": {
+          "type": "string"
+        },
+        "args": {
+          "$ref": "#/$defs/indices"
+        },
+        "returns": {
+          "$ref": "#/$defs/indices"
+        },
+        "roles": {
+          "description": "Several roles on one API, each about a different position (os.ReadFile: sink on the path, source on the bytes).",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/labels"
+          }
+        },
+        "tricky": {
+          "type": "boolean",
+          "description": "Needs a hand-written fixture; synthesized fixtures are not emitted."
+        },
+        "via": {
+          "description": "Restrict the generated receiver shapes (method/field entries). typed: ($X : T) where T is written in the code; var: package vars of type T; ctor: values returned by functions yielding T. Default: all. Use [typed] when constructor-built values mean something else \u2014 an *http.Request from http.NewRequest is OUTBOUND, not an inbound request. import (opt-in): the member by name in any file importing the package \u2014 for framework builders whose receivers are never typed; no decoy test, precision measured by the oracle.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "typed",
+              "var",
+              "ctor",
+              "import"
+            ]
+          }
+        },
+        "match": {
+          "description": "Escape hatch: a raw Opengrep matching body (pattern / patterns / pattern-either) used verbatim instead of the generated shapes. Requires tricky: true.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "pattern",
+              "patterns",
+              "pattern-either"
+            ]
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "differs": {
+          "description": "Java (C27(2)), JavaScript (js-map C34 (2)) and PHP (php-map C55 (2)) only: why this entry's labels differ from the mapped parent it overrides or inherits from (the nearest supertype member of the same name with an entry).",
+          "type": "string",
+          "minLength": 10
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skip_literal": {
+          "$ref": "#/$defs/indices",
+          "description": "JavaScript (js-map C94) and PHP (php-map C42, C61): argument positions at which a string literal makes a call or `new` no point (`globalThis.require` with [0]: require('lodash') loads a fixed module, require(name) a computed one). Unlike `args`, which is metadata in every language, this changes what the rule matches. PHP: [0] on an include or require construct only, where the generator gives a point only when the operand holds a variable, a call other than dirname, or a static or method call (C61, C83)."
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "role",
+            "facet"
+          ],
+          "not": {
+            "required": [
+              "roles"
+            ]
+          }
+        },
+        {
+          "required": [
+            "roles"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "role"
+                ]
+              },
+              {
+                "required": [
+                  "facet"
+                ]
+              },
+              {
+                "required": [
+                  "args"
+                ]
+              },
+              {
+                "required": [
+                  "returns"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "exclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "match",
+        "reason",
+        "as_of"
+      ],
+      "properties": {
+        "match": {
+          "description": "A symbol id, or a glob over symbol ids (fnmatch): 'math/*', 'os.Getpid', 'net/http.Header.*'.",
+          "type": "string"
+        },
+        "kinds": {
+          "description": "Restrict the exclusion to these symbol kinds, e.g. [type] \u2014 'a type is classified through its members'.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 10
+        },
+        "as_of": {
+          "description": "Surface version reviewed. A glob does not cover symbols added after it, so a language bump surfaces new symbols as unreviewed. Format per language: the top-level allOf branches (Java: jdkN).",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

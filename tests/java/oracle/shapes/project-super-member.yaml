@@ -1,0 +1,25 @@
+# The this-call, holder-call and instance-field-ref shapes for the ids used.
+rules:
+  - id: project-super-member
+    languages: [java]
+    severity: INFO
+    message: project-super-member
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  class $C extends java.lang.Thread { ... }
+              - pattern-inside: |
+                  class $C extends Thread { ... }
+          - pattern-either:
+              - pattern: start()
+              - pattern: this.start()
+              - pattern: setName(...)
+              - pattern: this.setName(...)
+      - patterns:
+          - pattern-inside: |
+              class $C extends java.io.FilterOutputStream { ... }
+          - pattern-either:
+              - pattern: out.write(...)
+              - pattern: flush()
+              - pattern: this.out

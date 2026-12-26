@@ -1,0 +1,207 @@
+# sha256 6e6e1aac35eff3a9f1e53b581cc7f0d446eacef9a60c5db67eb6d62c134929be
+# The module table (php-map C43, C48, C68): each of the 199 phpstorm-stubs directories in the pinned
+# phpstan.phar (stubs commit f690ff36686b88114a0192df2b08c74768b5eafb) -> its surface module, or `-` for
+# out of scope, with the derivation or the reason: `<directory>\t<module or ->\t<derivation or reason>`.
+# Kept: the extensions and SAPIs php-src ships in some release 7.4-8.6 (php-src ext/ and sapi/ at those
+# releases, evidence/research-1.md §2; the SAPIs by C48). Reviewed data: after an edit, the first line
+# is `# sha256 ` and the sha256 of every byte after that line (`tail -n +2 modules.tsv | shasum -a 256`);
+# build/surface_php.py and the oracle refuse a mismatch (C43, C93).
+aerospike	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+amqp	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+apache	apache	php-src sapi/apache2handler (C48)
+apcu	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+ast	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+bcmath	bcmath	php-src ext/bcmath
+blackfire	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+brotli	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+bz2	bz2	php-src ext/bz2
+calendar	calendar	php-src ext/calendar
+cassandra	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+com_dotnet	com_dotnet	php-src ext/com_dotnet (Windows builds only)
+Core	Core	php-src Zend/: the engine's built-in functions and classes
+couchbase	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+couchbase_v2	-	out of scope: PECL couchbase, an older API version
+crypto	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+ctype	ctype	php-src ext/ctype
+cubrid	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+curl	curl	php-src ext/curl
+date	date	php-src ext/date
+dba	dba	php-src ext/dba
+ddtrace	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+decimal	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+dio	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+dom	dom	php-src ext/dom
+ds	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+ds_v2	-	out of scope: PECL ds, an older API version
+eio	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+elastic_apm	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+enchant	enchant	php-src ext/enchant
+Ev	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+event	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+excimer	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+exif	exif	php-src ext/exif
+expect	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+fann	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+FFI	FFI	php-src ext/ffi, added in 7.4
+ffmpeg	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+fileinfo	fileinfo	php-src ext/fileinfo
+filter	filter	php-src ext/filter
+fpm	fpm	php-src sapi/fpm (C48)
+frankenphp	-	out of scope: the FrankenPHP server's functions, a SAPI php-src does not ship
+ftp	ftp	php-src ext/ftp
+gd	gd	php-src ext/gd
+gearman	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+geoip	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+geos	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+gettext	gettext	php-src ext/gettext
+gmagick	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+gmp	gmp	php-src ext/gmp
+gnupg	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+grpc	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+hash	hash	php-src ext/hash
+http	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+ibm_db2	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+iconv	iconv	php-src ext/iconv
+igbinary	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+imagick	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+imap	imap	php-src ext/imap, 7.4-8.3; removed in 8.4 (removals.tsv)
+inotify	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+interbase	-	out of scope: removed from PHP in 7.4, before 7.4
+intl	intl	php-src ext/intl
+io	io	php-src 8.6's Io\Poll API, listed under Standard in PHP-8.6 UPGRADING
+json	json	php-src ext/json
+jsonpath	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+judy	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+ldap	ldap	php-src ext/ldap
+leveldb	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+libevent	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+libsodium	-	out of scope: the PECL libsodium 1.x API (namespace Sodium); php-src bundles the sodium directory's API
+libvirt-php	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+libxml	libxml	php-src ext/libxml
+litespeed	litespeed	php-src sapi/litespeed (C48)
+lua	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+LuaSandbox	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+lzf	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+mailparse	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+mapscript	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+maxminddb	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+mbstring	mbstring	php-src ext/mbstring
+mcrypt	-	out of scope: removed from PHP in 7.2, before 7.4
+memcache	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+memcached	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+meminfo	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+meta	-	out of scope: PhpStorm's own metadata and attribute stubs, not a PHP API
+ming	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+mongo	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+mongodb	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+mosquitto-php	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+mqseries	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+msgpack	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+mssql	-	out of scope: removed from PHP in 7.0, before 7.4
+mysql	-	out of scope: removed from PHP in 7.0, before 7.4
+mysql_xdevapi	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+mysqli	mysqli	php-src ext/mysqli
+ncurses	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+newrelic	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+oauth	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+oci8	oci8	php-src ext/oci8, 7.4-8.3; removed in 8.4 (removals.tsv)
+odbc	odbc	php-src ext/odbc
+openssl	openssl	php-src ext/openssl
+opentelemetry	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+pam	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+parallel	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+Parle	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+pcntl	pcntl	php-src ext/pcntl
+pcov	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+pcre	pcre	php-src ext/pcre
+pdflib	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+PDO	PDO	php-src ext/pdo and its drivers' classes
+pgsql	pgsql	php-src ext/pgsql
+Phar	Phar	php-src ext/phar
+phpdbg	phpdbg	php-src sapi/phpdbg (C48)
+posix	posix	php-src ext/posix
+pq	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+proctitle	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+ps	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+pspell	pspell	php-src ext/pspell, 7.4-8.3; removed in 8.4 (removals.tsv)
+pthreads	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+radius	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+random	random	php-src ext/random, added in 8.2
+rar	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+rdkafka	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+readline	readline	php-src ext/readline
+recode	-	out of scope: removed from PHP in 7.4, before 7.4
+redis	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+Reflection	Reflection	php-src ext/reflection
+regex	-	out of scope: removed from PHP in 7.0, before 7.4
+relay	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+rpminfo	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+rrd	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+SaxonC	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+session	session	php-src ext/session
+shmop	shmop	php-src ext/shmop
+simdjson	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+simple_kafka_client	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+SimpleXML	SimpleXML	php-src ext/simplexml
+snappy	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+snmp	snmp	php-src ext/snmp
+soap	soap	php-src ext/soap
+sockets	sockets	php-src ext/sockets
+sodium	sodium	php-src ext/sodium
+solr	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+SPL	SPL	php-src ext/spl
+SplType	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+SQLite	-	out of scope: removed from PHP in 5.4, before 7.4
+sqlite3	sqlite3	php-src ext/sqlite3
+sqlsrv	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+ssh2	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+standard	standard	php-src ext/standard
+stats	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+stomp	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+suhosin	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+superglobals	superglobals	the stubs' superglobal and predefined-variable declarations, the variable source (C43)
+svm	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+svn	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+swoole	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+sybase	-	out of scope: removed from PHP in 7.0, before 7.4
+sync	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+sysvmsg	sysvmsg	php-src ext/sysvmsg
+sysvsem	sysvsem	php-src ext/sysvsem
+sysvshm	sysvshm	php-src ext/sysvshm
+tidy	tidy	php-src ext/tidy
+tokenizer	tokenizer	php-src ext/tokenizer
+uopz	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+uploadprogress	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+uri	uri	php-src ext/uri, added in 8.5
+uuid	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+uv	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+v8js	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+wddx	-	out of scope: removed from PHP in 7.4, before 7.4
+win32service	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+winbinder	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+wincache	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+xcache	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+xdebug	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+xdiff	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+xhprof	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+xlswriter	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+xml	xml	php-src ext/xml
+xmlreader	xmlreader	php-src ext/xmlreader
+xmlrpc	xmlrpc	php-src ext/xmlrpc, 7.4; removed in 8.0 (removals.tsv)
+xmlwriter	xmlwriter	php-src ext/xmlwriter
+xsl	xsl	php-src ext/xsl
+xxtea	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+yaf	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+yaml	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+yar	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+yaz	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+zend	-	out of scope: Zend Server and Zend Platform product functions, not php-src
+Zend OPcache	opcache	php-src ext/opcache; the directory's name holds a space, so the module is php-src's ext name
+ZendCache	-	out of scope: Zend Server product functions, not php-src
+ZendDebugger	-	out of scope: Zend Server product functions, not php-src
+ZendUtils	-	out of scope: Zend Server product functions, not php-src
+zip	zip	php-src ext/zip
+zlib	zlib	php-src ext/zlib
+zmq	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+zookeeper	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6
+zstd	-	out of scope: a PECL or vendor extension, never bundled with PHP 7.4-8.6

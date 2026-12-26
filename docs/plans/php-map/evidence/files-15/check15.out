@@ -1,0 +1,5 @@
+(1) group 15: 1768 ids; mapped 91, excluded 1677, unreviewed 0
+(2) 148 globs, each walked over the whole surface; globs covering each group: {'8': 59, '12': 8, '10': 19, '15': 43, '14': 12, '11': 7}
+(3) ids outside group 15 whose disposition, labels or reason changed: []
+(4) entries and exclusions with the seed marker, any group: 0 []
+(5) surface ids unreviewed: 0 of 6016

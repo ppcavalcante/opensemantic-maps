@@ -1,0 +1,91 @@
+# php-map slice 1 witness of record (w1a.sh steps (0)-(3), then make check, the regress snapshot and diff, the immutability check), run 2026-11-12 from about 01:09 to 04:45 CET; step (6) appended after slice-1.md was written
+## steps (0)-(3) and immutability
+== (0)
+4
+3
+4
+2
+== (1)
+.php-tool/phpstan.phar and .asc match phar.lock; /opt/homebrew/Cellar/php/8.5.12_1/bin/php checked
+exit=0
+4b3ed7850a20b092331bd1040e4f54a1d3c0559b4cf006431073997ebcb4324b
+== (2)
+surface_php: function outside 7.4-8.6: 32
+surface_php: kind class: 345
+surface_php: kind construct: 9
+surface_php: kind enum: 21
+surface_php: kind function: 2580
+surface_php: kind interface: 29
+surface_php: kind method: 2562
+surface_php: kind property: 426
+surface_php: kind stream: 31
+surface_php: kind variable: 13
+surface_php: method and property of one name, one row: 3
+surface_php: method outside 7.4-8.6: 4
+surface_php: names declared in two letter cases, one row: 1
+surface_php: out-of-scope rows: 14275
+surface_php: stub reader anonymous: 0
+surface_php: stub reader files: 560
+surface_php: stub reader not-in-map: 87
+surface_php: variable outside 7.4-8.6: 7
+6016
+exit=0
+1
+1
+1
+1
+1
+1
+1
+1
+       0
+     199
+surface_php: function outside 7.4-8.6: 32
+surface_php: kind class: 345
+surface_php: kind construct: 9
+surface_php: kind enum: 21
+surface_php: kind function: 2580
+surface_php: kind interface: 29
+surface_php: kind method: 2562
+surface_php: kind property: 426
+surface_php: kind stream: 31
+surface_php: kind variable: 13
+surface_php: method and property of one name, one row: 3
+surface_php: method outside 7.4-8.6: 4
+surface_php: names declared in two letter cases, one row: 1
+surface_php: out-of-scope rows: 14275
+surface_php: stub reader anonymous: 0
+surface_php: stub reader files: 560
+surface_php: stub reader not-in-map: 87
+surface_php: variable outside 7.4-8.6: 7
+exit=0
+== (3)
+exit=0
+2
+0
+== immutability
+diff=0
+status=0
+## make check, regress snapshot, regress diff, immutability
+short done
+start Thu Nov 12 01:14:57 CET 2026
+check exit=0
+Thu Nov 12 04:05:12 CET 2026
+ 4:05  up 7 days,  8:23, 48 users, load averages: 9.35 10.09 11.28
+snapshot exit=0
+Thu Nov 12 04:45:44 CET 2026
+ 4:45  up 7 days,  9:03, 48 users, load averages: 12.04 18.27 19.40
+regress diff exit=0
+diff=0
+status=0
+## tail of make check
+Ran 711 tests in 6409.712s
+OK (skipped=113)
+--- passed=336 failed=0 no-fixture=0 ---
+real 10215.45
+user 9957.83
+sys 436.11
+## regress diff bytes
+       0
+## (6)
+1

@@ -1,0 +1,860 @@
+{
+ "_generated": "by build/coverage.py from coverage/php-api-surface.txt \u2014 do not edit",
+ "lang": "php",
+ "surface": "coverage/php-api-surface.txt",
+ "summary": {
+  "symbols": 6016,
+  "mapped": 1099,
+  "excluded": 4917,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 73,
+  "packages_done": 73,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "class": {
+   "excluded": 301,
+   "mapped": 44
+  },
+  "construct": {
+   "excluded": 1,
+   "mapped": 8
+  },
+  "enum": {
+   "excluded": 21
+  },
+  "function": {
+   "excluded": 1839,
+   "mapped": 741
+  },
+  "interface": {
+   "excluded": 29
+  },
+  "method": {
+   "excluded": 2284,
+   "mapped": 278
+  },
+  "property": {
+   "excluded": 424,
+   "mapped": 2
+  },
+  "stream": {
+   "excluded": 15,
+   "mapped": 16
+  },
+  "variable": {
+   "excluded": 3,
+   "mapped": 10
+  }
+ },
+ "packages": {
+  "Core": {
+   "symbols": 221,
+   "mapped": 8,
+   "excluded": 213,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 8
+   }
+  },
+  "FFI": {
+   "symbols": 43,
+   "mapped": 9,
+   "excluded": 34,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 9
+   }
+  },
+  "PDO": {
+   "symbols": 88,
+   "mapped": 34,
+   "excluded": 54,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "guard": 1,
+    "sanitizer": 2,
+    "sink": 25,
+    "source": 12
+   }
+  },
+  "Phar": {
+   "symbols": 146,
+   "mapped": 27,
+   "excluded": 119,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 2,
+    "sink": 26,
+    "source": 3
+   }
+  },
+  "Reflection": {
+   "symbols": 344,
+   "mapped": 27,
+   "excluded": 317,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 27
+   }
+  },
+  "SPL": {
+   "symbols": 489,
+   "mapped": 36,
+   "excluded": 453,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 4,
+    "sanitizer": 3,
+    "sink": 20,
+    "source": 13
+   }
+  },
+  "SimpleXML": {
+   "symbols": 41,
+   "mapped": 6,
+   "excluded": 35,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2,
+    "sink": 9,
+    "source": 3
+   }
+  },
+  "apache": {
+   "symbols": 10,
+   "mapped": 2,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "bcmath": {
+   "symbols": 34,
+   "mapped": 1,
+   "excluded": 33,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 1
+   }
+  },
+  "bz2": {
+   "symbols": 10,
+   "mapped": 4,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 2,
+    "source": 1
+   }
+  },
+  "calendar": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "com_dotnet": {
+   "symbols": 48,
+   "mapped": 5,
+   "excluded": 43,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 1,
+    "entrypoint": 1,
+    "sink": 3
+   }
+  },
+  "ctype": {
+   "symbols": 11,
+   "mapped": 0,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "curl": {
+   "symbols": 59,
+   "mapped": 9,
+   "excluded": 50,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 1,
+    "sink": 5,
+    "source": 3
+   }
+  },
+  "date": {
+   "symbols": 188,
+   "mapped": 0,
+   "excluded": 188,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "dba": {
+   "symbols": 16,
+   "mapped": 8,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 5,
+    "source": 3
+   }
+  },
+  "dom": {
+   "symbols": 588,
+   "mapped": 41,
+   "excluded": 547,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 9,
+    "sink": 38,
+    "source": 6
+   }
+  },
+  "enchant": {
+   "symbols": 27,
+   "mapped": 2,
+   "excluded": 25,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3
+   }
+  },
+  "exif": {
+   "symbols": 5,
+   "mapped": 3,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 3,
+    "source": 3
+   }
+  },
+  "fileinfo": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "filter": {
+   "symbols": 9,
+   "mapped": 4,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 2,
+    "source": 2
+   }
+  },
+  "fpm": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "ftp": {
+   "symbols": 37,
+   "mapped": 22,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "sink": 24,
+    "source": 3
+   }
+  },
+  "gd": {
+   "symbols": 115,
+   "mapped": 32,
+   "excluded": 83,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 54,
+    "source": 13
+   }
+  },
+  "gettext": {
+   "symbols": 10,
+   "mapped": 1,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "gmp": {
+   "symbols": 58,
+   "mapped": 6,
+   "excluded": 52,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 4,
+    "sanitizer": 2
+   }
+  },
+  "hash": {
+   "symbols": 25,
+   "mapped": 11,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 9,
+    "guard": 1,
+    "sink": 3
+   }
+  },
+  "iconv": {
+   "symbols": 11,
+   "mapped": 0,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "imap": {
+   "symbols": 81,
+   "mapped": 43,
+   "excluded": 38,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 1,
+    "sink": 21,
+    "source": 20
+   }
+  },
+  "intl": {
+   "symbols": 542,
+   "mapped": 15,
+   "excluded": 527,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 5,
+    "sanitizer": 5,
+    "sink": 5,
+    "source": 5
+   }
+  },
+  "io": {
+   "symbols": 34,
+   "mapped": 0,
+   "excluded": 34,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "json": {
+   "symbols": 15,
+   "mapped": 5,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 1,
+    "sink": 4,
+    "source": 1
+   }
+  },
+  "language": {
+   "symbols": 9,
+   "mapped": 8,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 8,
+    "source": 1
+   }
+  },
+  "ldap": {
+   "symbols": 64,
+   "mapped": 37,
+   "excluded": 27,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "guard": 3,
+    "sink": 27,
+    "source": 11
+   }
+  },
+  "libxml": {
+   "symbols": 15,
+   "mapped": 0,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "litespeed": {
+   "symbols": 3,
+   "mapped": 1,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 1
+   }
+  },
+  "mbstring": {
+   "symbols": 79,
+   "mapped": 12,
+   "excluded": 67,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 6,
+    "sink": 6
+   }
+  },
+  "mysqli": {
+   "symbols": 241,
+   "mapped": 41,
+   "excluded": 200,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 2,
+    "sanitizer": 6,
+    "sink": 20,
+    "source": 15
+   }
+  },
+  "oci8": {
+   "symbols": 168,
+   "mapped": 37,
+   "excluded": 131,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 18,
+    "source": 19
+   }
+  },
+  "odbc": {
+   "symbols": 50,
+   "mapped": 10,
+   "excluded": 40,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 6,
+    "source": 5
+   }
+  },
+  "opcache": {
+   "symbols": 8,
+   "mapped": 1,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "openssl": {
+   "symbols": 88,
+   "mapped": 53,
+   "excluded": 35,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 53,
+    "guard": 3,
+    "sink": 29
+   }
+  },
+  "pcntl": {
+   "symbols": 33,
+   "mapped": 6,
+   "excluded": 27,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "entrypoint": 3,
+    "sink": 2
+   }
+  },
+  "pcre": {
+   "symbols": 11,
+   "mapped": 1,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 1
+   }
+  },
+  "pgsql": {
+   "symbols": 126,
+   "mapped": 39,
+   "excluded": 87,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 5,
+    "sink": 20,
+    "source": 15
+   }
+  },
+  "phpdbg": {
+   "symbols": 11,
+   "mapped": 0,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "posix": {
+   "symbols": 41,
+   "mapped": 10,
+   "excluded": 31,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 6,
+    "sink": 4
+   }
+  },
+  "pspell": {
+   "symbols": 21,
+   "mapped": 6,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 9
+   }
+  },
+  "random": {
+   "symbols": 55,
+   "mapped": 26,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 26
+   }
+  },
+  "readline": {
+   "symbols": 13,
+   "mapped": 6,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 4
+   }
+  },
+  "session": {
+   "symbols": 44,
+   "mapped": 5,
+   "excluded": 39,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "crypto": 1,
+    "sink": 3
+   }
+  },
+  "shmop": {
+   "symbols": 7,
+   "mapped": 2,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "source": 1
+   }
+  },
+  "snmp": {
+   "symbols": 65,
+   "mapped": 22,
+   "excluded": 43,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 22,
+    "source": 16
+   }
+  },
+  "soap": {
+   "symbols": 67,
+   "mapped": 13,
+   "excluded": 54,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 5,
+    "sink": 5,
+    "source": 6
+   }
+  },
+  "sockets": {
+   "symbols": 44,
+   "mapped": 13,
+   "excluded": 31,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 4,
+    "sink": 5,
+    "source": 4
+   }
+  },
+  "sodium": {
+   "symbols": 154,
+   "mapped": 110,
+   "excluded": 44,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 107,
+    "guard": 4,
+    "propagator": 2
+   }
+  },
+  "sqlite3": {
+   "symbols": 49,
+   "mapped": 12,
+   "excluded": 37,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "guard": 1,
+    "sanitizer": 1,
+    "sink": 7,
+    "source": 4
+   }
+  },
+  "standard": {
+   "symbols": 648,
+   "mapped": 157,
+   "excluded": 491,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 18,
+    "crypto": 11,
+    "entrypoint": 2,
+    "guard": 1,
+    "propagator": 17,
+    "sanitizer": 16,
+    "sink": 83,
+    "source": 29
+   }
+  },
+  "stream": {
+   "symbols": 31,
+   "mapped": 16,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 7,
+    "sink": 7,
+    "source": 6
+   }
+  },
+  "superglobals": {
+   "symbols": 13,
+   "mapped": 10,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 1,
+    "source": 10
+   }
+  },
+  "sysvmsg": {
+   "symbols": 9,
+   "mapped": 3,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 2,
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "sysvsem": {
+   "symbols": 6,
+   "mapped": 1,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1
+   }
+  },
+  "sysvshm": {
+   "symbols": 9,
+   "mapped": 2,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "sink": 1,
+    "source": 1
+   }
+  },
+  "tidy": {
+   "symbols": 69,
+   "mapped": 10,
+   "excluded": 59,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3,
+    "sink": 10,
+    "source": 5
+   }
+  },
+  "tokenizer": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "uri": {
+   "symbols": 121,
+   "mapped": 7,
+   "excluded": 114,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 6,
+    "sanitizer": 1
+   }
+  },
+  "xml": {
+   "symbols": 23,
+   "mapped": 2,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "xmlreader": {
+   "symbols": 43,
+   "mapped": 8,
+   "excluded": 35,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 10,
+    "source": 2
+   }
+  },
+  "xmlrpc": {
+   "symbols": 14,
+   "mapped": 6,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 2,
+    "propagator": 2,
+    "sink": 2
+   }
+  },
+  "xmlwriter": {
+   "symbols": 88,
+   "mapped": 5,
+   "excluded": 83,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2,
+    "sink": 3
+   }
+  },
+  "xsl": {
+   "symbols": 18,
+   "mapped": 7,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "sink": 11
+   }
+  },
+  "zip": {
+   "symbols": 73,
+   "mapped": 18,
+   "excluded": 55,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 10,
+    "source": 10
+   }
+  },
+  "zlib": {
+   "symbols": 35,
+   "mapped": 15,
+   "excluded": 20,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 5,
+    "sink": 6,
+    "source": 5
+   }
+  }
+ }
+}

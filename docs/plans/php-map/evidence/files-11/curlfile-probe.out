@@ -1,0 +1,4 @@
+CURLFile.name public=true readonly=false
+CURLFile.mime public=true readonly=false
+CURLFile.postname public=true readonly=false
+after $f->name = '/srv/b.txt': getFilename() = /srv/b.txt

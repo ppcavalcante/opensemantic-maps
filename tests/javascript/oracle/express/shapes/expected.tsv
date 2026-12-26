@@ -1,0 +1,44 @@
+#node	v26.7.0	-	0
+#typings	6.0.3/26.6.4	-	0
+#typings	express5 eb1166b4031de77de8c0f9149066721eaff96ad86dd0ddad30fdcabb6b82fae9	-	0
+#count	declare-global	<express5>/@types/express-serve-static-core/index.d.ts	6
+#fact	receiver	src/alias.ts	req	express.Request,http.IncomingMessage,stream.Readable,stream.Stream,events.EventEmitter,globalThis.NodeJS.EventEmitter
+#fact	receiver	src/inline.ts	app	express.Express,express.Application,events.EventEmitter,express.IRouter,globalThis.NodeJS.EventEmitter
+#fact	receiver	src/inline.ts	req	express.Request,http.IncomingMessage,stream.Readable,stream.Stream,events.EventEmitter,globalThis.NodeJS.EventEmitter
+#fact	receiver	src/module.ts	app	express.Express,express.Application,events.EventEmitter,express.IRouter,globalThis.NodeJS.EventEmitter
+#fact	receiver	src/typed.ts	req	express.Request,http.IncomingMessage,stream.Readable,stream.Stream,events.EventEmitter,globalThis.NodeJS.EventEmitter
+#fact	receiver	src/typed.ts	res	express.Response,http.ServerResponse,http.OutgoingMessage,stream.Writable,stream.Stream,events.EventEmitter,globalThis.NodeJS.EventEmitter
+#fact	receiver	src/untyped.ts	r	express.IRouter
+#fact	receiver	src/untyped.ts	req	express.Request,http.IncomingMessage,stream.Readable,stream.Stream,events.EventEmitter,globalThis.NodeJS.EventEmitter
+#fact	receiver	src/wrapper.ts	req	express.Request,http.IncomingMessage,stream.Readable,stream.Stream,events.EventEmitter,globalThis.NodeJS.EventEmitter
+#file	-	src/alias.ts	1
+#file	-	src/inline.ts	1
+#file	-	src/module.ts	1
+#file	-	src/typed.ts	1
+#file	-	src/untyped.ts	1
+#file	-	src/wrapper.ts	1
+#framework	http.IncomingMessage.url	src/typed.ts	7
+#literal	express.Application.get	src/inline.ts	5	0
+#literal	express.IRouter.get	src/inline.ts	3	0
+#literal	express.IRouter.post	src/untyped.ts	4	0
+#literal	express.static	src/module.ts	4	0
+express.Application.get	call	src/inline.ts	5	shape=maker
+express.Application.listen	call	src/module.ts	6	shape=maker
+express.IRouter.get	call	src/inline.ts	3	shape=maker
+express.IRouter.post	call	src/untyped.ts	4	shape=other
+express.Request.body	read	src/alias.ts	4	shape=alias
+express.Request.body	read	src/inline.ts	3	shape=inline-route
+express.Request.body	read	src/inline.ts	5	shape=inline-route
+express.Request.body	read	src/typed.ts	4	shape=typed
+express.Request.body	read	src/typed.ts	5	shape=typed
+express.Request.body	read	src/untyped.ts	4	shape=untyped-receiver
+express.Request.body	read	src/wrapper.ts	4	shape=wrapper
+express.Request.body	read	src/wrapper.ts	5	shape=destructured
+express.Response.json	call	src/typed.ts	4	shape=typed
+express.Response.json	call	src/typed.ts	6	shape=chain
+express.Response.status	call	src/typed.ts	6	shape=typed
+express.Router	call	src/inline.ts	3	shape=module
+express.Router	call	src/untyped.ts	3	shape=module
+express.json	call	src/module.ts	3	shape=module
+express.static	call	src/module.ts	4	shape=module
+http.IncomingMessage.url	read	src/typed.ts	7	shape=typed

@@ -1,0 +1,28 @@
+rules:
+- id: echo-mvp
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: echo ..., $X, ...;
+  - metavariable-pattern:
+      metavariable: $X
+      patterns:
+      - pattern-not: '"..."'
+- id: echo-focus2
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: echo ..., $X, ...;
+  - focus-metavariable: $X
+  - pattern-not: '"..."'
+- id: echo-inside
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: echo ...;
+  - pattern: $X
+  - pattern-not: '"..."'
+  - pattern-not-inside: $F(...)

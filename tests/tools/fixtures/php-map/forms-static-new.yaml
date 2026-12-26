@@ -1,0 +1,6 @@
+# php-map slice 2 (P25): the static-call and class forms, over the pinned surface
+lang: php
+surface: coverage/php-api-surface.txt
+entries:
+  - {api: PDO.PDO, role: sink, facet: sql}
+  - {api: PDO.PDO.getAvailableDrivers, role: source, facet: env}

@@ -1,0 +1,12 @@
+rules:
+  - id: static-call
+    languages: [java]
+    severity: INFO
+    message: static-call
+    pattern-either:
+      - pattern: java.util.regex.Pattern.compile(...)
+      - pattern: java.util.logging.Logger.getLogger(...)
+      - pattern: java.lang.System.getenv(...)
+      - pattern: System.getenv(...)
+      - pattern: java.lang.String.format(...)
+      - pattern: String.format(...)

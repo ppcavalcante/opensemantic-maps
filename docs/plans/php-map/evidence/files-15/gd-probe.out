@@ -1,0 +1,64 @@
+(1) the writers write the image to the path given; with no path or null they write it to the output
+    imagepng($im, <tmp>/out.imagepng): 'written, 90 bytes'
+    imagejpeg($im, <tmp>/out.imagejpeg): 'written, 695 bytes'
+    imagegif($im, <tmp>/out.imagegif): 'written, 37 bytes'
+    imagewebp($im, <tmp>/out.imagewebp): 'written, 44 bytes'
+    imagebmp($im, <tmp>/out.imagebmp): 'written, 102 bytes'
+    imagewbmp($im, <tmp>/out.imagewbmp): 'written, 8 bytes'
+    warning: imagegd(): GD image support has been disabled
+    imagegd($im, <tmp>/out.imagegd): 'written, 0 bytes'
+    warning: imagegd2(): GD2 image support has been disabled
+    imagegd2($im, <tmp>/out.imagegd2): 'written, 0 bytes'
+    imageavif($im, <tmp>/out.imageavif): 'written, 309 bytes'
+    imagexbm($im, <tmp>/out.xbm): 'written, 104 bytes'
+    imagepng($im): bytes to the output: '90 bytes, starting 89504e47'
+    imagepng($im, null): bytes to the output: '90 bytes'
+(2) a writer's path goes through the stream layer: a php://filter URL and an open stream are accepted
+    php://filter write: 'written, 90 bytes'
+    an open stream: 'written, 90 bytes'
+(3) the loaders read and decode the file at the path given, a stream URL included
+    imagecreatefrompng(<tmp>/out.imagepng): GdImage
+    imagecreatefrompng(php://filter base64-decode): GdImage
+    imagecreatefrompng(phar://<tmp>/a.tar/in.png): GdImage
+    warning: imagecreatefromgif(): "<tmp>/out.imagepng" is not a valid GIF file
+    imagecreatefromgif of a png: false
+    warning: imagecreatefrompng(<tmp>/missing.png): Failed to open stream: No such file or directory
+    imagecreatefrompng of a missing file: false
+    warning: imagecreatefromgd2part(): GD2 image support has been disabled
+    warning: imagecreatefromgd2part(): "<tmp>/out.imagegd2" is not a valid GD2 file
+    imagecreatefromgd2part: false
+    warning: imagecreatefromtga(): fail to read header
+    warning: imagecreatefromtga(): "<tmp>/g.tga" is not a valid TGA file
+    imagecreatefromtga of a garbage file: false
+(4) imagecreatefromstring and getimagesizefromstring decode bytes in hand; the format is the bytes' own
+    imagecreatefromstring(png bytes): GdImage
+    warning: imagecreatefromstring(): Data is not in a recognized format
+    imagecreatefromstring(garbage): false
+    getimagesize(<tmp>/out.imagepng), a path: 'image/png'
+(5) imageloadfont reads a gd font file at the path given
+    warning: imageloadfont(): End of file while reading header
+    imageloadfont(garbage file): false
+    imageloadfont(a one-glyph font): GdFont
+    warning: imageloadfont(<tmp>/missing.gdf): Failed to open stream: No such file or directory
+    imageloadfont(missing): false
+(6) imagettfbbox, imageftbbox, imagettftext and imagefttext open the font file at the path given; a stream URL is not opened
+    imagettfbbox(<font>): '8 coordinates'
+    imageftbbox(<font>): '8 coordinates'
+    imagettftext(<font>): '8 coordinates'
+    warning: imagettfbbox(): Could not find/open font
+    imagettfbbox(missing): false
+    warning: imagettfbbox(): Could not read font
+    imagettfbbox(garbage file): false
+    warning: imagettfbbox(): Could not find/open font
+    imagettfbbox(php://filter of a font): false
+(7) image2wbmp, jpeg2wbmp, png2wbmp, imagecreatefromxpm, imagegrabscreen and imagegrabwindow on this build
+    image2wbmp: 'not defined'
+    jpeg2wbmp: 'not defined'
+    png2wbmp: 'not defined'
+    imagecreatefromxpm: 'not defined'
+    imagegrabscreen: 'not defined'
+    imagegrabwindow: 'not defined'
+(8) the drawing and colour functions change the image in memory only
+    imagecolorallocate: 66051
+    imagestring: true
+    imagefilledrectangle: true

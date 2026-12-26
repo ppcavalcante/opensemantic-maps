@@ -1,0 +1,65 @@
+== plain: mail() returned true
+argv: [two] [words]
+  stdin: To: a@example.invalid
+  stdin: Subject: S
+  stdin: X-A: 1
+  stdin: 
+  stdin: B
+--
+== params -f -X -oQ: mail() returned true
+argv: [two] [words] [-fme@example.invalid] [-X/var/x.log] [-oQ/var/q]
+  stdin: To: a@example.invalid
+  stdin: Subject: S
+  stdin: 
+  stdin: B
+--
+== params ; touch: mail() returned true
+argv: [two] [words] [-fme@example.invalid] [;] [touch] [<D>/PWNED]
+  stdin: To: a@example.invalid
+  stdin: Subject: S
+  stdin: 
+  stdin: B
+--
+== params $(…) |: mail() returned true
+argv: [two] [words] [-f$(id)] [|] [cat]
+  stdin: To: a@example.invalid
+  stdin: Subject: S
+  stdin: 
+  stdin: B
+--
+== headers CR LF Bcc: mail() returned true
+argv: [two] [words]
+  stdin: To: a@example.invalid
+  stdin: Subject: S
+  stdin: X-A: 1
+  stdin: Bcc: b@example.invalid
+  stdin: 
+  stdin: B
+--
+== subject CR LF Bcc: mail() returned true
+argv: [two] [words]
+  stdin: To: a@example.invalid
+  stdin: Subject: S  Bcc: b@example.invalid
+  stdin: 
+  stdin: B
+--
+== to CR LF Bcc: mail() returned true
+argv: [two] [words]
+  stdin: To: a@example.invalid  Bcc: b@example.invalid
+  stdin: Subject: S
+  stdin: 
+  stdin: B
+--
+== mb_send_mail params -f -X: mb_send_mail() returned true
+argv: [two] [words] [-fme@example.invalid] [-X/var/x.log]
+  stdin: To: a@example.invalid
+  stdin: Subject: S
+  stdin: X-A: 1
+  stdin: Bcc: b@example.invalid
+  stdin: MIME-Version: 1.0
+  stdin: Content-Type: text/plain; charset=UTF-8
+  stdin: Content-Transfer-Encoding: BASE64
+  stdin: 
+  stdin: Qg==
+--
+PWNED exists: false

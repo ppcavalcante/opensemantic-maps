@@ -1,0 +1,13 @@
+# TDD log, slice 7
+
+One line per cycle (sf-tdd). Every test is in `tests/tools/test_generate_java.py`; the single-file command is `.venv/bin/python -m unittest -v tests.tools.test_generate_java`.
+
+tdd: test_T46_a_role_splits_into_fixture_files_of_at_most_the_cap — red: `AttributeError: <module 'lang.java' from '…/build/lang/java.py'> does not have the attribute 'FIXTURE_BUDGET'` — green: .venv/bin/python -m unittest -v tests.tools.test_generate_java passed
+tdd: test_T46_the_cap_is_the_budget_over_the_role_files_lines — red: `AttributeError: module 'lang.java' has no attribute 'fixture_items'` — green: .venv/bin/python -m unittest -v tests.tools.test_generate_java passed
+tdd: test_T46_go_and_python_define_no_split — red not observed (a pin: neither Go nor Python ever defined the hook) — green: .venv/bin/python -m unittest -v tests.tools.test_generate_java passed
+tdd: test_T47_every_scalar_the_engine_would_not_read_as_a_string_is_quoted — red: `AssertionError: False is not true : [ERROR] Invalid rule schema at line …/r.yaml:7:` (and lines 13, 19, 25, …) — green: .venv/bin/python -m unittest -v tests.tools.test_generate_java passed
+tdd: test_T47_members_named_inf_nan_y_and_null_generate_rules_the_engine_accepts — red: `AssertionError: Tuples differ: (['01.java: No unit tests found. See https:[2160 chars], []) != ([], [])` (the engine refused the rule file) — green: .venv/bin/python -m unittest -v tests.tools.test_generate_java passed
+tdd: test_T47_names_read_as_strings_stay_plain — red not observed (a pin against over-quoting, which would move Go and Python output; passes before and after) — green: .venv/bin/python -m unittest -v tests.tools.test_generate_java passed
+tdd: test_T48_a_holder_line_is_annotated_for_the_mapped_holder_field_too — red: `✖ poi-java-source-ipc--java-lang-System-in` / `missed lines: [], incorrect lines: [52]` — green: .venv/bin/python -m unittest -v tests.tools.test_generate_java passed
+tdd: test_T48_an_interfaces_var_line_is_no_site_of_the_interface_entry — red: `✖ poi-java-sink-file-write--java-io-Closeable` / `missed lines: [46], incorrect lines: []` — green: .venv/bin/python -m unittest -v tests.tools.test_generate_java passed
+tdd: test_T48_an_entrys_fixture_never_imports_two_types_of_one_simple_name — red: `✖ poi-java-sink-file-write--java-io-OutputStream` / `missed lines: [20, 25, 258, 357], incorrect lines: []` (a regression test for a defect the stress run found, sf-debugging: one fixture file imported java.io.OutputStream and org.omg.CORBA.portable.OutputStream) — green: .venv/bin/python -m unittest -v tests.tools.test_generate_java passed

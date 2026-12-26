@@ -1,0 +1,28 @@
+#typings	6.0.3/22.20.5
+#package	diagnostics_channel
+#package	fs
+#package	globalThis
+#package	http
+#package	legacy
+#package	path
+#package	stream
+#package	url
+diagnostics_channel.TracingChannel	class	diagnostics_channel	-
+fs.Shape	class	fs	-
+fs.WriteStream	class	fs	bases=stream.Writable
+fs.WriteStream.event:close	event	fs	-
+fs.WriteStream.event:ready	event	fs	-
+fs.exists	function	fs	deprecated
+fs.readFileSync	function	fs	returns=globalThis.Buffer
+fs.statSync	variable	fs	type=fs.StatSyncFn;callable
+http.IncomingMessage	class	http	bases=stream.Readable
+legacy.old	function	legacy	-
+path.join	method	path	aliases=path/posix.join
+path.posix	property	path	aliases=path/posix.posix
+path.sep	property	path	-
+stream.Readable	class	stream	bases=stream.Stream
+stream.Readable.event:data	event	stream	-
+stream.Stream	class	stream	-
+stream.Writable	class	stream	bases=stream.Stream
+stream.Writable.event:close	event	stream	-
+url.URL	class	url	global=URL

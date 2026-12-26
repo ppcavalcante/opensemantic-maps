@@ -1,0 +1,2081 @@
+# GENERATED from maps/go.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-propagator-copy--compress_bzip2-NewReader
+  message: 'propagator/copy: compress/bzip2.NewReader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: compress/bzip2.NewReader
+    pkg: compress/bzip2
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: 'decompression bomb: bound the output (io.LimitReader)'
+    map: maps/go.yaml
+  patterns:
+  - pattern: bzip2.NewReader(...)
+  - pattern-inside: |
+      import "compress/bzip2"
+      ...
+- id: poi-go-propagator-copy--compress_flate-NewReader
+  message: 'propagator/copy: compress/flate.NewReader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: compress/flate.NewReader
+    pkg: compress/flate
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: 'decompression bomb: bound the output (io.LimitReader)'
+    map: maps/go.yaml
+  patterns:
+  - pattern: flate.NewReader(...)
+  - pattern-inside: |
+      import "compress/flate"
+      ...
+- id: poi-go-propagator-copy--compress_gzip-NewReader
+  message: 'propagator/copy: compress/gzip.NewReader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: compress/gzip.NewReader
+    pkg: compress/gzip
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: 'decompression bomb: bound the output (io.LimitReader)'
+    map: maps/go.yaml
+  patterns:
+  - pattern: gzip.NewReader(...)
+  - pattern-inside: |
+      import "compress/gzip"
+      ...
+- id: poi-go-propagator-copy--compress_lzw-NewReader
+  message: 'propagator/copy: compress/lzw.NewReader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: compress/lzw.NewReader
+    pkg: compress/lzw
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: 'decompression bomb: bound the output (io.LimitReader)'
+    map: maps/go.yaml
+  patterns:
+  - pattern: lzw.NewReader(...)
+  - pattern-inside: |
+      import "compress/lzw"
+      ...
+- id: poi-go-propagator-copy--compress_zlib-NewReader
+  message: 'propagator/copy: compress/zlib.NewReader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: compress/zlib.NewReader
+    pkg: compress/zlib
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: 'decompression bomb: bound the output (io.LimitReader)'
+    map: maps/go.yaml
+  patterns:
+  - pattern: zlib.NewReader(...)
+  - pattern-inside: |
+      import "compress/zlib"
+      ...
+- id: poi-go-propagator-collection--context-WithValue
+  message: 'propagator/collection: context.WithValue'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: collection
+    api: context.WithValue
+    pkg: context
+    symbol_kind: func
+    since: go1.7
+    args:
+    - 2
+    note: request-scoped values — identity and auth decisions often travel here
+    map: maps/go.yaml
+  patterns:
+  - pattern: context.WithValue(...)
+  - pattern-inside: |
+      import "context"
+      ...
+- id: poi-go-propagator-copy--encoding_base32-Encoding-Decode
+  message: 'propagator/copy: encoding/base32.Encoding.Decode'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: encoding/base32.Encoding.Decode
+    pkg: encoding/base32
+    symbol_kind: method
+    since: go1
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *base32.Encoding).Decode(...)'
+    - pattern: '($X : base32.Encoding).Decode(...)'
+    - pattern: base32.HexEncoding.Decode(...)
+    - pattern: base32.StdEncoding.Decode(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *base32.Encoding).WithPadding(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *base32.Encoding).WithPadding(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *base32.Encoding).WithPadding(...)
+            ...
+        - pattern-inside: |
+            $X := base32.NewEncoding(...)
+            ...
+        - pattern-inside: |
+            $X = base32.NewEncoding(...)
+            ...
+        - pattern-inside: |
+            var $X = base32.NewEncoding(...)
+            ...
+      - pattern: $X.Decode(...)
+    - pattern: '($Y : *base32.Encoding).WithPadding(...).Decode(...)'
+    - pattern: '($Y : *base32.Encoding).WithPadding(...).$M1(...).Decode(...)'
+    - pattern: '($Y : *base32.Encoding).WithPadding(...).$M1(...).$M2(...).Decode(...)'
+    - pattern: base32.NewEncoding(...).Decode(...)
+    - pattern: base32.NewEncoding(...).$M1(...).Decode(...)
+    - pattern: base32.NewEncoding(...).$M1(...).$M2(...).Decode(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *base32.HexEncoding
+            ...
+        - pattern-inside: |
+            $X = *base32.HexEncoding
+            ...
+        - pattern-inside: |
+            $X := base32.HexEncoding
+            ...
+        - pattern-inside: |
+            $X = base32.HexEncoding
+            ...
+        - pattern-inside: |
+            $X := *base32.StdEncoding
+            ...
+        - pattern-inside: |
+            $X = *base32.StdEncoding
+            ...
+        - pattern-inside: |
+            $X := base32.StdEncoding
+            ...
+        - pattern-inside: |
+            $X = base32.StdEncoding
+            ...
+      - pattern: $X.Decode(...)
+  - pattern-inside: |
+      import "encoding/base32"
+      ...
+- id: poi-go-propagator-copy--encoding_base32-Encoding-DecodeString
+  message: 'propagator/copy: encoding/base32.Encoding.DecodeString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: encoding/base32.Encoding.DecodeString
+    pkg: encoding/base32
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    note: decoding AFTER validation re-introduces what validation removed
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *base32.Encoding).DecodeString(...)'
+    - pattern: '($X : base32.Encoding).DecodeString(...)'
+    - pattern: base32.HexEncoding.DecodeString(...)
+    - pattern: base32.StdEncoding.DecodeString(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *base32.Encoding).WithPadding(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *base32.Encoding).WithPadding(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *base32.Encoding).WithPadding(...)
+            ...
+        - pattern-inside: |
+            $X := base32.NewEncoding(...)
+            ...
+        - pattern-inside: |
+            $X = base32.NewEncoding(...)
+            ...
+        - pattern-inside: |
+            var $X = base32.NewEncoding(...)
+            ...
+      - pattern: $X.DecodeString(...)
+    - pattern: '($Y : *base32.Encoding).WithPadding(...).DecodeString(...)'
+    - pattern: '($Y : *base32.Encoding).WithPadding(...).$M1(...).DecodeString(...)'
+    - pattern: '($Y : *base32.Encoding).WithPadding(...).$M1(...).$M2(...).DecodeString(...)'
+    - pattern: base32.NewEncoding(...).DecodeString(...)
+    - pattern: base32.NewEncoding(...).$M1(...).DecodeString(...)
+    - pattern: base32.NewEncoding(...).$M1(...).$M2(...).DecodeString(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *base32.HexEncoding
+            ...
+        - pattern-inside: |
+            $X = *base32.HexEncoding
+            ...
+        - pattern-inside: |
+            $X := base32.HexEncoding
+            ...
+        - pattern-inside: |
+            $X = base32.HexEncoding
+            ...
+        - pattern-inside: |
+            $X := *base32.StdEncoding
+            ...
+        - pattern-inside: |
+            $X = *base32.StdEncoding
+            ...
+        - pattern-inside: |
+            $X := base32.StdEncoding
+            ...
+        - pattern-inside: |
+            $X = base32.StdEncoding
+            ...
+      - pattern: $X.DecodeString(...)
+  - pattern-inside: |
+      import "encoding/base32"
+      ...
+- id: poi-go-propagator-copy--encoding_base64-Encoding-Decode
+  message: 'propagator/copy: encoding/base64.Encoding.Decode'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: encoding/base64.Encoding.Decode
+    pkg: encoding/base64
+    symbol_kind: method
+    since: go1
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *base64.Encoding).Decode(...)'
+    - pattern: '($X : base64.Encoding).Decode(...)'
+    - pattern: base64.RawStdEncoding.Decode(...)
+    - pattern: base64.RawURLEncoding.Decode(...)
+    - pattern: base64.StdEncoding.Decode(...)
+    - pattern: base64.URLEncoding.Decode(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *base64.Encoding).Strict(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *base64.Encoding).Strict(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *base64.Encoding).Strict(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *base64.Encoding).WithPadding(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *base64.Encoding).WithPadding(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *base64.Encoding).WithPadding(...)
+            ...
+        - pattern-inside: |
+            $X := base64.NewEncoding(...)
+            ...
+        - pattern-inside: |
+            $X = base64.NewEncoding(...)
+            ...
+        - pattern-inside: |
+            var $X = base64.NewEncoding(...)
+            ...
+      - pattern: $X.Decode(...)
+    - pattern: '($Y : *base64.Encoding).Strict(...).Decode(...)'
+    - pattern: '($Y : *base64.Encoding).Strict(...).$M1(...).Decode(...)'
+    - pattern: '($Y : *base64.Encoding).Strict(...).$M1(...).$M2(...).Decode(...)'
+    - pattern: '($Y : *base64.Encoding).WithPadding(...).Decode(...)'
+    - pattern: '($Y : *base64.Encoding).WithPadding(...).$M1(...).Decode(...)'
+    - pattern: '($Y : *base64.Encoding).WithPadding(...).$M1(...).$M2(...).Decode(...)'
+    - pattern: base64.NewEncoding(...).Decode(...)
+    - pattern: base64.NewEncoding(...).$M1(...).Decode(...)
+    - pattern: base64.NewEncoding(...).$M1(...).$M2(...).Decode(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *base64.RawStdEncoding
+            ...
+        - pattern-inside: |
+            $X = *base64.RawStdEncoding
+            ...
+        - pattern-inside: |
+            $X := base64.RawStdEncoding
+            ...
+        - pattern-inside: |
+            $X = base64.RawStdEncoding
+            ...
+        - pattern-inside: |
+            $X := *base64.RawURLEncoding
+            ...
+        - pattern-inside: |
+            $X = *base64.RawURLEncoding
+            ...
+        - pattern-inside: |
+            $X := base64.RawURLEncoding
+            ...
+        - pattern-inside: |
+            $X = base64.RawURLEncoding
+            ...
+        - pattern-inside: |
+            $X := *base64.StdEncoding
+            ...
+        - pattern-inside: |
+            $X = *base64.StdEncoding
+            ...
+        - pattern-inside: |
+            $X := base64.StdEncoding
+            ...
+        - pattern-inside: |
+            $X = base64.StdEncoding
+            ...
+        - pattern-inside: |
+            $X := *base64.URLEncoding
+            ...
+        - pattern-inside: |
+            $X = *base64.URLEncoding
+            ...
+        - pattern-inside: |
+            $X := base64.URLEncoding
+            ...
+        - pattern-inside: |
+            $X = base64.URLEncoding
+            ...
+      - pattern: $X.Decode(...)
+  - pattern-inside: |
+      import "encoding/base64"
+      ...
+- id: poi-go-propagator-copy--encoding_base64-Encoding-DecodeString
+  message: 'propagator/copy: encoding/base64.Encoding.DecodeString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: encoding/base64.Encoding.DecodeString
+    pkg: encoding/base64
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    note: decoding AFTER validation re-introduces what validation removed
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *base64.Encoding).DecodeString(...)'
+    - pattern: '($X : base64.Encoding).DecodeString(...)'
+    - pattern: base64.RawStdEncoding.DecodeString(...)
+    - pattern: base64.RawURLEncoding.DecodeString(...)
+    - pattern: base64.StdEncoding.DecodeString(...)
+    - pattern: base64.URLEncoding.DecodeString(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *base64.Encoding).Strict(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *base64.Encoding).Strict(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *base64.Encoding).Strict(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *base64.Encoding).WithPadding(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *base64.Encoding).WithPadding(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *base64.Encoding).WithPadding(...)
+            ...
+        - pattern-inside: |
+            $X := base64.NewEncoding(...)
+            ...
+        - pattern-inside: |
+            $X = base64.NewEncoding(...)
+            ...
+        - pattern-inside: |
+            var $X = base64.NewEncoding(...)
+            ...
+      - pattern: $X.DecodeString(...)
+    - pattern: '($Y : *base64.Encoding).Strict(...).DecodeString(...)'
+    - pattern: '($Y : *base64.Encoding).Strict(...).$M1(...).DecodeString(...)'
+    - pattern: '($Y : *base64.Encoding).Strict(...).$M1(...).$M2(...).DecodeString(...)'
+    - pattern: '($Y : *base64.Encoding).WithPadding(...).DecodeString(...)'
+    - pattern: '($Y : *base64.Encoding).WithPadding(...).$M1(...).DecodeString(...)'
+    - pattern: '($Y : *base64.Encoding).WithPadding(...).$M1(...).$M2(...).DecodeString(...)'
+    - pattern: base64.NewEncoding(...).DecodeString(...)
+    - pattern: base64.NewEncoding(...).$M1(...).DecodeString(...)
+    - pattern: base64.NewEncoding(...).$M1(...).$M2(...).DecodeString(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *base64.RawStdEncoding
+            ...
+        - pattern-inside: |
+            $X = *base64.RawStdEncoding
+            ...
+        - pattern-inside: |
+            $X := base64.RawStdEncoding
+            ...
+        - pattern-inside: |
+            $X = base64.RawStdEncoding
+            ...
+        - pattern-inside: |
+            $X := *base64.RawURLEncoding
+            ...
+        - pattern-inside: |
+            $X = *base64.RawURLEncoding
+            ...
+        - pattern-inside: |
+            $X := base64.RawURLEncoding
+            ...
+        - pattern-inside: |
+            $X = base64.RawURLEncoding
+            ...
+        - pattern-inside: |
+            $X := *base64.StdEncoding
+            ...
+        - pattern-inside: |
+            $X = *base64.StdEncoding
+            ...
+        - pattern-inside: |
+            $X := base64.StdEncoding
+            ...
+        - pattern-inside: |
+            $X = base64.StdEncoding
+            ...
+        - pattern-inside: |
+            $X := *base64.URLEncoding
+            ...
+        - pattern-inside: |
+            $X = *base64.URLEncoding
+            ...
+        - pattern-inside: |
+            $X := base64.URLEncoding
+            ...
+        - pattern-inside: |
+            $X = base64.URLEncoding
+            ...
+      - pattern: $X.DecodeString(...)
+  - pattern-inside: |
+      import "encoding/base64"
+      ...
+- id: poi-go-propagator-format--encoding_csv-Writer-Write
+  message: 'propagator/format: encoding/csv.Writer.Write'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: encoding/csv.Writer.Write
+    pkg: encoding/csv
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    note: 'CSV/formula injection: a cell starting with = + - @ runs in spreadsheets'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *csv.Writer).Write(...)'
+    - pattern: '($X : csv.Writer).Write(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := csv.NewWriter(...)
+            ...
+        - pattern-inside: |
+            $X = csv.NewWriter(...)
+            ...
+        - pattern-inside: |
+            var $X = csv.NewWriter(...)
+            ...
+      - pattern: $X.Write(...)
+    - pattern: csv.NewWriter(...).Write(...)
+    - pattern: csv.NewWriter(...).$M1(...).Write(...)
+    - pattern: csv.NewWriter(...).$M1(...).$M2(...).Write(...)
+  - pattern-inside: |
+      import "encoding/csv"
+      ...
+- id: poi-go-propagator-format--encoding_csv-Writer-WriteAll
+  message: 'propagator/format: encoding/csv.Writer.WriteAll'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: encoding/csv.Writer.WriteAll
+    pkg: encoding/csv
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    note: CSV/formula injection
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *csv.Writer).WriteAll(...)'
+    - pattern: '($X : csv.Writer).WriteAll(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := csv.NewWriter(...)
+            ...
+        - pattern-inside: |
+            $X = csv.NewWriter(...)
+            ...
+        - pattern-inside: |
+            var $X = csv.NewWriter(...)
+            ...
+      - pattern: $X.WriteAll(...)
+    - pattern: csv.NewWriter(...).WriteAll(...)
+    - pattern: csv.NewWriter(...).$M1(...).WriteAll(...)
+    - pattern: csv.NewWriter(...).$M1(...).$M2(...).WriteAll(...)
+  - pattern-inside: |
+      import "encoding/csv"
+      ...
+- id: poi-go-propagator-format--encoding_gob-Encoder-Encode
+  message: 'propagator/format: encoding/gob.Encoder.Encode'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: encoding/gob.Encoder.Encode
+    pkg: encoding/gob
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gob.Encoder).Encode(...)'
+    - pattern: '($X : gob.Encoder).Encode(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := gob.NewEncoder(...)
+            ...
+        - pattern-inside: |
+            $X = gob.NewEncoder(...)
+            ...
+        - pattern-inside: |
+            var $X = gob.NewEncoder(...)
+            ...
+      - pattern: $X.Encode(...)
+    - pattern: gob.NewEncoder(...).Encode(...)
+    - pattern: gob.NewEncoder(...).$M1(...).Encode(...)
+    - pattern: gob.NewEncoder(...).$M1(...).$M2(...).Encode(...)
+  - pattern-inside: |
+      import "encoding/gob"
+      ...
+- id: poi-go-propagator-copy--encoding_hex-Decode
+  message: 'propagator/copy: encoding/hex.Decode'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: encoding/hex.Decode
+    pkg: encoding/hex
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: hex.Decode(...)
+  - pattern-inside: |
+      import "encoding/hex"
+      ...
+- id: poi-go-propagator-copy--encoding_hex-DecodeString
+  message: 'propagator/copy: encoding/hex.DecodeString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: encoding/hex.DecodeString
+    pkg: encoding/hex
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: hex.DecodeString(...)
+  - pattern-inside: |
+      import "encoding/hex"
+      ...
+- id: poi-go-propagator-format--encoding_json-Encoder-Encode
+  message: 'propagator/format: encoding/json.Encoder.Encode'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: encoding/json.Encoder.Encode
+    pkg: encoding/json
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *json.Encoder).Encode(...)'
+    - pattern: '($X : json.Encoder).Encode(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := json.NewEncoder(...)
+            ...
+        - pattern-inside: |
+            $X = json.NewEncoder(...)
+            ...
+        - pattern-inside: |
+            var $X = json.NewEncoder(...)
+            ...
+      - pattern: $X.Encode(...)
+    - pattern: json.NewEncoder(...).Encode(...)
+    - pattern: json.NewEncoder(...).$M1(...).Encode(...)
+    - pattern: json.NewEncoder(...).$M1(...).$M2(...).Encode(...)
+  - pattern-inside: |
+      import "encoding/json"
+      ...
+- id: poi-go-propagator-format--encoding_json-Marshal
+  message: 'propagator/format: encoding/json.Marshal'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: encoding/json.Marshal
+    pkg: encoding/json
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: json.Marshal(...)
+  - pattern-inside: |
+      import "encoding/json"
+      ...
+- id: poi-go-propagator-format--encoding_json-MarshalIndent
+  message: 'propagator/format: encoding/json.MarshalIndent'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: encoding/json.MarshalIndent
+    pkg: encoding/json
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: json.MarshalIndent(...)
+  - pattern-inside: |
+      import "encoding/json"
+      ...
+- id: poi-go-propagator-format--encoding_xml-Encoder-Encode
+  message: 'propagator/format: encoding/xml.Encoder.Encode'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: encoding/xml.Encoder.Encode
+    pkg: encoding/xml
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *xml.Encoder).Encode(...)'
+    - pattern: '($X : xml.Encoder).Encode(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := xml.NewEncoder(...)
+            ...
+        - pattern-inside: |
+            $X = xml.NewEncoder(...)
+            ...
+        - pattern-inside: |
+            var $X = xml.NewEncoder(...)
+            ...
+      - pattern: $X.Encode(...)
+    - pattern: xml.NewEncoder(...).Encode(...)
+    - pattern: xml.NewEncoder(...).$M1(...).Encode(...)
+    - pattern: xml.NewEncoder(...).$M1(...).$M2(...).Encode(...)
+  - pattern-inside: |
+      import "encoding/xml"
+      ...
+- id: poi-go-propagator-format--encoding_xml-Marshal
+  message: 'propagator/format: encoding/xml.Marshal'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: encoding/xml.Marshal
+    pkg: encoding/xml
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: xml.Marshal(...)
+  - pattern-inside: |
+      import "encoding/xml"
+      ...
+- id: poi-go-propagator-format--encoding_xml-MarshalIndent
+  message: 'propagator/format: encoding/xml.MarshalIndent'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: encoding/xml.MarshalIndent
+    pkg: encoding/xml
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: xml.MarshalIndent(...)
+  - pattern-inside: |
+      import "encoding/xml"
+      ...
+- id: poi-go-propagator-format--fmt-Append
+  message: 'propagator/format: fmt.Append'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: fmt.Append
+    pkg: fmt
+    symbol_kind: func
+    since: go1.19
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: fmt.Append(...)
+  - pattern-inside: |
+      import "fmt"
+      ...
+- id: poi-go-propagator-format--fmt-Appendf
+  message: 'propagator/format: fmt.Appendf'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: fmt.Appendf
+    pkg: fmt
+    symbol_kind: func
+    since: go1.19
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: fmt.Appendf(...)
+  - pattern-inside: |
+      import "fmt"
+      ...
+- id: poi-go-propagator-format--fmt-Appendln
+  message: 'propagator/format: fmt.Appendln'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: fmt.Appendln
+    pkg: fmt
+    symbol_kind: func
+    since: go1.19
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: fmt.Appendln(...)
+  - pattern-inside: |
+      import "fmt"
+      ...
+- id: poi-go-propagator-format--fmt-Errorf
+  message: 'propagator/format: fmt.Errorf'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: fmt.Errorf
+    pkg: fmt
+    symbol_kind: func
+    since: go1
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: fmt.Errorf(...)
+  - pattern-inside: |
+      import "fmt"
+      ...
+- id: poi-go-propagator-format--fmt-FormatString
+  message: 'propagator/format: fmt.FormatString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: fmt.FormatString
+    pkg: fmt
+    symbol_kind: func
+    since: go1.20
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: fmt.FormatString(...)
+  - pattern-inside: |
+      import "fmt"
+      ...
+- id: poi-go-propagator-copy--fmt-Fscan
+  message: 'propagator/copy: fmt.Fscan'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: fmt.Fscan
+    pkg: fmt
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: fmt.Fscan(...)
+  - pattern-inside: |
+      import "fmt"
+      ...
+- id: poi-go-propagator-copy--fmt-Fscanf
+  message: 'propagator/copy: fmt.Fscanf'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: fmt.Fscanf
+    pkg: fmt
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: fmt.Fscanf(...)
+  - pattern-inside: |
+      import "fmt"
+      ...
+- id: poi-go-propagator-copy--fmt-Fscanln
+  message: 'propagator/copy: fmt.Fscanln'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: fmt.Fscanln
+    pkg: fmt
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: fmt.Fscanln(...)
+  - pattern-inside: |
+      import "fmt"
+      ...
+- id: poi-go-propagator-format--fmt-Sprint
+  message: 'propagator/format: fmt.Sprint'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: fmt.Sprint
+    pkg: fmt
+    symbol_kind: func
+    since: go1
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: fmt.Sprint(...)
+  - pattern-inside: |
+      import "fmt"
+      ...
+- id: poi-go-propagator-format--fmt-Sprintf
+  message: 'propagator/format: fmt.Sprintf'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: fmt.Sprintf
+    pkg: fmt
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: fmt.Sprintf(...)
+  - pattern-inside: |
+      import "fmt"
+      ...
+- id: poi-go-propagator-format--fmt-Sprintln
+  message: 'propagator/format: fmt.Sprintln'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: fmt.Sprintln
+    pkg: fmt
+    symbol_kind: func
+    since: go1
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: fmt.Sprintln(...)
+  - pattern-inside: |
+      import "fmt"
+      ...
+- id: poi-go-propagator-copy--fmt-Sscan
+  message: 'propagator/copy: fmt.Sscan'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: fmt.Sscan
+    pkg: fmt
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: fmt.Sscan(...)
+  - pattern-inside: |
+      import "fmt"
+      ...
+- id: poi-go-propagator-copy--fmt-Sscanf
+  message: 'propagator/copy: fmt.Sscanf'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: fmt.Sscanf
+    pkg: fmt
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: fmt.Sscanf(...)
+  - pattern-inside: |
+      import "fmt"
+      ...
+- id: poi-go-propagator-copy--fmt-Sscanln
+  message: 'propagator/copy: fmt.Sscanln'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: fmt.Sscanln
+    pkg: fmt
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: fmt.Sscanln(...)
+  - pattern-inside: |
+      import "fmt"
+      ...
+- id: poi-go-propagator-copy--html-UnescapeString
+  message: 'propagator/copy: html.UnescapeString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: html.UnescapeString
+    pkg: html
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    note: decoding AFTER escaping re-introduces markup
+    map: maps/go.yaml
+  patterns:
+  - pattern: html.UnescapeString(...)
+  - pattern-inside: |
+      import "html"
+      ...
+- id: poi-go-propagator-copy--io-Copy
+  message: 'propagator/copy: io.Copy'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: io.Copy
+    pkg: io
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: io.Copy(...)
+  - pattern-inside: |
+      import "io"
+      ...
+- id: poi-go-propagator-copy--io-CopyBuffer
+  message: 'propagator/copy: io.CopyBuffer'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: io.CopyBuffer
+    pkg: io
+    symbol_kind: func
+    since: go1.5
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: io.CopyBuffer(...)
+  - pattern-inside: |
+      import "io"
+      ...
+- id: poi-go-propagator-copy--io-CopyN
+  message: 'propagator/copy: io.CopyN'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: io.CopyN
+    pkg: io
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: io.CopyN(...)
+  - pattern-inside: |
+      import "io"
+      ...
+- id: poi-go-propagator-copy--io-LimitReader
+  message: 'propagator/copy: io.LimitReader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: io.LimitReader
+    pkg: io
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: also a size limit on untrusted input
+    map: maps/go.yaml
+  patterns:
+  - pattern: io.LimitReader(...)
+  - pattern-inside: |
+      import "io"
+      ...
+- id: poi-go-propagator-copy--io-MultiReader
+  message: 'propagator/copy: io.MultiReader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: io.MultiReader
+    pkg: io
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: io.MultiReader(...)
+  - pattern-inside: |
+      import "io"
+      ...
+- id: poi-go-propagator-copy--io-ReadAll
+  message: 'propagator/copy: io.ReadAll'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: io.ReadAll
+    pkg: io
+    symbol_kind: func
+    since: go1.16
+    args:
+    - 0
+    returns:
+    - 0
+    note: not a source by itself — what it reads decides that (seed's io.ReadAll($R.Body) conflated the
+      two)
+    map: maps/go.yaml
+  patterns:
+  - pattern: io.ReadAll(...)
+  - pattern-inside: |
+      import "io"
+      ...
+- id: poi-go-propagator-copy--io-ReadAtLeast
+  message: 'propagator/copy: io.ReadAtLeast'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: io.ReadAtLeast
+    pkg: io
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: io.ReadAtLeast(...)
+  - pattern-inside: |
+      import "io"
+      ...
+- id: poi-go-propagator-copy--io-ReadFull
+  message: 'propagator/copy: io.ReadFull'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: io.ReadFull
+    pkg: io
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: io.ReadFull(...)
+  - pattern-inside: |
+      import "io"
+      ...
+- id: poi-go-propagator-copy--io-TeeReader
+  message: 'propagator/copy: io.TeeReader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: io.TeeReader
+    pkg: io
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: io.TeeReader(...)
+  - pattern-inside: |
+      import "io"
+      ...
+- id: poi-go-propagator-copy--io-WriteString
+  message: 'propagator/copy: io.WriteString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: io.WriteString
+    pkg: io
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: io.WriteString(...)
+  - pattern-inside: |
+      import "io"
+      ...
+- id: poi-go-propagator-concat--io_fs-Sub
+  message: 'propagator/concat: io/fs.Sub'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: concat
+    api: io/fs.Sub
+    pkg: io/fs
+    symbol_kind: func
+    since: go1.16
+    args:
+    - 1
+    note: re-roots an FS at a subdirectory
+    map: maps/go.yaml
+  patterns:
+  - pattern: fs.Sub(...)
+  - pattern-inside: |
+      import "io/fs"
+      ...
+- id: poi-go-propagator-copy--io_ioutil-ReadAll
+  message: 'propagator/copy: io/ioutil.ReadAll'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: io/ioutil.ReadAll
+    pkg: io/ioutil
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: ioutil.ReadAll(...)
+  - pattern-inside: |
+      import "io/ioutil"
+      ...
+- id: poi-go-propagator-format--net_http_httputil-DumpRequest
+  message: 'propagator/format: net/http/httputil.DumpRequest'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: net/http/httputil.DumpRequest
+    pkg: net/http/httputil
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    note: 'usually logged: the dump includes Authorization and Cookie headers'
+    map: maps/go.yaml
+  patterns:
+  - pattern: httputil.DumpRequest(...)
+  - pattern-inside: |
+      import "net/http/httputil"
+      ...
+- id: poi-go-propagator-format--net_http_httputil-DumpRequestOut
+  message: 'propagator/format: net/http/httputil.DumpRequestOut'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: net/http/httputil.DumpRequestOut
+    pkg: net/http/httputil
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    note: 'usually logged: the dump includes Authorization and Cookie headers'
+    map: maps/go.yaml
+  patterns:
+  - pattern: httputil.DumpRequestOut(...)
+  - pattern-inside: |
+      import "net/http/httputil"
+      ...
+- id: poi-go-propagator-format--net_http_httputil-DumpResponse
+  message: 'propagator/format: net/http/httputil.DumpResponse'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: net/http/httputil.DumpResponse
+    pkg: net/http/httputil
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    note: 'usually logged: the dump includes Authorization and Cookie headers'
+    map: maps/go.yaml
+  patterns:
+  - pattern: httputil.DumpResponse(...)
+  - pattern-inside: |
+      import "net/http/httputil"
+      ...
+- id: poi-go-propagator-concat--net_url-JoinPath
+  message: 'propagator/concat: net/url.JoinPath'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: concat
+    api: net/url.JoinPath
+    pkg: net/url
+    symbol_kind: func
+    since: go1.19
+    args:
+    - 0
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: url.JoinPath(...)
+  - pattern-inside: |
+      import "net/url"
+      ...
+- id: poi-go-propagator-copy--net_url-PathUnescape
+  message: 'propagator/copy: net/url.PathUnescape'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: net/url.PathUnescape
+    pkg: net/url
+    symbol_kind: func
+    since: go1.8
+    args:
+    - 0
+    returns:
+    - 0
+    note: decoding AFTER validation re-introduces ../
+    map: maps/go.yaml
+  patterns:
+  - pattern: url.PathUnescape(...)
+  - pattern-inside: |
+      import "net/url"
+      ...
+- id: poi-go-propagator-copy--net_url-QueryUnescape
+  message: 'propagator/copy: net/url.QueryUnescape'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: net/url.QueryUnescape
+    pkg: net/url
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    note: decoding AFTER validation re-introduces ../, %00, CRLF
+    map: maps/go.yaml
+  patterns:
+  - pattern: url.QueryUnescape(...)
+  - pattern-inside: |
+      import "net/url"
+      ...
+- id: poi-go-propagator-concat--net_url-URL-JoinPath
+  message: 'propagator/concat: net/url.URL.JoinPath'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: concat
+    api: net/url.URL.JoinPath
+    pkg: net/url
+    symbol_kind: method
+    since: go1.19
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *url.URL).JoinPath(...)'
+    - pattern: '($X : url.URL).JoinPath(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *url.URL).JoinPath(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *url.URL).JoinPath(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *url.URL).JoinPath(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *url.URL).Parse(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *url.URL).Parse(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *url.URL).ResolveReference(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *url.URL).ResolveReference(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *url.URL).ResolveReference(...)
+            ...
+        - pattern-inside: |
+            $X, $E := url.Parse(...)
+            ...
+        - pattern-inside: |
+            $X, $E = url.Parse(...)
+            ...
+        - pattern-inside: |
+            $X, $E := url.ParseRequestURI(...)
+            ...
+        - pattern-inside: |
+            $X, $E = url.ParseRequestURI(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *http.Response).Location(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *http.Response).Location(...)
+            ...
+        - pattern-inside: |
+            $X, $E := http.ProxyFromEnvironment(...)
+            ...
+        - pattern-inside: |
+            $X, $E = http.ProxyFromEnvironment(...)
+            ...
+      - pattern: $X.JoinPath(...)
+    - pattern: '($Y : *url.URL).JoinPath(...).JoinPath(...)'
+    - pattern: '($Y : *url.URL).JoinPath(...).$M1(...).JoinPath(...)'
+    - pattern: '($Y : *url.URL).JoinPath(...).$M1(...).$M2(...).JoinPath(...)'
+    - pattern: '($Y : *url.URL).ResolveReference(...).JoinPath(...)'
+    - pattern: '($Y : *url.URL).ResolveReference(...).$M1(...).JoinPath(...)'
+    - pattern: '($Y : *url.URL).ResolveReference(...).$M1(...).$M2(...).JoinPath(...)'
+  - pattern-inside: |
+      import "net/url"
+      ...
+- id: poi-go-propagator-concat--net_url-URL-Parse
+  message: 'propagator/concat: net/url.URL.Parse'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: concat
+    api: net/url.URL.Parse
+    pkg: net/url
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    note: 'resolves a reference against this URL: an absolute one replaces the host'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *url.URL).Parse(...)'
+    - pattern: '($X : url.URL).Parse(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *url.URL).JoinPath(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *url.URL).JoinPath(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *url.URL).JoinPath(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *url.URL).Parse(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *url.URL).Parse(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *url.URL).ResolveReference(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *url.URL).ResolveReference(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *url.URL).ResolveReference(...)
+            ...
+        - pattern-inside: |
+            $X, $E := url.Parse(...)
+            ...
+        - pattern-inside: |
+            $X, $E = url.Parse(...)
+            ...
+        - pattern-inside: |
+            $X, $E := url.ParseRequestURI(...)
+            ...
+        - pattern-inside: |
+            $X, $E = url.ParseRequestURI(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *http.Response).Location(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *http.Response).Location(...)
+            ...
+        - pattern-inside: |
+            $X, $E := http.ProxyFromEnvironment(...)
+            ...
+        - pattern-inside: |
+            $X, $E = http.ProxyFromEnvironment(...)
+            ...
+      - pattern: $X.Parse(...)
+    - pattern: '($Y : *url.URL).JoinPath(...).Parse(...)'
+    - pattern: '($Y : *url.URL).JoinPath(...).$M1(...).Parse(...)'
+    - pattern: '($Y : *url.URL).JoinPath(...).$M1(...).$M2(...).Parse(...)'
+    - pattern: '($Y : *url.URL).ResolveReference(...).Parse(...)'
+    - pattern: '($Y : *url.URL).ResolveReference(...).$M1(...).Parse(...)'
+    - pattern: '($Y : *url.URL).ResolveReference(...).$M1(...).$M2(...).Parse(...)'
+  - pattern-inside: |
+      import "net/url"
+      ...
+- id: poi-go-propagator-concat--net_url-URL-ResolveReference
+  message: 'propagator/concat: net/url.URL.ResolveReference'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: concat
+    api: net/url.URL.ResolveReference
+    pkg: net/url
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    note: an absolute reference REPLACES the base host — SSRF via base+user reference
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *url.URL).ResolveReference(...)'
+    - pattern: '($X : url.URL).ResolveReference(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *url.URL).JoinPath(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *url.URL).JoinPath(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *url.URL).JoinPath(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *url.URL).Parse(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *url.URL).Parse(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *url.URL).ResolveReference(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *url.URL).ResolveReference(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *url.URL).ResolveReference(...)
+            ...
+        - pattern-inside: |
+            $X, $E := url.Parse(...)
+            ...
+        - pattern-inside: |
+            $X, $E = url.Parse(...)
+            ...
+        - pattern-inside: |
+            $X, $E := url.ParseRequestURI(...)
+            ...
+        - pattern-inside: |
+            $X, $E = url.ParseRequestURI(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *http.Response).Location(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *http.Response).Location(...)
+            ...
+        - pattern-inside: |
+            $X, $E := http.ProxyFromEnvironment(...)
+            ...
+        - pattern-inside: |
+            $X, $E = http.ProxyFromEnvironment(...)
+            ...
+      - pattern: $X.ResolveReference(...)
+    - pattern: '($Y : *url.URL).JoinPath(...).ResolveReference(...)'
+    - pattern: '($Y : *url.URL).JoinPath(...).$M1(...).ResolveReference(...)'
+    - pattern: '($Y : *url.URL).JoinPath(...).$M1(...).$M2(...).ResolveReference(...)'
+    - pattern: '($Y : *url.URL).ResolveReference(...).ResolveReference(...)'
+    - pattern: '($Y : *url.URL).ResolveReference(...).$M1(...).ResolveReference(...)'
+    - pattern: '($Y : *url.URL).ResolveReference(...).$M1(...).$M2(...).ResolveReference(...)'
+  - pattern-inside: |
+      import "net/url"
+      ...
+- id: poi-go-propagator-concat--path-Join
+  message: 'propagator/concat: path.Join'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: concat
+    api: path.Join
+    pkg: path
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: path.Join(...)
+  - pattern-inside: |
+      import "path"
+      ...
+- id: poi-go-propagator-concat--path_filepath-Join
+  message: 'propagator/concat: path/filepath.Join'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: concat
+    api: path/filepath.Join
+    pkg: path/filepath
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: 'THE traversal pattern: Join(base, input) does not confine; Clean happens inside'
+    map: maps/go.yaml
+  patterns:
+  - pattern: filepath.Join(...)
+  - pattern-inside: |
+      import "path/filepath"
+      ...
+- id: poi-go-propagator-format--runtime-Stack
+  message: 'propagator/format: runtime.Stack'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: runtime.Stack
+    pkg: runtime
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: stack traces leak internals when sent to clients
+    map: maps/go.yaml
+  patterns:
+  - pattern: runtime.Stack(...)
+  - pattern-inside: |
+      import "runtime"
+      ...
+- id: poi-go-propagator-format--runtime_debug-Stack
+  message: 'propagator/format: runtime/debug.Stack'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: runtime/debug.Stack
+    pkg: runtime/debug
+    symbol_kind: func
+    since: go1
+    returns:
+    - 0
+    note: stack traces leak internals when sent to clients
+    map: maps/go.yaml
+  patterns:
+  - pattern: debug.Stack(...)
+  - pattern-inside: |
+      import "runtime/debug"
+      ...
+- id: poi-go-propagator-copy--strconv-Unquote
+  message: 'propagator/copy: strconv.Unquote'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: strconv.Unquote
+    pkg: strconv
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: strconv.Unquote(...)
+  - pattern-inside: |
+      import "strconv"
+      ...
+- id: poi-go-propagator-copy--strconv-UnquoteChar
+  message: 'propagator/copy: strconv.UnquoteChar'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: strconv.UnquoteChar
+    pkg: strconv
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: strconv.UnquoteChar(...)
+  - pattern-inside: |
+      import "strconv"
+      ...

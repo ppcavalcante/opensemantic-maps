@@ -1,0 +1,95 @@
+{
+ "_generated": "by build/coverage.py from coverage/go-ext-grpc-api-surface.txt \u2014 do not edit",
+ "lang": "go",
+ "surface": "coverage/go-ext-grpc-api-surface.txt",
+ "summary": {
+  "symbols": 371,
+  "mapped": 49,
+  "excluded": 322,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 5,
+  "packages_done": 5,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "field": {
+   "excluded": 60
+  },
+  "func": {
+   "excluded": 108,
+   "mapped": 28
+  },
+  "imethod": {
+   "excluded": 38,
+   "mapped": 14
+  },
+  "method": {
+   "excluded": 28,
+   "mapped": 7
+  },
+  "type": {
+   "excluded": 81
+  },
+  "var": {
+   "excluded": 7
+  }
+ },
+ "packages": {
+  "google.golang.org/grpc": {
+   "symbols": 287,
+   "mapped": 37,
+   "excluded": 250,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 11,
+    "entrypoint": 4,
+    "sink": 9,
+    "source": 13
+   }
+  },
+  "google.golang.org/grpc/credentials": {
+   "symbols": 58,
+   "mapped": 7,
+   "excluded": 51,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 6,
+    "guard": 1
+   }
+  },
+  "google.golang.org/grpc/credentials/insecure": {
+   "symbols": 2,
+   "mapped": 2,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 2
+   }
+  },
+  "google.golang.org/grpc/metadata": {
+   "symbols": 17,
+   "mapped": 2,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 2
+   }
+  },
+  "google.golang.org/grpc/peer": {
+   "symbols": 7,
+   "mapped": 1,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 1
+   }
+  }
+ }
+}

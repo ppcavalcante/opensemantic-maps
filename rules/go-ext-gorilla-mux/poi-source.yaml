@@ -1,0 +1,26 @@
+# GENERATED from maps/go-ext-gorilla-mux.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-source-http-request--github-com_gorilla_mux-Vars
+  message: 'source/http-request: github.com/gorilla/mux.Vars'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gorilla/mux.Vars
+    pkg: github.com/gorilla/mux
+    symbol_kind: func
+    since: v1.8.1
+    returns:
+    - 0
+    note: route variables from the URL path
+    map: maps/go-ext-gorilla-mux.yaml
+  patterns:
+  - pattern: mux.Vars(...)
+  - pattern-inside: |
+      import "github.com/gorilla/mux"
+      ...

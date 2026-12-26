@@ -1,0 +1,515 @@
+# GENERATED from maps/go-ext-grpc.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-config-header--google-golang-org_grpc-ConnectionTimeout
+  message: 'config/header: google.golang.org/grpc.ConnectionTimeout'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: google.golang.org/grpc.ConnectionTimeout
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    note: handshake deadline
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.ConnectionTimeout(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-config-tls--google-golang-org_grpc-Creds
+  message: 'config/tls: google.golang.org/grpc.Creds'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: google.golang.org/grpc.Creds
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    note: server transport credentials
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.Creds(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-config-header--google-golang-org_grpc-KeepaliveEnforcementPolicy
+  message: 'config/header: google.golang.org/grpc.KeepaliveEnforcementPolicy'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: google.golang.org/grpc.KeepaliveEnforcementPolicy
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    note: client keepalive abuse limit
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.KeepaliveEnforcementPolicy(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-config-header--google-golang-org_grpc-MaxCallRecvMsgSize
+  message: 'config/header: google.golang.org/grpc.MaxCallRecvMsgSize'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: google.golang.org/grpc.MaxCallRecvMsgSize
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    note: largest response message the client accepts
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.MaxCallRecvMsgSize(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-config-header--google-golang-org_grpc-MaxConcurrentStreams
+  message: 'config/header: google.golang.org/grpc.MaxConcurrentStreams'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: google.golang.org/grpc.MaxConcurrentStreams
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    note: streams per connection
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.MaxConcurrentStreams(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-config-header--google-golang-org_grpc-MaxHeaderListSize
+  message: 'config/header: google.golang.org/grpc.MaxHeaderListSize'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: google.golang.org/grpc.MaxHeaderListSize
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    note: header list size limit
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.MaxHeaderListSize(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-config-header--google-golang-org_grpc-MaxMsgSize
+  message: 'config/header: google.golang.org/grpc.MaxMsgSize'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: google.golang.org/grpc.MaxMsgSize
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    deprecated: v1.83.1
+    note: largest message the server accepts
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.MaxMsgSize(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-config-header--google-golang-org_grpc-MaxRecvMsgSize
+  message: 'config/header: google.golang.org/grpc.MaxRecvMsgSize'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: google.golang.org/grpc.MaxRecvMsgSize
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    note: largest message the server accepts
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.MaxRecvMsgSize(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-config-tls--google-golang-org_grpc-WithCredentialsBundle
+  message: 'config/tls: google.golang.org/grpc.WithCredentialsBundle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: google.golang.org/grpc.WithCredentialsBundle
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.WithCredentialsBundle(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-config-tls--google-golang-org_grpc-WithInsecure
+  message: 'config/tls: google.golang.org/grpc.WithInsecure'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: google.golang.org/grpc.WithInsecure
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    deprecated: v1.83.1
+    note: plaintext transport
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.WithInsecure(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-config-tls--google-golang-org_grpc-WithTransportCredentials
+  message: 'config/tls: google.golang.org/grpc.WithTransportCredentials'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: google.golang.org/grpc.WithTransportCredentials
+    pkg: google.golang.org/grpc
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: grpc.WithTransportCredentials(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-config-tls--google-golang-org_grpc_credentials-NewClientTLSFromCert
+  message: 'config/tls: google.golang.org/grpc/credentials.NewClientTLSFromCert'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: google.golang.org/grpc/credentials.NewClientTLSFromCert
+    pkg: google.golang.org/grpc/credentials
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    - 1
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: credentials.NewClientTLSFromCert(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc/credentials"
+      ...
+- id: poi-go-config-tls--google-golang-org_grpc_credentials-NewClientTLSFromFile
+  message: 'config/tls: google.golang.org/grpc/credentials.NewClientTLSFromFile'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: google.golang.org/grpc/credentials.NewClientTLSFromFile
+    pkg: google.golang.org/grpc/credentials
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    - 1
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: credentials.NewClientTLSFromFile(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc/credentials"
+      ...
+- id: poi-go-config-tls--google-golang-org_grpc_credentials-NewServerTLSFromCert
+  message: 'config/tls: google.golang.org/grpc/credentials.NewServerTLSFromCert'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: google.golang.org/grpc/credentials.NewServerTLSFromCert
+    pkg: google.golang.org/grpc/credentials
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: credentials.NewServerTLSFromCert(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc/credentials"
+      ...
+- id: poi-go-config-tls--google-golang-org_grpc_credentials-NewServerTLSFromFile
+  message: 'config/tls: google.golang.org/grpc/credentials.NewServerTLSFromFile'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: google.golang.org/grpc/credentials.NewServerTLSFromFile
+    pkg: google.golang.org/grpc/credentials
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    - 1
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: credentials.NewServerTLSFromFile(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc/credentials"
+      ...
+- id: poi-go-config-tls--google-golang-org_grpc_credentials-NewTLS
+  message: 'config/tls: google.golang.org/grpc/credentials.NewTLS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: google.golang.org/grpc/credentials.NewTLS
+    pkg: google.golang.org/grpc/credentials
+    symbol_kind: func
+    since: v1.83.1
+    args:
+    - 0
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: credentials.NewTLS(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc/credentials"
+      ...
+- id: poi-go-config-tls--google-golang-org_grpc_credentials-TransportCredentials-OverrideServerName
+  message: 'config/tls: google.golang.org/grpc/credentials.TransportCredentials.OverrideServerName'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: google.golang.org/grpc/credentials.TransportCredentials.OverrideServerName
+    pkg: google.golang.org/grpc/credentials
+    symbol_kind: imethod
+    since: v1.83.1
+    args:
+    - 0
+    note: changes the name the server certificate is verified against
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *credentials.TransportCredentials).OverrideServerName(...)'
+    - pattern: '($X : credentials.TransportCredentials).OverrideServerName(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := credentials.NewClientTLSFromCert(...)
+            ...
+        - pattern-inside: |
+            $X = credentials.NewClientTLSFromCert(...)
+            ...
+        - pattern-inside: |
+            var $X = credentials.NewClientTLSFromCert(...)
+            ...
+        - pattern-inside: |
+            $X, $E := credentials.NewClientTLSFromFile(...)
+            ...
+        - pattern-inside: |
+            $X, $E = credentials.NewClientTLSFromFile(...)
+            ...
+        - pattern-inside: |
+            $X := credentials.NewServerTLSFromCert(...)
+            ...
+        - pattern-inside: |
+            $X = credentials.NewServerTLSFromCert(...)
+            ...
+        - pattern-inside: |
+            var $X = credentials.NewServerTLSFromCert(...)
+            ...
+        - pattern-inside: |
+            $X, $E := credentials.NewServerTLSFromFile(...)
+            ...
+        - pattern-inside: |
+            $X, $E = credentials.NewServerTLSFromFile(...)
+            ...
+        - pattern-inside: |
+            $X := credentials.NewTLS(...)
+            ...
+        - pattern-inside: |
+            $X = credentials.NewTLS(...)
+            ...
+        - pattern-inside: |
+            var $X = credentials.NewTLS(...)
+            ...
+        - pattern-inside: |
+            $X := insecure.NewCredentials(...)
+            ...
+        - pattern-inside: |
+            $X = insecure.NewCredentials(...)
+            ...
+        - pattern-inside: |
+            var $X = insecure.NewCredentials(...)
+            ...
+      - pattern: $X.OverrideServerName(...)
+    - pattern: credentials.NewClientTLSFromCert(...).OverrideServerName(...)
+    - pattern: credentials.NewClientTLSFromCert(...).$M1(...).OverrideServerName(...)
+    - pattern: credentials.NewClientTLSFromCert(...).$M1(...).$M2(...).OverrideServerName(...)
+    - pattern: credentials.NewServerTLSFromCert(...).OverrideServerName(...)
+    - pattern: credentials.NewServerTLSFromCert(...).$M1(...).OverrideServerName(...)
+    - pattern: credentials.NewServerTLSFromCert(...).$M1(...).$M2(...).OverrideServerName(...)
+    - pattern: credentials.NewTLS(...).OverrideServerName(...)
+    - pattern: credentials.NewTLS(...).$M1(...).OverrideServerName(...)
+    - pattern: credentials.NewTLS(...).$M1(...).$M2(...).OverrideServerName(...)
+    - pattern: insecure.NewCredentials(...).OverrideServerName(...)
+    - pattern: insecure.NewCredentials(...).$M1(...).OverrideServerName(...)
+    - pattern: insecure.NewCredentials(...).$M1(...).$M2(...).OverrideServerName(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc/credentials"
+      ...
+- id: poi-go-config-tls--google-golang-org_grpc_credentials_insecure-NewBundle
+  message: 'config/tls: google.golang.org/grpc/credentials/insecure.NewBundle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: google.golang.org/grpc/credentials/insecure.NewBundle
+    pkg: google.golang.org/grpc/credentials/insecure
+    symbol_kind: func
+    since: v1.83.1
+    note: plaintext transport
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: insecure.NewBundle(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc/credentials/insecure"
+      ...
+- id: poi-go-config-tls--google-golang-org_grpc_credentials_insecure-NewCredentials
+  message: 'config/tls: google.golang.org/grpc/credentials/insecure.NewCredentials'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: google.golang.org/grpc/credentials/insecure.NewCredentials
+    pkg: google.golang.org/grpc/credentials/insecure
+    symbol_kind: func
+    since: v1.83.1
+    note: 'plaintext transport: no TLS, no authentication'
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: insecure.NewCredentials(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc/credentials/insecure"
+      ...

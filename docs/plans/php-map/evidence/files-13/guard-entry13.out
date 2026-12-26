@@ -1,0 +1,46 @@
+freshrss +overlay: group-13 guard points 10 in 10 functions; entrypoint functions 0; holding both 0; entrypoint-guard 0 as classified, 0 without group 13's guard points, 0 without the password checks only, 0 without fix round 1's three (the first run's); functions holding a raw signature primitive 0, entrypoint-guard 0 were they guards
+  guard app/Controllers/userController.php:633 hash.hash_equals
+  guard app/Models/Auth.php:233 hash.hash_equals
+  guard app/Models/FormAuth.php:56 standard.password_verify
+  guard lib/Minz/Request.php:606 hash.hash_equals
+  guard p/api/fever.php:179 hash.hash_equals
+  guard p/api/greader.php:198 hash.hash_equals
+  guard p/api/greader.php:221 standard.password_verify
+  guard p/api/greader.php:261 hash.hash_equals
+  guard p/api/pshb.php:111 hash.hash_equals
+  guard p/api/query.php:75 hash.hash_equals
+freshrss map: group-13 guard points 10 in 10 functions; entrypoint functions 0; holding both 0; entrypoint-guard 0 as classified, 0 without group 13's guard points, 0 without the password checks only, 0 without fix round 1's three (the first run's); functions holding a raw signature primitive 0, entrypoint-guard 0 were they guards
+  guard app/Controllers/userController.php:633 hash.hash_equals
+  guard app/Models/Auth.php:233 hash.hash_equals
+  guard app/Models/FormAuth.php:56 standard.password_verify
+  guard lib/Minz/Request.php:606 hash.hash_equals
+  guard p/api/fever.php:179 hash.hash_equals
+  guard p/api/greader.php:198 hash.hash_equals
+  guard p/api/greader.php:221 standard.password_verify
+  guard p/api/greader.php:261 hash.hash_equals
+  guard p/api/pshb.php:111 hash.hash_equals
+  guard p/api/query.php:75 hash.hash_equals
+cacti +overlay: group-13 guard points 11 in 9 functions; entrypoint functions 16; holding both 0; entrypoint-guard 16 as classified, 16 without group 13's guard points, 16 without the password checks only, 16 without fix round 1's three (the first run's); functions holding a raw signature primitive 4, entrypoint-guard 16 were they guards
+  guard auth_2fa.php:61 hash.hash_equals
+  guard auth_resetpassword.php:54 hash.hash_equals
+  guard auth_resetpassword.php:113 hash.hash_equals
+  guard lib/Auth/OpenIdLoginProvider.php:105 hash.hash_equals
+  guard lib/Auth/OpenIdLoginProvider.php:169 hash.hash_equals
+  guard lib/Auth/OpenIdLoginProvider.php:246 hash.hash_equals
+  guard lib/auth.php:4551 standard.password_verify
+  guard lib/client_address.php:95 hash.hash_equals
+  guard lib/csrf.php:259 hash.hash_equals
+  guard lib/rrd.php:529 hash.hash_equals
+  guard oauth2.php:74 hash.hash_equals
+cacti map: group-13 guard points 11 in 9 functions; entrypoint functions 16; holding both 0; entrypoint-guard 16 as classified, 16 without group 13's guard points, 16 without the password checks only, 16 without fix round 1's three (the first run's); functions holding a raw signature primitive 4, entrypoint-guard 16 were they guards
+  guard auth_2fa.php:61 hash.hash_equals
+  guard auth_resetpassword.php:54 hash.hash_equals
+  guard auth_resetpassword.php:113 hash.hash_equals
+  guard lib/Auth/OpenIdLoginProvider.php:105 hash.hash_equals
+  guard lib/Auth/OpenIdLoginProvider.php:169 hash.hash_equals
+  guard lib/Auth/OpenIdLoginProvider.php:246 hash.hash_equals
+  guard lib/auth.php:4551 standard.password_verify
+  guard lib/client_address.php:95 hash.hash_equals
+  guard lib/csrf.php:259 hash.hash_equals
+  guard lib/rrd.php:529 hash.hash_equals
+  guard oauth2.php:74 hash.hash_equals

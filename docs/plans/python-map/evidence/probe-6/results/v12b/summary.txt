@@ -1,0 +1,23 @@
+generate rc=0
+check rc=2
+FAIL: test_a_method_constructor_matches_in_a_file_importing_its_module (test_lang_python.C44MethodConstructorGuard.test_a_method_constructor_matches_in_a_file_importing_its_module)
+Ran 174 tests in 18.963s
+FAILED (failures=1, skipped=90)
+  FAIL python/poi-source  poi-source.py
+--- passed=69 failed=1 no-fixture=0 ---
+regress rc=0
+== pip
+    1313 findings, 0 errors
+    map      TOTAL oracle sites 1339, found 1213 -> recall 90.6%; points 1331, over-match 89 -> precision 93.3%; function values (invisible to patterns) 16; counted any=740 unchecked=0 not-in-surface=0 shadowed=0 removed-module=17 dunder=64 private-name=12 ambiguous=0 refused-path=0
+18 functions (source-sink; 523 functions with points)
+== borg
+    1445 findings, 0 errors
+    map      TOTAL oracle sites 1358, found 1270 -> recall 93.5%; points 1451, over-match 152 -> precision 89.5%; function values (invisible to patterns) 6; counted any=2743 unchecked=0 not-in-surface=0 shadowed=0 removed-module=0 dunder=37 private-name=2 ambiguous=0 refused-path=0
+34 functions (source-sink; 494 functions with points)
+pip compose: 18 functions (source-sink; 523 functions with points)
+pip engine errors: 0
+borg compose: 34 functions (source-sink; 494 functions with points)
+borg engine errors: 0
+pip wheel.py:274 pathlib.Path.copy points:
+pip timed scan:     1313 findings, 0 errors real 110.90 
+borg timed scan:     1445 findings, 0 errors real 158.62 

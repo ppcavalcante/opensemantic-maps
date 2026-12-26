@@ -1,0 +1,40 @@
+(1) ldap_connect makes no connection; ldap_bind connects and sends the DN and the password in clear
+  ldap_connect gave LDAP\Connection
+  after ldap_connect: no connection reached the recorder
+  ldap_bind:   warning: ldap_bind(): Unable to bind to server: Timed out
+false
+  after ldap_bind: a connection reached the recorder; first 56 bytes, printable: 06.`1.cn=probe,dc=example,dc=invalid.probe-secret
+(2) pg_connect connects at the call and sends the user and database (sslmode=disable)
+  warning: pg_connect(): Unable to connect to PostgreSQL server: connection to server at "127.0.0.1", port <port> failed: timeout expired
+  pg_connect: false
+  after pg_connect: a connection reached the recorder; first 37 bytes, printable: .%.user.probe.database.probedb.
+(3) mysqli_init makes no connection; mysqli_real_connect connects
+  after mysqli_init: no connection reached the recorder
+  mysqli_real_connect:   warning: mysqli_real_connect(): Error while reading greeting packet. PID=<pid>
+  warning: mysqli_real_connect(): (HY000/2006): MySQL server has gone away
+false
+  after mysqli_real_connect: a connection reached the recorder; first 0 bytes, printable: 
+(4) new PDO('mysql:...') connects in the constructor
+  PDOException: SQLSTATE[HY000] [2006] MySQL server has gone away
+  after new PDO: a connection reached the recorder; first 0 bytes, printable: 
+(5) with no connection open, pg_escape_string and pg_unescape_bytea work, pg_escape_literal refuses
+  pg_escape_string:   warning: pg_escape_string(): Automatic fetching of PostgreSQL connection is deprecated
+it''s
+  pg_unescape_bytea(<backslash>x41): A
+  pg_escape_literal:   warning: pg_escape_literal(): Automatic fetching of PostgreSQL connection is deprecated
+  Error: No PostgreSQL connection opened yet
+(6) ldap_escape: with LDAP_ESCAPE_FILTER, LDAP_ESCAPE_DN, and no flag
+  value:  a*b(c)\d,e=f+g
+  filter: a\2ab\28c\29\5cd,e=f+g
+  dn:     a*b(c)\5cd\2ce\3df\2bg
+  none:   \61\2a\62\28\63\29\5c\64\2c\65\3d\66\2b\67
+(7) ldap_explode_dn and ldap_dn2ufn parse a DN
+  {"count":3,"0":"cn=a","1":"ou=b","2":"dc=c"} a, b, c
+(8) odbc_connection_string_quote and _should_quote
+  plain: should false -> {plain}
+  pa;ss: should true -> {pa;ss}
+  pa}ss: should true -> {pa}}ss}
+(9) mysqli_debug with an o,<file> option (this build's mysqlnd)
+bool(true)
+  trace file written: false
+done

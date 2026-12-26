@@ -1,0 +1,18 @@
+| intl | 542 | 15 | 527 | sink/file-read 5, source/file-read 5, propagator/format 4, sanitizer/type-coerce 4, propagator/copy 1, sanitizer/allowlist 1 |
+| SPL | 384 | 8 | 376 | propagator/format 4, sink/deserialize 4 |
+| standard | 276 | 13 | 263 | sanitizer/type-coerce 7, propagator/copy 3, propagator/format 1, sanitizer/escape-sql 1, sink/reflection 1 |
+| date | 188 | 0 | 188 |  |
+| gd | 115 | 32 | 83 | sink/deserialize 21, sink/file-read 20, sink/file-write 13, source/file-read 13 |
+| mbstring | 77 | 11 | 66 | sanitizer/allowlist 6, sink/code-eval 4, propagator/copy 1 |
+| gmp | 54 | 2 | 52 | sanitizer/type-coerce 2 |
+| bcmath | 34 | 1 | 33 | sanitizer/type-coerce 1 |
+| enchant | 27 | 2 | 25 | sink/file-read 2, sink/file-write 1 |
+| pspell | 21 | 6 | 15 | sink/file-read 5, sink/file-write 4 |
+| calendar | 18 | 0 | 18 |  |
+| ctype | 11 | 0 | 11 |  |
+| iconv | 11 | 0 | 11 |  |
+| gettext | 10 | 1 | 9 | sink/file-read 1 |
+| total | 1768 | 91 | 1677 | |
+labels 135 {'sink/file-read': 33, 'sink/deserialize': 25, 'sink/file-write': 18, 'source/file-read': 18, 'sanitizer/type-coerce': 14, 'propagator/format': 9, 'sanitizer/allowlist': 7, 'propagator/copy': 5, 'sink/code-eval': 4, 'sanitizer/escape-sql': 1, 'sink/reflection': 1}
+entries with two labels 29 ['enchant.enchant_broker_request_pwl_dict', 'gd.imagecreatefromavif', 'gd.imagecreatefrombmp', 'gd.imagecreatefromgd', 'gd.imagecreatefromgd2', 'gd.imagecreatefromgd2part', 'gd.imagecreatefromgif', 'gd.imagecreatefromjpeg', 'gd.imagecreatefrompng', 'gd.imagecreatefromtga', 'gd.imagecreatefromwbmp', 'gd.imagecreatefromwebp', 'gd.imagecreatefromxbm', 'gd.imagecreatefromxpm', 'gd.imageftbbox', 'gd.imagefttext', 'gd.imageloadfont', 'gd.imagettfbbox', 'gd.imagettftext', 'gd.jpeg2wbmp', 'gd.png2wbmp', 'intl.ResourceBundle', 'intl.ResourceBundle.create', 'intl.ResourceBundle.getLocales', 'intl.resourcebundle_create', 'intl.resourcebundle_locales', 'pspell.pspell_config_personal', 'pspell.pspell_config_repl', 'pspell.pspell_new_personal']
+exclusion lines: exact 506 globs 43 ['SPL.AppendIterator.*', 'SPL.ArrayIterator.*', 'SPL.ArrayObject.*', 'SPL.CachingIterator.*', 'SPL.CallbackFilterIterator.*', 'SPL.EmptyIterator.*', 'SPL.FilterIterator.*', 'SPL.InfiniteIterator.*', 'SPL.IteratorIterator.*', 'SPL.LimitIterator.*', 'SPL.MultipleIterator.*', 'SPL.NoRewindIterator.*', 'SPL.OuterIterator.*', 'SPL.ParentIterator.*', 'SPL.RecursiveArrayIterator.*', 'SPL.RecursiveCachingIterator.*', 'SPL.RecursiveCallbackFilterIterator.*', 'SPL.RecursiveFilterIterator.*', 'SPL.RecursiveIterator.*', 'SPL.RecursiveIteratorIterator.*', 'SPL.RecursiveRegexIterator.*', 'SPL.RecursiveTreeIterator.*', 'SPL.RegexIterator.*', 'SPL.SeekableIterator.*', 'SPL.SplDoublyLinkedList.*', 'SPL.SplFixedArray.*', 'SPL.SplHeap.*', 'SPL.SplMaxHeap.*', 'SPL.SplMinHeap.*', 'SPL.SplObjectStorage.*', 'SPL.SplPriorityQueue.*', 'SPL.SplQueue.*', 'SPL.SplStack.*', 'bcmath.*', 'calendar.*', 'ctype.*', 'date.*', 'enchant.*', 'gd.*', 'gettext.*', 'iconv.*', 'intl.*', 'pspell.*']

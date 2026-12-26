@@ -1,0 +1,132 @@
+== freshrss
+(a) oracle site lines per group-12 name
+  freshrss PDO.PDOStatement.bindValue 122
+  freshrss PDO.PDO.errorInfo 74
+  freshrss PDO.PDOStatement.execute 58
+  freshrss PDO.PDOStatement.errorInfo 57
+  freshrss PDO.PDOStatement.rowCount 32
+  freshrss PDO.PDOStatement.fetchAll 16
+  freshrss PDO.PDO.commit 11
+  freshrss PDO.PDO.rollBack 9
+  freshrss PDO.PDO.beginTransaction 8
+  freshrss PDO.PDO.inTransaction 8
+  freshrss PDO.PDOStatement.fetch 7
+  freshrss PDO.PDO.setAttribute 4
+  freshrss PDO.PDO.__construct 1
+  freshrss PDO.PDO.exec 1
+  freshrss PDO.PDO.getAttribute 1
+  freshrss PDO.PDO.lastInsertId 1
+  freshrss PDO.PDO.prepare 1
+  freshrss PDO.PDO.query 1
+  freshrss PDO.PDO.sqliteCreateFunction 1
+  freshrss PDO.PDOException.errorInfo 1
+(b) lines holding ->name( for each PDO and PDOStatement method, any receiver
+  freshrss ->prepare( 58
+  freshrss ->query( 23
+  freshrss ->exec( 26
+  freshrss ->quote( 0
+  freshrss ->beginTransaction( 18
+  freshrss ->commit( 21
+  freshrss ->rollBack( 9
+  freshrss ->lastInsertId( 4
+  freshrss ->setAttribute( 6
+  freshrss ->getAttribute( 14
+  freshrss ->errorInfo( 75
+  freshrss ->errorCode( 0
+  freshrss ->execute( 58
+  freshrss ->fetch( 7
+  freshrss ->fetchAll( 16
+  freshrss ->fetchColumn( 11
+  freshrss ->fetchObject( 0
+  freshrss ->bindValue( 122
+  freshrss ->bindParam( 0
+  freshrss ->bindColumn( 0
+  freshrss ->rowCount( 32
+  freshrss ->closeCursor( 0
+  freshrss ->setFetchMode( 0
+  freshrss ->columnCount( 0
+(c) lines holding a call of a function with each prefix, and a new of a group-12 class
+  freshrss mysqli_* 0
+  freshrss pg_* 7
+  freshrss ldap_* 0
+  freshrss odbc_* 0
+  freshrss oci* 0
+  freshrss sqlite_* 1
+  freshrss dba_* 0
+  freshrss new PDO( 0
+  freshrss new SQLite3( 0
+  freshrss new mysqli( 0
+(d) lines holding a class-instantiating fetch mode or call: FETCH_CLASS, FETCH_SERIALIZE, setFetchMode, fetchObject
+  freshrss 0
+== cacti
+(a) oracle site lines per group-12 name
+  cacti ldap.ldap_close 14
+  cacti ldap.ldap_escape 11
+  cacti ldap.ldap_set_option 10
+  cacti ldap.ldap_get_entries 6
+  cacti ldap.ldap_search 6
+  cacti ldap.ldap_bind 5
+  cacti sqlite3.SQLite3.exec 4
+  cacti ldap.ldap_compare 3
+  cacti ldap.ldap_errno 3
+  cacti PDO.PDO 2
+  cacti PDO.PDO.setAttribute 2
+  cacti PDO.PDOStatement.fetchAll 2
+  cacti ldap.ldap_connect 2
+  cacti ldap.ldap_read 2
+  cacti sqlite3.SQLite3 2
+  cacti PDO.PDO.beginTransaction 1
+  cacti PDO.PDO.commit 1
+  cacti PDO.PDO.getAttribute 1
+  cacti PDO.PDO.inTransaction 1
+  cacti PDO.PDO.lastInsertId 1
+  cacti PDO.PDO.prepare 1
+  cacti PDO.PDO.quote 1
+  cacti PDO.PDO.rollBack 1
+  cacti PDO.PDOStatement.closeCursor 1
+  cacti PDO.PDOStatement.errorInfo 1
+  cacti PDO.PDOStatement.execute 1
+  cacti PDO.PDOStatement.fetch 1
+  cacti ldap.ldap_error 1
+  cacti ldap.ldap_explode_dn 1
+  cacti ldap.ldap_first_entry 1
+  cacti ldap.ldap_get_dn 1
+  cacti ldap.ldap_start_tls 1
+(b) lines holding ->name( for each PDO and PDOStatement method, any receiver
+  cacti ->prepare( 5
+  cacti ->query( 5
+  cacti ->exec( 8
+  cacti ->quote( 1
+  cacti ->beginTransaction( 1
+  cacti ->commit( 1
+  cacti ->rollBack( 1
+  cacti ->lastInsertId( 1
+  cacti ->setAttribute( 2
+  cacti ->getAttribute( 3
+  cacti ->errorInfo( 3
+  cacti ->errorCode( 2
+  cacti ->execute( 6
+  cacti ->fetch( 2
+  cacti ->fetchAll( 2
+  cacti ->fetchColumn( 0
+  cacti ->fetchObject( 0
+  cacti ->bindValue( 12
+  cacti ->bindParam( 0
+  cacti ->bindColumn( 0
+  cacti ->rowCount( 1
+  cacti ->closeCursor( 3
+  cacti ->setFetchMode( 0
+  cacti ->columnCount( 0
+(c) lines holding a call of a function with each prefix, and a new of a group-12 class
+  cacti mysqli_* 0
+  cacti pg_* 0
+  cacti ldap_* 73
+  cacti odbc_* 0
+  cacti oci* 0
+  cacti sqlite_* 0
+  cacti dba_* 0
+  cacti new PDO( 2
+  cacti new SQLite3( 2
+  cacti new mysqli( 0
+(d) lines holding a class-instantiating fetch mode or call: FETCH_CLASS, FETCH_SERIALIZE, setFetchMode, fetchObject
+  cacti 0

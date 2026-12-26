@@ -1,0 +1,5099 @@
+# GENERATED from maps/java.yaml by build/generate.py — do not edit
+rules:
+- id: poi-java-propagator-format--java-beans-XMLEncoder-writeObject
+  message: 'propagator/format: java.beans.XMLEncoder.writeObject'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.beans.XMLEncoder.writeObject
+    pkg: java.beans
+    symbol_kind: method
+    since: jdk27
+    note: 'records the statements that rebuild the object, written as XML to the encoder''s stream at
+      flush or close (java.io.ObjectOutputStream.writeObject, slice 8; encoding/xml.Encoder.Encode, go.yaml
+      L351; pickle.dumps, python.yaml L1616); judgement call 22; typed receivers only (D22 rule 3; slice-8.md
+      call 32): writeObject is the name of ObjectOutputStream''s and of many serializers'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.beans.XMLEncoder $X).writeObject(...)
+  - pattern: (java.beans.XMLEncoder<$A> $X).writeObject(...)
+  - pattern: (java.beans.XMLEncoder<$A, $B> $X).writeObject(...)
+  - pattern: (java.beans.XMLEncoder<?> $X).writeObject(...)
+  - pattern: (java.beans.XMLEncoder<? extends $A> $X).writeObject(...)
+  - pattern: (java.beans.XMLEncoder<? super $A> $X).writeObject(...)
+  - pattern: (java.beans.XMLEncoder<?, ?> $X).writeObject(...)
+  - pattern: (java.beans.XMLEncoder<$A, ?> $X).writeObject(...)
+  - pattern: (java.beans.XMLEncoder<?, $B> $X).writeObject(...)
+  - pattern: (java.beans.XMLEncoder[] $A)[$I].writeObject(...)
+  - pattern: (java.beans.XMLEncoder<?>[] $A)[$I].writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.XMLEncoder $X = $E; ...; ...) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.XMLEncoder $X = $E; ...;) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.XMLEncoder<$A> $X = $E; ...; ...) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.XMLEncoder<$A> $X = $E; ...;) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.XMLEncoder<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.XMLEncoder<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.XMLEncoder<?> $X = $E; ...; ...) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.XMLEncoder<?> $X = $E; ...;) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.beans.XMLEncoder;
+          ...
+      - pattern-inside: |
+          import java.beans.*;
+          ...
+    - pattern-either:
+      - pattern: (XMLEncoder $X).writeObject(...)
+      - pattern: (XMLEncoder<$A> $X).writeObject(...)
+      - pattern: (XMLEncoder<$A, $B> $X).writeObject(...)
+      - pattern: (XMLEncoder<?> $X).writeObject(...)
+      - pattern: (XMLEncoder<? extends $A> $X).writeObject(...)
+      - pattern: (XMLEncoder<? super $A> $X).writeObject(...)
+      - pattern: (XMLEncoder<?, ?> $X).writeObject(...)
+      - pattern: (XMLEncoder<$A, ?> $X).writeObject(...)
+      - pattern: (XMLEncoder<?, $B> $X).writeObject(...)
+      - pattern: (XMLEncoder[] $A)[$I].writeObject(...)
+      - pattern: (XMLEncoder<?>[] $A)[$I].writeObject(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.beans.XMLEncoder { ... }
+      - pattern-inside: |
+          class $C extends java.beans.XMLEncoder<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.beans.XMLEncoder<$A, $B> { ... }
+      - pattern-inside: |
+          new java.beans.XMLEncoder(...) { ... }
+      - pattern-inside: |
+          new java.beans.XMLEncoder<>(...) { ... }
+      - pattern-inside: |
+          new java.beans.XMLEncoder<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.writeObject(...)
+      - pattern: $C.this.writeObject(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R writeObject(...) { ... } ... }
+        - pattern-either:
+          - pattern: writeObject(...)
+          - pattern: this.writeObject(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.beans\.XMLEncoder::writeObject$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.beans.XMLEncoder;
+          ...
+      - pattern-inside: |
+          import java.beans.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^XMLEncoder::writeObject$
+- id: poi-java-propagator-format--java-beans-beancontext-BeanContextSupport-serialize
+  message: 'propagator/format: java.beans.beancontext.BeanContextSupport.serialize'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.beans.beancontext.BeanContextSupport.serialize
+    pkg: java.beans.beancontext
+    symbol_kind: method
+    since: jdk27
+    note: 'writes a count and the serializable members of the collection given with ObjectOutputStream.writeObject
+      (protected and final: the subclass''s writeObject calls it for the effect, slice-9.md call 14/24
+      line) (read in the pinned JDK''s BeanContextSupport): Java serialization to the stream given (as
+      ObjectOutputStream.writeObject, slice 8; pickle.dumps, python.yaml L1616); judgement call 28'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.beans.beancontext.BeanContextSupport $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<$A> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<$A, $B> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<?> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<? extends $A> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<? super $A> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<?, ?> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<$A, ?> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<?, $B> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport[] $A)[$I].serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<?>[] $A)[$I].serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport $X = $E; ...; ...) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport $X = $E; ...;) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport<$A> $X = $E; ...; ...) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport<$A> $X = $E; ...;) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport<?> $X = $E; ...; ...) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport<?> $X = $E; ...;) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.beans.beancontext.BeanContextSupport;
+          ...
+      - pattern-inside: |
+          import java.beans.beancontext.*;
+          ...
+    - pattern-either:
+      - pattern: (BeanContextSupport $X).serialize(...)
+      - pattern: (BeanContextSupport<$A> $X).serialize(...)
+      - pattern: (BeanContextSupport<$A, $B> $X).serialize(...)
+      - pattern: (BeanContextSupport<?> $X).serialize(...)
+      - pattern: (BeanContextSupport<? extends $A> $X).serialize(...)
+      - pattern: (BeanContextSupport<? super $A> $X).serialize(...)
+      - pattern: (BeanContextSupport<?, ?> $X).serialize(...)
+      - pattern: (BeanContextSupport<$A, ?> $X).serialize(...)
+      - pattern: (BeanContextSupport<?, $B> $X).serialize(...)
+      - pattern: (BeanContextSupport[] $A)[$I].serialize(...)
+      - pattern: (BeanContextSupport<?>[] $A)[$I].serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<$A> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<$A, $B> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<?> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<? extends $A> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<? super $A> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<?, ?> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<$A, ?> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<?, $B> $X).serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport[] $A)[$I].serialize(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<?>[] $A)[$I].serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport $X = $E; ...; ...) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport $X = $E; ...;) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport<$A> $X = $E; ...; ...) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport<$A> $X = $E; ...;) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport<?> $X = $E; ...; ...) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport<?> $X = $E; ...;) ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.beans.beancontext.BeanContextServicesSupport;
+          ...
+      - pattern-inside: |
+          import java.beans.beancontext.*;
+          ...
+    - pattern-either:
+      - pattern: (BeanContextServicesSupport $X).serialize(...)
+      - pattern: (BeanContextServicesSupport<$A> $X).serialize(...)
+      - pattern: (BeanContextServicesSupport<$A, $B> $X).serialize(...)
+      - pattern: (BeanContextServicesSupport<?> $X).serialize(...)
+      - pattern: (BeanContextServicesSupport<? extends $A> $X).serialize(...)
+      - pattern: (BeanContextServicesSupport<? super $A> $X).serialize(...)
+      - pattern: (BeanContextServicesSupport<?, ?> $X).serialize(...)
+      - pattern: (BeanContextServicesSupport<$A, ?> $X).serialize(...)
+      - pattern: (BeanContextServicesSupport<?, $B> $X).serialize(...)
+      - pattern: (BeanContextServicesSupport[] $A)[$I].serialize(...)
+      - pattern: (BeanContextServicesSupport<?>[] $A)[$I].serialize(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.beans.beancontext.BeanContextSupport { ... }
+      - pattern-inside: |
+          class $C extends java.beans.beancontext.BeanContextSupport<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.beans.beancontext.BeanContextSupport<$A, $B> { ... }
+      - pattern-inside: |
+          new java.beans.beancontext.BeanContextSupport(...) { ... }
+      - pattern-inside: |
+          new java.beans.beancontext.BeanContextSupport<>(...) { ... }
+      - pattern-inside: |
+          new java.beans.beancontext.BeanContextSupport<$A>(...) { ... }
+      - pattern-inside: |
+          class $C extends java.beans.beancontext.BeanContextServicesSupport { ... }
+      - pattern-inside: |
+          class $C extends java.beans.beancontext.BeanContextServicesSupport<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.beans.beancontext.BeanContextServicesSupport<$A, $B> { ... }
+      - pattern-inside: |
+          new java.beans.beancontext.BeanContextServicesSupport(...) { ... }
+      - pattern-inside: |
+          new java.beans.beancontext.BeanContextServicesSupport<>(...) { ... }
+      - pattern-inside: |
+          new java.beans.beancontext.BeanContextServicesSupport<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.serialize(...)
+      - pattern: $C.this.serialize(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R serialize(...) { ... } ... }
+        - pattern-either:
+          - pattern: serialize(...)
+          - pattern: this.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.beans.beancontext.BeanContextSupport(...);
+        ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.beans.beancontext.BeanContextSupport<>(...);
+        ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.beans.beancontext.BeanContextSupport<$A>(...);
+        ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.beans.beancontext.BeanContextSupport<$A, $B>(...);
+        ...
+    - pattern: $X.serialize(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.beans.beancontext.BeanContextSupport;
+          ...
+      - pattern-inside: |
+          import java.beans.beancontext.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new BeanContextSupport(...);
+            ...
+        - pattern: $X.serialize(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new BeanContextSupport<>(...);
+            ...
+        - pattern: $X.serialize(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new BeanContextSupport<$A>(...);
+            ...
+        - pattern: $X.serialize(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new BeanContextSupport<$A, $B>(...);
+            ...
+        - pattern: $X.serialize(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.beans\.beancontext\.BeanContextSupport::serialize$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.beans.beancontext.BeanContextSupport;
+          ...
+      - pattern-inside: |
+          import java.beans.beancontext.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^BeanContextSupport::serialize$
+- id: poi-java-propagator-format--java-beans-beancontext-BeanContextSupport-writeChildren
+  message: 'propagator/format: java.beans.beancontext.BeanContextSupport.writeChildren'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.beans.beancontext.BeanContextSupport.writeChildren
+    pkg: java.beans.beancontext
+    symbol_kind: method
+    since: jdk27
+    note: 'writes the serializable children and their BCSChild records with ObjectOutputStream.writeObject,
+      for a peer''s writeObject (read in the pinned JDK''s BeanContextSupport): Java serialization to
+      the stream given (as ObjectOutputStream.writeObject, slice 8; pickle.dumps, python.yaml L1616);
+      judgement call 28'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.beans.beancontext.BeanContextSupport $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<$A> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<$A, $B> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<?> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<? extends $A> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<? super $A> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<?, ?> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<$A, ?> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<?, $B> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport[] $A)[$I].writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextSupport<?>[] $A)[$I].writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport $X = $E; ...; ...) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport $X = $E; ...;) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport<$A> $X = $E; ...; ...) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport<$A> $X = $E; ...;) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport<?> $X = $E; ...; ...) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextSupport<?> $X = $E; ...;) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.beans.beancontext.BeanContextSupport;
+          ...
+      - pattern-inside: |
+          import java.beans.beancontext.*;
+          ...
+    - pattern-either:
+      - pattern: (BeanContextSupport $X).writeChildren(...)
+      - pattern: (BeanContextSupport<$A> $X).writeChildren(...)
+      - pattern: (BeanContextSupport<$A, $B> $X).writeChildren(...)
+      - pattern: (BeanContextSupport<?> $X).writeChildren(...)
+      - pattern: (BeanContextSupport<? extends $A> $X).writeChildren(...)
+      - pattern: (BeanContextSupport<? super $A> $X).writeChildren(...)
+      - pattern: (BeanContextSupport<?, ?> $X).writeChildren(...)
+      - pattern: (BeanContextSupport<$A, ?> $X).writeChildren(...)
+      - pattern: (BeanContextSupport<?, $B> $X).writeChildren(...)
+      - pattern: (BeanContextSupport[] $A)[$I].writeChildren(...)
+      - pattern: (BeanContextSupport<?>[] $A)[$I].writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<$A> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<$A, $B> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<?> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<? extends $A> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<? super $A> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<?, ?> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<$A, ?> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<?, $B> $X).writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport[] $A)[$I].writeChildren(...)
+  - pattern: (java.beans.beancontext.BeanContextServicesSupport<?>[] $A)[$I].writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport $X = $E; ...; ...) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport $X = $E; ...;) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport<$A> $X = $E; ...; ...) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport<$A> $X = $E; ...;) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport<?> $X = $E; ...; ...) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.beans.beancontext.BeanContextServicesSupport<?> $X = $E; ...;) ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.beans.beancontext.BeanContextServicesSupport;
+          ...
+      - pattern-inside: |
+          import java.beans.beancontext.*;
+          ...
+    - pattern-either:
+      - pattern: (BeanContextServicesSupport $X).writeChildren(...)
+      - pattern: (BeanContextServicesSupport<$A> $X).writeChildren(...)
+      - pattern: (BeanContextServicesSupport<$A, $B> $X).writeChildren(...)
+      - pattern: (BeanContextServicesSupport<?> $X).writeChildren(...)
+      - pattern: (BeanContextServicesSupport<? extends $A> $X).writeChildren(...)
+      - pattern: (BeanContextServicesSupport<? super $A> $X).writeChildren(...)
+      - pattern: (BeanContextServicesSupport<?, ?> $X).writeChildren(...)
+      - pattern: (BeanContextServicesSupport<$A, ?> $X).writeChildren(...)
+      - pattern: (BeanContextServicesSupport<?, $B> $X).writeChildren(...)
+      - pattern: (BeanContextServicesSupport[] $A)[$I].writeChildren(...)
+      - pattern: (BeanContextServicesSupport<?>[] $A)[$I].writeChildren(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.beans.beancontext.BeanContextSupport { ... }
+      - pattern-inside: |
+          class $C extends java.beans.beancontext.BeanContextSupport<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.beans.beancontext.BeanContextSupport<$A, $B> { ... }
+      - pattern-inside: |
+          new java.beans.beancontext.BeanContextSupport(...) { ... }
+      - pattern-inside: |
+          new java.beans.beancontext.BeanContextSupport<>(...) { ... }
+      - pattern-inside: |
+          new java.beans.beancontext.BeanContextSupport<$A>(...) { ... }
+      - pattern-inside: |
+          class $C extends java.beans.beancontext.BeanContextServicesSupport { ... }
+      - pattern-inside: |
+          class $C extends java.beans.beancontext.BeanContextServicesSupport<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.beans.beancontext.BeanContextServicesSupport<$A, $B> { ... }
+      - pattern-inside: |
+          new java.beans.beancontext.BeanContextServicesSupport(...) { ... }
+      - pattern-inside: |
+          new java.beans.beancontext.BeanContextServicesSupport<>(...) { ... }
+      - pattern-inside: |
+          new java.beans.beancontext.BeanContextServicesSupport<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.writeChildren(...)
+      - pattern: $C.this.writeChildren(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R writeChildren(...) { ... } ... }
+        - pattern-either:
+          - pattern: writeChildren(...)
+          - pattern: this.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.beans.beancontext.BeanContextSupport(...);
+        ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.beans.beancontext.BeanContextSupport<>(...);
+        ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.beans.beancontext.BeanContextSupport<$A>(...);
+        ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.beans.beancontext.BeanContextSupport<$A, $B>(...);
+        ...
+    - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.beans.beancontext.BeanContextSupport;
+          ...
+      - pattern-inside: |
+          import java.beans.beancontext.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new BeanContextSupport(...);
+            ...
+        - pattern: $X.writeChildren(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new BeanContextSupport<>(...);
+            ...
+        - pattern: $X.writeChildren(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new BeanContextSupport<$A>(...);
+            ...
+        - pattern: $X.writeChildren(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new BeanContextSupport<$A, $B>(...);
+            ...
+        - pattern: $X.writeChildren(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.beans\.beancontext\.BeanContextSupport::writeChildren$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.beans.beancontext.BeanContextSupport;
+          ...
+      - pattern-inside: |
+          import java.beans.beancontext.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^BeanContextSupport::writeChildren$
+- id: poi-java-propagator-format--java-io-ObjectOutput-writeObject
+  message: 'propagator/format: java.io.ObjectOutput.writeObject'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.io.ObjectOutput.writeObject
+    pkg: java.io
+    symbol_kind: method
+    since: jdk27
+    note: the interface ObjectOutputStream implements (encoding/gob.Encoder.Encode, go.yaml L327)
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.io.ObjectOutput $X).writeObject(...)
+  - pattern: (java.io.ObjectOutput<$A> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutput<$A, $B> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutput<?> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutput<? extends $A> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutput<? super $A> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutput<?, ?> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutput<$A, ?> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutput<?, $B> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutput[] $A)[$I].writeObject(...)
+  - pattern: (java.io.ObjectOutput<?>[] $A)[$I].writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutput $X = $E; ...; ...) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutput $X = $E; ...;) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutput<$A> $X = $E; ...; ...) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutput<$A> $X = $E; ...;) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutput<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutput<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutput<?> $X = $E; ...; ...) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutput<?> $X = $E; ...;) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.io.ObjectOutput;
+          ...
+      - pattern-inside: |
+          import java.io.*;
+          ...
+    - pattern-either:
+      - pattern: (ObjectOutput $X).writeObject(...)
+      - pattern: (ObjectOutput<$A> $X).writeObject(...)
+      - pattern: (ObjectOutput<$A, $B> $X).writeObject(...)
+      - pattern: (ObjectOutput<?> $X).writeObject(...)
+      - pattern: (ObjectOutput<? extends $A> $X).writeObject(...)
+      - pattern: (ObjectOutput<? super $A> $X).writeObject(...)
+      - pattern: (ObjectOutput<?, ?> $X).writeObject(...)
+      - pattern: (ObjectOutput<$A, ?> $X).writeObject(...)
+      - pattern: (ObjectOutput<?, $B> $X).writeObject(...)
+      - pattern: (ObjectOutput[] $A)[$I].writeObject(...)
+      - pattern: (ObjectOutput<?>[] $A)[$I].writeObject(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C implements java.io.ObjectOutput { ... }
+      - pattern-inside: |
+          class $C extends java.io.ObjectOutput { ... }
+      - pattern-inside: |
+          class $C implements java.io.ObjectOutput<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.io.ObjectOutput<$A> { ... }
+      - pattern-inside: |
+          class $C implements java.io.ObjectOutput<$A, $B> { ... }
+      - pattern-inside: |
+          class $C extends java.io.ObjectOutput<$A, $B> { ... }
+      - pattern-inside: |
+          new java.io.ObjectOutput(...) { ... }
+      - pattern-inside: |
+          new java.io.ObjectOutput<>(...) { ... }
+      - pattern-inside: |
+          new java.io.ObjectOutput<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.writeObject(...)
+      - pattern: $C.this.writeObject(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R writeObject(...) { ... } ... }
+        - pattern-either:
+          - pattern: writeObject(...)
+          - pattern: this.writeObject(...)
+  - patterns:
+    - pattern: $X.$P(...).writeObject(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(getOutputStream|getResultStream)$
+  - patterns:
+    - pattern: $P(...).writeObject(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(getOutputStream|getResultStream)$
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.io.ObjectOutput(...);
+        ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.io.ObjectOutput<>(...);
+        ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.io.ObjectOutput<$A>(...);
+        ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.io.ObjectOutput<$A, $B>(...);
+        ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.io.ObjectOutput;
+          ...
+      - pattern-inside: |
+          import java.io.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new ObjectOutput(...);
+            ...
+        - pattern: $X.writeObject(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new ObjectOutput<>(...);
+            ...
+        - pattern: $X.writeObject(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new ObjectOutput<$A>(...);
+            ...
+        - pattern: $X.writeObject(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new ObjectOutput<$A, $B>(...);
+            ...
+        - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.io\.ObjectOutput::writeObject$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.io.ObjectOutput;
+          ...
+      - pattern-inside: |
+          import java.io.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^ObjectOutput::writeObject$
+- id: poi-java-propagator-format--java-io-ObjectOutputStream-writeObject
+  message: 'propagator/format: java.io.ObjectOutputStream.writeObject'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.io.ObjectOutputStream.writeObject
+    pkg: java.io
+    symbol_kind: method
+    since: jdk27
+    note: serializes a value to the stream (encoding/gob.Encoder.Encode, go.yaml L327; pickle.dump)
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.io.ObjectOutputStream $X).writeObject(...)
+  - pattern: (java.io.ObjectOutputStream<$A> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutputStream<$A, $B> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutputStream<?> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutputStream<? extends $A> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutputStream<? super $A> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutputStream<?, ?> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutputStream<$A, ?> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutputStream<?, $B> $X).writeObject(...)
+  - pattern: (java.io.ObjectOutputStream[] $A)[$I].writeObject(...)
+  - pattern: (java.io.ObjectOutputStream<?>[] $A)[$I].writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream $X = $E; ...; ...) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream $X = $E; ...;) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream<$A> $X = $E; ...; ...) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream<$A> $X = $E; ...;) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream<?> $X = $E; ...; ...) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream<?> $X = $E; ...;) ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.io.ObjectOutputStream;
+          ...
+      - pattern-inside: |
+          import java.io.*;
+          ...
+    - pattern-either:
+      - pattern: (ObjectOutputStream $X).writeObject(...)
+      - pattern: (ObjectOutputStream<$A> $X).writeObject(...)
+      - pattern: (ObjectOutputStream<$A, $B> $X).writeObject(...)
+      - pattern: (ObjectOutputStream<?> $X).writeObject(...)
+      - pattern: (ObjectOutputStream<? extends $A> $X).writeObject(...)
+      - pattern: (ObjectOutputStream<? super $A> $X).writeObject(...)
+      - pattern: (ObjectOutputStream<?, ?> $X).writeObject(...)
+      - pattern: (ObjectOutputStream<$A, ?> $X).writeObject(...)
+      - pattern: (ObjectOutputStream<?, $B> $X).writeObject(...)
+      - pattern: (ObjectOutputStream[] $A)[$I].writeObject(...)
+      - pattern: (ObjectOutputStream<?>[] $A)[$I].writeObject(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.io.ObjectOutputStream { ... }
+      - pattern-inside: |
+          class $C extends java.io.ObjectOutputStream<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.io.ObjectOutputStream<$A, $B> { ... }
+      - pattern-inside: |
+          new java.io.ObjectOutputStream(...) { ... }
+      - pattern-inside: |
+          new java.io.ObjectOutputStream<>(...) { ... }
+      - pattern-inside: |
+          new java.io.ObjectOutputStream<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.writeObject(...)
+      - pattern: $C.this.writeObject(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R writeObject(...) { ... } ... }
+        - pattern-either:
+          - pattern: writeObject(...)
+          - pattern: this.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.io.ObjectOutputStream(...);
+        ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.io.ObjectOutputStream<>(...);
+        ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.io.ObjectOutputStream<$A>(...);
+        ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.io.ObjectOutputStream<$A, $B>(...);
+        ...
+    - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.io.ObjectOutputStream;
+          ...
+      - pattern-inside: |
+          import java.io.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new ObjectOutputStream(...);
+            ...
+        - pattern: $X.writeObject(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new ObjectOutputStream<>(...);
+            ...
+        - pattern: $X.writeObject(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new ObjectOutputStream<$A>(...);
+            ...
+        - pattern: $X.writeObject(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new ObjectOutputStream<$A, $B>(...);
+            ...
+        - pattern: $X.writeObject(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.io\.ObjectOutputStream::writeObject$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.io.ObjectOutputStream;
+          ...
+      - pattern-inside: |
+          import java.io.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^ObjectOutputStream::writeObject$
+- id: poi-java-propagator-format--java-io-ObjectOutputStream-writeUnshared
+  message: 'propagator/format: java.io.ObjectOutputStream.writeUnshared'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.io.ObjectOutputStream.writeUnshared
+    pkg: java.io
+    symbol_kind: method
+    since: jdk27
+    note: writeObject without back-references (encoding/gob.Encoder.Encode, go.yaml L327)
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.io.ObjectOutputStream $X).writeUnshared(...)
+  - pattern: (java.io.ObjectOutputStream<$A> $X).writeUnshared(...)
+  - pattern: (java.io.ObjectOutputStream<$A, $B> $X).writeUnshared(...)
+  - pattern: (java.io.ObjectOutputStream<?> $X).writeUnshared(...)
+  - pattern: (java.io.ObjectOutputStream<? extends $A> $X).writeUnshared(...)
+  - pattern: (java.io.ObjectOutputStream<? super $A> $X).writeUnshared(...)
+  - pattern: (java.io.ObjectOutputStream<?, ?> $X).writeUnshared(...)
+  - pattern: (java.io.ObjectOutputStream<$A, ?> $X).writeUnshared(...)
+  - pattern: (java.io.ObjectOutputStream<?, $B> $X).writeUnshared(...)
+  - pattern: (java.io.ObjectOutputStream[] $A)[$I].writeUnshared(...)
+  - pattern: (java.io.ObjectOutputStream<?>[] $A)[$I].writeUnshared(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream $X = $E; ...; ...) ...
+    - pattern: $X.writeUnshared(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream $X = $E; ...;) ...
+    - pattern: $X.writeUnshared(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream<$A> $X = $E; ...; ...) ...
+    - pattern: $X.writeUnshared(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream<$A> $X = $E; ...;) ...
+    - pattern: $X.writeUnshared(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.writeUnshared(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.writeUnshared(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream<?> $X = $E; ...; ...) ...
+    - pattern: $X.writeUnshared(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.io.ObjectOutputStream<?> $X = $E; ...;) ...
+    - pattern: $X.writeUnshared(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.io.ObjectOutputStream;
+          ...
+      - pattern-inside: |
+          import java.io.*;
+          ...
+    - pattern-either:
+      - pattern: (ObjectOutputStream $X).writeUnshared(...)
+      - pattern: (ObjectOutputStream<$A> $X).writeUnshared(...)
+      - pattern: (ObjectOutputStream<$A, $B> $X).writeUnshared(...)
+      - pattern: (ObjectOutputStream<?> $X).writeUnshared(...)
+      - pattern: (ObjectOutputStream<? extends $A> $X).writeUnshared(...)
+      - pattern: (ObjectOutputStream<? super $A> $X).writeUnshared(...)
+      - pattern: (ObjectOutputStream<?, ?> $X).writeUnshared(...)
+      - pattern: (ObjectOutputStream<$A, ?> $X).writeUnshared(...)
+      - pattern: (ObjectOutputStream<?, $B> $X).writeUnshared(...)
+      - pattern: (ObjectOutputStream[] $A)[$I].writeUnshared(...)
+      - pattern: (ObjectOutputStream<?>[] $A)[$I].writeUnshared(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.io.ObjectOutputStream { ... }
+      - pattern-inside: |
+          class $C extends java.io.ObjectOutputStream<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.io.ObjectOutputStream<$A, $B> { ... }
+      - pattern-inside: |
+          new java.io.ObjectOutputStream(...) { ... }
+      - pattern-inside: |
+          new java.io.ObjectOutputStream<>(...) { ... }
+      - pattern-inside: |
+          new java.io.ObjectOutputStream<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.writeUnshared(...)
+      - pattern: $C.this.writeUnshared(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R writeUnshared(...) { ... } ... }
+        - pattern-either:
+          - pattern: writeUnshared(...)
+          - pattern: this.writeUnshared(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.io.ObjectOutputStream(...);
+        ...
+    - pattern: $X.writeUnshared(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.io.ObjectOutputStream<>(...);
+        ...
+    - pattern: $X.writeUnshared(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.io.ObjectOutputStream<$A>(...);
+        ...
+    - pattern: $X.writeUnshared(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.io.ObjectOutputStream<$A, $B>(...);
+        ...
+    - pattern: $X.writeUnshared(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.io.ObjectOutputStream;
+          ...
+      - pattern-inside: |
+          import java.io.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new ObjectOutputStream(...);
+            ...
+        - pattern: $X.writeUnshared(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new ObjectOutputStream<>(...);
+            ...
+        - pattern: $X.writeUnshared(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new ObjectOutputStream<$A>(...);
+            ...
+        - pattern: $X.writeUnshared(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new ObjectOutputStream<$A, $B>(...);
+            ...
+        - pattern: $X.writeUnshared(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.io\.ObjectOutputStream::writeUnshared$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.io.ObjectOutputStream;
+          ...
+      - pattern-inside: |
+          import java.io.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^ObjectOutputStream::writeUnshared$
+- id: poi-java-propagator-format--java-lang-String-format
+  message: 'propagator/format: java.lang.String.format'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.lang.String.format
+    pkg: java.lang
+    symbol_kind: method
+    since: jdk27
+    note: formats values into a string by a format string (fmt.Sprintf, go.yaml L423)
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: java.lang.String.format(...)
+  - pattern: String.format(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.lang\.String::format$
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^String::format$
+- id: poi-java-propagator-format--java-lang-String-formatted
+  message: 'propagator/format: java.lang.String.formatted'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.lang.String.formatted
+    pkg: java.lang
+    symbol_kind: method
+    since: jdk27
+    deprecated: jdk13
+    note: 'formats values into a string, this string being the format (fmt.Sprintf, go.yaml L423); typed
+      receivers only: the producer chains would name every JDK method that returns a String'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.lang.String $X).formatted(...)
+  - pattern: (java.lang.String<$A> $X).formatted(...)
+  - pattern: (java.lang.String<$A, $B> $X).formatted(...)
+  - pattern: (java.lang.String<?> $X).formatted(...)
+  - pattern: (java.lang.String<? extends $A> $X).formatted(...)
+  - pattern: (java.lang.String<? super $A> $X).formatted(...)
+  - pattern: (java.lang.String<?, ?> $X).formatted(...)
+  - pattern: (java.lang.String<$A, ?> $X).formatted(...)
+  - pattern: (java.lang.String<?, $B> $X).formatted(...)
+  - pattern: (java.lang.String[] $A)[$I].formatted(...)
+  - pattern: (java.lang.String<?>[] $A)[$I].formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String $X = $E; ...; ...) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String $X = $E; ...;) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String<$A> $X = $E; ...; ...) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String<$A> $X = $E; ...;) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String<?> $X = $E; ...; ...) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String<?> $X = $E; ...;) ...
+    - pattern: $X.formatted(...)
+  - pattern: (String $X).formatted(...)
+  - pattern: (String<$A> $X).formatted(...)
+  - pattern: (String<$A, $B> $X).formatted(...)
+  - pattern: (String<?> $X).formatted(...)
+  - pattern: (String<? extends $A> $X).formatted(...)
+  - pattern: (String<? super $A> $X).formatted(...)
+  - pattern: (String<?, ?> $X).formatted(...)
+  - pattern: (String<$A, ?> $X).formatted(...)
+  - pattern: (String<?, $B> $X).formatted(...)
+  - pattern: (String[] $A)[$I].formatted(...)
+  - pattern: (String<?>[] $A)[$I].formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (String $X = $E; ...; ...) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (String $X = $E; ...;) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (String<$A> $X = $E; ...; ...) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (String<$A> $X = $E; ...;) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (String<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (String<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (String<?> $X = $E; ...; ...) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-inside: |
+        for (String<?> $X = $E; ...;) ...
+    - pattern: $X.formatted(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.lang.String { ... }
+      - pattern-inside: |
+          class $C extends java.lang.String<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.lang.String<$A, $B> { ... }
+      - pattern-inside: |
+          new java.lang.String(...) { ... }
+      - pattern-inside: |
+          new java.lang.String<>(...) { ... }
+      - pattern-inside: |
+          new java.lang.String<$A>(...) { ... }
+      - pattern-inside: |
+          class $C extends String { ... }
+      - pattern-inside: |
+          class $C extends String<$A> { ... }
+      - pattern-inside: |
+          class $C extends String<$A, $B> { ... }
+      - pattern-inside: |
+          new String(...) { ... }
+      - pattern-inside: |
+          new String<>(...) { ... }
+      - pattern-inside: |
+          new String<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.formatted(...)
+      - pattern: $C.this.formatted(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R formatted(...) { ... } ... }
+        - pattern-either:
+          - pattern: formatted(...)
+          - pattern: this.formatted(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.lang\.String::formatted$
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^String::formatted$
+- id: poi-java-propagator-copy--java-lang-String-translateEscapes
+  message: 'propagator/copy: java.lang.String.translateEscapes'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: java.lang.String.translateEscapes
+    pkg: java.lang
+    symbol_kind: method
+    since: jdk27
+    deprecated: jdk13
+    note: 'unescapes Java escape sequences (\n, \t, octal) in the string (strconv.Unquote, go.yaml L1049);
+      typed receivers only: the producer chains would name every JDK method that returns a String'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.lang.String $X).translateEscapes(...)
+  - pattern: (java.lang.String<$A> $X).translateEscapes(...)
+  - pattern: (java.lang.String<$A, $B> $X).translateEscapes(...)
+  - pattern: (java.lang.String<?> $X).translateEscapes(...)
+  - pattern: (java.lang.String<? extends $A> $X).translateEscapes(...)
+  - pattern: (java.lang.String<? super $A> $X).translateEscapes(...)
+  - pattern: (java.lang.String<?, ?> $X).translateEscapes(...)
+  - pattern: (java.lang.String<$A, ?> $X).translateEscapes(...)
+  - pattern: (java.lang.String<?, $B> $X).translateEscapes(...)
+  - pattern: (java.lang.String[] $A)[$I].translateEscapes(...)
+  - pattern: (java.lang.String<?>[] $A)[$I].translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String $X = $E; ...; ...) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String $X = $E; ...;) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String<$A> $X = $E; ...; ...) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String<$A> $X = $E; ...;) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String<?> $X = $E; ...; ...) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.lang.String<?> $X = $E; ...;) ...
+    - pattern: $X.translateEscapes(...)
+  - pattern: (String $X).translateEscapes(...)
+  - pattern: (String<$A> $X).translateEscapes(...)
+  - pattern: (String<$A, $B> $X).translateEscapes(...)
+  - pattern: (String<?> $X).translateEscapes(...)
+  - pattern: (String<? extends $A> $X).translateEscapes(...)
+  - pattern: (String<? super $A> $X).translateEscapes(...)
+  - pattern: (String<?, ?> $X).translateEscapes(...)
+  - pattern: (String<$A, ?> $X).translateEscapes(...)
+  - pattern: (String<?, $B> $X).translateEscapes(...)
+  - pattern: (String[] $A)[$I].translateEscapes(...)
+  - pattern: (String<?>[] $A)[$I].translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (String $X = $E; ...; ...) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (String $X = $E; ...;) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (String<$A> $X = $E; ...; ...) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (String<$A> $X = $E; ...;) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (String<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (String<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (String<?> $X = $E; ...; ...) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-inside: |
+        for (String<?> $X = $E; ...;) ...
+    - pattern: $X.translateEscapes(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.lang.String { ... }
+      - pattern-inside: |
+          class $C extends java.lang.String<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.lang.String<$A, $B> { ... }
+      - pattern-inside: |
+          new java.lang.String(...) { ... }
+      - pattern-inside: |
+          new java.lang.String<>(...) { ... }
+      - pattern-inside: |
+          new java.lang.String<$A>(...) { ... }
+      - pattern-inside: |
+          class $C extends String { ... }
+      - pattern-inside: |
+          class $C extends String<$A> { ... }
+      - pattern-inside: |
+          class $C extends String<$A, $B> { ... }
+      - pattern-inside: |
+          new String(...) { ... }
+      - pattern-inside: |
+          new String<>(...) { ... }
+      - pattern-inside: |
+          new String<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.translateEscapes(...)
+      - pattern: $C.this.translateEscapes(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R translateEscapes(...) { ... } ... }
+        - pattern-either:
+          - pattern: translateEscapes(...)
+          - pattern: this.translateEscapes(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.lang\.String::translateEscapes$
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^String::translateEscapes$
+- id: poi-java-propagator-format--java-lang-String-valueOf
+  message: 'propagator/format: java.lang.String.valueOf'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.lang.String.valueOf
+    pkg: java.lang
+    symbol_kind: method
+    since: jdk27
+    note: formats a value into a string (fmt.Sprint, go.yaml L422; builtins.str, python.yaml L269)
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: java.lang.String.valueOf(...)
+  - pattern: String.valueOf(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.lang\.String::valueOf$
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^String::valueOf$
+- id: poi-java-propagator-concat--java-net-URI-resolve
+  message: 'propagator/concat: java.net.URI.resolve'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: concat
+    api: java.net.URI.resolve
+    pkg: java.net
+    symbol_kind: method
+    since: jdk27
+    note: 'an absolute reference REPLACES the base host — SSRF via base+user reference (url.URL.ResolveReference,
+      go.yaml L907; urllib.parse.urljoin, python.yaml L2295); typed receivers only (D22 rule 3): its producer
+      chains (resolve, normalize, toURI, create, …) cross Path.resolve, as slice 8 restricted Path.resolve
+      (slice-8.md call 18)'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.net.URI $X).resolve(...)
+  - pattern: (java.net.URI<$A> $X).resolve(...)
+  - pattern: (java.net.URI<$A, $B> $X).resolve(...)
+  - pattern: (java.net.URI<?> $X).resolve(...)
+  - pattern: (java.net.URI<? extends $A> $X).resolve(...)
+  - pattern: (java.net.URI<? super $A> $X).resolve(...)
+  - pattern: (java.net.URI<?, ?> $X).resolve(...)
+  - pattern: (java.net.URI<$A, ?> $X).resolve(...)
+  - pattern: (java.net.URI<?, $B> $X).resolve(...)
+  - pattern: (java.net.URI[] $A)[$I].resolve(...)
+  - pattern: (java.net.URI<?>[] $A)[$I].resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.net.URI $X = $E; ...; ...) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.net.URI $X = $E; ...;) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.net.URI<$A> $X = $E; ...; ...) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.net.URI<$A> $X = $E; ...;) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.net.URI<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.net.URI<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.net.URI<?> $X = $E; ...; ...) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.net.URI<?> $X = $E; ...;) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.net.URI;
+          ...
+      - pattern-inside: |
+          import java.net.*;
+          ...
+    - pattern-either:
+      - pattern: (URI $X).resolve(...)
+      - pattern: (URI<$A> $X).resolve(...)
+      - pattern: (URI<$A, $B> $X).resolve(...)
+      - pattern: (URI<?> $X).resolve(...)
+      - pattern: (URI<? extends $A> $X).resolve(...)
+      - pattern: (URI<? super $A> $X).resolve(...)
+      - pattern: (URI<?, ?> $X).resolve(...)
+      - pattern: (URI<$A, ?> $X).resolve(...)
+      - pattern: (URI<?, $B> $X).resolve(...)
+      - pattern: (URI[] $A)[$I].resolve(...)
+      - pattern: (URI<?>[] $A)[$I].resolve(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.net.URI { ... }
+      - pattern-inside: |
+          class $C extends java.net.URI<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.net.URI<$A, $B> { ... }
+      - pattern-inside: |
+          new java.net.URI(...) { ... }
+      - pattern-inside: |
+          new java.net.URI<>(...) { ... }
+      - pattern-inside: |
+          new java.net.URI<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.resolve(...)
+      - pattern: $C.this.resolve(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R resolve(...) { ... } ... }
+        - pattern-either:
+          - pattern: resolve(...)
+          - pattern: this.resolve(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.net\.URI::resolve$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.net.URI;
+          ...
+      - pattern-inside: |
+          import java.net.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^URI::resolve$
+- id: poi-java-propagator-copy--java-net-URLDecoder-decode
+  message: 'propagator/copy: java.net.URLDecoder.decode'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: java.net.URLDecoder.decode
+    pkg: java.net
+    symbol_kind: method
+    since: jdk27
+    note: decoding AFTER validation re-introduces ../, %00, CRLF (url.QueryUnescape, go.yaml L904; urllib.parse.unquote_plus)
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: java.net.URLDecoder.decode(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.net\.URLDecoder::decode$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.net.URLDecoder;
+          ...
+      - pattern-inside: |
+          import java.net.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^URLDecoder::decode$
+- id: poi-java-propagator-concat--java-nio-file-Path-resolve
+  message: 'propagator/concat: java.nio.file.Path.resolve'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: concat
+    api: java.nio.file.Path.resolve
+    pkg: java.nio.file
+    symbol_kind: method
+    since: jdk27
+    note: 'does not confine; an absolute argument replaces the base (filepath.Join, go.yaml L1001; pathlib.PurePath.joinpath);
+      typed receivers only (D22 rule 3): its producer chains matched java.net.URI.resolve (slice-8.md)'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.nio.file.Path $X).resolve(...)
+  - pattern: (java.nio.file.Path<$A> $X).resolve(...)
+  - pattern: (java.nio.file.Path<$A, $B> $X).resolve(...)
+  - pattern: (java.nio.file.Path<?> $X).resolve(...)
+  - pattern: (java.nio.file.Path<? extends $A> $X).resolve(...)
+  - pattern: (java.nio.file.Path<? super $A> $X).resolve(...)
+  - pattern: (java.nio.file.Path<?, ?> $X).resolve(...)
+  - pattern: (java.nio.file.Path<$A, ?> $X).resolve(...)
+  - pattern: (java.nio.file.Path<?, $B> $X).resolve(...)
+  - pattern: (java.nio.file.Path[] $A)[$I].resolve(...)
+  - pattern: (java.nio.file.Path<?>[] $A)[$I].resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path $X = $E; ...; ...) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path $X = $E; ...;) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path<$A> $X = $E; ...; ...) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path<$A> $X = $E; ...;) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path<?> $X = $E; ...; ...) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path<?> $X = $E; ...;) ...
+    - pattern: $X.resolve(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.nio.file.Path;
+          ...
+      - pattern-inside: |
+          import java.nio.file.*;
+          ...
+    - pattern-either:
+      - pattern: (Path $X).resolve(...)
+      - pattern: (Path<$A> $X).resolve(...)
+      - pattern: (Path<$A, $B> $X).resolve(...)
+      - pattern: (Path<?> $X).resolve(...)
+      - pattern: (Path<? extends $A> $X).resolve(...)
+      - pattern: (Path<? super $A> $X).resolve(...)
+      - pattern: (Path<?, ?> $X).resolve(...)
+      - pattern: (Path<$A, ?> $X).resolve(...)
+      - pattern: (Path<?, $B> $X).resolve(...)
+      - pattern: (Path[] $A)[$I].resolve(...)
+      - pattern: (Path<?>[] $A)[$I].resolve(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C implements java.nio.file.Path { ... }
+      - pattern-inside: |
+          class $C extends java.nio.file.Path { ... }
+      - pattern-inside: |
+          class $C implements java.nio.file.Path<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.nio.file.Path<$A> { ... }
+      - pattern-inside: |
+          class $C implements java.nio.file.Path<$A, $B> { ... }
+      - pattern-inside: |
+          class $C extends java.nio.file.Path<$A, $B> { ... }
+      - pattern-inside: |
+          new java.nio.file.Path(...) { ... }
+      - pattern-inside: |
+          new java.nio.file.Path<>(...) { ... }
+      - pattern-inside: |
+          new java.nio.file.Path<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.resolve(...)
+      - pattern: $C.this.resolve(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R resolve(...) { ... } ... }
+        - pattern-either:
+          - pattern: resolve(...)
+          - pattern: this.resolve(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.nio\.file\.Path::resolve$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.nio.file.Path;
+          ...
+      - pattern-inside: |
+          import java.nio.file.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^Path::resolve$
+- id: poi-java-propagator-concat--java-nio-file-Path-resolveSibling
+  message: 'propagator/concat: java.nio.file.Path.resolveSibling'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: concat
+    api: java.nio.file.Path.resolveSibling
+    pkg: java.nio.file
+    symbol_kind: method
+    since: jdk27
+    note: replaces the final component; `..` and an absolute argument pass (pathlib.PurePath.with_name)
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.nio.file.Path $X).resolveSibling(...)
+  - pattern: (java.nio.file.Path<$A> $X).resolveSibling(...)
+  - pattern: (java.nio.file.Path<$A, $B> $X).resolveSibling(...)
+  - pattern: (java.nio.file.Path<?> $X).resolveSibling(...)
+  - pattern: (java.nio.file.Path<? extends $A> $X).resolveSibling(...)
+  - pattern: (java.nio.file.Path<? super $A> $X).resolveSibling(...)
+  - pattern: (java.nio.file.Path<?, ?> $X).resolveSibling(...)
+  - pattern: (java.nio.file.Path<$A, ?> $X).resolveSibling(...)
+  - pattern: (java.nio.file.Path<?, $B> $X).resolveSibling(...)
+  - pattern: (java.nio.file.Path[] $A)[$I].resolveSibling(...)
+  - pattern: (java.nio.file.Path<?>[] $A)[$I].resolveSibling(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path $X = $E; ...; ...) ...
+    - pattern: $X.resolveSibling(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path $X = $E; ...;) ...
+    - pattern: $X.resolveSibling(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path<$A> $X = $E; ...; ...) ...
+    - pattern: $X.resolveSibling(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path<$A> $X = $E; ...;) ...
+    - pattern: $X.resolveSibling(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.resolveSibling(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.resolveSibling(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path<?> $X = $E; ...; ...) ...
+    - pattern: $X.resolveSibling(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.nio.file.Path<?> $X = $E; ...;) ...
+    - pattern: $X.resolveSibling(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.nio.file.Path;
+          ...
+      - pattern-inside: |
+          import java.nio.file.*;
+          ...
+    - pattern-either:
+      - pattern: (Path $X).resolveSibling(...)
+      - pattern: (Path<$A> $X).resolveSibling(...)
+      - pattern: (Path<$A, $B> $X).resolveSibling(...)
+      - pattern: (Path<?> $X).resolveSibling(...)
+      - pattern: (Path<? extends $A> $X).resolveSibling(...)
+      - pattern: (Path<? super $A> $X).resolveSibling(...)
+      - pattern: (Path<?, ?> $X).resolveSibling(...)
+      - pattern: (Path<$A, ?> $X).resolveSibling(...)
+      - pattern: (Path<?, $B> $X).resolveSibling(...)
+      - pattern: (Path[] $A)[$I].resolveSibling(...)
+      - pattern: (Path<?>[] $A)[$I].resolveSibling(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C implements java.nio.file.Path { ... }
+      - pattern-inside: |
+          class $C extends java.nio.file.Path { ... }
+      - pattern-inside: |
+          class $C implements java.nio.file.Path<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.nio.file.Path<$A> { ... }
+      - pattern-inside: |
+          class $C implements java.nio.file.Path<$A, $B> { ... }
+      - pattern-inside: |
+          class $C extends java.nio.file.Path<$A, $B> { ... }
+      - pattern-inside: |
+          new java.nio.file.Path(...) { ... }
+      - pattern-inside: |
+          new java.nio.file.Path<>(...) { ... }
+      - pattern-inside: |
+          new java.nio.file.Path<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.resolveSibling(...)
+      - pattern: $C.this.resolveSibling(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R resolveSibling(...) { ... } ... }
+        - pattern-either:
+          - pattern: resolveSibling(...)
+          - pattern: this.resolveSibling(...)
+  - patterns:
+    - pattern: $X.$P(...).resolveSibling(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(asPath|copy|createDirectories|createDirectory|createFile|createLink|createSymbolicLink|createTempDirectory|createTempFile|get|getDestination|getFileName|getName|getParent|getPath|getRoot|move|normalize|of|readSymbolicLink|relativize|resolve|resolveSibling|setAttribute|setLastModifiedTime|setOwner|setPosixFilePermissions|subpath|toAbsolutePath|toPath|toRealPath|walkFileTree|write|writeString)$
+  - patterns:
+    - pattern: $P(...).resolveSibling(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(asPath|copy|createDirectories|createDirectory|createFile|createLink|createSymbolicLink|createTempDirectory|createTempFile|get|getDestination|getFileName|getName|getParent|getPath|getRoot|move|normalize|of|readSymbolicLink|relativize|resolve|resolveSibling|setAttribute|setLastModifiedTime|setOwner|setPosixFilePermissions|subpath|toAbsolutePath|toPath|toRealPath|walkFileTree|write|writeString)$
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.nio.file.Path(...);
+        ...
+    - pattern: $X.resolveSibling(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.nio.file.Path<>(...);
+        ...
+    - pattern: $X.resolveSibling(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.nio.file.Path<$A>(...);
+        ...
+    - pattern: $X.resolveSibling(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.nio.file.Path<$A, $B>(...);
+        ...
+    - pattern: $X.resolveSibling(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.nio.file.Path;
+          ...
+      - pattern-inside: |
+          import java.nio.file.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new Path(...);
+            ...
+        - pattern: $X.resolveSibling(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Path<>(...);
+            ...
+        - pattern: $X.resolveSibling(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Path<$A>(...);
+            ...
+        - pattern: $X.resolveSibling(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Path<$A, $B>(...);
+            ...
+        - pattern: $X.resolveSibling(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.nio\.file\.Path::resolveSibling$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.nio.file.Path;
+          ...
+      - pattern-inside: |
+          import java.nio.file.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^Path::resolveSibling$
+- id: poi-java-propagator-format--java-rmi-MarshalledObject
+  message: 'propagator/format: java.rmi.MarshalledObject'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.rmi.MarshalledObject
+    pkg: java.rmi
+    symbol_kind: class
+    since: jdk27
+    note: constructing one serializes the object given into the bytes it holds (java.io.ObjectOutputStream.writeObject,
+      slice 8; encoding/gob.Encoder.Encode, go.yaml L327); judgement call 4
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: new java.rmi.MarshalledObject(...)
+  - pattern: new java.rmi.MarshalledObject<>(...)
+  - pattern: new java.rmi.MarshalledObject<$A>(...)
+  - pattern: new java.rmi.MarshalledObject<$A, $B>(...)
+  - pattern: new java.rmi.MarshalledObject(...) { ... }
+  - pattern: new java.rmi.MarshalledObject<>(...) { ... }
+  - pattern: new java.rmi.MarshalledObject<$A>(...) { ... }
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.rmi.MarshalledObject { ... }
+      - pattern-inside: |
+          class $C extends java.rmi.MarshalledObject<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.rmi.MarshalledObject<$A, $B> { ... }
+    - pattern-inside: |
+        $C(...) { ... }
+    - pattern: super(...);
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.rmi\.MarshalledObject::new$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.rmi.MarshalledObject;
+          ...
+      - pattern-inside: |
+          import java.rmi.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^MarshalledObject::new$
+- id: poi-java-propagator-format--java-text-MessageFormat-format
+  message: 'propagator/format: java.text.MessageFormat.format'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.text.MessageFormat.format
+    pkg: java.text
+    symbol_kind: method
+    since: jdk27
+    note: 'substitutes the arguments into the message pattern ({0}, {1,number}, …): the static form takes
+      the pattern as its first argument (as String.format, slice-10.md call 14; fmt.Sprintf, go.yaml L423;
+      string.Template.substitute, python.yaml L2030); judgement call 16; typed receivers only (D22 rule
+      3; slice-8.md call 32): format is a generic name (java.util.Formatter, the java.text number and
+      date formats, SLF4J''s MessageFormatter)'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: java.text.MessageFormat.format(...)
+  - pattern: (java.text.MessageFormat $X).format(...)
+  - pattern: (java.text.MessageFormat<$A> $X).format(...)
+  - pattern: (java.text.MessageFormat<$A, $B> $X).format(...)
+  - pattern: (java.text.MessageFormat<?> $X).format(...)
+  - pattern: (java.text.MessageFormat<? extends $A> $X).format(...)
+  - pattern: (java.text.MessageFormat<? super $A> $X).format(...)
+  - pattern: (java.text.MessageFormat<?, ?> $X).format(...)
+  - pattern: (java.text.MessageFormat<$A, ?> $X).format(...)
+  - pattern: (java.text.MessageFormat<?, $B> $X).format(...)
+  - pattern: (java.text.MessageFormat[] $A)[$I].format(...)
+  - pattern: (java.text.MessageFormat<?>[] $A)[$I].format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.text.MessageFormat $X = $E; ...; ...) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.text.MessageFormat $X = $E; ...;) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.text.MessageFormat<$A> $X = $E; ...; ...) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.text.MessageFormat<$A> $X = $E; ...;) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.text.MessageFormat<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.text.MessageFormat<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.text.MessageFormat<?> $X = $E; ...; ...) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.text.MessageFormat<?> $X = $E; ...;) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.text.MessageFormat;
+          ...
+      - pattern-inside: |
+          import java.text.*;
+          ...
+    - pattern-either:
+      - pattern: (MessageFormat $X).format(...)
+      - pattern: (MessageFormat<$A> $X).format(...)
+      - pattern: (MessageFormat<$A, $B> $X).format(...)
+      - pattern: (MessageFormat<?> $X).format(...)
+      - pattern: (MessageFormat<? extends $A> $X).format(...)
+      - pattern: (MessageFormat<? super $A> $X).format(...)
+      - pattern: (MessageFormat<?, ?> $X).format(...)
+      - pattern: (MessageFormat<$A, ?> $X).format(...)
+      - pattern: (MessageFormat<?, $B> $X).format(...)
+      - pattern: (MessageFormat[] $A)[$I].format(...)
+      - pattern: (MessageFormat<?>[] $A)[$I].format(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.text.MessageFormat { ... }
+      - pattern-inside: |
+          class $C extends java.text.MessageFormat<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.text.MessageFormat<$A, $B> { ... }
+      - pattern-inside: |
+          new java.text.MessageFormat(...) { ... }
+      - pattern-inside: |
+          new java.text.MessageFormat<>(...) { ... }
+      - pattern-inside: |
+          new java.text.MessageFormat<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.format(...)
+      - pattern: $C.this.format(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R format(...) { ... } ... }
+        - pattern-either:
+          - pattern: format(...)
+          - pattern: this.format(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.text\.MessageFormat::format$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.text.MessageFormat;
+          ...
+      - pattern-inside: |
+          import java.text.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^MessageFormat::format$
+- id: poi-java-propagator-format--java-util-Arrays-deepToString
+  message: 'propagator/format: java.util.Arrays.deepToString'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.util.Arrays.deepToString
+    pkg: java.util
+    symbol_kind: method
+    since: jdk27
+    note: formats the elements of an array, nested arrays included into a string (String.valueOf, slice-10.md
+      call 14; builtins.repr, python.yaml L267); judgement call 10
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: java.util.Arrays.deepToString(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.util\.Arrays::deepToString$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.Arrays;
+          ...
+      - pattern-inside: |
+          import java.util.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^Arrays::deepToString$
+- id: poi-java-propagator-format--java-util-Arrays-toString
+  message: 'propagator/format: java.util.Arrays.toString'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.util.Arrays.toString
+    pkg: java.util
+    symbol_kind: method
+    since: jdk27
+    note: formats the elements of an array (object elements through String.valueOf) into a string (String.valueOf,
+      slice-10.md call 14; builtins.repr, python.yaml L267); judgement call 10
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: java.util.Arrays.toString(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.util\.Arrays::toString$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.Arrays;
+          ...
+      - pattern-inside: |
+          import java.util.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^Arrays::toString$
+- id: poi-java-propagator-copy--java-util-Base64-Decoder-decode
+  message: 'propagator/copy: java.util.Base64.Decoder.decode'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: java.util.Base64.Decoder.decode
+    pkg: java.util
+    symbol_kind: method
+    since: jdk27
+    note: 'decodes Base64 to bytes: decoding AFTER validation re-introduces what validation removed (encoding/base64.Encoding.DecodeString,
+      go.yaml L315; base64.b64decode, python.yaml L222); judgement call 3'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.util.Base64.Decoder $X).decode(...)
+  - pattern: (java.util.Base64.Decoder<$A> $X).decode(...)
+  - pattern: (java.util.Base64.Decoder<$A, $B> $X).decode(...)
+  - pattern: (java.util.Base64.Decoder<?> $X).decode(...)
+  - pattern: (java.util.Base64.Decoder<? extends $A> $X).decode(...)
+  - pattern: (java.util.Base64.Decoder<? super $A> $X).decode(...)
+  - pattern: (java.util.Base64.Decoder<?, ?> $X).decode(...)
+  - pattern: (java.util.Base64.Decoder<$A, ?> $X).decode(...)
+  - pattern: (java.util.Base64.Decoder<?, $B> $X).decode(...)
+  - pattern: (java.util.Base64.Decoder[] $A)[$I].decode(...)
+  - pattern: (java.util.Base64.Decoder<?>[] $A)[$I].decode(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Base64.Decoder $X = $E; ...; ...) ...
+    - pattern: $X.decode(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Base64.Decoder $X = $E; ...;) ...
+    - pattern: $X.decode(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Base64.Decoder<$A> $X = $E; ...; ...) ...
+    - pattern: $X.decode(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Base64.Decoder<$A> $X = $E; ...;) ...
+    - pattern: $X.decode(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Base64.Decoder<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.decode(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Base64.Decoder<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.decode(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Base64.Decoder<?> $X = $E; ...; ...) ...
+    - pattern: $X.decode(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Base64.Decoder<?> $X = $E; ...;) ...
+    - pattern: $X.decode(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.Base64;
+          ...
+      - pattern-inside: |
+          import java.util.*;
+          ...
+    - pattern-either:
+      - pattern: (Base64.Decoder $X).decode(...)
+      - pattern: (Base64.Decoder<$A> $X).decode(...)
+      - pattern: (Base64.Decoder<$A, $B> $X).decode(...)
+      - pattern: (Base64.Decoder<?> $X).decode(...)
+      - pattern: (Base64.Decoder<? extends $A> $X).decode(...)
+      - pattern: (Base64.Decoder<? super $A> $X).decode(...)
+      - pattern: (Base64.Decoder<?, ?> $X).decode(...)
+      - pattern: (Base64.Decoder<$A, ?> $X).decode(...)
+      - pattern: (Base64.Decoder<?, $B> $X).decode(...)
+      - pattern: (Base64.Decoder[] $A)[$I].decode(...)
+      - pattern: (Base64.Decoder<?>[] $A)[$I].decode(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.Base64.Decoder;
+          ...
+      - pattern-inside: |
+          import java.util.Base64.*;
+          ...
+    - pattern-either:
+      - pattern: (Decoder $X).decode(...)
+      - pattern: (Decoder<$A> $X).decode(...)
+      - pattern: (Decoder<$A, $B> $X).decode(...)
+      - pattern: (Decoder<?> $X).decode(...)
+      - pattern: (Decoder<? extends $A> $X).decode(...)
+      - pattern: (Decoder<? super $A> $X).decode(...)
+      - pattern: (Decoder<?, ?> $X).decode(...)
+      - pattern: (Decoder<$A, ?> $X).decode(...)
+      - pattern: (Decoder<?, $B> $X).decode(...)
+      - pattern: (Decoder[] $A)[$I].decode(...)
+      - pattern: (Decoder<?>[] $A)[$I].decode(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.util.Base64.Decoder { ... }
+      - pattern-inside: |
+          class $C extends java.util.Base64.Decoder<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.util.Base64.Decoder<$A, $B> { ... }
+      - pattern-inside: |
+          new java.util.Base64.Decoder(...) { ... }
+      - pattern-inside: |
+          new java.util.Base64.Decoder<>(...) { ... }
+      - pattern-inside: |
+          new java.util.Base64.Decoder<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.decode(...)
+      - pattern: $C.this.decode(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R decode(...) { ... } ... }
+        - pattern-either:
+          - pattern: decode(...)
+          - pattern: this.decode(...)
+  - patterns:
+    - pattern: $X.$P(...).decode(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(getDecoder|getMimeDecoder|getUrlDecoder)$
+  - patterns:
+    - pattern: $P(...).decode(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(getDecoder|getMimeDecoder|getUrlDecoder)$
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.util.Base64.Decoder(...);
+        ...
+    - pattern: $X.decode(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.util.Base64.Decoder<>(...);
+        ...
+    - pattern: $X.decode(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.util.Base64.Decoder<$A>(...);
+        ...
+    - pattern: $X.decode(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.util.Base64.Decoder<$A, $B>(...);
+        ...
+    - pattern: $X.decode(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.Base64;
+          ...
+      - pattern-inside: |
+          import java.util.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new Base64.Decoder(...);
+            ...
+        - pattern: $X.decode(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Base64.Decoder<>(...);
+            ...
+        - pattern: $X.decode(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Base64.Decoder<$A>(...);
+            ...
+        - pattern: $X.decode(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Base64.Decoder<$A, $B>(...);
+            ...
+        - pattern: $X.decode(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.Base64.Decoder;
+          ...
+      - pattern-inside: |
+          import java.util.Base64.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new Decoder(...);
+            ...
+        - pattern: $X.decode(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Decoder<>(...);
+            ...
+        - pattern: $X.decode(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Decoder<$A>(...);
+            ...
+        - pattern: $X.decode(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Decoder<$A, $B>(...);
+            ...
+        - pattern: $X.decode(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.util\.Base64\.Decoder::decode$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.Base64;
+          ...
+      - pattern-inside: |
+          import java.util.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^Base64\.Decoder::decode$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.Base64.Decoder;
+          ...
+      - pattern-inside: |
+          import java.util.Base64.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^Decoder::decode$
+- id: poi-java-propagator-format--java-util-Formatter-format
+  message: 'propagator/format: java.util.Formatter.format'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.util.Formatter.format
+    pkg: java.util
+    symbol_kind: method
+    since: jdk27
+    note: 'formats values into the formatter''s destination by a format string (as String.format, slice-10.md
+      call 14; fmt.Sprintf, go.yaml L423); when the destination is a file opened by the File or file-name
+      constructors, the write happens here too (judgement call 7); typed receivers only (D22 rule 3; slice-8.md
+      call 32): format is a generic name (java.text formats, SLF4J''s MessageFormatter, Log4j''s formatters),
+      and the twin java.util.logging.Formatter has a format method'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.util.Formatter $X).format(...)
+  - pattern: (java.util.Formatter<$A> $X).format(...)
+  - pattern: (java.util.Formatter<$A, $B> $X).format(...)
+  - pattern: (java.util.Formatter<?> $X).format(...)
+  - pattern: (java.util.Formatter<? extends $A> $X).format(...)
+  - pattern: (java.util.Formatter<? super $A> $X).format(...)
+  - pattern: (java.util.Formatter<?, ?> $X).format(...)
+  - pattern: (java.util.Formatter<$A, ?> $X).format(...)
+  - pattern: (java.util.Formatter<?, $B> $X).format(...)
+  - pattern: (java.util.Formatter[] $A)[$I].format(...)
+  - pattern: (java.util.Formatter<?>[] $A)[$I].format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Formatter $X = $E; ...; ...) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Formatter $X = $E; ...;) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Formatter<$A> $X = $E; ...; ...) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Formatter<$A> $X = $E; ...;) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Formatter<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Formatter<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Formatter<?> $X = $E; ...; ...) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.Formatter<?> $X = $E; ...;) ...
+    - pattern: $X.format(...)
+  - patterns:
+    - pattern-inside: |
+        import java.util.Formatter;
+        ...
+    - pattern-either:
+      - pattern: (Formatter $X).format(...)
+      - pattern: (Formatter<$A> $X).format(...)
+      - pattern: (Formatter<$A, $B> $X).format(...)
+      - pattern: (Formatter<?> $X).format(...)
+      - pattern: (Formatter<? extends $A> $X).format(...)
+      - pattern: (Formatter<? super $A> $X).format(...)
+      - pattern: (Formatter<?, ?> $X).format(...)
+      - pattern: (Formatter<$A, ?> $X).format(...)
+      - pattern: (Formatter<?, $B> $X).format(...)
+      - pattern: (Formatter[] $A)[$I].format(...)
+      - pattern: (Formatter<?>[] $A)[$I].format(...)
+    - pattern-not-inside: |
+        import java.util.logging.Formatter;
+        ...
+  - patterns:
+    - pattern-inside: |
+        import java.util.*;
+        ...
+    - pattern-either:
+      - pattern: (Formatter $X).format(...)
+      - pattern: (Formatter<$A> $X).format(...)
+      - pattern: (Formatter<$A, $B> $X).format(...)
+      - pattern: (Formatter<?> $X).format(...)
+      - pattern: (Formatter<? extends $A> $X).format(...)
+      - pattern: (Formatter<? super $A> $X).format(...)
+      - pattern: (Formatter<?, ?> $X).format(...)
+      - pattern: (Formatter<$A, ?> $X).format(...)
+      - pattern: (Formatter<?, $B> $X).format(...)
+      - pattern: (Formatter[] $A)[$I].format(...)
+      - pattern: (Formatter<?>[] $A)[$I].format(...)
+    - pattern-not-inside: |
+        import java.util.logging.Formatter;
+        ...
+    - pattern-not-inside: |
+        import java.util.logging.*;
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.util.Formatter { ... }
+      - pattern-inside: |
+          class $C extends java.util.Formatter<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.util.Formatter<$A, $B> { ... }
+      - pattern-inside: |
+          new java.util.Formatter(...) { ... }
+      - pattern-inside: |
+          new java.util.Formatter<>(...) { ... }
+      - pattern-inside: |
+          new java.util.Formatter<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.format(...)
+      - pattern: $C.this.format(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R format(...) { ... } ... }
+        - pattern-either:
+          - pattern: format(...)
+          - pattern: this.format(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.util\.Formatter::format$
+  - patterns:
+    - pattern-inside: |
+        import java.util.Formatter;
+        ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^Formatter::format$
+    - pattern-not-inside: |
+        import java.util.logging.Formatter;
+        ...
+  - patterns:
+    - pattern-inside: |
+        import java.util.*;
+        ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^Formatter::format$
+    - pattern-not-inside: |
+        import java.util.logging.Formatter;
+        ...
+    - pattern-not-inside: |
+        import java.util.logging.*;
+        ...
+- id: poi-java-propagator-copy--java-util-HexFormat-parseHex
+  message: 'propagator/copy: java.util.HexFormat.parseHex'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: java.util.HexFormat.parseHex
+    pkg: java.util
+    symbol_kind: method
+    since: jdk27
+    note: decodes a hexadecimal string to bytes, optionally with delimiters, prefixes and suffixes (release
+      17+) (encoding/hex.DecodeString, go.yaml L330; binascii.unhexlify, python.yaml L238); judgement
+      call 3
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.util.HexFormat $X).parseHex(...)
+  - pattern: (java.util.HexFormat<$A> $X).parseHex(...)
+  - pattern: (java.util.HexFormat<$A, $B> $X).parseHex(...)
+  - pattern: (java.util.HexFormat<?> $X).parseHex(...)
+  - pattern: (java.util.HexFormat<? extends $A> $X).parseHex(...)
+  - pattern: (java.util.HexFormat<? super $A> $X).parseHex(...)
+  - pattern: (java.util.HexFormat<?, ?> $X).parseHex(...)
+  - pattern: (java.util.HexFormat<$A, ?> $X).parseHex(...)
+  - pattern: (java.util.HexFormat<?, $B> $X).parseHex(...)
+  - pattern: (java.util.HexFormat[] $A)[$I].parseHex(...)
+  - pattern: (java.util.HexFormat<?>[] $A)[$I].parseHex(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.HexFormat $X = $E; ...; ...) ...
+    - pattern: $X.parseHex(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.HexFormat $X = $E; ...;) ...
+    - pattern: $X.parseHex(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.HexFormat<$A> $X = $E; ...; ...) ...
+    - pattern: $X.parseHex(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.HexFormat<$A> $X = $E; ...;) ...
+    - pattern: $X.parseHex(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.HexFormat<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.parseHex(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.HexFormat<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.parseHex(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.HexFormat<?> $X = $E; ...; ...) ...
+    - pattern: $X.parseHex(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.HexFormat<?> $X = $E; ...;) ...
+    - pattern: $X.parseHex(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.HexFormat;
+          ...
+      - pattern-inside: |
+          import java.util.*;
+          ...
+    - pattern-either:
+      - pattern: (HexFormat $X).parseHex(...)
+      - pattern: (HexFormat<$A> $X).parseHex(...)
+      - pattern: (HexFormat<$A, $B> $X).parseHex(...)
+      - pattern: (HexFormat<?> $X).parseHex(...)
+      - pattern: (HexFormat<? extends $A> $X).parseHex(...)
+      - pattern: (HexFormat<? super $A> $X).parseHex(...)
+      - pattern: (HexFormat<?, ?> $X).parseHex(...)
+      - pattern: (HexFormat<$A, ?> $X).parseHex(...)
+      - pattern: (HexFormat<?, $B> $X).parseHex(...)
+      - pattern: (HexFormat[] $A)[$I].parseHex(...)
+      - pattern: (HexFormat<?>[] $A)[$I].parseHex(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.util.HexFormat { ... }
+      - pattern-inside: |
+          class $C extends java.util.HexFormat<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.util.HexFormat<$A, $B> { ... }
+      - pattern-inside: |
+          new java.util.HexFormat(...) { ... }
+      - pattern-inside: |
+          new java.util.HexFormat<>(...) { ... }
+      - pattern-inside: |
+          new java.util.HexFormat<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.parseHex(...)
+      - pattern: $C.this.parseHex(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R parseHex(...) { ... } ... }
+        - pattern-either:
+          - pattern: parseHex(...)
+          - pattern: this.parseHex(...)
+  - patterns:
+    - pattern: $X.$P(...).parseHex(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(of|ofDelimiter|withDelimiter|withLowerCase|withPrefix|withSuffix|withUpperCase)$
+  - patterns:
+    - pattern: $P(...).parseHex(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(of|ofDelimiter|withDelimiter|withLowerCase|withPrefix|withSuffix|withUpperCase)$
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.util.HexFormat(...);
+        ...
+    - pattern: $X.parseHex(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.util.HexFormat<>(...);
+        ...
+    - pattern: $X.parseHex(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.util.HexFormat<$A>(...);
+        ...
+    - pattern: $X.parseHex(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.util.HexFormat<$A, $B>(...);
+        ...
+    - pattern: $X.parseHex(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.HexFormat;
+          ...
+      - pattern-inside: |
+          import java.util.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new HexFormat(...);
+            ...
+        - pattern: $X.parseHex(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new HexFormat<>(...);
+            ...
+        - pattern: $X.parseHex(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new HexFormat<$A>(...);
+            ...
+        - pattern: $X.parseHex(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new HexFormat<$A, $B>(...);
+            ...
+        - pattern: $X.parseHex(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.util\.HexFormat::parseHex$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.HexFormat;
+          ...
+      - pattern-inside: |
+          import java.util.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^HexFormat::parseHex$
+- id: poi-java-propagator-format--java-util-Objects-toString
+  message: 'propagator/format: java.util.Objects.toString'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: java.util.Objects.toString
+    pkg: java.util
+    symbol_kind: method
+    since: jdk27
+    note: 'formats a value into a string: String.valueOf(o), or the default given for null (read in the
+      pinned JDK) (String.valueOf, slice-10.md call 14; builtins.str, python.yaml L269); judgement call
+      10'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: java.util.Objects.toString(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.util\.Objects::toString$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.Objects;
+          ...
+      - pattern-inside: |
+          import java.util.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^Objects::toString$
+- id: poi-java-propagator-copy--java-util-zip-GZIPInputStream
+  message: 'propagator/copy: java.util.zip.GZIPInputStream'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: java.util.zip.GZIPInputStream
+    pkg: java.util.zip
+    symbol_kind: class
+    since: jdk27
+    note: 'decompression bomb: bound the output (compress/gzip.NewReader, go.yaml L36)'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: new java.util.zip.GZIPInputStream(...)
+  - pattern: new java.util.zip.GZIPInputStream<>(...)
+  - pattern: new java.util.zip.GZIPInputStream<$A>(...)
+  - pattern: new java.util.zip.GZIPInputStream<$A, $B>(...)
+  - pattern: new java.util.zip.GZIPInputStream(...) { ... }
+  - pattern: new java.util.zip.GZIPInputStream<>(...) { ... }
+  - pattern: new java.util.zip.GZIPInputStream<$A>(...) { ... }
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.util.zip.GZIPInputStream { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.GZIPInputStream<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.GZIPInputStream<$A, $B> { ... }
+    - pattern-inside: |
+        $C(...) { ... }
+    - pattern: super(...);
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.util\.zip\.GZIPInputStream::new$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.zip.GZIPInputStream;
+          ...
+      - pattern-inside: |
+          import java.util.zip.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^GZIPInputStream::new$
+- id: poi-java-propagator-copy--java-util-zip-Inflater-inflate
+  message: 'propagator/copy: java.util.zip.Inflater.inflate'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: java.util.zip.Inflater.inflate
+    pkg: java.util.zip
+    symbol_kind: method
+    since: jdk27
+    note: 'in-memory decompression of attacker bytes into the buffer argument (the int return is a count)
+      — decompression bomb: bound the output (bz2.BZ2Decompressor.decompress precedent)'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (java.util.zip.Inflater $X).inflate(...)
+  - pattern: (java.util.zip.Inflater<$A> $X).inflate(...)
+  - pattern: (java.util.zip.Inflater<$A, $B> $X).inflate(...)
+  - pattern: (java.util.zip.Inflater<?> $X).inflate(...)
+  - pattern: (java.util.zip.Inflater<? extends $A> $X).inflate(...)
+  - pattern: (java.util.zip.Inflater<? super $A> $X).inflate(...)
+  - pattern: (java.util.zip.Inflater<?, ?> $X).inflate(...)
+  - pattern: (java.util.zip.Inflater<$A, ?> $X).inflate(...)
+  - pattern: (java.util.zip.Inflater<?, $B> $X).inflate(...)
+  - pattern: (java.util.zip.Inflater[] $A)[$I].inflate(...)
+  - pattern: (java.util.zip.Inflater<?>[] $A)[$I].inflate(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.zip.Inflater $X = $E; ...; ...) ...
+    - pattern: $X.inflate(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.zip.Inflater $X = $E; ...;) ...
+    - pattern: $X.inflate(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.zip.Inflater<$A> $X = $E; ...; ...) ...
+    - pattern: $X.inflate(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.zip.Inflater<$A> $X = $E; ...;) ...
+    - pattern: $X.inflate(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.zip.Inflater<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.inflate(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.zip.Inflater<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.inflate(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.zip.Inflater<?> $X = $E; ...; ...) ...
+    - pattern: $X.inflate(...)
+  - patterns:
+    - pattern-inside: |
+        for (java.util.zip.Inflater<?> $X = $E; ...;) ...
+    - pattern: $X.inflate(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.zip.Inflater;
+          ...
+      - pattern-inside: |
+          import java.util.zip.*;
+          ...
+    - pattern-either:
+      - pattern: (Inflater $X).inflate(...)
+      - pattern: (Inflater<$A> $X).inflate(...)
+      - pattern: (Inflater<$A, $B> $X).inflate(...)
+      - pattern: (Inflater<?> $X).inflate(...)
+      - pattern: (Inflater<? extends $A> $X).inflate(...)
+      - pattern: (Inflater<? super $A> $X).inflate(...)
+      - pattern: (Inflater<?, ?> $X).inflate(...)
+      - pattern: (Inflater<$A, ?> $X).inflate(...)
+      - pattern: (Inflater<?, $B> $X).inflate(...)
+      - pattern: (Inflater[] $A)[$I].inflate(...)
+      - pattern: (Inflater<?>[] $A)[$I].inflate(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.util.zip.Inflater { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.Inflater<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.Inflater<$A, $B> { ... }
+      - pattern-inside: |
+          new java.util.zip.Inflater(...) { ... }
+      - pattern-inside: |
+          new java.util.zip.Inflater<>(...) { ... }
+      - pattern-inside: |
+          new java.util.zip.Inflater<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.inflate(...)
+      - pattern: $C.this.inflate(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R inflate(...) { ... } ... }
+        - pattern-either:
+          - pattern: inflate(...)
+          - pattern: this.inflate(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.util.zip.Inflater(...);
+        ...
+    - pattern: $X.inflate(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.util.zip.Inflater<>(...);
+        ...
+    - pattern: $X.inflate(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.util.zip.Inflater<$A>(...);
+        ...
+    - pattern: $X.inflate(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new java.util.zip.Inflater<$A, $B>(...);
+        ...
+    - pattern: $X.inflate(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.zip.Inflater;
+          ...
+      - pattern-inside: |
+          import java.util.zip.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new Inflater(...);
+            ...
+        - pattern: $X.inflate(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Inflater<>(...);
+            ...
+        - pattern: $X.inflate(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Inflater<$A>(...);
+            ...
+        - pattern: $X.inflate(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Inflater<$A, $B>(...);
+            ...
+        - pattern: $X.inflate(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.util.jar.JarInputStream { ... }
+      - pattern-inside: |
+          class $C extends java.util.jar.JarInputStream<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.util.jar.JarInputStream<$A, $B> { ... }
+      - pattern-inside: |
+          new java.util.jar.JarInputStream(...) { ... }
+      - pattern-inside: |
+          new java.util.jar.JarInputStream<>(...) { ... }
+      - pattern-inside: |
+          new java.util.jar.JarInputStream<$A>(...) { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.GZIPInputStream { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.GZIPInputStream<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.GZIPInputStream<$A, $B> { ... }
+      - pattern-inside: |
+          new java.util.zip.GZIPInputStream(...) { ... }
+      - pattern-inside: |
+          new java.util.zip.GZIPInputStream<>(...) { ... }
+      - pattern-inside: |
+          new java.util.zip.GZIPInputStream<$A>(...) { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.InflaterInputStream { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.InflaterInputStream<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.InflaterInputStream<$A, $B> { ... }
+      - pattern-inside: |
+          new java.util.zip.InflaterInputStream(...) { ... }
+      - pattern-inside: |
+          new java.util.zip.InflaterInputStream<>(...) { ... }
+      - pattern-inside: |
+          new java.util.zip.InflaterInputStream<$A>(...) { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.ZipInputStream { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.ZipInputStream<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.ZipInputStream<$A, $B> { ... }
+      - pattern-inside: |
+          new java.util.zip.ZipInputStream(...) { ... }
+      - pattern-inside: |
+          new java.util.zip.ZipInputStream<>(...) { ... }
+      - pattern-inside: |
+          new java.util.zip.ZipInputStream<$A>(...) { ... }
+    - pattern-either:
+      - pattern: inf.inflate(...)
+      - pattern: this.inf.inflate(...)
+      - pattern: super.inf.inflate(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.util.zip.InflaterOutputStream { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.InflaterOutputStream<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.InflaterOutputStream<$A, $B> { ... }
+      - pattern-inside: |
+          new java.util.zip.InflaterOutputStream(...) { ... }
+      - pattern-inside: |
+          new java.util.zip.InflaterOutputStream<>(...) { ... }
+      - pattern-inside: |
+          new java.util.zip.InflaterOutputStream<$A>(...) { ... }
+    - pattern-either:
+      - pattern: inf.inflate(...)
+      - pattern: this.inf.inflate(...)
+      - pattern: super.inf.inflate(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.util\.zip\.Inflater::inflate$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.zip.Inflater;
+          ...
+      - pattern-inside: |
+          import java.util.zip.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^Inflater::inflate$
+- id: poi-java-propagator-copy--java-util-zip-InflaterInputStream
+  message: 'propagator/copy: java.util.zip.InflaterInputStream'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: java.util.zip.InflaterInputStream
+    pkg: java.util.zip
+    symbol_kind: class
+    since: jdk27
+    note: 'decompression bomb: bound the output (compress/flate.NewReader, go.yaml L34)'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: new java.util.zip.InflaterInputStream(...)
+  - pattern: new java.util.zip.InflaterInputStream<>(...)
+  - pattern: new java.util.zip.InflaterInputStream<$A>(...)
+  - pattern: new java.util.zip.InflaterInputStream<$A, $B>(...)
+  - pattern: new java.util.zip.InflaterInputStream(...) { ... }
+  - pattern: new java.util.zip.InflaterInputStream<>(...) { ... }
+  - pattern: new java.util.zip.InflaterInputStream<$A>(...) { ... }
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends java.util.zip.InflaterInputStream { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.InflaterInputStream<$A> { ... }
+      - pattern-inside: |
+          class $C extends java.util.zip.InflaterInputStream<$A, $B> { ... }
+    - pattern-inside: |
+        $C(...) { ... }
+    - pattern: super(...);
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^java\.util\.zip\.InflaterInputStream::new$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import java.util.zip.InflaterInputStream;
+          ...
+      - pattern-inside: |
+          import java.util.zip.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^InflaterInputStream::new$
+- id: poi-java-propagator-format--javax-sql-rowset-WebRowSet-writeXml
+  message: 'propagator/format: javax.sql.rowset.WebRowSet.writeXml'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: javax.sql.rowset.WebRowSet.writeXml
+    pkg: javax.sql.rowset
+    symbol_kind: method
+    since: jdk27
+    note: formats the rowset (its properties, metadata and rows, after populating it from a ResultSet
+      in the two-argument overloads) as WebRowSet XML into the stream or writer given (encoding/xml.Encoder.Encode,
+      go.yaml L351); judgement call 11
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (javax.sql.rowset.WebRowSet $X).writeXml(...)
+  - pattern: (javax.sql.rowset.WebRowSet<$A> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.WebRowSet<$A, $B> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.WebRowSet<?> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.WebRowSet<? extends $A> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.WebRowSet<? super $A> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.WebRowSet<?, ?> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.WebRowSet<$A, ?> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.WebRowSet<?, $B> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.WebRowSet[] $A)[$I].writeXml(...)
+  - pattern: (javax.sql.rowset.WebRowSet<?>[] $A)[$I].writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.WebRowSet $X = $E; ...; ...) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.WebRowSet $X = $E; ...;) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.WebRowSet<$A> $X = $E; ...; ...) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.WebRowSet<$A> $X = $E; ...;) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.WebRowSet<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.WebRowSet<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.WebRowSet<?> $X = $E; ...; ...) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.WebRowSet<?> $X = $E; ...;) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.sql.rowset.WebRowSet;
+          ...
+      - pattern-inside: |
+          import javax.sql.rowset.*;
+          ...
+    - pattern-either:
+      - pattern: (WebRowSet $X).writeXml(...)
+      - pattern: (WebRowSet<$A> $X).writeXml(...)
+      - pattern: (WebRowSet<$A, $B> $X).writeXml(...)
+      - pattern: (WebRowSet<?> $X).writeXml(...)
+      - pattern: (WebRowSet<? extends $A> $X).writeXml(...)
+      - pattern: (WebRowSet<? super $A> $X).writeXml(...)
+      - pattern: (WebRowSet<?, ?> $X).writeXml(...)
+      - pattern: (WebRowSet<$A, ?> $X).writeXml(...)
+      - pattern: (WebRowSet<?, $B> $X).writeXml(...)
+      - pattern: (WebRowSet[] $A)[$I].writeXml(...)
+      - pattern: (WebRowSet<?>[] $A)[$I].writeXml(...)
+  - pattern: (javax.sql.rowset.FilteredRowSet $X).writeXml(...)
+  - pattern: (javax.sql.rowset.FilteredRowSet<$A> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.FilteredRowSet<$A, $B> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.FilteredRowSet<?> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.FilteredRowSet<? extends $A> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.FilteredRowSet<? super $A> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.FilteredRowSet<?, ?> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.FilteredRowSet<$A, ?> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.FilteredRowSet<?, $B> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.FilteredRowSet[] $A)[$I].writeXml(...)
+  - pattern: (javax.sql.rowset.FilteredRowSet<?>[] $A)[$I].writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.FilteredRowSet $X = $E; ...; ...) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.FilteredRowSet $X = $E; ...;) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.FilteredRowSet<$A> $X = $E; ...; ...) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.FilteredRowSet<$A> $X = $E; ...;) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.FilteredRowSet<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.FilteredRowSet<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.FilteredRowSet<?> $X = $E; ...; ...) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.FilteredRowSet<?> $X = $E; ...;) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.sql.rowset.FilteredRowSet;
+          ...
+      - pattern-inside: |
+          import javax.sql.rowset.*;
+          ...
+    - pattern-either:
+      - pattern: (FilteredRowSet $X).writeXml(...)
+      - pattern: (FilteredRowSet<$A> $X).writeXml(...)
+      - pattern: (FilteredRowSet<$A, $B> $X).writeXml(...)
+      - pattern: (FilteredRowSet<?> $X).writeXml(...)
+      - pattern: (FilteredRowSet<? extends $A> $X).writeXml(...)
+      - pattern: (FilteredRowSet<? super $A> $X).writeXml(...)
+      - pattern: (FilteredRowSet<?, ?> $X).writeXml(...)
+      - pattern: (FilteredRowSet<$A, ?> $X).writeXml(...)
+      - pattern: (FilteredRowSet<?, $B> $X).writeXml(...)
+      - pattern: (FilteredRowSet[] $A)[$I].writeXml(...)
+      - pattern: (FilteredRowSet<?>[] $A)[$I].writeXml(...)
+  - pattern: (javax.sql.rowset.JoinRowSet $X).writeXml(...)
+  - pattern: (javax.sql.rowset.JoinRowSet<$A> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.JoinRowSet<$A, $B> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.JoinRowSet<?> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.JoinRowSet<? extends $A> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.JoinRowSet<? super $A> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.JoinRowSet<?, ?> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.JoinRowSet<$A, ?> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.JoinRowSet<?, $B> $X).writeXml(...)
+  - pattern: (javax.sql.rowset.JoinRowSet[] $A)[$I].writeXml(...)
+  - pattern: (javax.sql.rowset.JoinRowSet<?>[] $A)[$I].writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.JoinRowSet $X = $E; ...; ...) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.JoinRowSet $X = $E; ...;) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.JoinRowSet<$A> $X = $E; ...; ...) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.JoinRowSet<$A> $X = $E; ...;) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.JoinRowSet<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.JoinRowSet<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.JoinRowSet<?> $X = $E; ...; ...) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.sql.rowset.JoinRowSet<?> $X = $E; ...;) ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.sql.rowset.JoinRowSet;
+          ...
+      - pattern-inside: |
+          import javax.sql.rowset.*;
+          ...
+    - pattern-either:
+      - pattern: (JoinRowSet $X).writeXml(...)
+      - pattern: (JoinRowSet<$A> $X).writeXml(...)
+      - pattern: (JoinRowSet<$A, $B> $X).writeXml(...)
+      - pattern: (JoinRowSet<?> $X).writeXml(...)
+      - pattern: (JoinRowSet<? extends $A> $X).writeXml(...)
+      - pattern: (JoinRowSet<? super $A> $X).writeXml(...)
+      - pattern: (JoinRowSet<?, ?> $X).writeXml(...)
+      - pattern: (JoinRowSet<$A, ?> $X).writeXml(...)
+      - pattern: (JoinRowSet<?, $B> $X).writeXml(...)
+      - pattern: (JoinRowSet[] $A)[$I].writeXml(...)
+      - pattern: (JoinRowSet<?>[] $A)[$I].writeXml(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C implements javax.sql.rowset.WebRowSet { ... }
+      - pattern-inside: |
+          class $C extends javax.sql.rowset.WebRowSet { ... }
+      - pattern-inside: |
+          class $C implements javax.sql.rowset.WebRowSet<$A> { ... }
+      - pattern-inside: |
+          class $C extends javax.sql.rowset.WebRowSet<$A> { ... }
+      - pattern-inside: |
+          class $C implements javax.sql.rowset.WebRowSet<$A, $B> { ... }
+      - pattern-inside: |
+          class $C extends javax.sql.rowset.WebRowSet<$A, $B> { ... }
+      - pattern-inside: |
+          new javax.sql.rowset.WebRowSet(...) { ... }
+      - pattern-inside: |
+          new javax.sql.rowset.WebRowSet<>(...) { ... }
+      - pattern-inside: |
+          new javax.sql.rowset.WebRowSet<$A>(...) { ... }
+      - pattern-inside: |
+          class $C implements javax.sql.rowset.FilteredRowSet { ... }
+      - pattern-inside: |
+          class $C extends javax.sql.rowset.FilteredRowSet { ... }
+      - pattern-inside: |
+          class $C implements javax.sql.rowset.FilteredRowSet<$A> { ... }
+      - pattern-inside: |
+          class $C extends javax.sql.rowset.FilteredRowSet<$A> { ... }
+      - pattern-inside: |
+          class $C implements javax.sql.rowset.FilteredRowSet<$A, $B> { ... }
+      - pattern-inside: |
+          class $C extends javax.sql.rowset.FilteredRowSet<$A, $B> { ... }
+      - pattern-inside: |
+          new javax.sql.rowset.FilteredRowSet(...) { ... }
+      - pattern-inside: |
+          new javax.sql.rowset.FilteredRowSet<>(...) { ... }
+      - pattern-inside: |
+          new javax.sql.rowset.FilteredRowSet<$A>(...) { ... }
+      - pattern-inside: |
+          class $C implements javax.sql.rowset.JoinRowSet { ... }
+      - pattern-inside: |
+          class $C extends javax.sql.rowset.JoinRowSet { ... }
+      - pattern-inside: |
+          class $C implements javax.sql.rowset.JoinRowSet<$A> { ... }
+      - pattern-inside: |
+          class $C extends javax.sql.rowset.JoinRowSet<$A> { ... }
+      - pattern-inside: |
+          class $C implements javax.sql.rowset.JoinRowSet<$A, $B> { ... }
+      - pattern-inside: |
+          class $C extends javax.sql.rowset.JoinRowSet<$A, $B> { ... }
+      - pattern-inside: |
+          new javax.sql.rowset.JoinRowSet(...) { ... }
+      - pattern-inside: |
+          new javax.sql.rowset.JoinRowSet<>(...) { ... }
+      - pattern-inside: |
+          new javax.sql.rowset.JoinRowSet<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.writeXml(...)
+      - pattern: $C.this.writeXml(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R writeXml(...) { ... } ... }
+        - pattern-either:
+          - pattern: writeXml(...)
+          - pattern: this.writeXml(...)
+  - patterns:
+    - pattern: $X.$P(...).writeXml(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(createFilteredRowSet|createJoinRowSet|createWebRowSet)$
+  - patterns:
+    - pattern: $P(...).writeXml(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(createFilteredRowSet|createJoinRowSet|createWebRowSet)$
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.sql.rowset.WebRowSet(...);
+        ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.sql.rowset.WebRowSet<>(...);
+        ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.sql.rowset.WebRowSet<$A>(...);
+        ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.sql.rowset.WebRowSet<$A, $B>(...);
+        ...
+    - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.sql.rowset.WebRowSet;
+          ...
+      - pattern-inside: |
+          import javax.sql.rowset.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new WebRowSet(...);
+            ...
+        - pattern: $X.writeXml(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new WebRowSet<>(...);
+            ...
+        - pattern: $X.writeXml(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new WebRowSet<$A>(...);
+            ...
+        - pattern: $X.writeXml(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new WebRowSet<$A, $B>(...);
+            ...
+        - pattern: $X.writeXml(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^javax\.sql\.rowset\.WebRowSet::writeXml$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.sql.rowset.WebRowSet;
+          ...
+      - pattern-inside: |
+          import javax.sql.rowset.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^WebRowSet::writeXml$
+- id: poi-java-propagator-format--javax-xml-bind-Binder-marshal
+  message: 'propagator/format: javax.xml.bind.Binder.marshal'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: javax.xml.bind.Binder.marshal
+    pkg: javax.xml.bind
+    symbol_kind: method
+    since: jdk27
+    note: serializes the object as XML into the DOM node argument and associates them (encoding/xml.Encoder.Encode,
+      go.yaml L351)
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (javax.xml.bind.Binder $X).marshal(...)
+  - pattern: (javax.xml.bind.Binder<$A> $X).marshal(...)
+  - pattern: (javax.xml.bind.Binder<$A, $B> $X).marshal(...)
+  - pattern: (javax.xml.bind.Binder<?> $X).marshal(...)
+  - pattern: (javax.xml.bind.Binder<? extends $A> $X).marshal(...)
+  - pattern: (javax.xml.bind.Binder<? super $A> $X).marshal(...)
+  - pattern: (javax.xml.bind.Binder<?, ?> $X).marshal(...)
+  - pattern: (javax.xml.bind.Binder<$A, ?> $X).marshal(...)
+  - pattern: (javax.xml.bind.Binder<?, $B> $X).marshal(...)
+  - pattern: (javax.xml.bind.Binder[] $A)[$I].marshal(...)
+  - pattern: (javax.xml.bind.Binder<?>[] $A)[$I].marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Binder $X = $E; ...; ...) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Binder $X = $E; ...;) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Binder<$A> $X = $E; ...; ...) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Binder<$A> $X = $E; ...;) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Binder<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Binder<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Binder<?> $X = $E; ...; ...) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Binder<?> $X = $E; ...;) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.xml.bind.Binder;
+          ...
+      - pattern-inside: |
+          import javax.xml.bind.*;
+          ...
+    - pattern-either:
+      - pattern: (Binder $X).marshal(...)
+      - pattern: (Binder<$A> $X).marshal(...)
+      - pattern: (Binder<$A, $B> $X).marshal(...)
+      - pattern: (Binder<?> $X).marshal(...)
+      - pattern: (Binder<? extends $A> $X).marshal(...)
+      - pattern: (Binder<? super $A> $X).marshal(...)
+      - pattern: (Binder<?, ?> $X).marshal(...)
+      - pattern: (Binder<$A, ?> $X).marshal(...)
+      - pattern: (Binder<?, $B> $X).marshal(...)
+      - pattern: (Binder[] $A)[$I].marshal(...)
+      - pattern: (Binder<?>[] $A)[$I].marshal(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends javax.xml.bind.Binder { ... }
+      - pattern-inside: |
+          class $C extends javax.xml.bind.Binder<$A> { ... }
+      - pattern-inside: |
+          class $C extends javax.xml.bind.Binder<$A, $B> { ... }
+      - pattern-inside: |
+          new javax.xml.bind.Binder(...) { ... }
+      - pattern-inside: |
+          new javax.xml.bind.Binder<>(...) { ... }
+      - pattern-inside: |
+          new javax.xml.bind.Binder<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.marshal(...)
+      - pattern: $C.this.marshal(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R marshal(...) { ... } ... }
+        - pattern-either:
+          - pattern: marshal(...)
+          - pattern: this.marshal(...)
+  - patterns:
+    - pattern: $X.$P(...).marshal(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(createBinder)$
+  - patterns:
+    - pattern: $P(...).marshal(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(createBinder)$
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.xml.bind.Binder(...);
+        ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.xml.bind.Binder<>(...);
+        ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.xml.bind.Binder<$A>(...);
+        ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.xml.bind.Binder<$A, $B>(...);
+        ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.xml.bind.Binder;
+          ...
+      - pattern-inside: |
+          import javax.xml.bind.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new Binder(...);
+            ...
+        - pattern: $X.marshal(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Binder<>(...);
+            ...
+        - pattern: $X.marshal(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Binder<$A>(...);
+            ...
+        - pattern: $X.marshal(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Binder<$A, $B>(...);
+            ...
+        - pattern: $X.marshal(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^javax\.xml\.bind\.Binder::marshal$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.xml.bind.Binder;
+          ...
+      - pattern-inside: |
+          import javax.xml.bind.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^Binder::marshal$
+- id: poi-java-propagator-copy--javax-xml-bind-DatatypeConverter-parseBase64Binary
+  message: 'propagator/copy: javax.xml.bind.DatatypeConverter.parseBase64Binary'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: javax.xml.bind.DatatypeConverter.parseBase64Binary
+    pkg: javax.xml.bind
+    symbol_kind: method
+    since: jdk27
+    note: 'decodes base64 to bytes: decoding AFTER validation re-introduces what validation removed (encoding/base64.Encoding.DecodeString,
+      go.yaml L315)'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: javax.xml.bind.DatatypeConverter.parseBase64Binary(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^javax\.xml\.bind\.DatatypeConverter::parseBase64Binary$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.xml.bind.DatatypeConverter;
+          ...
+      - pattern-inside: |
+          import javax.xml.bind.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^DatatypeConverter::parseBase64Binary$
+- id: poi-java-propagator-copy--javax-xml-bind-DatatypeConverter-parseHexBinary
+  message: 'propagator/copy: javax.xml.bind.DatatypeConverter.parseHexBinary'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: copy
+    api: javax.xml.bind.DatatypeConverter.parseHexBinary
+    pkg: javax.xml.bind
+    symbol_kind: method
+    since: jdk27
+    note: decodes hex to bytes (encoding/hex.DecodeString, go.yaml L330)
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: javax.xml.bind.DatatypeConverter.parseHexBinary(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^javax\.xml\.bind\.DatatypeConverter::parseHexBinary$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.xml.bind.DatatypeConverter;
+          ...
+      - pattern-inside: |
+          import javax.xml.bind.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^DatatypeConverter::parseHexBinary$
+- id: poi-java-propagator-format--javax-xml-bind-Marshaller-marshal
+  message: 'propagator/format: javax.xml.bind.Marshaller.marshal'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: javax.xml.bind.Marshaller.marshal
+    pkg: javax.xml.bind
+    symbol_kind: method
+    since: jdk27
+    note: serializes the object tree as XML into the Result, stream, writer, node, SAX handler or StAX
+      writer argument (encoding/xml.Encoder.Encode, go.yaml L351)
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (javax.xml.bind.Marshaller $X).marshal(...)
+  - pattern: (javax.xml.bind.Marshaller<$A> $X).marshal(...)
+  - pattern: (javax.xml.bind.Marshaller<$A, $B> $X).marshal(...)
+  - pattern: (javax.xml.bind.Marshaller<?> $X).marshal(...)
+  - pattern: (javax.xml.bind.Marshaller<? extends $A> $X).marshal(...)
+  - pattern: (javax.xml.bind.Marshaller<? super $A> $X).marshal(...)
+  - pattern: (javax.xml.bind.Marshaller<?, ?> $X).marshal(...)
+  - pattern: (javax.xml.bind.Marshaller<$A, ?> $X).marshal(...)
+  - pattern: (javax.xml.bind.Marshaller<?, $B> $X).marshal(...)
+  - pattern: (javax.xml.bind.Marshaller[] $A)[$I].marshal(...)
+  - pattern: (javax.xml.bind.Marshaller<?>[] $A)[$I].marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Marshaller $X = $E; ...; ...) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Marshaller $X = $E; ...;) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Marshaller<$A> $X = $E; ...; ...) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Marshaller<$A> $X = $E; ...;) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Marshaller<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Marshaller<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Marshaller<?> $X = $E; ...; ...) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.Marshaller<?> $X = $E; ...;) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.xml.bind.Marshaller;
+          ...
+      - pattern-inside: |
+          import javax.xml.bind.*;
+          ...
+    - pattern-either:
+      - pattern: (Marshaller $X).marshal(...)
+      - pattern: (Marshaller<$A> $X).marshal(...)
+      - pattern: (Marshaller<$A, $B> $X).marshal(...)
+      - pattern: (Marshaller<?> $X).marshal(...)
+      - pattern: (Marshaller<? extends $A> $X).marshal(...)
+      - pattern: (Marshaller<? super $A> $X).marshal(...)
+      - pattern: (Marshaller<?, ?> $X).marshal(...)
+      - pattern: (Marshaller<$A, ?> $X).marshal(...)
+      - pattern: (Marshaller<?, $B> $X).marshal(...)
+      - pattern: (Marshaller[] $A)[$I].marshal(...)
+      - pattern: (Marshaller<?>[] $A)[$I].marshal(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C implements javax.xml.bind.Marshaller { ... }
+      - pattern-inside: |
+          class $C extends javax.xml.bind.Marshaller { ... }
+      - pattern-inside: |
+          class $C implements javax.xml.bind.Marshaller<$A> { ... }
+      - pattern-inside: |
+          class $C extends javax.xml.bind.Marshaller<$A> { ... }
+      - pattern-inside: |
+          class $C implements javax.xml.bind.Marshaller<$A, $B> { ... }
+      - pattern-inside: |
+          class $C extends javax.xml.bind.Marshaller<$A, $B> { ... }
+      - pattern-inside: |
+          new javax.xml.bind.Marshaller(...) { ... }
+      - pattern-inside: |
+          new javax.xml.bind.Marshaller<>(...) { ... }
+      - pattern-inside: |
+          new javax.xml.bind.Marshaller<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.marshal(...)
+      - pattern: $C.this.marshal(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R marshal(...) { ... } ... }
+        - pattern-either:
+          - pattern: marshal(...)
+          - pattern: this.marshal(...)
+  - patterns:
+    - pattern: $X.$P(...).marshal(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(createMarshaller)$
+  - patterns:
+    - pattern: $P(...).marshal(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(createMarshaller)$
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.xml.bind.Marshaller(...);
+        ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.xml.bind.Marshaller<>(...);
+        ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.xml.bind.Marshaller<$A>(...);
+        ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.xml.bind.Marshaller<$A, $B>(...);
+        ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.xml.bind.Marshaller;
+          ...
+      - pattern-inside: |
+          import javax.xml.bind.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new Marshaller(...);
+            ...
+        - pattern: $X.marshal(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Marshaller<>(...);
+            ...
+        - pattern: $X.marshal(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Marshaller<$A>(...);
+            ...
+        - pattern: $X.marshal(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new Marshaller<$A, $B>(...);
+            ...
+        - pattern: $X.marshal(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^javax\.xml\.bind\.Marshaller::marshal$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.xml.bind.Marshaller;
+          ...
+      - pattern-inside: |
+          import javax.xml.bind.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^Marshaller::marshal$
+- id: poi-java-propagator-format--javax-xml-bind-helpers-AbstractMarshallerImpl-marshal
+  message: 'propagator/format: javax.xml.bind.helpers.AbstractMarshallerImpl.marshal'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: javax.xml.bind.helpers.AbstractMarshallerImpl.marshal
+    pkg: javax.xml.bind.helpers
+    symbol_kind: method
+    since: jdk27
+    note: serializes the object tree as XML into the Result, stream, writer, node, SAX handler or StAX
+      writer argument (encoding/xml.Encoder.Encode, go.yaml L351)
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (javax.xml.bind.helpers.AbstractMarshallerImpl $X).marshal(...)
+  - pattern: (javax.xml.bind.helpers.AbstractMarshallerImpl<$A> $X).marshal(...)
+  - pattern: (javax.xml.bind.helpers.AbstractMarshallerImpl<$A, $B> $X).marshal(...)
+  - pattern: (javax.xml.bind.helpers.AbstractMarshallerImpl<?> $X).marshal(...)
+  - pattern: (javax.xml.bind.helpers.AbstractMarshallerImpl<? extends $A> $X).marshal(...)
+  - pattern: (javax.xml.bind.helpers.AbstractMarshallerImpl<? super $A> $X).marshal(...)
+  - pattern: (javax.xml.bind.helpers.AbstractMarshallerImpl<?, ?> $X).marshal(...)
+  - pattern: (javax.xml.bind.helpers.AbstractMarshallerImpl<$A, ?> $X).marshal(...)
+  - pattern: (javax.xml.bind.helpers.AbstractMarshallerImpl<?, $B> $X).marshal(...)
+  - pattern: (javax.xml.bind.helpers.AbstractMarshallerImpl[] $A)[$I].marshal(...)
+  - pattern: (javax.xml.bind.helpers.AbstractMarshallerImpl<?>[] $A)[$I].marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.helpers.AbstractMarshallerImpl $X = $E; ...; ...) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.helpers.AbstractMarshallerImpl $X = $E; ...;) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.helpers.AbstractMarshallerImpl<$A> $X = $E; ...; ...) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.helpers.AbstractMarshallerImpl<$A> $X = $E; ...;) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.helpers.AbstractMarshallerImpl<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.helpers.AbstractMarshallerImpl<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.helpers.AbstractMarshallerImpl<?> $X = $E; ...; ...) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.bind.helpers.AbstractMarshallerImpl<?> $X = $E; ...;) ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.xml.bind.helpers.AbstractMarshallerImpl;
+          ...
+      - pattern-inside: |
+          import javax.xml.bind.helpers.*;
+          ...
+    - pattern-either:
+      - pattern: (AbstractMarshallerImpl $X).marshal(...)
+      - pattern: (AbstractMarshallerImpl<$A> $X).marshal(...)
+      - pattern: (AbstractMarshallerImpl<$A, $B> $X).marshal(...)
+      - pattern: (AbstractMarshallerImpl<?> $X).marshal(...)
+      - pattern: (AbstractMarshallerImpl<? extends $A> $X).marshal(...)
+      - pattern: (AbstractMarshallerImpl<? super $A> $X).marshal(...)
+      - pattern: (AbstractMarshallerImpl<?, ?> $X).marshal(...)
+      - pattern: (AbstractMarshallerImpl<$A, ?> $X).marshal(...)
+      - pattern: (AbstractMarshallerImpl<?, $B> $X).marshal(...)
+      - pattern: (AbstractMarshallerImpl[] $A)[$I].marshal(...)
+      - pattern: (AbstractMarshallerImpl<?>[] $A)[$I].marshal(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends javax.xml.bind.helpers.AbstractMarshallerImpl { ... }
+      - pattern-inside: |
+          class $C extends javax.xml.bind.helpers.AbstractMarshallerImpl<$A> { ... }
+      - pattern-inside: |
+          class $C extends javax.xml.bind.helpers.AbstractMarshallerImpl<$A, $B> { ... }
+      - pattern-inside: |
+          new javax.xml.bind.helpers.AbstractMarshallerImpl(...) { ... }
+      - pattern-inside: |
+          new javax.xml.bind.helpers.AbstractMarshallerImpl<>(...) { ... }
+      - pattern-inside: |
+          new javax.xml.bind.helpers.AbstractMarshallerImpl<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.marshal(...)
+      - pattern: $C.this.marshal(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R marshal(...) { ... } ... }
+        - pattern-either:
+          - pattern: marshal(...)
+          - pattern: this.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.xml.bind.helpers.AbstractMarshallerImpl(...);
+        ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.xml.bind.helpers.AbstractMarshallerImpl<>(...);
+        ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.xml.bind.helpers.AbstractMarshallerImpl<$A>(...);
+        ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new javax.xml.bind.helpers.AbstractMarshallerImpl<$A, $B>(...);
+        ...
+    - pattern: $X.marshal(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.xml.bind.helpers.AbstractMarshallerImpl;
+          ...
+      - pattern-inside: |
+          import javax.xml.bind.helpers.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new AbstractMarshallerImpl(...);
+            ...
+        - pattern: $X.marshal(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new AbstractMarshallerImpl<>(...);
+            ...
+        - pattern: $X.marshal(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new AbstractMarshallerImpl<$A>(...);
+            ...
+        - pattern: $X.marshal(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new AbstractMarshallerImpl<$A, $B>(...);
+            ...
+        - pattern: $X.marshal(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^javax\.xml\.bind\.helpers\.AbstractMarshallerImpl::marshal$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.xml.bind.helpers.AbstractMarshallerImpl;
+          ...
+      - pattern-inside: |
+          import javax.xml.bind.helpers.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^AbstractMarshallerImpl::marshal$
+- id: poi-java-propagator-format--javax-xml-soap-SOAPMessage-writeTo
+  message: 'propagator/format: javax.xml.soap.SOAPMessage.writeTo'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: javax.xml.soap.SOAPMessage.writeTo
+    pkg: javax.xml.soap
+    symbol_kind: method
+    since: jdk27
+    note: 'writes the message (MIME parts and envelope) to the stream argument (encoding/xml.Encoder.Encode,
+      go.yaml L351; xml.dom.minidom.Node.toxml, python.yaml L2490); typed receivers only (D22 rule 3;
+      slice-8.md call 32): writeTo is the name of ByteArrayOutputStream.writeTo and protobuf''s Message.writeTo,
+      and its producers include get and getMessage, so list.get(i).writeTo(out) would match'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (javax.xml.soap.SOAPMessage $X).writeTo(...)
+  - pattern: (javax.xml.soap.SOAPMessage<$A> $X).writeTo(...)
+  - pattern: (javax.xml.soap.SOAPMessage<$A, $B> $X).writeTo(...)
+  - pattern: (javax.xml.soap.SOAPMessage<?> $X).writeTo(...)
+  - pattern: (javax.xml.soap.SOAPMessage<? extends $A> $X).writeTo(...)
+  - pattern: (javax.xml.soap.SOAPMessage<? super $A> $X).writeTo(...)
+  - pattern: (javax.xml.soap.SOAPMessage<?, ?> $X).writeTo(...)
+  - pattern: (javax.xml.soap.SOAPMessage<$A, ?> $X).writeTo(...)
+  - pattern: (javax.xml.soap.SOAPMessage<?, $B> $X).writeTo(...)
+  - pattern: (javax.xml.soap.SOAPMessage[] $A)[$I].writeTo(...)
+  - pattern: (javax.xml.soap.SOAPMessage<?>[] $A)[$I].writeTo(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.soap.SOAPMessage $X = $E; ...; ...) ...
+    - pattern: $X.writeTo(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.soap.SOAPMessage $X = $E; ...;) ...
+    - pattern: $X.writeTo(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.soap.SOAPMessage<$A> $X = $E; ...; ...) ...
+    - pattern: $X.writeTo(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.soap.SOAPMessage<$A> $X = $E; ...;) ...
+    - pattern: $X.writeTo(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.soap.SOAPMessage<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.writeTo(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.soap.SOAPMessage<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.writeTo(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.soap.SOAPMessage<?> $X = $E; ...; ...) ...
+    - pattern: $X.writeTo(...)
+  - patterns:
+    - pattern-inside: |
+        for (javax.xml.soap.SOAPMessage<?> $X = $E; ...;) ...
+    - pattern: $X.writeTo(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.xml.soap.SOAPMessage;
+          ...
+      - pattern-inside: |
+          import javax.xml.soap.*;
+          ...
+    - pattern-either:
+      - pattern: (SOAPMessage $X).writeTo(...)
+      - pattern: (SOAPMessage<$A> $X).writeTo(...)
+      - pattern: (SOAPMessage<$A, $B> $X).writeTo(...)
+      - pattern: (SOAPMessage<?> $X).writeTo(...)
+      - pattern: (SOAPMessage<? extends $A> $X).writeTo(...)
+      - pattern: (SOAPMessage<? super $A> $X).writeTo(...)
+      - pattern: (SOAPMessage<?, ?> $X).writeTo(...)
+      - pattern: (SOAPMessage<$A, ?> $X).writeTo(...)
+      - pattern: (SOAPMessage<?, $B> $X).writeTo(...)
+      - pattern: (SOAPMessage[] $A)[$I].writeTo(...)
+      - pattern: (SOAPMessage<?>[] $A)[$I].writeTo(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C extends javax.xml.soap.SOAPMessage { ... }
+      - pattern-inside: |
+          class $C extends javax.xml.soap.SOAPMessage<$A> { ... }
+      - pattern-inside: |
+          class $C extends javax.xml.soap.SOAPMessage<$A, $B> { ... }
+      - pattern-inside: |
+          new javax.xml.soap.SOAPMessage(...) { ... }
+      - pattern-inside: |
+          new javax.xml.soap.SOAPMessage<>(...) { ... }
+      - pattern-inside: |
+          new javax.xml.soap.SOAPMessage<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.writeTo(...)
+      - pattern: $C.this.writeTo(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R writeTo(...) { ... } ... }
+        - pattern-either:
+          - pattern: writeTo(...)
+          - pattern: this.writeTo(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^javax\.xml\.soap\.SOAPMessage::writeTo$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import javax.xml.soap.SOAPMessage;
+          ...
+      - pattern-inside: |
+          import javax.xml.soap.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^SOAPMessage::writeTo$
+- id: poi-java-propagator-format--org-omg-IOP-CodecOperations-encode
+  message: 'propagator/format: org.omg.IOP.CodecOperations.encode'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: org.omg.IOP.CodecOperations.encode
+    pkg: org.omg.IOP
+    symbol_kind: method
+    since: jdk27
+    note: 'encodes an Any into a CDR encapsulation byte array (encoding/gob.Encoder.Encode, go.yaml L327)
+      (documentation of releases 8-10 (the java.corba module was removed in 11)); judgement call 26; typed
+      receivers only (D22 rule 3; slice-8.md call 32): encode is java.util.Base64.Encoder''s and CharsetEncoder''s
+      name'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (org.omg.IOP.CodecOperations $X).encode(...)
+  - pattern: (org.omg.IOP.CodecOperations<$A> $X).encode(...)
+  - pattern: (org.omg.IOP.CodecOperations<$A, $B> $X).encode(...)
+  - pattern: (org.omg.IOP.CodecOperations<?> $X).encode(...)
+  - pattern: (org.omg.IOP.CodecOperations<? extends $A> $X).encode(...)
+  - pattern: (org.omg.IOP.CodecOperations<? super $A> $X).encode(...)
+  - pattern: (org.omg.IOP.CodecOperations<?, ?> $X).encode(...)
+  - pattern: (org.omg.IOP.CodecOperations<$A, ?> $X).encode(...)
+  - pattern: (org.omg.IOP.CodecOperations<?, $B> $X).encode(...)
+  - pattern: (org.omg.IOP.CodecOperations[] $A)[$I].encode(...)
+  - pattern: (org.omg.IOP.CodecOperations<?>[] $A)[$I].encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations $X = $E; ...; ...) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations $X = $E; ...;) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations<$A> $X = $E; ...; ...) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations<$A> $X = $E; ...;) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations<?> $X = $E; ...; ...) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations<?> $X = $E; ...;) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import org.omg.IOP.CodecOperations;
+          ...
+      - pattern-inside: |
+          import org.omg.IOP.*;
+          ...
+    - pattern-either:
+      - pattern: (CodecOperations $X).encode(...)
+      - pattern: (CodecOperations<$A> $X).encode(...)
+      - pattern: (CodecOperations<$A, $B> $X).encode(...)
+      - pattern: (CodecOperations<?> $X).encode(...)
+      - pattern: (CodecOperations<? extends $A> $X).encode(...)
+      - pattern: (CodecOperations<? super $A> $X).encode(...)
+      - pattern: (CodecOperations<?, ?> $X).encode(...)
+      - pattern: (CodecOperations<$A, ?> $X).encode(...)
+      - pattern: (CodecOperations<?, $B> $X).encode(...)
+      - pattern: (CodecOperations[] $A)[$I].encode(...)
+      - pattern: (CodecOperations<?>[] $A)[$I].encode(...)
+  - pattern: (org.omg.IOP.Codec $X).encode(...)
+  - pattern: (org.omg.IOP.Codec<$A> $X).encode(...)
+  - pattern: (org.omg.IOP.Codec<$A, $B> $X).encode(...)
+  - pattern: (org.omg.IOP.Codec<?> $X).encode(...)
+  - pattern: (org.omg.IOP.Codec<? extends $A> $X).encode(...)
+  - pattern: (org.omg.IOP.Codec<? super $A> $X).encode(...)
+  - pattern: (org.omg.IOP.Codec<?, ?> $X).encode(...)
+  - pattern: (org.omg.IOP.Codec<$A, ?> $X).encode(...)
+  - pattern: (org.omg.IOP.Codec<?, $B> $X).encode(...)
+  - pattern: (org.omg.IOP.Codec[] $A)[$I].encode(...)
+  - pattern: (org.omg.IOP.Codec<?>[] $A)[$I].encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec $X = $E; ...; ...) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec $X = $E; ...;) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec<$A> $X = $E; ...; ...) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec<$A> $X = $E; ...;) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec<?> $X = $E; ...; ...) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec<?> $X = $E; ...;) ...
+    - pattern: $X.encode(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import org.omg.IOP.Codec;
+          ...
+      - pattern-inside: |
+          import org.omg.IOP.*;
+          ...
+    - pattern-either:
+      - pattern: (Codec $X).encode(...)
+      - pattern: (Codec<$A> $X).encode(...)
+      - pattern: (Codec<$A, $B> $X).encode(...)
+      - pattern: (Codec<?> $X).encode(...)
+      - pattern: (Codec<? extends $A> $X).encode(...)
+      - pattern: (Codec<? super $A> $X).encode(...)
+      - pattern: (Codec<?, ?> $X).encode(...)
+      - pattern: (Codec<$A, ?> $X).encode(...)
+      - pattern: (Codec<?, $B> $X).encode(...)
+      - pattern: (Codec[] $A)[$I].encode(...)
+      - pattern: (Codec<?>[] $A)[$I].encode(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C implements org.omg.IOP.CodecOperations { ... }
+      - pattern-inside: |
+          class $C extends org.omg.IOP.CodecOperations { ... }
+      - pattern-inside: |
+          class $C implements org.omg.IOP.CodecOperations<$A> { ... }
+      - pattern-inside: |
+          class $C extends org.omg.IOP.CodecOperations<$A> { ... }
+      - pattern-inside: |
+          class $C implements org.omg.IOP.CodecOperations<$A, $B> { ... }
+      - pattern-inside: |
+          class $C extends org.omg.IOP.CodecOperations<$A, $B> { ... }
+      - pattern-inside: |
+          new org.omg.IOP.CodecOperations(...) { ... }
+      - pattern-inside: |
+          new org.omg.IOP.CodecOperations<>(...) { ... }
+      - pattern-inside: |
+          new org.omg.IOP.CodecOperations<$A>(...) { ... }
+      - pattern-inside: |
+          class $C implements org.omg.IOP.Codec { ... }
+      - pattern-inside: |
+          class $C extends org.omg.IOP.Codec { ... }
+      - pattern-inside: |
+          class $C implements org.omg.IOP.Codec<$A> { ... }
+      - pattern-inside: |
+          class $C extends org.omg.IOP.Codec<$A> { ... }
+      - pattern-inside: |
+          class $C implements org.omg.IOP.Codec<$A, $B> { ... }
+      - pattern-inside: |
+          class $C extends org.omg.IOP.Codec<$A, $B> { ... }
+      - pattern-inside: |
+          new org.omg.IOP.Codec(...) { ... }
+      - pattern-inside: |
+          new org.omg.IOP.Codec<>(...) { ... }
+      - pattern-inside: |
+          new org.omg.IOP.Codec<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.encode(...)
+      - pattern: $C.this.encode(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R encode(...) { ... } ... }
+        - pattern-either:
+          - pattern: encode(...)
+          - pattern: this.encode(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^org\.omg\.IOP\.CodecOperations::encode$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import org.omg.IOP.CodecOperations;
+          ...
+      - pattern-inside: |
+          import org.omg.IOP.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^CodecOperations::encode$
+- id: poi-java-propagator-format--org-omg-IOP-CodecOperations-encode_value
+  message: 'propagator/format: org.omg.IOP.CodecOperations.encode_value'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: org.omg.IOP.CodecOperations.encode_value
+    pkg: org.omg.IOP
+    symbol_kind: method
+    since: jdk27
+    note: 'encodes an Any into a CDR encapsulation byte array (encoding/gob.Encoder.Encode, go.yaml L327)
+      (documentation of releases 8-10 (the java.corba module was removed in 11)); judgement call 26; typed
+      receivers only (D22 rule 3; slice-8.md call 32): encode is java.util.Base64.Encoder''s and CharsetEncoder''s
+      name'
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (org.omg.IOP.CodecOperations $X).encode_value(...)
+  - pattern: (org.omg.IOP.CodecOperations<$A> $X).encode_value(...)
+  - pattern: (org.omg.IOP.CodecOperations<$A, $B> $X).encode_value(...)
+  - pattern: (org.omg.IOP.CodecOperations<?> $X).encode_value(...)
+  - pattern: (org.omg.IOP.CodecOperations<? extends $A> $X).encode_value(...)
+  - pattern: (org.omg.IOP.CodecOperations<? super $A> $X).encode_value(...)
+  - pattern: (org.omg.IOP.CodecOperations<?, ?> $X).encode_value(...)
+  - pattern: (org.omg.IOP.CodecOperations<$A, ?> $X).encode_value(...)
+  - pattern: (org.omg.IOP.CodecOperations<?, $B> $X).encode_value(...)
+  - pattern: (org.omg.IOP.CodecOperations[] $A)[$I].encode_value(...)
+  - pattern: (org.omg.IOP.CodecOperations<?>[] $A)[$I].encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations $X = $E; ...; ...) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations $X = $E; ...;) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations<$A> $X = $E; ...; ...) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations<$A> $X = $E; ...;) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations<?> $X = $E; ...; ...) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.CodecOperations<?> $X = $E; ...;) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import org.omg.IOP.CodecOperations;
+          ...
+      - pattern-inside: |
+          import org.omg.IOP.*;
+          ...
+    - pattern-either:
+      - pattern: (CodecOperations $X).encode_value(...)
+      - pattern: (CodecOperations<$A> $X).encode_value(...)
+      - pattern: (CodecOperations<$A, $B> $X).encode_value(...)
+      - pattern: (CodecOperations<?> $X).encode_value(...)
+      - pattern: (CodecOperations<? extends $A> $X).encode_value(...)
+      - pattern: (CodecOperations<? super $A> $X).encode_value(...)
+      - pattern: (CodecOperations<?, ?> $X).encode_value(...)
+      - pattern: (CodecOperations<$A, ?> $X).encode_value(...)
+      - pattern: (CodecOperations<?, $B> $X).encode_value(...)
+      - pattern: (CodecOperations[] $A)[$I].encode_value(...)
+      - pattern: (CodecOperations<?>[] $A)[$I].encode_value(...)
+  - pattern: (org.omg.IOP.Codec $X).encode_value(...)
+  - pattern: (org.omg.IOP.Codec<$A> $X).encode_value(...)
+  - pattern: (org.omg.IOP.Codec<$A, $B> $X).encode_value(...)
+  - pattern: (org.omg.IOP.Codec<?> $X).encode_value(...)
+  - pattern: (org.omg.IOP.Codec<? extends $A> $X).encode_value(...)
+  - pattern: (org.omg.IOP.Codec<? super $A> $X).encode_value(...)
+  - pattern: (org.omg.IOP.Codec<?, ?> $X).encode_value(...)
+  - pattern: (org.omg.IOP.Codec<$A, ?> $X).encode_value(...)
+  - pattern: (org.omg.IOP.Codec<?, $B> $X).encode_value(...)
+  - pattern: (org.omg.IOP.Codec[] $A)[$I].encode_value(...)
+  - pattern: (org.omg.IOP.Codec<?>[] $A)[$I].encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec $X = $E; ...; ...) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec $X = $E; ...;) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec<$A> $X = $E; ...; ...) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec<$A> $X = $E; ...;) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec<?> $X = $E; ...; ...) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.omg.IOP.Codec<?> $X = $E; ...;) ...
+    - pattern: $X.encode_value(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import org.omg.IOP.Codec;
+          ...
+      - pattern-inside: |
+          import org.omg.IOP.*;
+          ...
+    - pattern-either:
+      - pattern: (Codec $X).encode_value(...)
+      - pattern: (Codec<$A> $X).encode_value(...)
+      - pattern: (Codec<$A, $B> $X).encode_value(...)
+      - pattern: (Codec<?> $X).encode_value(...)
+      - pattern: (Codec<? extends $A> $X).encode_value(...)
+      - pattern: (Codec<? super $A> $X).encode_value(...)
+      - pattern: (Codec<?, ?> $X).encode_value(...)
+      - pattern: (Codec<$A, ?> $X).encode_value(...)
+      - pattern: (Codec<?, $B> $X).encode_value(...)
+      - pattern: (Codec[] $A)[$I].encode_value(...)
+      - pattern: (Codec<?>[] $A)[$I].encode_value(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C implements org.omg.IOP.CodecOperations { ... }
+      - pattern-inside: |
+          class $C extends org.omg.IOP.CodecOperations { ... }
+      - pattern-inside: |
+          class $C implements org.omg.IOP.CodecOperations<$A> { ... }
+      - pattern-inside: |
+          class $C extends org.omg.IOP.CodecOperations<$A> { ... }
+      - pattern-inside: |
+          class $C implements org.omg.IOP.CodecOperations<$A, $B> { ... }
+      - pattern-inside: |
+          class $C extends org.omg.IOP.CodecOperations<$A, $B> { ... }
+      - pattern-inside: |
+          new org.omg.IOP.CodecOperations(...) { ... }
+      - pattern-inside: |
+          new org.omg.IOP.CodecOperations<>(...) { ... }
+      - pattern-inside: |
+          new org.omg.IOP.CodecOperations<$A>(...) { ... }
+      - pattern-inside: |
+          class $C implements org.omg.IOP.Codec { ... }
+      - pattern-inside: |
+          class $C extends org.omg.IOP.Codec { ... }
+      - pattern-inside: |
+          class $C implements org.omg.IOP.Codec<$A> { ... }
+      - pattern-inside: |
+          class $C extends org.omg.IOP.Codec<$A> { ... }
+      - pattern-inside: |
+          class $C implements org.omg.IOP.Codec<$A, $B> { ... }
+      - pattern-inside: |
+          class $C extends org.omg.IOP.Codec<$A, $B> { ... }
+      - pattern-inside: |
+          new org.omg.IOP.Codec(...) { ... }
+      - pattern-inside: |
+          new org.omg.IOP.Codec<>(...) { ... }
+      - pattern-inside: |
+          new org.omg.IOP.Codec<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.encode_value(...)
+      - pattern: $C.this.encode_value(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R encode_value(...) { ... } ... }
+        - pattern-either:
+          - pattern: encode_value(...)
+          - pattern: this.encode_value(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^org\.omg\.IOP\.CodecOperations::encode_value$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import org.omg.IOP.CodecOperations;
+          ...
+      - pattern-inside: |
+          import org.omg.IOP.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^CodecOperations::encode_value$
+- id: poi-java-propagator-format--org-w3c-dom-ls-LSSerializer-write
+  message: 'propagator/format: org.w3c.dom.ls.LSSerializer.write'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: org.w3c.dom.ls.LSSerializer.write
+    pkg: org.w3c.dom.ls
+    symbol_kind: method
+    since: jdk27
+    note: serializes the node as XML into the LSOutput's character or byte stream (xml.dom.xmlbuilder.DocumentLS.saveXML,
+      python.yaml L2504; encoding/xml.Encoder.Encode, go.yaml L351)
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (org.w3c.dom.ls.LSSerializer $X).write(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<$A> $X).write(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<$A, $B> $X).write(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<?> $X).write(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<? extends $A> $X).write(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<? super $A> $X).write(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<?, ?> $X).write(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<$A, ?> $X).write(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<?, $B> $X).write(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer[] $A)[$I].write(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<?>[] $A)[$I].write(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer $X = $E; ...; ...) ...
+    - pattern: $X.write(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer $X = $E; ...;) ...
+    - pattern: $X.write(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer<$A> $X = $E; ...; ...) ...
+    - pattern: $X.write(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer<$A> $X = $E; ...;) ...
+    - pattern: $X.write(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.write(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.write(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer<?> $X = $E; ...; ...) ...
+    - pattern: $X.write(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer<?> $X = $E; ...;) ...
+    - pattern: $X.write(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import org.w3c.dom.ls.LSSerializer;
+          ...
+      - pattern-inside: |
+          import org.w3c.dom.ls.*;
+          ...
+    - pattern-either:
+      - pattern: (LSSerializer $X).write(...)
+      - pattern: (LSSerializer<$A> $X).write(...)
+      - pattern: (LSSerializer<$A, $B> $X).write(...)
+      - pattern: (LSSerializer<?> $X).write(...)
+      - pattern: (LSSerializer<? extends $A> $X).write(...)
+      - pattern: (LSSerializer<? super $A> $X).write(...)
+      - pattern: (LSSerializer<?, ?> $X).write(...)
+      - pattern: (LSSerializer<$A, ?> $X).write(...)
+      - pattern: (LSSerializer<?, $B> $X).write(...)
+      - pattern: (LSSerializer[] $A)[$I].write(...)
+      - pattern: (LSSerializer<?>[] $A)[$I].write(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C implements org.w3c.dom.ls.LSSerializer { ... }
+      - pattern-inside: |
+          class $C extends org.w3c.dom.ls.LSSerializer { ... }
+      - pattern-inside: |
+          class $C implements org.w3c.dom.ls.LSSerializer<$A> { ... }
+      - pattern-inside: |
+          class $C extends org.w3c.dom.ls.LSSerializer<$A> { ... }
+      - pattern-inside: |
+          class $C implements org.w3c.dom.ls.LSSerializer<$A, $B> { ... }
+      - pattern-inside: |
+          class $C extends org.w3c.dom.ls.LSSerializer<$A, $B> { ... }
+      - pattern-inside: |
+          new org.w3c.dom.ls.LSSerializer(...) { ... }
+      - pattern-inside: |
+          new org.w3c.dom.ls.LSSerializer<>(...) { ... }
+      - pattern-inside: |
+          new org.w3c.dom.ls.LSSerializer<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.write(...)
+      - pattern: $C.this.write(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R write(...) { ... } ... }
+        - pattern-either:
+          - pattern: write(...)
+          - pattern: this.write(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^org\.w3c\.dom\.ls\.LSSerializer::write$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import org.w3c.dom.ls.LSSerializer;
+          ...
+      - pattern-inside: |
+          import org.w3c.dom.ls.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^LSSerializer::write$
+- id: poi-java-propagator-format--org-w3c-dom-ls-LSSerializer-writeToString
+  message: 'propagator/format: org.w3c.dom.ls.LSSerializer.writeToString'
+  languages:
+  - java
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: propagator
+    facet: format
+    api: org.w3c.dom.ls.LSSerializer.writeToString
+    pkg: org.w3c.dom.ls
+    symbol_kind: method
+    since: jdk27
+    note: serializes the node as an XML string (xml.dom.minidom.Node.toxml, python.yaml L2490; encoding/xml.Marshal,
+      go.yaml L354)
+    map: maps/java.yaml
+  pattern-either:
+  - pattern: (org.w3c.dom.ls.LSSerializer $X).writeToString(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<$A> $X).writeToString(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<$A, $B> $X).writeToString(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<?> $X).writeToString(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<? extends $A> $X).writeToString(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<? super $A> $X).writeToString(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<?, ?> $X).writeToString(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<$A, ?> $X).writeToString(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<?, $B> $X).writeToString(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer[] $A)[$I].writeToString(...)
+  - pattern: (org.w3c.dom.ls.LSSerializer<?>[] $A)[$I].writeToString(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer $X = $E; ...; ...) ...
+    - pattern: $X.writeToString(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer $X = $E; ...;) ...
+    - pattern: $X.writeToString(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer<$A> $X = $E; ...; ...) ...
+    - pattern: $X.writeToString(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer<$A> $X = $E; ...;) ...
+    - pattern: $X.writeToString(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer<$A, $B> $X = $E; ...; ...) ...
+    - pattern: $X.writeToString(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer<$A, $B> $X = $E; ...;) ...
+    - pattern: $X.writeToString(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer<?> $X = $E; ...; ...) ...
+    - pattern: $X.writeToString(...)
+  - patterns:
+    - pattern-inside: |
+        for (org.w3c.dom.ls.LSSerializer<?> $X = $E; ...;) ...
+    - pattern: $X.writeToString(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import org.w3c.dom.ls.LSSerializer;
+          ...
+      - pattern-inside: |
+          import org.w3c.dom.ls.*;
+          ...
+    - pattern-either:
+      - pattern: (LSSerializer $X).writeToString(...)
+      - pattern: (LSSerializer<$A> $X).writeToString(...)
+      - pattern: (LSSerializer<$A, $B> $X).writeToString(...)
+      - pattern: (LSSerializer<?> $X).writeToString(...)
+      - pattern: (LSSerializer<? extends $A> $X).writeToString(...)
+      - pattern: (LSSerializer<? super $A> $X).writeToString(...)
+      - pattern: (LSSerializer<?, ?> $X).writeToString(...)
+      - pattern: (LSSerializer<$A, ?> $X).writeToString(...)
+      - pattern: (LSSerializer<?, $B> $X).writeToString(...)
+      - pattern: (LSSerializer[] $A)[$I].writeToString(...)
+      - pattern: (LSSerializer<?>[] $A)[$I].writeToString(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C implements org.w3c.dom.ls.LSSerializer { ... }
+      - pattern-inside: |
+          class $C extends org.w3c.dom.ls.LSSerializer { ... }
+      - pattern-inside: |
+          class $C implements org.w3c.dom.ls.LSSerializer<$A> { ... }
+      - pattern-inside: |
+          class $C extends org.w3c.dom.ls.LSSerializer<$A> { ... }
+      - pattern-inside: |
+          class $C implements org.w3c.dom.ls.LSSerializer<$A, $B> { ... }
+      - pattern-inside: |
+          class $C extends org.w3c.dom.ls.LSSerializer<$A, $B> { ... }
+      - pattern-inside: |
+          new org.w3c.dom.ls.LSSerializer(...) { ... }
+      - pattern-inside: |
+          new org.w3c.dom.ls.LSSerializer<>(...) { ... }
+      - pattern-inside: |
+          new org.w3c.dom.ls.LSSerializer<$A>(...) { ... }
+    - pattern-either:
+      - pattern: super.writeToString(...)
+      - pattern: $C.this.writeToString(...)
+      - patterns:
+        - pattern-not-inside: |
+            class $D { ... $R writeToString(...) { ... } ... }
+        - pattern-either:
+          - pattern: writeToString(...)
+          - pattern: this.writeToString(...)
+  - patterns:
+    - pattern: $X.$P(...).writeToString(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(createLSSerializer)$
+  - patterns:
+    - pattern: $P(...).writeToString(...)
+    - metavariable-regex:
+        metavariable: $P
+        regex: ^(createLSSerializer)$
+  - patterns:
+    - pattern-inside: |
+        var $X = new org.w3c.dom.ls.LSSerializer(...);
+        ...
+    - pattern: $X.writeToString(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new org.w3c.dom.ls.LSSerializer<>(...);
+        ...
+    - pattern: $X.writeToString(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new org.w3c.dom.ls.LSSerializer<$A>(...);
+        ...
+    - pattern: $X.writeToString(...)
+  - patterns:
+    - pattern-inside: |
+        var $X = new org.w3c.dom.ls.LSSerializer<$A, $B>(...);
+        ...
+    - pattern: $X.writeToString(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import org.w3c.dom.ls.LSSerializer;
+          ...
+      - pattern-inside: |
+          import org.w3c.dom.ls.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |
+            var $X = new LSSerializer(...);
+            ...
+        - pattern: $X.writeToString(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new LSSerializer<>(...);
+            ...
+        - pattern: $X.writeToString(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new LSSerializer<$A>(...);
+            ...
+        - pattern: $X.writeToString(...)
+      - patterns:
+        - pattern-inside: |
+            var $X = new LSSerializer<$A, $B>(...);
+            ...
+        - pattern: $X.writeToString(...)
+  - patterns:
+    - pattern: $R
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^org\.w3c\.dom\.ls\.LSSerializer::writeToString$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          import org.w3c.dom.ls.LSSerializer;
+          ...
+      - pattern-inside: |
+          import org.w3c.dom.ls.*;
+          ...
+    - pattern-either:
+      - patterns:
+        - pattern: $R
+        - metavariable-regex:
+            metavariable: $R
+            regex: ^LSSerializer::writeToString$

@@ -1,0 +1,12 @@
+rules:
+- {id: exec, languages: [php], severity: INFO, message: x, pattern: exec(...)}
+- {id: strtolower, languages: [php], severity: INFO, message: x, pattern: strtolower(...)}
+- id: fcc-regex
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $E
+  - metavariable-regex:
+      metavariable: $E
+      regex: ^strlen\(\.\.\.\)$

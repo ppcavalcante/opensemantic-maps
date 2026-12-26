@@ -1,0 +1,104 @@
+freshrss standard.file_get_contents lines 47, naming a URL 0
+freshrss standard.fopen lines 10, naming a URL 0
+freshrss standard.file lines 2, naming a URL 0
+freshrss standard.copy lines 5, naming a URL 0
+freshrss fopen lines 10, a literal mode on the line 10, by first letter: c 1, r 2, w 2, x 5
+  freshrss stream.php://input: lib/Minz/Request.php:572	$ORIGINAL_INPUT = file_get_contents('php://input', false, null, 0, 1048576);
+  freshrss stream.php://input: p/api/fever.php:36	$ORIGINAL_INPUT = file_get_contents('php://input', false, null, 0, 1_048_576) ?: '';
+  freshrss stream.php://input: p/api/greader.php:1148	self::$ORIGINAL_INPUT = file_get_contents('php://input', false, null, 0, 1048576) ?: '';
+  freshrss stream.php://input: p/api/pshb.php:12	$ORIGINAL_INPUT = file_get_contents('php://input', false, null, 0, MAX_PAYLOAD) ?: '';
+  freshrss stream.php://stderr: lib/lib_rss.php:12	define('STDERR', fopen('php://stderr', 'w'));
+freshrss standard.move_uploaded_file lines 1
+  freshrss standard.move_uploaded_file: app/Models/Feed.php:219	move_uploaded_file($tmpPath, $newPath);
+freshrss standard.is_uploaded_file lines 0
+freshrss standard.error_log lines 0
+freshrss Phar.PharData lines 0
+freshrss Phar.Phar.loadPhar lines 0
+freshrss zip.ZipArchive.open lines 2
+  freshrss zip.ZipArchive.open: app/Controllers/importExportController.php:118	$result = $zip->open($path);
+  freshrss zip.ZipArchive.open: app/Services/ExportService.php:164	$zip_archive->open($zip_file, ZipArchive::OVERWRITE);
+freshrss zip.ZipArchive.extractTo lines 0
+freshrss metadata lines (file_exists, is_*, file*, stat, lstat) 159
+freshrss standard.popen lines 0
+freshrss standard.proc_open lines 0
+freshrss standard.fprintf lines 0
+freshrss standard.vfprintf lines 0
+freshrss standard.glob lines 9
+  freshrss standard.glob: app/Controllers/importExportController.php:869	$files = glob(USERS_PATH . '/' . Minz_User::name() . '/*.sqlite', GLOB_NOSORT) ?: [];
+  freshrss standard.glob: app/Controllers/userController.php:572	$filenames = glob(PSHB_PATH . '/feeds/*/' . $username . '.txt');
+  freshrss standard.glob: app/Models/DatabaseDAOSQLite.php:71	foreach (glob(DATA_PATH . '/users/*/db.sqlite') ?: [] as $filename) {
+  freshrss standard.glob: app/Utils/httpUtil.php:37	$files = glob(self::RETRY_AFTER_PATH . '*.txt', GLOB_NOSORT);
+  freshrss standard.glob: cli/check.translation.php:156	foreach (array_merge(['README.md'], glob('README.*.md') ?: []) as $readmePath) {
+  freshrss standard.glob: cli/export-sqlite-auto.php:59	$existing = glob($exportDir . '/*.sqlite') ?: [];
+  freshrss standard.glob: cli/i18n/PluralFormsCompiler.php:77	$files = glob($globPattern) ?: [];
+  freshrss standard.glob: lib/lib_rss.php:325	$files = glob(CACHE_PATH . '/*.*', GLOB_NOSORT) ?: [];
+  freshrss standard.glob: p/api/pshb.php:57	$users = glob('*.txt', GLOB_NOSORT);
+freshrss standard.tmpfile lines 0
+freshrss SPL.SplTempFileObject lines 0
+cacti standard.file_get_contents lines 58, naming a URL 2
+  cacti url: help.php:66	$contents      = @file_get_contents('https://docs.cacti.net/' . $page, false, $fgc_context);
+  cacti url: scripts/ss_apache_stats.php:39	$result       = file_get_contents($url);
+cacti standard.fopen lines 36, naming a URL 0
+cacti standard.file lines 14, naming a URL 0
+cacti standard.copy lines 9, naming a URL 0
+cacti fopen lines 36, a literal mode on the line 36, by first letter: a 5, r 12, w 19
+  cacti stream.php://input: lib/csp_report_endpoint.php:166	$inputStream = fopen('php://input', 'rb');
+  cacti stream.php://output: host.php:628	$stdout = fopen('php://output', 'w');
+  cacti stream.php://stdin: cli/clone_device_template.php:266	$fin = fopen('php://stdin', 'r');
+  cacti stream.php://stdin: script_server.php:50	define('STDIN', fopen('php://stdin', 'r'));
+  cacti stream.php://stdout: script_server.php:51	define('STDOUT', fopen('php://stdout', 'w'));
+cacti standard.move_uploaded_file lines 0
+cacti standard.is_uploaded_file lines 0
+cacti standard.error_log lines 13
+  cacti standard.error_log: lib/csp_report_endpoint.php:49	error_log('CACTI CSP-REPORT: ' . $message);
+  cacti standard.error_log: lib/database.php:133	error_log(sprintf('NOTE: New connection to %s:%s/%s.', $device, $port, $db_name));
+  cacti standard.error_log: lib/database.php:180	error_log(sprintf('NOTE: Database %s does not contain cacti tables. Import cacti.sql first', $db_name));
+  cacti standard.error_log: lib/database.php:455	error_log(sprintf('NOTE: Disconnecting from %s:%s/%s.', $database_hostname, $database_port, $database_default));
+  cacti standard.error_log: lib/database.php:464	error_log(sprintf('WARNING: Disconnect issues.  Non-object for %s:%s/%s.', $database_hostname, $database_port, $database_default));
+  cacti standard.error_log: lib/database.php:482	error_log(sprintf('NOTE: Disconnecting from %s:%s/%s.', $det['database_hostname'], $det['database_port'], $det['database_default']));
+  cacti standard.error_log: lib/database.php:484	error_log("WARNING: Disconnecting from unregistered Object ID: $id.");
+  cacti standard.error_log: lib/database.php:57	error_log(sprintf('NOTE: Connect using cached connection %s:%s/%s.', $device, $port, $db_name));
+  cacti standard.error_log: lib/database.php:591	error_log(sprintf('WARNING: Execute unable to find connection for %s:%s/%s.', $database_hostname, $database_port, $database_default));
+  cacti standard.error_log: lib/database.php:598	error_log('FATAL: Unable to find connection Object ID.');
+  cacti standard.error_log: lib/database.php:613	error_log(sprintf('NOTE: Execute Using %s:%s/%s.', $det['database_hostname'], $det['database_port'], $det['database_default']));
+  cacti standard.error_log: lib/database.php:615	error_log("WARNING: Execute Using Object ID: $id.");
+  cacti standard.error_log: lib/functions.php:1894	error_log($message . '-----------------' . $s);
+cacti Phar.PharData lines 3
+  cacti Phar.PharData: lib/api_device.php:3265	$archive = new PharData($tmpfile);
+  cacti Phar.PharData: lib/plugins.php:1577	$archive = new PharData($tmpfile);
+  cacti Phar.PharData: lib/plugins.php:1776	$archive = new PharData($tmpfile);
+cacti Phar.Phar.loadPhar lines 1
+  cacti Phar.Phar.loadPhar: lib/plugins.php:1668	Phar::loadPhar($tmpfile, 'my.tgz');
+cacti zip.ZipArchive.open lines 0
+cacti zip.ZipArchive.extractTo lines 0
+cacti metadata lines (file_exists, is_*, file*, stat, lstat) 508
+cacti standard.popen lines 6
+  cacti standard.popen: lib/poller.php:273	$fp = popen($command, 'r');
+  cacti standard.popen: lib/poller.php:275	$fp = popen($command, 'rb');
+  cacti standard.popen: lib/poller.php:330	pclose(popen('start "Cactiplus" /I ' . $filename . ' ' . $args, 'r'));
+  cacti standard.popen: lib/poller.php:332	pclose(popen('start "Cactiplus" /I ' . $filename . ' ' . $args . ' ' . $redirect_args, 'r'));
+  cacti standard.popen: snmpagent_mibcache.php:54	popen('start "CactiSNMPCacheChild" /I ' . $php . ' ' . $extra_args, 'r');
+  cacti standard.popen: snmpagent_persist.php:83	pclose(popen('start "CactiSNMPCache" /I /B ' . $php . ' ' . $extra_args, 'r'));
+cacti standard.proc_open lines 10
+  cacti standard.proc_open: cli/rrdresize.php:980	$process = proc_open($path_rrdtool . ' -', $fds, $pipes);
+  cacti standard.proc_open: cmd.php:343	$cactiphp = proc_open($command, $cactides, $pipes);
+  cacti standard.proc_open: cmd_realtime.php:127	$cactiphp = proc_open(read_config_option('path_php_binary') . ' -q ' . CACTI_PATH_BASE . '/script_server.php realtime ' . cacti_escapeshellarg($poller_id), $cactides, $pipes);
+  cacti standard.proc_open: lib/dsstats.php:1299	$process = proc_open($command, $fds, $pipes);
+  cacti standard.proc_open: lib/installer.php:4255	$process = proc_open(
+  cacti standard.proc_open: lib/poller.php:385	$process = @proc_open($command, $descriptors, $pipes, null, null, ['bypass_shell' => true]);
+  cacti standard.proc_open: lib/poller.php:489	$process = proc_open('exec ' . $cmd_full, $descriptors, $pipes);
+  cacti standard.proc_open: lib/rrd.php:141	$process = proc_open([$path, '-'], $descriptors, $pipes, null, null, ['bypass_shell' => true]);
+  cacti standard.proc_open: lib/rrdcheck.php:950	$process = proc_open($command, $fds, $pipes);
+  cacti standard.proc_open: remote_agent.php:492	$cactiphp = proc_open(read_config_option('path_php_binary') . ' -q ' . CACTI_PATH_BASE . '/script_server.php realtime ' . cacti_escapeshellarg($poller_id), $cactides, $pipes);
+cacti standard.fprintf lines 0
+cacti standard.vfprintf lines 0
+cacti standard.glob lines 6
+  cacti standard.glob: cli/audit_database.php:259	$plugins = glob(CACTI_PATH_PLUGINS . '/*', GLOB_ONLYDIR);
+  cacti standard.glob: cli/genmanifest.php:130	$files    = glob("$dir/*.xml.gz");
+  cacti standard.glob: cli/structure_rra_paths.php:402	if ($items = glob($path . '/*')) {
+  cacti standard.glob: cli/structure_rra_paths.php:426	if ($items = glob($path . '/*')) {
+  cacti standard.glob: install/functions.php:386	$files = glob($directory . '/{,.}[!.,!..]*',GLOB_MARK | GLOB_BRACE);
+  cacti standard.glob: lib/installer.php:2226	$themes      = glob($themePath . '*', GLOB_ONLYDIR);
+cacti standard.tmpfile lines 1
+  cacti standard.tmpfile: lib/installer.php:4249	$errorFile = tmpfile();
+cacti SPL.SplTempFileObject lines 0

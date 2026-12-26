@@ -1,0 +1,31 @@
+rules:
+- id: this-typed
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $X->query(...)
+  - metavariable-type:
+      metavariable: $X
+      type: PDO
+- id: two-level-same-file
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $A extends PDO { ... }
+      ...
+      class $C extends $A { ... }
+  - pattern: parent::query(...)
+- id: two-level-inside
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $A extends PDO { ... }
+      ...
+  - pattern-inside: |
+      class $C extends $A { ... }
+  - pattern: parent::query(...)

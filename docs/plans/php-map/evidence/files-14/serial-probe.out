@@ -1,0 +1,75 @@
+(1) unserialize with no options builds an object of the class the bytes name: __wakeup runs at once, __destruct when it is freed
+  [Hook::__wakeup ran, cmd=rm -rf]
+  class: Hook
+  [Hook::__destruct ran, cmd=rm -rf]
+  (freed)
+(2) __unserialize runs with the decoded array
+  [Hook2::__unserialize ran with {"x":"abc"}]
+  class: Hook2
+  x: 'abc'
+(3) allowed_classes => false: the object becomes __PHP_Incomplete_Class; no hook runs
+  class: __PHP_Incomplete_Class
+  its properties, read as an array: array (   '__PHP_Incomplete_Class_Name' => 'Hook',   'cmd' => 'rm -rf', )
+  (freed)
+(4) allowed_classes => ['Hook2']: Hook2 is built, Hook is not
+  [Hook2::__unserialize ran with {"x":"abc"}]
+  Hook2 allowed: Hook2
+  Hook not allowed: __PHP_Incomplete_Class
+(5) arrays, scalars and nested values with allowed_classes => false: values of any shape
+  array: array (   'a' => 1,   'b' =>    array (     0 => 1.5,   ), )
+  a reference (R:) to an earlier value: array (   0 => 'x',   1 => 'x', )
+(6) a built-in class: ArrayObject's state is restored from the bytes
+  class: ArrayObject
+  k: 'v'
+(7) the max_depth option refuses deeper nesting
+  warning: unserialize(): Maximum depth of 2 exceeded. The depth limit can be changed using the max_depth unserialize() option or the unserialize_max_depth ini setting
+  warning: unserialize(): Error at offset 23 of 34 bytes
+  depth 3 with max_depth 2: false
+(8) __PHP_Incomplete_Class: a method call on it fails; serialize gives back the original class name
+  serialize(incomplete): 'O:4:"Hook":1:{s:3:"cmd";s:6:"rm -rf";}'
+  Error: The script tried to call a method on an incomplete object. Please ensure that the class definition "Hook" of the object you are trying to operate on was loaded _before_ unserialize() gets called or provide an autoloader to load the class definition
+  new __PHP_Incomplete_Class(): __PHP_Incomplete_Class
+(9) serialize writes every property, private and protected ones included, with the class name
+  serialize(Hook2) calls __serialize: 'O:5:"Hook2":1:{s:1:"x";N;}'
+  serialize(Priv), NUL bytes shown as \0: 'O:4:"Priv":3:{s:1:"a";i:1;s:4:"\\0*\\0b";i:2;s:7:"\\0Priv\\0c";s:6:"secret";}'
+  serialize(array): 'a:2:{s:1:"a";i:1;s:1:"b";s:1:"x";}'
+(10) json_decode builds arrays, stdClass objects and scalars only: no class of the program is built, no hook runs
+  class: stdClass
+  cmd: 'rm -rf'
+  as array: array (   'a' =>    array (     'b' =>      array (       0 => 1,       1 => 2,       2 =>        array (         'c' => NULL,       ),     ),   ), )
+  a big integer, default: 1.2345678901234567E+19
+  a big integer, JSON_BIGINT_AS_STRING: '12345678901234567890'
+  depth 2 for a depth-3 document: NULL
+  json_last_error_msg: 'Maximum stack depth exceeded'
+  an empty key on an object: stdClass
+  a key of digits on an object: stdClass
+  invalid text: NULL
+  json_last_error: 4
+  JSON_THROW_ON_ERROR on invalid text: NULL
+  JsonException: Syntax error
+(11) json_encode: a JsonSerializable's jsonSerialize runs; public properties only; < > & ' pass through unless the JSON_HEX_* flags; / is escaped by default
+  [jsonSerialize ran]
+  JsonSerializable: '{"x":1}'
+  object: '{"a":"<script>&\'"}'
+  JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT: '"\\u003Cscript\\u003E\\u0026\\u0027\\u0022"'
+  a slash: '"<\\/script>"'
+  JSON_UNESCAPED_SLASHES: '"</script>"'
+  a Str (only public properties; __toString not called): '{}'
+  invalid UTF-8: false
+  json_last_error_msg: 'Malformed UTF-8 characters, possibly incorrectly encoded'
+(12) json_validate: true for any well-formed JSON text, whatever it holds; false otherwise; it builds no value
+  {"a":1}: true
+  "<script>": true
+  {a:1}: false
+  [[1]] at depth 1: false
+(13) JsonIncrementalParser and JsonException on 8.5.12
+  class_exists JsonIncrementalParser: false
+  class_exists JsonException: true
+(14) serialize then unserialize: objects round-trip with their class; Closure refuses
+  [Hook2::__unserialize ran with {"x":null}]
+  round trip of Hook2: Hook2
+  Exception: Serialization of 'Closure' is not allowed
+(15) unserialize hands an unknown class name the bytes give to the autoloader; with allowed_classes => false it does not
+  [autoloader called for NotThere]
+  default: __PHP_Incomplete_Class
+  allowed_classes => false: __PHP_Incomplete_Class

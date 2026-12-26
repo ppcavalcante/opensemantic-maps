@@ -1,0 +1,5 @@
+# php-map slice 2 (P26, P27): PDO::query alone, for the typed-property and parent:: forms
+lang: php
+surface: coverage/php-api-surface.txt
+entries:
+  - {api: PDO.PDO.query, role: sink, facet: sql}

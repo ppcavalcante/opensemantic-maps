@@ -1,0 +1,26 @@
+# A generator emits, for an id t.m, a typed receiver of every JDK subtype S of t
+# whose member lookup reaches t.m (03 Index.receivers); listed here for the ids used.
+rules:
+  - id: subtype-receiver-call
+    languages: [java]
+    severity: INFO
+    message: subtype-receiver-call
+    pattern-either:
+      - pattern: (java.nio.ByteBuffer $X).remaining(...)
+      - pattern: (java.nio.CharBuffer $X).remaining(...)
+      - pattern: (java.nio.MappedByteBuffer $X).remaining(...)
+      - pattern: (java.nio.ByteBuffer $X).position(...)
+      - pattern: (java.nio.CharBuffer $X).position(...)
+      - pattern: (java.io.FileInputStream $X).mark(...)
+      - pattern: (java.io.BufferedInputStream $X).mark(...)
+      - pattern: (java.util.List $X).stream(...)
+      - pattern: (java.util.List<$A> $X).stream(...)
+      - pattern: (java.util.Set $X).stream(...)
+      - pattern: (java.util.Set<$A> $X).stream(...)
+      - pattern: (java.io.IOException $X).getMessage(...)
+      - patterns:
+          - pattern-inside: |
+              catch (java.io.IOException $X) { ... }
+          - pattern-either:
+              - pattern: $X.getMessage(...)
+              - pattern: $X.getCause(...)

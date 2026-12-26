@@ -1,0 +1,129 @@
+# A generator emits, for an id D.m, `m(...)`, `this.m(...)` and `super.m(...)`
+# inside a class or anonymous class whose written supertype is D or a JDK subtype
+# of D (03 Index.receivers); for java.lang.Object's final methods, anywhere; and
+# `$C.this.m(...)` for an outer instance. A bare or `this.` call inside a class
+# that declares a method of the same name is excluded; `super.m(...)` is not,
+# since it names the supertype's method even inside an override of m.
+rules:
+  - id: this-call
+    languages: [java]
+    severity: INFO
+    message: this-call
+    pattern-either:
+      - pattern: getClass()
+      - pattern: this.getClass()
+      - pattern: notifyAll()
+      - pattern: this.notifyAll()
+      - pattern: $C.this.notifyAll()
+      - pattern: wait(...)
+      - pattern: this.wait(...)
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  class $C extends java.lang.Thread { ... }
+              - pattern-inside: |
+                  class $C extends Thread { ... }
+              - pattern-inside: |
+                  new java.lang.Thread(...) { ... }
+              - pattern-inside: |
+                  new Thread(...) { ... }
+          - pattern-either:
+              - pattern: super.start(...)
+              - pattern: $C.this.start(...)
+              - patterns:
+                  - pattern-not-inside: |
+                      class $D { ... $R start(...) { ... } ... }
+                  - pattern-either:
+                      - pattern: start(...)
+                      - pattern: this.start(...)
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  class $C extends java.lang.Thread { ... }
+              - pattern-inside: |
+                  class $C extends Thread { ... }
+              - pattern-inside: |
+                  new java.lang.Thread(...) { ... }
+              - pattern-inside: |
+                  new Thread(...) { ... }
+          - pattern-either:
+              - pattern: super.setName(...)
+              - pattern: $C.this.setName(...)
+              - patterns:
+                  - pattern-not-inside: |
+                      class $D { ... $R setName(...) { ... } ... }
+                  - pattern-either:
+                      - pattern: setName(...)
+                      - pattern: this.setName(...)
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  class $C extends java.lang.Thread { ... }
+              - pattern-inside: |
+                  class $C extends Thread { ... }
+              - pattern-inside: |
+                  new java.lang.Thread(...) { ... }
+              - pattern-inside: |
+                  new Thread(...) { ... }
+          - pattern-either:
+              - pattern: super.interrupt(...)
+              - pattern: $C.this.interrupt(...)
+              - patterns:
+                  - pattern-not-inside: |
+                      class $D { ... $R interrupt(...) { ... } ... }
+                  - pattern-either:
+                      - pattern: interrupt(...)
+                      - pattern: this.interrupt(...)
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  class $C extends java.lang.Thread { ... }
+              - pattern-inside: |
+                  class $C extends Thread { ... }
+              - pattern-inside: |
+                  new java.lang.Thread(...) { ... }
+              - pattern-inside: |
+                  new Thread(...) { ... }
+          - pattern-either:
+              - pattern: super.setDaemon(...)
+              - pattern: $C.this.setDaemon(...)
+              - patterns:
+                  - pattern-not-inside: |
+                      class $D { ... $R setDaemon(...) { ... } ... }
+                  - pattern-either:
+                      - pattern: setDaemon(...)
+                      - pattern: this.setDaemon(...)
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  class $C extends java.lang.Thread { ... }
+              - pattern-inside: |
+                  class $C extends Thread { ... }
+              - pattern-inside: |
+                  new java.lang.Thread(...) { ... }
+              - pattern-inside: |
+                  new Thread(...) { ... }
+          - pattern-either:
+              - pattern: super.run(...)
+              - pattern: $C.this.run(...)
+              - patterns:
+                  - pattern-not-inside: |
+                      class $D { ... $R run(...) { ... } ... }
+                  - pattern-either:
+                      - pattern: run(...)
+                      - pattern: this.run(...)
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  class $C extends java.util.HashMap { ... }
+              - pattern-inside: |
+                  class $C extends java.util.HashMap<$K, $V> { ... }
+          - pattern-either:
+              - pattern: super.put(...)
+              - pattern: $C.this.put(...)
+              - patterns:
+                  - pattern-not-inside: |
+                      class $D { ... $R put(...) { ... } ... }
+                  - pattern-either:
+                      - pattern: put(...)
+                      - pattern: this.put(...)

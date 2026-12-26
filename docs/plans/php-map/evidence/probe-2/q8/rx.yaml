@@ -1,0 +1,256 @@
+rules:
+- id: rx50
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern-either:
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^extractTo$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^query$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^exec$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^prepare$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^newInstance$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^loadXML$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^fwrite$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^__call$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^open$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^addFile$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^getFromName$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^getStream$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^execute$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^fetch$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^fetchAll$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^bindParam$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^bindValue$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^beginTransaction$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^commit$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^rollBack$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^real_query$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^multi_query$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^send_query$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^select_db$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^store_result$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^loadHTML$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^loadHTMLFile$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^load$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^xpath$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^asXML$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^saveXML$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^getContents$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^setOption$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^request$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^get$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^post$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^put$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^delete$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^invoke$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^invokeArgs$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^call$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^__soapCall$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^evaluate$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^transform$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^importStylesheet$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^decrypt$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^encrypt$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^sign$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^verify$
+  - patterns:
+    - pattern: $X->$M(...)
+    - metavariable-regex:
+        metavariable: $M
+        regex: (?i)^unserialize$

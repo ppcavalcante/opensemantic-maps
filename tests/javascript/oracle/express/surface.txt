@@ -1,0 +1,13 @@
+# Express fixture surface (express-map slice 1, C78 (1)): the ids the oracle tests name;
+# it stands in for coverage/javascript-ext-express-api-surface.txt until slice 2
+express.Application	interface	express4	-	-
+express.Application.get	property	express4	-	callable
+express.Request	interface	express4	-	bases=http.IncomingMessage
+express.Request.body	property	express4	-	-
+express.Request.param	method	express4	-	-
+express.Request.params	property	express4	-	-
+express.Response	interface	express4	-	bases=http.ServerResponse
+express.Response.json	property	express4	-	callable
+express.Response.status	method	express4	-	-
+express.Router	function	express4	-	-
+express.json	function	express4	-	-

@@ -1,0 +1,183 @@
+# GENERATED from maps/go-ext-gorilla-websocket.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-source-http-request--github-com_gorilla_websocket-Conn-NextReader
+  message: 'source/http-request: github.com/gorilla/websocket.Conn.NextReader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gorilla/websocket.Conn.NextReader
+    pkg: github.com/gorilla/websocket
+    symbol_kind: method
+    since: v1.5.3
+    returns:
+    - 1
+    map: maps/go-ext-gorilla-websocket.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *websocket.Conn).NextReader(...)'
+    - pattern: '($X : websocket.Conn).NextReader(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gorilla/websocket"
+          ...
+      - pattern: $X.NextReader(...)
+      - pattern-not: websocket.NextReader(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E1, $E2 := ($Y : *websocket.Dialer).Dial(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = ($Y : *websocket.Dialer).Dial(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := ($Y : *websocket.Dialer).DialContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = ($Y : *websocket.Dialer).DialContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *websocket.Upgrader).Upgrade(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *websocket.Upgrader).Upgrade(...)
+            ...
+      - pattern: $X.NextReader(...)
+  - pattern-inside: |
+      import "github.com/gorilla/websocket"
+      ...
+- id: poi-go-source-http-request--github-com_gorilla_websocket-Conn-ReadJSON
+  message: 'source/http-request: github.com/gorilla/websocket.Conn.ReadJSON'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gorilla/websocket.Conn.ReadJSON
+    pkg: github.com/gorilla/websocket
+    symbol_kind: method
+    since: v1.5.3
+    args:
+    - 0
+    map: maps/go-ext-gorilla-websocket.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *websocket.Conn).ReadJSON(...)'
+    - pattern: '($X : websocket.Conn).ReadJSON(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gorilla/websocket"
+          ...
+      - pattern: $X.ReadJSON(...)
+      - pattern-not: websocket.ReadJSON(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E1, $E2 := ($Y : *websocket.Dialer).Dial(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = ($Y : *websocket.Dialer).Dial(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := ($Y : *websocket.Dialer).DialContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = ($Y : *websocket.Dialer).DialContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *websocket.Upgrader).Upgrade(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *websocket.Upgrader).Upgrade(...)
+            ...
+      - pattern: $X.ReadJSON(...)
+  - pattern-inside: |
+      import "github.com/gorilla/websocket"
+      ...
+- id: poi-go-source-http-request--github-com_gorilla_websocket-Conn-ReadMessage
+  message: 'source/http-request: github.com/gorilla/websocket.Conn.ReadMessage'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gorilla/websocket.Conn.ReadMessage
+    pkg: github.com/gorilla/websocket
+    symbol_kind: method
+    since: v1.5.3
+    returns:
+    - 1
+    note: 'server side: a message from the client (client side via Dialer: a response)'
+    map: maps/go-ext-gorilla-websocket.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *websocket.Conn).ReadMessage(...)'
+    - pattern: '($X : websocket.Conn).ReadMessage(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gorilla/websocket"
+          ...
+      - pattern: $X.ReadMessage(...)
+      - pattern-not: websocket.ReadMessage(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E1, $E2 := ($Y : *websocket.Dialer).Dial(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = ($Y : *websocket.Dialer).Dial(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := ($Y : *websocket.Dialer).DialContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = ($Y : *websocket.Dialer).DialContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *websocket.Upgrader).Upgrade(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *websocket.Upgrader).Upgrade(...)
+            ...
+      - pattern: $X.ReadMessage(...)
+  - pattern-inside: |
+      import "github.com/gorilla/websocket"
+      ...
+- id: poi-go-source-http-request--github-com_gorilla_websocket-ReadJSON
+  message: 'source/http-request: github.com/gorilla/websocket.ReadJSON'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: github.com/gorilla/websocket.ReadJSON
+    pkg: github.com/gorilla/websocket
+    symbol_kind: func
+    since: v1.5.3
+    args:
+    - 1
+    deprecated: v1.5.3
+    map: maps/go-ext-gorilla-websocket.yaml
+  patterns:
+  - pattern: websocket.ReadJSON(...)
+  - pattern-inside: |
+      import "github.com/gorilla/websocket"
+      ...

@@ -1,0 +1,8 @@
+# php-map slice 2 (P24): the method and property receiver forms, over the pinned surface
+lang: php
+surface: coverage/php-api-surface.txt
+entries:
+  - {api: PDO.PDO.query, role: sink, facet: sql}
+  - {api: PDO.PDOStatement.execute, role: sink, facet: sql}
+  - {api: Core.Exception.getMessage, role: propagator, facet: copy}
+  - {api: PDO.PDOException.errorInfo, role: source, facet: database}

@@ -1,0 +1,21 @@
+# The PHPStan pin and the php that runs it (php-map C17, C21, C40, C70, C77), one `<key> <value>` per line.
+# `make php-tool` fetches .php-tool/phpstan.phar and its .asc from the two URLs, over https with no
+# credentials and one redirect to redirect-host, or verifies the copies already there, against the
+# two sha256 pins; `tools/oracle/php/launch.py check`, before every PHP run, compares the php
+# binary's sha256, its version and its `php -n -m` list, and both sha256 pins again.
+# No run verifies the signature. `gpg --verify` ran once, at pin time, in a scratch keyring, and
+# gave GOODSIG and VALIDSIG for signing-key over this phar (docs/plans/php-map/evidence/
+# signature-check.md). signing-key is the phpstan-bot key registered on GitHub and used by phpstan-src's phar.yml,
+# not a key PHPStan publishes (C70); its trust anchor is GitHub's account key listing.
+phar-url https://github.com/phpstan/phpstan/releases/download/2.3.5/phpstan.phar
+phar-sha256 4b3ed7850a20b092331bd1040e4f54a1d3c0559b4cf006431073997ebcb4324b
+asc-url https://github.com/phpstan/phpstan/releases/download/2.3.5/phpstan.phar.asc
+asc-sha256 1de22125124bb7cf112beef3cec10807a69056deead440d6ffc7599d859bb77a
+redirect-host release-assets.githubusercontent.com
+signing-key CA7C2C7A30C8E8E1274A847651C67305FFC2E5C0
+phpstan-version 2.3.5
+stubs-commit f690ff36686b88114a0192df2b08c74768b5eafb
+php-path /opt/homebrew/Cellar/php/8.5.12_1/bin/php
+php-sha256 c765f879cf8a3a41ae9575a6b4e2727172b1e08cd5892c76ae175354f07ddf3d
+php-version 8.5.12
+php-modules [PHP Modules],bcmath,bz2,calendar,Core,ctype,curl,date,dba,dom,exif,FFI,fileinfo,filter,ftp,gd,gettext,gmp,hash,iconv,intl,json,ldap,lexbor,libxml,mbstring,mysqli,mysqlnd,odbc,openssl,pcntl,pcre,PDO,pdo_dblib,pdo_mysql,PDO_ODBC,pdo_pgsql,pdo_sqlite,pgsql,Phar,posix,random,readline,Reflection,session,shmop,SimpleXML,snmp,soap,sockets,sodium,SPL,sqlite3,standard,sysvmsg,sysvsem,sysvshm,tidy,tokenizer,uri,xml,xmlreader,xmlwriter,xsl,Zend OPcache,zip,zlib,[Zend Modules],Zend OPcache

@@ -1,0 +1,78 @@
+(1) ResourceBundle::create opens <dir>/<locale>.res under the directory given and reads its resources
+    a directory with no root.res: NULL
+    error: 'ResourceBundle::create(): Cannot load libICU resource bundle: U_MISSING_RESOURCE_ERROR'
+    <tmp>/rb/root.res written: ResourceBundle
+    greeting: 'hello from the file'
+    resourcebundle_create, the same: 'hello from the file'
+    a locale name '../other/x' reads <tmp>/other/x.res: 'hello from the file'
+    the ICU data (bundle null): ResourceBundle
+(2) bindtextdomain sets the directory the domain's .mo files are read from; gettext then returns the file's translation
+    setlocale: 'en_US.UTF-8'
+    gettext before bindtextdomain: 'hello'
+    bindtextdomain: '<tmp>/locale'
+    textdomain: 'probe'
+    gettext after: 'bonjour <b>'
+    _ after: 'bonjour <b>'
+    dgettext after: 'bonjour <b>'
+    an id with no translation is returned as given: '<x>'
+(3) Normalizer::normalize and Transliterator::transliterate rewrite text: NFKC turns a fullwidth < into <
+    Normalizer::normalize('＜script＞', NFKC): '<script>'
+    Transliterator Any-Latin; Latin-ASCII: 'Privet <b>'
+    Transliterator::createFromRules: '<'
+(4) Spoofchecker::isSuspicious and areConfusable return a bool about the text
+    isSuspicious('paypal'): false
+    isSuspicious('pаypal') (Cyrillic a): true
+    areConfusable('paypal', 'pаypal'): true
+(5) idn_to_ascii encodes a domain to punycode; idn_to_utf8 decodes it
+    idn_to_ascii('bücher.example'): 'xn--bcher-kva.example'
+    idn_to_utf8('xn--bcher-kva.example'): 'bücher.example'
+    idn_to_ascii('a/b.example'): 'a/b.example'
+    idn_to_ascii('／.example') (fullwidth solidus): '/.example'
+(6) NumberFormatter::parse and numfmt_parse return a number read from the text's start
+    parse('1,234abc'): 1234.0
+    parse('abc'): false
+    parse(' 42'): false
+    numfmt_parse('1e3'): 1000.0
+    parseCurrency('$1,234.50'): 1234.5
+    format(1234.5): '1,234.5'
+(7) MessageFormatter formats the values given into the pattern; parse reads values back
+    formatMessage: '<b> has 3 items'
+    parseMessage: array (\n  0 => 'x',\n  1 => 3,\n)
+(8) IntlDateFormatter::parse and DateTime::createFromFormat read a date from the text by a pattern; strtotime by its own grammar
+    IntlDateFormatter parse('1/2/24'): 1704153600
+    createFromFormat('Y-m-d', '2024-01-02x'): false
+    strtotime('2024-01-02 +1 day') - strtotime('2024-01-02'): 86400
+(9) a timezone name is looked up in the built-in database, never as a path
+    new DateTimeZone('Europe/Paris'): 'Europe/Paris'
+    new DateTimeZone('../../../../etc/passwd'): DateInvalidTimeZoneException: DateTimeZone::__construct(): Unknown or bad timezone (../../../../etc/passwd)
+    warning: date_default_timezone_set(): Timezone ID '../../etc/passwd' is invalid
+    date_default_timezone_set('../../etc/passwd'): false
+    IntlTimeZone::createTimeZone('../../etc/passwd'): 'Etc/Unknown'
+    timezone_version_get: '2026.5'
+(10) Locale::acceptFromHttp and locale_accept_from_http parse the Accept-Language value given; they read no header themselves
+    acceptFromHttp('fr-CH, fr;q=0.9'): 'fr_CH'
+    ArgumentCountError: Locale::acceptFromHttp() expects exactly 1 argument, 0 given
+(11) bcmath: bcscale sets the default scale for later calls, process-wide; BcMath\Number reads a decimal string
+    bcadd('1', '2.555'): '3'
+    after bcscale(2), bcadd('1', '2.555'): '3.55'
+    new BcMath\Number('1.50'): '1.50'
+    new BcMath\Number('1e3'): ValueError: BcMath\Number::__construct(): Argument #1 ($num) is not well-formed
+    bcadd('1x', '2'): ValueError: bcadd(): Argument #1 ($num1) is not well-formed
+(12) gmp: gmp_init and new GMP read an integer string in a base; gmp_import and gmp_export convert bytes and numbers
+    gmp_strval(gmp_init('0x1A')): '26'
+    gmp_strval(gmp_init(' 42')): '42'
+    gmp_strval(new GMP('0x1A', 0)): '26'
+    gmp_strval(new GMP('4 2')): '42'
+    new GMP('42abc'): ValueError: GMP::__construct(): Argument #1 ($num) is not an integer string
+    gmp_strval(gmp_import('\x01\x00')): '256'
+    bin2hex(gmp_export(256)): '0100'
+(13) calendar: conversions between day counts and calendars
+    gregoriantojd(1, 2, 2024): 2460312
+    cal_days_in_month(CAL_GREGORIAN, 2, 2024): 29
+(14) ResourceBundle::getLocales and resourcebundle_locales open <bundle directory>/res_index.res and return its InstalledLocales
+    a directory with no res_index.res: false
+    <tmp>/rbi/res_index.res written: array (\n  0 => 'root',\n  1 => 'xx_probe',\n)
+    resourcebundle_locales, the same: array (\n  0 => 'root',\n  1 => 'xx_probe',\n)
+    through '<tmp>/rb/../rbi': array (\n  0 => 'root',\n  1 => 'xx_probe',\n)
+    php://filter/resource=<tmp>/rbi: false
+    the ICU data (bundle ''): 'an array of over 100 locales'

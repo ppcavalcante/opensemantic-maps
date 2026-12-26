@@ -1,0 +1,587 @@
+== freshrss app/Controllers/importExportController.php:403 importJson
+  sink 404 json.json_decode deserialize
+  sink 407 standard.fwrite file-write
+  pm 531 [unanchored] if (preg_match('%^user/[A-Za-z0-9_-]+/%', $tag)) {
+  pm 532 [anchored] if (preg_match('%^user/[A-Za-z0-9_-]+/state/com.google/starred$%', $tag)) {
+  pm 534 [anchored] } elseif (preg_match('%^user/[A-Za-z0-9_-]+/state/com.google/read$%', $tag)) {
+  pm 536 [anchored] } elseif (preg_match('%^user/[A-Za-z0-9_-]+/state/com.google/unread$%', $tag)) {
+  pm 538 [anchored, capture] } elseif (preg_match('%^user/[A-Za-z0-9_-]+/label/\s*(?P<tag>.+?)\s*$%', $tag, $matches)) {
+== freshrss app/Controllers/javascriptController.php:21 actualizeAction
+  sink 27 standard.header redirect
+  pm 43 [anchored, capture] if (preg_match('/^c_(\d+)$/', $get, $matches)) {
+  pm 50 [anchored, capture] } elseif (preg_match('/^f_(\d+)$/', $get, $matches)) {
+== freshrss app/Controllers/subscriptionController.php:96 feedAction
+  sink 209 json.json_decode deserialize
+  pm 239 [anchored] if (is_numeric(Minz_Request::paramString('keep_period_count')) && preg_match('/^PT?1[YMWDH]$/', Minz_Request::paramString('keep_period_unit'))) {
+== freshrss app/Models/Feed.php:504 faviconDelete
+  pm 505 [anchored] if (preg_match('/\\A[A-Za-z0-9_-]{1,11}\\z/', $hash) !== 1) {
+  sink 509 standard.unlink file-write
+  sink 510 standard.unlink file-write
+== freshrss app/Models/LogDAO.php:13 lines
+  sink 15 standard.fopen file-write
+  pm 18 [anchored, capture] if (preg_match('/^\[([^\[]+)\] \[([^\[]+)\] --- (.*)$/', $line, $matches)) {
+== freshrss app/layout/aside_feed.phtml:1 <file>
+  pm 17 [anchored] if (($s = Minz_Request::paramString('sort', plaintext: true)) !== '' && preg_match('/^[a-zA-Z.]{2,16}$/', $s)) {
+  sink 189 standard.file_get_contents file-read
+== freshrss cli/i18n/I18nFile.php:176 format
+  sink 178 standard.var_export html-render
+  pm 199 [anchored, capture] if ($original === null && $key !== false && preg_match('/^(.+)\.\d+$/', $key, $parts) === 1) {
+  pm 207 [anchored, capture] if ($key !== false && preg_match('/^(.+)\.0$/', $key, $parts) === 1
+== freshrss cli/i18n/PluralFormsCompiler.php:90 extractPluralFormsFromFile
+  sink 91 standard.file_get_contents file-read
+  pm 96 [non-literal, capture] if (preg_match(self::COMMENT_PATTERN, $fileContent, $matches) === 1) {
+== freshrss p/api/greader.php:1096 parse
+  sink 1097 standard.header redirect
+  sink 1098 standard.header redirect
+  sink 1099 standard.header redirect
+  sink 1100 standard.header redirect
+  sink 1148 standard.file_get_contents file-read
+  pm 1213 [unanchored, capture] if (preg_match('#/reader/api/0/stream/contents/feed/([A-Za-z0-9\'!*()%$_.~+-]+)#', $include_target, $matches) === 1) {
+  pm 1232 [unanchored, capture] if (preg_match('#/reader/api/0/stream/contents/user/[^/+]/label/([A-Za-z0-9\'!*()%$_.~+-]+)#', $include_target, $matches)) {
+== freshrss p/f.php:1 <file>
+  sink 10 standard.header redirect
+  sink 14 standard.header redirect
+  sink 15 standard.header redirect
+  pm 30 [anchored] if (!is_string($id) || preg_match('/\\A[A-Za-z0-9_-]{1,11}\\z/', $id) !== 1) {
+  sink 49 standard.file_get_contents file-read
+  sink 69 standard.touch file-write
+  sink 75 standard.header redirect
+  sink 76 standard.header redirect
+  sink 78 standard.header redirect
+  sink 80 standard.readfile file-read
+freshrss: 10 functions cleared only by preg_match
+== cacti aggregate_graphs.php:711 form_actions
+  sink 755 standard.header redirect
+  sink 762 standard.header redirect
+  sink 769 standard.header redirect
+  pm 772 [anchored, capture] } elseif (preg_match('/^tr_([0-9]+)$/', grv('drp_action'), $matches)) { // place on tree
+  sink 782 standard.header redirect
+  pm 795 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+  pm 812 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+  sink 841 standard.header redirect
+  sink 852 standard.header redirect
+  sink 878 standard.header redirect
+  sink 896 standard.header redirect
+== cacti aggregate_templates.php:284 aggregate_form_actions
+  sink 304 standard.header redirect
+  pm 313 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti automation_devices.php:87 form_actions
+  sink 140 standard.header redirect
+  pm 157 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti automation_graph_rules.php:398 automation_graph_rules_form_actions
+  sink 440 language.print html-render
+  sink 462 standard.header redirect
+  pm 471 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti automation_networks.php:364 form_actions
+  sink 404 language.print html-render
+  sink 434 standard.header redirect
+  pm 446 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+  pm 465 [unanchored] if ((preg_match('/^notification_/', $field_name)) ||
+  pm 466 [unanchored] (preg_match('/^ping_/', $field_name)) ||
+== cacti automation_snmp.php:343 form_actions
+  sink 365 language.print html-render
+  sink 387 standard.header redirect
+  pm 396 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti automation_templates.php:574 form_actions
+  sink 591 language.print html-render
+  sink 613 standard.header redirect
+  pm 621 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti automation_tree_rules.php:412 automation_tree_rules_form_actions
+  sink 447 language.print html-render
+  sink 469 standard.header redirect
+  pm 478 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti cdef.php:212 form_actions
+  sink 250 standard.header redirect
+  pm 259 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti changelog.php:47 changelog_view
+  sink 81 language.print html-render
+  sink 102 standard.file file-read
+  pm 120 [unanchored, capture] if (preg_match('/-(issue|feature|security): (.*)/i', $line, $parts)) {
+  pm 122 [unanchored, capture] } elseif (preg_match('/-(issue|feature|security)#(\d+)\: (.*)/i', $line, $parts)) {
+  sink 198 language.print html-render
+  sink 201 language.print html-render
+  sink 203 language.print html-render
+== cacti cli/add_graphs.php:1 <file>
+  sink 175 language.print html-render
+  sink 213 language.print html-render
+  sink 248 language.print html-render
+  sink 305 language.print html-render
+  sink 312 language.print html-render
+  sink 324 language.print html-render
+  sink 325 language.print html-render
+  sink 342 language.print html-render
+  sink 343 language.print html-render
+  sink 369 language.print html-render
+  sink 370 language.print html-render
+  sink 386 language.print html-render
+  sink 387 language.print html-render
+  sink 424 language.print html-render
+  sink 425 language.print html-render
+  sink 445 language.print html-render
+  sink 458 language.print html-render
+  sink 464 language.print html-render
+  sink 470 language.print html-render
+  sink 476 language.print html-render
+  sink 486 language.print html-render
+  sink 487 language.print html-render
+  sink 516 language.print html-render
+  sink 517 language.print html-render
+  pm 525 [unanchored] if (preg_match("/$snmpValueRegex/i", $snmpValueKnown)) {
+  sink 533 language.print html-render
+  sink 534 language.print html-render
+  sink 548 language.print html-render
+  sink 552 language.print html-render
+  sink 562 language.print html-render
+  sink 563 language.print html-render
+  sink 571 language.print html-render
+  sink 572 language.print html-render
+  sink 586 language.print html-render
+  sink 587 language.print html-render
+  sink 593 language.print html-render
+  sink 638 language.print html-render
+  sink 639 language.print html-render
+  sink 680 language.print html-render
+  sink 719 language.print html-render
+  sink 721 language.print html-render
+  sink 727 language.print html-render
+  sink 812 language.print html-render
+  sink 850 language.print html-render
+  sink 852 language.print html-render
+  sink 873 language.print html-render
+  sink 874 language.print html-render
+  sink 879 language.print html-render
+== cacti cli/add_site.php:314 mapDevices
+  pm 319 [unanchored] if ($deviceMapRegex && !preg_match('/^\/.+\//', $deviceMapRegex)) {
+  pm 322 [non-literal] } elseif ($deviceMapRegex && @preg_match($deviceMapRegex, '') === false) {
+  sink 323 language.print html-render
+  pm 327 [unanchored] if ($ipMapRegex && !preg_match('/^\/.+\//', $ipMapRegex)) {
+  pm 330 [non-literal] } elseif ($ipMapRegex && @preg_match($ipMapRegex, '') === false) {
+  sink 331 language.print html-render
+  pm 346 [non-literal] if ($deviceMapRegex && (preg_match($deviceMapRegex, $deviceName))) {
+  sink 349 language.print html-render
+  pm 355 [non-literal] if ($ipMapRegex && (preg_match($ipMapRegex, $deviceIP))) {
+  sink 358 language.print html-render
+  pm 364 [non-literal] if ($deviceMapWild && (preg_match($deviceMapWild, $deviceName))) {
+  sink 367 language.print html-render
+  pm 373 [non-literal] if ($ipMapWild && (preg_match($ipMapWild, $deviceIP))) {
+  sink 376 language.print html-render
+== cacti cli/poller_replicate.php:1 <file>
+  sink 30 language.print html-render
+  sink 82 language.print html-render
+  pm 90 [unanchored] if (!preg_match('/(all|data|auth|settings)/', $class)) {
+  sink 91 language.print html-render
+  sink 100 language.print html-render
+  sink 139 language.print html-render
+== cacti color.php:128 form_actions
+  sink 145 standard.header redirect
+  pm 154 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti color_templates.php:266 form_actions
+  sink 293 standard.header redirect
+  pm 302 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti data_debug.php:230 form_actions
+  pm 243 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+  sink 256 standard.header redirect
+  sink 259 standard.header redirect
+== cacti data_input.php:199 form_actions
+  sink 222 standard.header redirect
+  pm 231 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti data_queries.php:330 form_actions
+  sink 355 standard.header redirect
+  pm 364 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti data_queries.php:118 form_save
+  sink 154 standard.header redirect
+  pm 201 [unanchored] if (preg_match('/^dsdt_([0-9]+)_([0-9]+)_check/i', $var)) {
+  sink 229 standard.header redirect
+  sink 239 standard.header redirect
+  sink 246 standard.header redirect
+  sink 275 standard.header redirect
+  sink 289 standard.header redirect
+  sink 296 standard.header redirect
+  sink 325 standard.header redirect
+== cacti data_source_profiles.php:696 form_actions
+  sink 717 language.print html-render
+  sink 739 standard.header redirect
+  pm 748 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti data_sources.php:760 data_edit
+  pm 841 [anchored] if ((!empty($host['id'])) && (preg_match('/^' . VALID_HOST_FIELDS . '$/i', $field['type_code']))) {
+  sink 842 language.print html-render
+  sink 843 language.print html-render
+  sink 845 language.print html-render
+  sink 846 language.print html-render
+  sink 848 language.print html-render
+  sink 861 language.print html-render
+== cacti data_sources.php:405 form_actions
+  sink 579 standard.copy file-read
+  sink 579 standard.copy file-write
+  sink 580 standard.unlink file-write
+  sink 612 standard.header redirect
+  pm 631 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti data_templates.php:382 form_actions
+  sink 473 standard.header redirect
+  pm 482 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti gprint_presets.php:96 form_actions
+  sink 113 standard.header redirect
+  pm 122 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti graph_realtime.php:1 <file>
+  sink 226 standard.shell_exec process-exec
+  sink 239 standard.file_get_contents file-read
+  pm 244 [unanchored] if (preg_match('/^ERROR/', $graph_contents)) {
+  pm 252 [unanchored] if (preg_match('/^(ERROR|GRAPH ACCESS DENIED)/', $output)) {
+  sink 283 standard.file_get_contents file-read
+  sink 317 language.print html-render
+  sink 324 language.print html-render
+  sink 324 standard.file_get_contents file-read
+  sink 367 language.print html-render
+  sink 377 language.print html-render
+  sink 387 language.print html-render
+  sink 408 language.print html-render
+  sink 417 language.print html-render
+  sink 421 standard.printf html-render
+  sink 427 language.print html-render
+  sink 434 standard.printf html-render
+  sink 441 language.print html-render
+  sink 445 standard.printf html-render
+  sink 449 language.print html-render
+  sink 450 language.print html-render
+  sink 454 language.print html-render
+  sink 457 language.print html-render
+  sink 458 language.print html-render
+  sink 470 language.print html-render
+== cacti graph_templates.php:1137 form_actions
+  sink 1278 standard.header redirect
+  pm 1287 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti graphs.php:1413 form_actions
+  pm 1448 [anchored, capture] } elseif (preg_match('/^tr_([0-9]+)$/', grv('drp_action'), $matches)) { // place on tree
+  sink 1549 standard.header redirect
+  sink 1651 standard.header redirect
+  sink 1660 standard.header redirect
+  sink 1665 standard.header redirect
+  sink 1701 standard.header redirect
+  sink 1703 standard.header redirect
+  pm 1730 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti graphs_new.php:120 form_save
+  pm 129 [anchored, capture] if (preg_match('/^cg_(\d+)$/', $var, $matches)) {
+  pm 131 [anchored] } elseif (preg_match('/^cg_g$/', $var)) {
+  pm 135 [anchored, capture] } elseif (preg_match('/^sg_(\d+)_([a-f0-9]{32})$/', $var, $matches)) {
+  sink 176 standard.header redirect
+  sink 182 standard.header redirect
+== cacti graphs_new.php:195 host_new_graphs_save
+  pm 203 [unanchored, capture] if (preg_match('/^g_(\d+)_(\d+)_(\w+)/', $var, $matches)) { // 1: snmp_query_id, 2: graph_template_id, 3: field_name
+  pm 209 [unanchored, capture] } elseif (preg_match('/^gi_(\d+)_(\d+)_(\d+)_(\w+)/', $var, $matches)) { // 1: snmp_query_id, 2: graph_template_id, 3: graph_template_input_id, 4:field_name
+  pm 231 [unanchored, capture] } elseif (preg_match('/^d_(\d+)_(\d+)_(\d+)_(\w+)/', $var, $matches)) { // 1: snmp_query_id, 2: graph_template_id, 3: data_template_id, 4:field_name
+  pm 237 [unanchored, capture] } elseif (preg_match('/^c_(\d+)_(\d+)_(\d+)_(\d+)/', $var, $matches)) {
+  pm 267 [unanchored, capture] } elseif (preg_match('/^di_(\d+)_(\d+)_(\d+)_(\d+)_(\w+)/', $var, $matches)) { // 1: snmp_query_id, 2: graph_template_id, 3: data_template_id, 4:local_data_temp
+  sink 293 language.print html-render
+== cacti host.php:332 form_actions
+  pm 377 [anchored, capture] } elseif (preg_match('/^tr_([0-9]+)$/', grv('drp_action'), $matches)) { // place on tree
+  sink 403 standard.header redirect
+  pm 416 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti host_templates.php:202 form_actions
+  sink 239 language.print html-render
+  sink 260 standard.header redirect
+  sink 278 language.print html-render
+  sink 299 standard.header redirect
+  pm 309 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti include/global_languages.php:45 __
+  pm 104 [non-literal] if (preg_match($valid_regexp, $args[0])) {
+  sink 106 standard.call_user_func_array reflection
+== cacti install/functions.php:1459 import_colors
+  sink 1464 standard.file file-read
+  pm 1485 [anchored] if (!preg_match('/^[0-9a-fA-F]{6}$/', $hex)) {
+== cacti lib/PackageListFilter.php:103 decodeSelectedIds
+  sink 109 json.json_decode deserialize
+  pm 121 [anchored] if (!is_int($id) && !(is_string($id) && preg_match('/^[0-9]+$/', $id))) {
+== cacti lib/api_aggregate.php:1791 draw_aggregate_graph_items_list
+  pm 1906 [unanchored] if (!preg_match('/(GPRINT|TEXTALIGN|HRULE|VRULE|TICK)/', $graph_item_types[$item['graph_type_id']])) {
+  pm 1924 [unanchored] case preg_match('/(TEXTALIGN)/', $_graph_type_name):
+  pm 1928 [unanchored] case preg_match('/(TICK)/', $_graph_type_name):
+  pm 1932 [unanchored] case preg_match('/(AREA|STACK|GPRINT|LINE[123])/', $_graph_type_name):
+  pm 1936 [unanchored] case preg_match('/(HRULE)/', $_graph_type_name):
+  pm 1939 [unanchored] if (preg_match('/(:bits:|:bytes:|\|sum:)/', $item['value'])) {
+  pm 1946 [unanchored] case preg_match('/(VRULE)/', $_graph_type_name):
+  pm 1951 [unanchored] case preg_match('/(COMMENT)/', $_graph_type_name):
+  pm 1954 [unanchored] if (preg_match('/(:bits:|:bytes:|\|sum:)/', $item['text_format'])) {
+  sink 1974 language.print html-render
+  sink 1978 language.print html-render
+  sink 1982 language.print html-render
+  sink 1985 language.print html-render
+  sink 1989 language.print html-render
+  sink 1997 language.print html-render
+  sink 2000 language.print html-render
+  sink 2003 language.print html-render
+  sink 2006 language.print html-render
+  sink 2009 language.print html-render
+  sink 2012 language.print html-render
+  sink 2015 language.print html-render
+  sink 2016 language.print html-render
+  sink 2022 language.print html-render
+  sink 2032 language.print html-render
+  sink 2037 language.print html-render
+  sink 2040 language.print html-render
+  sink 2041 language.print html-render
+  sink 2042 language.print html-render
+  sink 2043 language.print html-render
+  sink 2051 language.print html-render
+== cacti lib/data_query.php:1029 query_snmp_host
+  pm 1185 [non-literal] if (!preg_match($value_parse_regexp, $value)) {
+  pm 1205 [non-literal] if (preg_match($index_parse_regexp, $oid)) {
+  pm 1504 [unanchored, capture] if (preg_match('/^VALUE\/TABLE:(.*)/',$field_array['source'],$matches)) {
+  pm 1509 [unanchored] if (preg_match('/^value/i', $field_array['source'])) {
+  pm 1514 [non-literal] if (!preg_match($index_regex, $oid)) {
+  pm 1533 [unanchored] preg_match('/^(down|2)/i', $value) > 0 => 'Down',
+  pm 1534 [unanchored] preg_match('/^(up|1)/i', $value) > 0   => 'Up',
+  pm 1535 [unanchored] preg_match('/^(not|6)/i', $value) > 0  => 'notPresent',
+  pm 1540 [unanchored, capture] } elseif (preg_match('/VALUE\/REGEXP:(.*)/', $field_array['source'], $matches)) {
+  pm 1543 [unanchored, capture] } elseif (preg_match('/^VALUE\/TEST:(.*):(.*):(.*)/', $field_array['source'], $matches)) {
+  pm 1546 [unanchored] } elseif (preg_match('/^VALUE\/TABLE:(.*)/',$field_array['source'])) {
+  pm 1549 [unanchored, capture] } elseif (preg_match('/^VALUE\/HEX2IP:(\d+):(\d+)/', $field_array['source'], $matches)) {
+  sink 1552 standard.unpack deserialize
+  pm 1589 [anchored] if (preg_match('/^\d{1,3}(\.\d{1,3}){2,}$/', $parse_value)) {
+== cacti lib/dbparallel.php:189 db_query_parallelize
+  sink 243 language.print html-render
+  pm 301 [non-literal] if (preg_match($disallowed, $sql)) {
+  sink 488 language.print html-render
+  sink 558 language.print html-render
+  sink 559 standard.print_r html-render
+  sink 561 language.print html-render
+  sink 563 language.print html-render
+  sink 564 standard.print_r html-render
+== cacti lib/functions.php:9219 get_installed_rrdtool_version
+  sink 9229 standard.shell_exec process-exec
+  sink 9231 standard.shell_exec process-exec
+  pm 9234 [unanchored, capture] if (preg_match('/^RRDtool ([0-9.]+) /', (string) ($shell ?? ''), $matches)) {
+== cacti lib/functions.php:6083 sanitize_unserialize_selected_graphs
+  pm 6090 [unanchored] if (preg_match('/^a:[0-9]+:{/', $unstripped) && !preg_match('/(^|;|{|})O:\+?[0-9]+:"/', $unstripped)) {
+  pm 6090 [unanchored] if (preg_match('/^a:[0-9]+:{/', $unstripped) && !preg_match('/(^|;|{|})O:\+?[0-9]+:"/', $unstripped)) {
+  sink 6091 standard.unserialize deserialize
+== cacti lib/functions.php:6043 sanitize_unserialize_selected_items
+  pm 6050 [unanchored] if (preg_match('/^a:[0-9]+:{/', $unstripped) && !preg_match('/(^|;|{|})O:\+?[0-9]+:"/', $unstripped)) {
+  pm 6050 [unanchored] if (preg_match('/^a:[0-9]+:{/', $unstripped) && !preg_match('/(^|;|{|})O:\+?[0-9]+:"/', $unstripped)) {
+  sink 6051 standard.unserialize deserialize
+== cacti lib/html.php:1397 draw_graph_items_list
+  pm 1467 [unanchored] if (!preg_match('/(GPRINT|TEXTALIGN|HRULE|VRULE|TICK)/', $_graph_type_name)) {
+  sink 1483 language.print html-render
+  sink 1485 language.print html-render
+  pm 1493 [unanchored] case preg_match('/(TEXTALIGN)/', $_graph_type_name):
+  pm 1497 [unanchored] case preg_match('/(TICK)/', $_graph_type_name):
+  pm 1501 [unanchored] case preg_match('/(AREA|STACK|GPRINT|LINE[123])/', $_graph_type_name):
+  pm 1505 [unanchored] case preg_match('/(HRULE)/', $_graph_type_name):
+  pm 1509 [unanchored] case preg_match('/(VRULE)/', $_graph_type_name):
+  pm 1513 [unanchored] case preg_match('/(COMMENT)/', $_graph_type_name):
+  pm 1519 [unanchored] if (preg_match('/(TEXTALIGN)/', $_graph_type_name)) {
+  sink 1532 language.print html-render
+  sink 1535 language.print html-render
+  sink 1538 language.print html-render
+  pm 1541 [unanchored] if (!preg_match('/(TICK|TEXTALIGN|HRULE|VRULE)/', $_graph_type_name)) {
+  sink 1542 language.print html-render
+  sink 1549 language.print html-render
+  sink 1555 language.print html-render
+  sink 1558 language.print html-render
+  sink 1565 language.print html-render
+  sink 1568 language.print html-render
+  sink 1575 language.print html-render
+  sink 1578 language.print html-render
+  pm 1587 [unanchored] if (preg_match('/(AREA|STACK|TICK|LINE[123])/', $_graph_type_name)) {
+  pm 1588 [unanchored] if (preg_match('/(AREA|STACK)/', $_graph_type_name)) {
+  pm 1612 [unanchored] if (!preg_match('/(TEXTALIGN)/', $_graph_type_name)) {
+  pm 1613 [unanchored] if (preg_match('/(AREA|STACK)/', $_graph_type_name)) {
+  sink 1616 language.print html-render
+  sink 1617 language.print html-render
+  sink 1624 language.print html-render
+  sink 1625 language.print html-render
+  sink 1627 language.print html-render
+  sink 1635 language.print html-render
+  sink 1636 language.print html-render
+  sink 1638 language.print html-render
+  sink 1643 language.print html-render
+  sink 1653 language.print html-render
+  sink 1659 language.print html-render
+  sink 1664 language.print html-render
+  sink 1674 language.print html-render
+== cacti lib/html_form.php:1163 form_callback
+  pm 1180 [unanchored] if (read_config_option('autocomplete') > 0 && !preg_match('/(^|\s)select2-callback(\s|$)/', $class)) {
+  sink 1181 language.print html-render
+  sink 1184 language.print html-render
+  pm 1196 [unanchored] if (!preg_match('/(^|\s)select2-callback(\s|$)/', $class)) {
+  sink 1204 language.print html-render
+  sink 1208 language.print html-render
+  sink 1210 language.print html-render
+== cacti lib/html_form.php:1389 form_multi_dropdown
+  pm 1425 [unanchored] if (preg_match('/(^|\s)multiselect(\s|$)/', $class)) {
+  pm 1430 [unanchored] } elseif (!preg_match('/(^|\s)select2-multi-count(\s|$)/', $class)) {
+  sink 1452 language.print html-render
+  sink 1455 language.print html-render
+  sink 1465 language.print html-render
+== cacti lib/html_form_template.php:525 draw_nontemplated_fields_custom_data
+  pm 585 [anchored] if ((!empty($host_id)) && (preg_match('/^' . VALID_HOST_FIELDS . '$/i', $field['type_code'])) && (empty($can_template))) {
+  pm 590 [anchored] } elseif ((!empty($snmp_query_id)) && (preg_match('/^(index_type|index_value|output_type)$/i', $field['type_code']))) {
+  sink 602 language.print html-render
+  sink 605 language.print html-render
+  sink 607 language.print html-render
+== cacti lib/html_reports.php:438 reports_form_actions
+  sink 568 standard.header redirect
+  pm 577 [anchored, capture] if (preg_match('/^chk_([a-z_0-9]+)$/', $var, $matches)) {
+== cacti lib/remote_agent_transport.php:84 remote_graph_json_envelope
+  sink 86 json.json_decode deserialize
+  pm 103 [unanchored] $is_svg = preg_match('/\A(?:\xEF\xBB\xBF)?\s*(?:<\?xml[^>]*\?>\s*)?<svg(?:\s|>)/i', $image) === 1;
+== cacti lib/reports.php:38 reports_unserialize_selected_items
+  pm 45 [unanchored] if (!preg_match('/^a:[0-9]+:{/', $unstripped) || preg_match('/(^|;|{|})O:\+?[0-9]+:"/', $unstripped)) {
+  pm 45 [unanchored] if (!preg_match('/^a:[0-9]+:{/', $unstripped) || preg_match('/(^|;|{|})O:\+?[0-9]+:"/', $unstripped)) {
+  sink 49 standard.unserialize deserialize
+== cacti lib/rrd.php:2420 rrdtool_function_graph
+  pm 2925 [unanchored] if (preg_match('/(AREA|STACK|LINE[123])/', $graph_item_types[$graph_item['graph_type_id']])) {
+  pm 3002 [unanchored] if (preg_match('/(ALL_DATA_SOURCES_(NO)?DUPS|SIMILAR_DATA_SOURCES_(NO)?DUPS)/', $cdef_string) ||
+  pm 3003 [unanchored] preg_match('/(COUNT_ALL_DS_(NO)?DUPS|COUNT_SIMILAR_DS_(NO)?DUPS)/', $cdef_string)) {
+  pm 3005 [unanchored] if (preg_match('/ALL_DATA_SOURCES_DUPS/', $cdef_string)) {
+  pm 3009 [unanchored] if (preg_match('/ALL_DATA_SOURCES_NODUPS/', $cdef_string)) {
+  pm 3013 [unanchored] if (preg_match('/SIMILAR_DATA_SOURCES_DUPS/', $cdef_string)) {
+  pm 3017 [unanchored] if (preg_match('/SIMILAR_DATA_SOURCES_NODUPS/', $cdef_string)) {
+  pm 3021 [unanchored] if (preg_match('/COUNT_ALL_DS_DUPS/', $cdef_string)) {
+  pm 3025 [unanchored] if (preg_match('/COUNT_ALL_DS_NODUPS/', $cdef_string)) {
+  pm 3029 [unanchored] if (preg_match('/COUNT_SIMILAR_DS_DUPS/', $cdef_string)) {
+  pm 3033 [unanchored] if (preg_match('/COUNT_SIMILAR_DS_NODUPS/', $cdef_string)) {
+  pm 3040 [unanchored] if ((preg_match('/(AREA|STACK|LINE[123])/', $graph_item_types[$gi_check['graph_type_id']])) && (!empty($gi_check['data_template_rrd_id']))) {
+  pm 3206 [unanchored] if (preg_match('/CURRENT_DS_LSLSLOPE/', $cdef_string)) {
+  pm 3216 [unanchored] } elseif (preg_match('/CURRENT_DS_LSLINT/', $cdef_string)) {
+  pm 3226 [unanchored] } elseif (preg_match('/CURRENT_DS_LSLCORREL/', $cdef_string)) {
+  pm 3236 [unanchored] } elseif (preg_match('/CURRENT_DS_LSLFUNCTION/', $cdef_string)) {
+  pm 3710 [anchored] if ($graph_item['vdef_id'] == 0 && preg_match('/^(AREA|AREA:STACK|LINE[123]|STACK)$/', $graph_item_types[$graph_item['graph_type_id']])) {
+  sink 3771 language.print html-render
+  sink 3772 language.print html-render
+  sink 3775 language.print html-render
+== cacti lib/snmp.php:1000 cacti_snmp_walk
+  sink 1034 snmp.snmprealwalk net-outbound
+  sink 1036 snmp.snmp2_real_walk net-outbound
+  pm 1156 [unanchored] if (preg_match('/(.*) =.*/', $value)) {
+== cacti links.php:170 form_actions
+  sink 199 standard.header redirect
+  pm 208 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti login_providers.php:113 form_actions
+  sink 144 standard.header redirect
+  pm 153 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti poller_boost.php:1 <file>
+  pm 83 [anchored] if (preg_match('/^poller_output_boost_arch_\d+$/', $value)) {
+  pm 89 [anchored] if (preg_match('/^[a-f0-9]{32}$/D', $value)) {
+  sink 123 language.print html-render
+  sink 196 standard.touch file-write
+  pm 402 [anchored] if (!preg_match('/^[a-f0-9]{32}$/D', $run_id)) {
+== cacti poller_realtime.php:1 <file>
+  sink 90 language.print html-render
+  pm 112 [anchored] if (!preg_match('/^(?:[0-9]+|[A-Fa-f0-9]{64})$/', $poller_id)) {
+  sink 171 standard.shell_exec process-exec
+== cacti pollers.php:513 form_actions
+  sink 640 standard.header redirect
+  pm 649 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti remote_agent.php:327 get_snmp_data
+  pm 331 [anchored] if (!is_string($oid) || !preg_match('/^[0-9.]+$/', $oid)) {
+  sink 354 language.print html-render
+== cacti remote_agent.php:357 get_snmp_data_walk
+  pm 361 [anchored] if (!is_string($oid) || !preg_match('/^[0-9.]+$/', $oid)) {
+  sink 385 language.print html-render
+== cacti remote_agent.php:396 poll_for_data
+  pm 403 [anchored] if (!preg_match('/^[a-z0-9]+$/i', $poller_id)) {
+  sink 492 standard.proc_open process-exec
+  sink 535 standard.fwrite file-write
+  sink 552 language.print html-render
+== cacti scripts/cacti_user_stats.php:1 <file>
+  sink 81 standard.opendir file-read
+  sink 94 standard.file_get_contents file-read
+  pm 100 [unanchored, capture] if ($session !== false && str_contains($session, 'cacti_cwd') && preg_match('/sess_user_id\|s:[0-9]*:\"[0-9]*\"/', $session, $match)) {
+  sink 161 language.print html-render
+== cacti scripts/query_akcp_temperature.php:1 <file>
+  pm 42 [unanchored] if (preg_match('/^securityProbe/',$model)) {
+  sink 111 language.print html-render
+  sink 167 language.print html-render
+  sink 172 language.print html-render
+  sink 177 language.print html-render
+  sink 220 language.print html-render
+  sink 224 language.print html-render
+  sink 229 language.print html-render
+== cacti scripts/query_baytech_circuits.php:1 <file>
+  sink 95 language.print html-render
+  pm 140 [unanchored] if (preg_match('/^cktMaxCurrent/',$query_field) || preg_match('/^cktCurrentAlmThresh/',$query_field)) {
+  pm 140 [unanchored] if (preg_match('/^cktMaxCurrent/',$query_field) || preg_match('/^cktCurrentAlmThresh/',$query_field)) {
+  sink 149 language.print html-render
+  sink 171 language.print html-render
+  sink 176 language.print html-render
+  pm 188 [unanchored] if (preg_match('/^cktMaxCurrent/',$query_field) || preg_match('/^cktCurrentAlmThresh/',$query_field)) {
+  pm 188 [unanchored] if (preg_match('/^cktMaxCurrent/',$query_field) || preg_match('/^cktCurrentAlmThresh/',$query_field)) {
+  sink 189 language.print html-render
+  sink 191 language.print html-render
+== cacti scripts/ss_cpoller.php:36 ss_cpoller
+  sink 42 language.print html-render
+  sink 53 language.print html-render
+  sink 61 language.print html-render
+  pm 76 [unanchored] if (preg_match('/^RecacheTime:/', $_stat)) {
+  pm 88 [unanchored] if (preg_match('/^DevicesRecached:/', $_stat)) {
+== cacti scripts/ss_net_snmp_disk_bytes.php:83 ss_net_snmp_disk_bytes
+  sink 111 standard.mkdir file-write
+  sink 128 json.json_decode deserialize
+  sink 128 standard.file_get_contents file-read
+  sink 132 json.json_decode deserialize
+  pm 201 [unanchored] if (preg_match('/^(?:sd|nvme|xvd|vd|vm|hd|md|dm-)/', $measure['value'])) {
+  pm 202 [unanchored] if (preg_match('/(?:p\d+|\d+)$/', $measure['value']) && !preg_match('/^nvme\d+n\d+$/', $measure['value'])) {
+  pm 202 [unanchored] if (preg_match('/(?:p\d+|\d+)$/', $measure['value']) && !preg_match('/^nvme\d+n\d+$/', $measure['value'])) {
+  sink 288 standard.file_put_contents file-write
+== cacti scripts/ss_net_snmp_disk_io.php:82 ss_net_snmp_disk_io
+  sink 110 standard.mkdir file-write
+  sink 129 json.json_decode deserialize
+  sink 129 standard.file_get_contents file-read
+  sink 133 json.json_decode deserialize
+  pm 201 [unanchored] if (preg_match('/^(?:sd|nvme|xvd|vd|vm|hd|md|dm-)/', $measure['value'])) {
+  pm 202 [unanchored] if (preg_match('/(?:p\d+|\d+)$/', $measure['value']) && !preg_match('/^nvme\d+n\d+$/', $measure['value'])) {
+  pm 202 [unanchored] if (preg_match('/(?:p\d+|\d+)$/', $measure['value']) && !preg_match('/^nvme\d+n\d+$/', $measure['value'])) {
+  sink 289 standard.file_put_contents file-write
+== cacti scripts/ss_netsnmp_lmsensors.php:52 ss_netsnmp_lmsensors
+  sink 200 standard.call_user_func_array reflection
+  sink 242 standard.call_user_func_array reflection
+  pm 277 [unanchored, capture] if (preg_match('/(\d+)$/', $snmp_response['oid'], $scratch) == 0) {
+  sink 310 standard.call_user_func_array reflection
+  sink 354 standard.call_user_func_array reflection
+  sink 403 language.print html-render
+  sink 410 language.print html-render
+  sink 414 language.print html-render
+  sink 418 language.print html-render
+== cacti sites.php:363 form_actions
+  sink 394 standard.header redirect
+  pm 403 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti tree.php:683 form_actions
+  sink 740 standard.header redirect
+  pm 749 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti user_admin.php:107 form_actions
+  pm 113 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+  sink 133 standard.header redirect
+  pm 140 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+  sink 160 standard.header redirect
+  pm 167 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+  sink 187 standard.header redirect
+  pm 194 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+  sink 213 standard.header redirect
+  pm 220 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+  sink 240 standard.header redirect
+  sink 353 standard.header redirect
+  pm 361 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti user_admin.php:470 form_save
+  sink 520 standard.header redirect
+  pm 719 [unanchored] if (preg_match('/^[section]/i', $var)) {
+  sink 775 standard.header redirect
+== cacti user_group_admin.php:282 form_actions
+  pm 288 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+  sink 308 standard.header redirect
+  pm 315 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+  sink 335 standard.header redirect
+  pm 342 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+  sink 362 standard.header redirect
+  pm 369 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+  sink 389 standard.header redirect
+  pm 396 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+  sink 415 standard.header redirect
+  sink 445 standard.header redirect
+  pm 453 [anchored, capture] if (preg_match('/^chk_([0-9]+)$/', $var, $matches)) {
+== cacti user_group_admin.php:514 form_save
+  sink 570 standard.header redirect
+  pm 579 [unanchored] if (preg_match('/^[section]/i', $var)) {
+  sink 590 standard.header redirect
+  sink 614 standard.header redirect
+  sink 622 standard.header redirect
+cacti: 70 functions cleared only by preg_match

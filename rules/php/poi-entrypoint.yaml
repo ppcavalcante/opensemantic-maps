@@ -1,0 +1,902 @@
+# GENERATED from maps/php.yaml by build/generate.py — do not edit
+rules:
+- id: poi-php-entrypoint-event--com__dotnet-com__event__sink
+  message: 'entrypoint/event: com_dotnet.com_event_sink'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: com_dotnet.com_event_sink
+    pkg: com_dotnet
+    symbol_kind: function
+    since: php7.4
+    note: 'connects the component''s events to the PHP object given: its methods run when the component
+      fires them (os/signal.Notify, go.yaml L987; signal.signal, python.yaml L1851)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: com_event_sink(...)
+  - pattern: \com_event_sink(...)
+- id: poi-php-entrypoint-event--pcntl-pcntl__signal
+  message: 'entrypoint/event: pcntl.pcntl_signal'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: pcntl.pcntl_signal
+    pkg: pcntl
+    symbol_kind: function
+    since: php7.4
+    note: 'the handler runs on an OS signal: control arrives from outside (signal.signal, python.yaml
+      L1851; os/signal.Notify, go.yaml L987)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: pcntl_signal(...)
+  - pattern: \pcntl_signal(...)
+- id: poi-php-entrypoint-event--pcntl-pcntl__sigtimedwait
+  message: 'entrypoint/event: pcntl.pcntl_sigtimedwait'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: pcntl.pcntl_sigtimedwait
+    pkg: pcntl
+    symbol_kind: function
+    since: php7.4
+    note: 'returns when an OS signal arrives or the timeout ends: control arrives from outside (signal.sigtimedwait,
+      python.yaml L1852)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: pcntl_sigtimedwait(...)
+  - pattern: \pcntl_sigtimedwait(...)
+- id: poi-php-entrypoint-event--pcntl-pcntl__sigwaitinfo
+  message: 'entrypoint/event: pcntl.pcntl_sigwaitinfo'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: pcntl.pcntl_sigwaitinfo
+    pkg: pcntl
+    symbol_kind: function
+    since: php7.4
+    note: 'returns when an OS signal arrives: control arrives from outside (signal.sigwaitinfo, python.yaml
+      L1854)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: pcntl_sigwaitinfo(...)
+  - pattern: \pcntl_sigwaitinfo(...)
+- id: poi-php-entrypoint-rpc--soap-SoapServer
+  message: 'entrypoint/rpc: soap.SoapServer'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: soap.SoapServer
+    pkg: soap
+    symbol_kind: class
+    since: php7.4
+    note: '`new SoapServer($wsdl)`: a SOAP service whose registered functions the request calls (xmlrpc.server.SimpleXMLRPCServer,
+      python.yaml L2576; judgement call 13)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: new SoapServer(...)
+  - patterns:
+    - pattern: new class(...) extends SoapServer { ... }
+  - patterns:
+    - pattern: class $K extends $C { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^SoapServer$
+  - patterns:
+    - pattern: new $K(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SoapServer)$
+  - patterns:
+    - pattern: new class(...) extends $C { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:SoapServer)$
+  - patterns:
+    - pattern: class $K extends $C { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\SoapServer$
+- id: poi-php-entrypoint-rpc--soap-SoapServer-addFunction
+  message: 'entrypoint/rpc: soap.SoapServer.addFunction'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: soap.SoapServer.addFunction
+    pkg: soap
+    symbol_kind: method
+    since: php7.4
+    note: registers the functions given as operations the request can call (xmlrpc.server.SimpleXMLRPCDispatcher.register_function,
+      python.yaml L2569)
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->addFunction(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - SoapServer
+        - \SoapServer
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... SoapServer $P; ... }
+      - pattern-inside: trait $C { ... SoapServer $P; ... }
+    - pattern: $this->$Q->addFunction(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SoapServer)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->addFunction(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static SoapServer $P; ... }
+      - pattern-inside: trait $C { ... static SoapServer $P; ... }
+    - pattern-either:
+      - pattern: self::$P->addFunction(...)
+      - pattern: static::$P->addFunction(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SoapServer)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->addFunction(...)
+      - pattern: static::$P->addFunction(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->addFunction(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:SoapServer)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (SoapServer $E) { ... }
+      - pattern-inside: try { ... } catch (SoapServer $E) { ... } finally { ... }
+    - pattern: $E->addFunction(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:SoapServer)\s*(?:\|.*)?$
+    - pattern: $E->addFunction(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new SoapServer(...))->addFunction(...)
+  - patterns:
+    - pattern: (new $K(...))->addFunction(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SoapServer)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new SoapServer(...);
+          ...
+    - pattern: $S->addFunction(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SoapServer)$
+    - pattern: $S->addFunction(...)
+  - patterns:
+    - pattern-either:
+      - pattern: SoapServer::addFunction(...)
+  - patterns:
+    - pattern: $K::addFunction(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SoapServer)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends SoapServer { ... }
+      - pattern-inside: |-
+          class $A extends SoapServer { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::addFunction(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:SoapServer)$
+    - pattern: parent::addFunction(...)
+- id: poi-php-entrypoint-rpc--soap-SoapServer-handle
+  message: 'entrypoint/rpc: soap.SoapServer.handle'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: soap.SoapServer.handle
+    pkg: soap
+    symbol_kind: method
+    since: php7.4
+    note: decodes the request body (or the string given) and calls the registered function it names. In
+      WSDL mode a classmap class the request names in xsi:type is built without its constructor and passed,
+      whatever the operation declares (files-11/soap-probe.out (4); judgement call 17) (xmlrpc.server.CGIXMLRPCRequestHandler.handle_request,
+      python.yaml L2564)
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->handle(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - SoapServer
+        - \SoapServer
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... SoapServer $P; ... }
+      - pattern-inside: trait $C { ... SoapServer $P; ... }
+    - pattern: $this->$Q->handle(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SoapServer)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->handle(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static SoapServer $P; ... }
+      - pattern-inside: trait $C { ... static SoapServer $P; ... }
+    - pattern-either:
+      - pattern: self::$P->handle(...)
+      - pattern: static::$P->handle(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SoapServer)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->handle(...)
+      - pattern: static::$P->handle(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->handle(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:SoapServer)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (SoapServer $E) { ... }
+      - pattern-inside: try { ... } catch (SoapServer $E) { ... } finally { ... }
+    - pattern: $E->handle(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:SoapServer)\s*(?:\|.*)?$
+    - pattern: $E->handle(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new SoapServer(...))->handle(...)
+  - patterns:
+    - pattern: (new $K(...))->handle(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SoapServer)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new SoapServer(...);
+          ...
+    - pattern: $S->handle(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SoapServer)$
+    - pattern: $S->handle(...)
+  - patterns:
+    - pattern-either:
+      - pattern: SoapServer::handle(...)
+  - patterns:
+    - pattern: $K::handle(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SoapServer)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends SoapServer { ... }
+      - pattern-inside: |-
+          class $A extends SoapServer { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::handle(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:SoapServer)$
+    - pattern: parent::handle(...)
+- id: poi-php-entrypoint-rpc--soap-SoapServer-setClass
+  message: 'entrypoint/rpc: soap.SoapServer.setClass'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: soap.SoapServer.setClass
+    pkg: soap
+    symbol_kind: method
+    since: php7.4
+    note: 'registers the class given: its public methods are operations the request can call (xmlrpc.server.SimpleXMLRPCDispatcher.register_instance,
+      python.yaml L2570)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->setClass(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - SoapServer
+        - \SoapServer
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... SoapServer $P; ... }
+      - pattern-inside: trait $C { ... SoapServer $P; ... }
+    - pattern: $this->$Q->setClass(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SoapServer)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->setClass(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static SoapServer $P; ... }
+      - pattern-inside: trait $C { ... static SoapServer $P; ... }
+    - pattern-either:
+      - pattern: self::$P->setClass(...)
+      - pattern: static::$P->setClass(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SoapServer)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->setClass(...)
+      - pattern: static::$P->setClass(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->setClass(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:SoapServer)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (SoapServer $E) { ... }
+      - pattern-inside: try { ... } catch (SoapServer $E) { ... } finally { ... }
+    - pattern: $E->setClass(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:SoapServer)\s*(?:\|.*)?$
+    - pattern: $E->setClass(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new SoapServer(...))->setClass(...)
+  - patterns:
+    - pattern: (new $K(...))->setClass(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SoapServer)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new SoapServer(...);
+          ...
+    - pattern: $S->setClass(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SoapServer)$
+    - pattern: $S->setClass(...)
+  - patterns:
+    - pattern-either:
+      - pattern: SoapServer::setClass(...)
+  - patterns:
+    - pattern: $K::setClass(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SoapServer)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends SoapServer { ... }
+      - pattern-inside: |-
+          class $A extends SoapServer { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::setClass(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:SoapServer)$
+    - pattern: parent::setClass(...)
+- id: poi-php-entrypoint-rpc--soap-SoapServer-setObject
+  message: 'entrypoint/rpc: soap.SoapServer.setObject'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: soap.SoapServer.setObject
+    pkg: soap
+    symbol_kind: method
+    since: php7.4
+    note: 'registers the object given: its public methods are operations the request can call (xmlrpc.server.SimpleXMLRPCDispatcher.register_instance,
+      python.yaml L2570)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->setObject(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - SoapServer
+        - \SoapServer
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... SoapServer $P; ... }
+      - pattern-inside: trait $C { ... SoapServer $P; ... }
+    - pattern: $this->$Q->setObject(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SoapServer)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->setObject(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static SoapServer $P; ... }
+      - pattern-inside: trait $C { ... static SoapServer $P; ... }
+    - pattern-either:
+      - pattern: self::$P->setObject(...)
+      - pattern: static::$P->setObject(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SoapServer)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->setObject(...)
+      - pattern: static::$P->setObject(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->setObject(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:SoapServer)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (SoapServer $E) { ... }
+      - pattern-inside: try { ... } catch (SoapServer $E) { ... } finally { ... }
+    - pattern: $E->setObject(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:SoapServer)\s*(?:\|.*)?$
+    - pattern: $E->setObject(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new SoapServer(...))->setObject(...)
+  - patterns:
+    - pattern: (new $K(...))->setObject(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SoapServer)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new SoapServer(...);
+          ...
+    - pattern: $S->setObject(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SoapServer)$
+    - pattern: $S->setObject(...)
+  - patterns:
+    - pattern-either:
+      - pattern: SoapServer::setObject(...)
+  - patterns:
+    - pattern: $K::setObject(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SoapServer)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends SoapServer { ... }
+      - pattern-inside: |-
+          class $A extends SoapServer { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::setObject(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:SoapServer)$
+    - pattern: parent::setObject(...)
+- id: poi-php-entrypoint-event--sockets-socket__addrinfo__bind
+  message: 'entrypoint/event: sockets.socket_addrinfo_bind'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: sockets.socket_addrinfo_bind
+    pkg: sockets
+    symbol_kind: function
+    since: php7.4
+    note: creates a socket bound to the AddressInfo given (java.net.ServerSocket.bind, java.yaml L582;
+      judgement call 5)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: socket_addrinfo_bind(...)
+  - pattern: \socket_addrinfo_bind(...)
+- id: poi-php-entrypoint-event--sockets-socket__bind
+  message: 'entrypoint/event: sockets.socket_bind'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: sockets.socket_bind
+    pkg: sockets
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    - 2
+    note: 'binds the socket to the local address and port given: for a datagram socket the only step before
+      it receives (java.net.DatagramSocket.bind, java.yaml L528; dgram.Socket.bind, javascript.yaml L209;
+      departs from socket.SocketType.bind, python.yaml L17412, excluded; judgement call 5)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: socket_bind(...)
+  - pattern: \socket_bind(...)
+- id: poi-php-entrypoint-event--sockets-socket__create__listen
+  message: 'entrypoint/event: sockets.socket_create_listen'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: sockets.socket_create_listen
+    pkg: sockets
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: a socket listening on the port given (socket.create_server, python.yaml L1909; net.Listen, go.yaml
+      L656; judgement call 7)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: socket_create_listen(...)
+  - pattern: \socket_create_listen(...)
+- id: poi-php-entrypoint-event--sockets-socket__listen
+  message: 'entrypoint/event: sockets.socket_listen'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: sockets.socket_listen
+    pkg: sockets
+    symbol_kind: function
+    since: php7.4
+    note: 'listens on the bound socket: every accepted connection is external control (socket.SocketType.listen,
+      python.yaml L1898; net.Listen, go.yaml L656; judgement call 7)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: socket_listen(...)
+  - pattern: \socket_listen(...)
+- id: poi-php-entrypoint-event--standard-sapi__windows__set__ctrl__handler
+  message: 'entrypoint/event: standard.sapi_windows_set_ctrl_handler'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: standard.sapi_windows_set_ctrl_handler
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    note: 'the handler runs on a CTRL+C or CTRL+BREAK console event, Windows''s interrupt signal: control
+      arrives from outside (signal.signal, python.yaml L1851; os/signal.Notify, go.yaml L987)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: sapi_windows_set_ctrl_handler(...)
+  - pattern: \sapi_windows_set_ctrl_handler(...)
+- id: poi-php-entrypoint-event--standard-stream__socket__server
+  message: 'entrypoint/event: standard.stream_socket_server'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: standard.stream_socket_server
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'listens on (or, for udp, binds) the transport://host:port address given: every accepted connection
+      or datagram is external control (net.Listen, go.yaml L656; socket.create_server, python.yaml L1909;
+      judgement call 7)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: stream_socket_server(...)
+  - pattern: \stream_socket_server(...)
+- id: poi-php-entrypoint-rpc--xmlrpc-xmlrpc__server__call__method
+  message: 'entrypoint/rpc: xmlrpc.xmlrpc_server_call_method'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: xmlrpc.xmlrpc_server_call_method
+    pkg: xmlrpc
+    symbol_kind: function
+    since: php7.4
+    note: decodes the request XML given and calls the registered method it names, per the stub's documentation
+      (removed in 8.0) (xmlrpc.server.CGIXMLRPCRequestHandler.handle_request, python.yaml L2564; soap.SoapServer.handle,
+      this map)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: xmlrpc_server_call_method(...)
+  - pattern: \xmlrpc_server_call_method(...)
+- id: poi-php-entrypoint-rpc--xmlrpc-xmlrpc__server__register__method
+  message: 'entrypoint/rpc: xmlrpc.xmlrpc_server_register_method'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: xmlrpc.xmlrpc_server_register_method
+    pkg: xmlrpc
+    symbol_kind: function
+    since: php7.4
+    note: registers the function given as the method a request can call, per the stub's documentation
+      (removed in 8.0) (xmlrpc.server.SimpleXMLRPCDispatcher.register_function, python.yaml L2569; soap.SoapServer.addFunction,
+      this map)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: xmlrpc_server_register_method(...)
+  - pattern: \xmlrpc_server_register_method(...)

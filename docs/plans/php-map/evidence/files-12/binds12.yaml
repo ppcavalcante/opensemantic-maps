@@ -1,0 +1,22 @@
+# php-map slice 12, fix round 1: name-only matches of the calls that pass bound values to a
+# prepared statement, for sql-sanitizer12.py, which keeps a match only on an oracle site of a
+# bind id. A measurement rule, not a map rule.
+rules:
+- id: bind-call
+  languages: [php]
+  severity: INFO
+  message: a bound value
+  pattern-either:
+  - pattern: $S->bindValue(...)
+  - pattern: $S->bindParam(...)
+  - pattern: $S->bind_param(...)
+  - pattern: $S->execute($P, ...)
+  - pattern: mysqli_stmt_bind_param(...)
+  - pattern: mysqli_stmt_execute($S, $P, ...)
+  - pattern: pg_query_params(...)
+  - pattern: pg_execute(...)
+  - pattern: pg_send_query_params(...)
+  - pattern: pg_send_execute(...)
+  - pattern: oci_bind_by_name(...)
+  - pattern: oci_bind_array_by_name(...)
+  - pattern: odbc_execute($S, $P, ...)

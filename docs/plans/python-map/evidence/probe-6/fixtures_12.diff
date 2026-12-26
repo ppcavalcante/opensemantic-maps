@@ -1,0 +1,68 @@
+diff --git a/tests/python/poi-source.py b/tests/python/poi-source.py
+index 77a5fab..5d00441 100644
+--- a/tests/python/poi-source.py
++++ b/tests/python/poi-source.py
+@@ -15,24 +15,24 @@ import zipfile
+ def x1(p):
+     # T8: open() builds every io reader, so each read entry whose constructors
+     # include builtins.open reaches it
+-    # ruleid: poi-python-source-file-read--io-BufferedIOBase-read, poi-python-source-file-read--io-FileIO-read, poi-python-source-file-read--io-IOBase-read, poi-python-source-file-read--io-RawIOBase-read, poi-python-source-file-read--io-TextIOBase-read, poi-python-source-file-read--typing-IO-read, poi-python-source-file-read--zipfile-ZipFile-read
++    # ruleid: poi-python-source-file-read--io-BufferedIOBase-read, poi-python-source-file-read--io-FileIO-read, poi-python-source-file-read--io-TextIOBase-read, poi-python-source-file-read--typing-IO-read, poi-python-source-file-read--zipfile-ZipFile-read
+     return open(p).read()
+ 
+ 
+ def l12(p):
+     with open(p) as fh:
+-        # ruleid: poi-python-source-file-read--io-BufferedIOBase-read, poi-python-source-file-read--io-FileIO-read, poi-python-source-file-read--io-IOBase-read, poi-python-source-file-read--io-RawIOBase-read, poi-python-source-file-read--io-TextIOBase-read, poi-python-source-file-read--typing-IO-read, poi-python-source-file-read--zipfile-ZipFile-read
++        # ruleid: poi-python-source-file-read--io-BufferedIOBase-read, poi-python-source-file-read--io-FileIO-read, poi-python-source-file-read--io-TextIOBase-read, poi-python-source-file-read--typing-IO-read, poi-python-source-file-read--zipfile-ZipFile-read
+         return fh.read()
+ 
+ 
+ def l18(p):
+     fh = open(p)
+-    # ruleid: poi-python-source-file-read--io-BufferedIOBase-read, poi-python-source-file-read--io-FileIO-read, poi-python-source-file-read--io-IOBase-read, poi-python-source-file-read--io-RawIOBase-read, poi-python-source-file-read--io-TextIOBase-read, poi-python-source-file-read--typing-IO-read, poi-python-source-file-read--zipfile-ZipFile-read
++    # ruleid: poi-python-source-file-read--io-BufferedIOBase-read, poi-python-source-file-read--io-FileIO-read, poi-python-source-file-read--io-TextIOBase-read, poi-python-source-file-read--typing-IO-read, poi-python-source-file-read--zipfile-ZipFile-read
+     return fh.read()
+ 
+ 
+ def x2(p):
+-    # ruleid: poi-python-source-file-read--io-BufferedIOBase-read, poi-python-source-file-read--io-FileIO-read, poi-python-source-file-read--io-IOBase-read, poi-python-source-file-read--io-RawIOBase-read, poi-python-source-file-read--io-TextIOBase-read, poi-python-source-file-read--typing-IO-read, poi-python-source-file-read--zipfile-ZipFile-read
++    # ruleid: poi-python-source-file-read--io-BufferedIOBase-read, poi-python-source-file-read--io-FileIO-read, poi-python-source-file-read--io-TextIOBase-read, poi-python-source-file-read--typing-IO-read, poi-python-source-file-read--zipfile-ZipFile-read
+     return open(p, "rb").read()
+ 
+ 
+@@ -40,7 +40,7 @@ def base_override(x: http.client.HTTPResponse):
+     # T8 (C59): HTTPResponse overrides BufferedIOBase.read; the subclass-typed
+     # line carries both (and io.IOBase.read, its base, and typing.IO.read:
+     # HTTPResponse is a typing.BinaryIO)
+-    # ruleid: poi-python-source-network--http-client-HTTPResponse-read, poi-python-source-file-read--io-BufferedIOBase-read, poi-python-source-file-read--io-IOBase-read, poi-python-source-file-read--typing-IO-read, poi-python-source-file-read--zipfile-ZipFile-read
++    # ruleid: poi-python-source-network--http-client-HTTPResponse-read, poi-python-source-file-read--io-BufferedIOBase-read, poi-python-source-file-read--zipfile-ZipFile-read
+     return x.read()
+ 
+ 
+@@ -48,7 +48,7 @@ def two_method_ctors(r, n):
+     # T8: `$R.open(...)` is a method constructor in pathlib (pathlib.Path.open)
+     # and in zipfile (zipfile.ZipFile.open); each read entry that either reaches
+     # is annotated, and zipfile.ZipFile.open itself is a name hit
+-    # ruleid: poi-python-source-file-read--io-BufferedIOBase-read, poi-python-source-file-read--io-FileIO-read, poi-python-source-file-read--io-IOBase-read, poi-python-source-file-read--io-RawIOBase-read, poi-python-source-file-read--io-TextIOBase-read, poi-python-source-file-read--typing-IO-read, poi-python-source-file-read--zipfile-ZipFile-open, poi-python-source-file-read--zipfile-ZipFile-read
++    # ruleid: poi-python-source-file-read--io-BufferedIOBase-read, poi-python-source-file-read--zipfile-ZipFile-open, poi-python-source-file-read--zipfile-ZipFile-read
+     return r.open(n).read()
+ 
+ 
+diff --git a/tests/python/shapes/method_ctor_guarded.py b/tests/python/shapes/method_ctor_guarded.py
+index eb3c469..6620e47 100644
+--- a/tests/python/shapes/method_ctor_guarded.py
++++ b/tests/python/shapes/method_ctor_guarded.py
+@@ -3,10 +3,10 @@
+ import sqlite3
+ 
+ 
+-def local(db, q):
++def local(db: sqlite3.Connection, q):
+     c = db.cursor()
+     c.execute(q)  # MATCH cursor
+ 
+ 
+-def chained(db, q):
++def chained(db: sqlite3.Connection, q):
+     db.cursor().execute(q)  # MATCH cursor

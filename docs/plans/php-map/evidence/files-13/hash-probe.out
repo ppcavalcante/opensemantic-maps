@@ -1,0 +1,123 @@
+(1) md5, sha1 and hash give the digest of the data; hash's algorithm is its first argument
+  md5('abc'): '900150983cd24fb0d6963f7d28e17f72'
+  hash('md5', 'abc') === md5('abc'): true
+  hash('sha1', 'abc') === sha1('abc'): true
+  hash('crc32b', 'abc') === sprintf('%08x', crc32('abc')): true
+  crc32('abc'): 891568578
+  hash algorithms: 60
+  hash_hmac algorithms (crc32b among them): false
+(2) the file digests read the file at the path given, through PHP's stream layer
+  md5_file === md5(content): true
+  sha1_file === sha1(content): true
+  hash_file('sha256') === hash(content): true
+  hash_hmac_file === hash_hmac(content): true
+  hash_update_file then hash_final === hash(content): true
+  md5_file of a data:// URL === md5 of its text: true
+  hash_file of a php://filter URL: true
+  warning: md5_file(<tmp>/none.txt): Failed to open stream: No such file or directory
+  md5_file of a path that does not exist: false
+  hash_update_stream on an open stream, bytes read: 13
+(3) hash_init: with HASH_HMAC and a key it is an HMAC; update/final/copy continue it
+  hash_final(HMAC context) === hash_hmac: true
+  the copy finishes the same: true
+  hash_init('sha256', HASH_HMAC) with no key: ValueError: hash_init(): Argument #3 ($key) must not be empty when HMAC is requested
+  new HashContext: Error: Call to private HashContext::__construct() from global scope
+  serialize(HashContext) begins: O:11:"HashContext":5:{i:
+(4) hash_equals: constant-time string equality; a non-string throws
+  hash_equals('abc', 'abc'): true
+  hash_equals('abc', 'abd'): false
+  hash_equals('abc', 'ab'): false
+  hash_equals('abc', 123): TypeError
+(5) the KDFs: hash_pbkdf2, hash_hkdf, mhash and mhash_keygen_s2k
+  hash_pbkdf2 sha256, 1000 iterations, 32 hex: 32
+  hash_hkdf sha256, 32 bytes: 32
+  mhash exists: true
+  warning: Constant MHASH_SHA256 is deprecated since 8.5, as the mhash*() functions were deprecated
+  warning: Function mhash() is deprecated since 8.1
+  mhash(MHASH_SHA256, data) === hash sha256 raw: true
+  warning: Constant MHASH_SHA256 is deprecated since 8.5, as the mhash*() functions were deprecated
+  warning: Function mhash() is deprecated since 8.1
+  mhash with a key === hash_hmac raw: true
+  warning: Constant MHASH_SHA256 is deprecated since 8.5, as the mhash*() functions were deprecated
+  warning: Function mhash_keygen_s2k() is deprecated since 8.1
+  mhash_keygen_s2k, 16 bytes: 16
+  warning: Constant MHASH_MD5 is deprecated since 8.5, as the mhash*() functions were deprecated
+  warning: Function mhash_get_hash_name() is deprecated since 8.1
+  mhash_get_hash_name(MHASH_MD5): 'MD5'
+(6) crypt: the salt's prefix picks the method
+  DES, 2 chars: 13 chars, begins 'abJn'
+  extended DES: 20 chars, begins '_J9.'
+  MD5: 34 chars, begins '$1$r'
+  Blowfish: 60 chars, begins '$2y$'
+  SHA-256: 75 chars, begins '$5$r'
+  SHA-512: 118 chars, begins '$6$r'
+  unknown prefix: 2 chars, begins '*0'
+  empty salt: 2 chars, begins '*0'
+  DES uses only 8 password characters: true
+(7) password_hash / password_verify / password_needs_rehash / password_get_info
+  PASSWORD_DEFAULT hash begins: '$2y$'
+  password_verify right: true
+  password_verify wrong: false
+  password_verify against a crypt() MD5 hash: true
+  password_verify against a crypt() DES hash: true
+  password_verify against an md5() hex digest: false
+  password_needs_rehash, cost 10 asked 12: false
+  password_needs_rehash of a crypt MD5 hash: true
+  password_get_info algoName: 'bcrypt'
+  password_algos: array (
+  0 => '2y',
+  1 => 'argon2i',
+  2 => 'argon2id',
+)
+  argon2id hash verifies: true
+  bcrypt, 73-byte password: hashed
+(8) sodium's comparisons: sodium_memcmp returns 0 on equal; sodium_compare orders little-endian numbers
+  sodium_memcmp('abc', 'abc'): 0
+  sodium_memcmp('abc', 'abd'): -1
+  sodium_memcmp of unequal lengths: SodiumException: sodium_memcmp(): Argument #1 ($string1) and argument #2 ($string_2) must have the same length
+  sodium_compare("\x01\x00", "\x00\x01"): -1
+  sodium_compare equal: 0
+  sodium_increment("\xff\x00") bytes: '0001'
+  sodium_add bytes: '0300'
+(9) sodium: secretbox, box, seal, AEAD, auth, generichash, shorthash, sign and kx round-trips
+  secretbox_open(secretbox): 'm'
+  secretbox_open, wrong key: false
+  box_seal_open(box_seal): 'm'
+  box_publickey_from_secretkey === box_publickey: true
+  scalarmult_base(secret) === box_publickey: true
+  aead decrypt(encrypt): 'm'
+  aead decrypt, other ad: false
+  auth_verify right: true
+  auth_verify wrong message: false
+  generichash, no key, 32 bytes: 32
+  generichash with a key differs from without: true
+  generichash_init/update/final === generichash: true
+  shorthash, 8 bytes: 8
+  sign_verify_detached right: true
+  sign_verify_detached wrong: false
+  sign_open(sign): 'm'
+  sign_seed_keypair from a fixed seed, twice equal: true
+  kx: client rx === server tx: true
+  kdf_derive_from_key, 32 bytes: 32
+  keygen lengths secretbox/auth/aead: array (
+  0 => 32,
+  1 => 32,
+  2 => 32,
+)
+  crypto_stream (keystream) length: 16
+  secretstream pull(push): 'chunk'
+(10) sodium_crypto_pwhash_str / _verify / _needs_rehash and pwhash
+  pwhash_str begins: '$argon2id'
+  pwhash_str_verify right: true
+  pwhash_str_verify wrong: false
+  password_verify on the same hash: true
+  pwhash_str_needs_rehash, same limits: false
+  pwhash, 32 bytes: 32
+  scryptsalsa208sha256 functions exist: true
+(11) sodium's encoders: bin2hex/hex2bin, bin2base64/base642bin; memzero, pad/unpad
+  sodium_hex2bin(sodium_bin2hex('ab')): 'ab'
+  sodium_base642bin(sodium_bin2base64('ab', ORIGINAL)): 'ab'
+  after sodium_memzero: NULL
+  sodium_unpad(sodium_pad): 'abc'
+  sodium_pad length: 16
+done

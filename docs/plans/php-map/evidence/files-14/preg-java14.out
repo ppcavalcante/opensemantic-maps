@@ -1,0 +1,32 @@
+freshrss: preg_match points by form {'anchored': 32, 'non-literal': 22, 'unanchored': 36}; sink-sanitizer as classified 326, with only anchored literals as sanitizers 328, without preg_match 336
+  back on sink-sanitizer: freshrss cli/i18n/PluralFormsCompiler.php:90 extractPluralFormsFromFile
+  back on sink-sanitizer: freshrss p/api/greader.php:1096 parse
+cacti: preg_match points by form {'anchored': 140, 'non-literal': 27, 'unanchored': 227}; sink-sanitizer as classified 1045, with only anchored literals as sanitizers 1073, without preg_match 1115
+  back on sink-sanitizer: cacti changelog.php:47 changelog_view
+  back on sink-sanitizer: cacti cli/add_graphs.php:1 <file>
+  back on sink-sanitizer: cacti cli/add_site.php:314 mapDevices
+  back on sink-sanitizer: cacti cli/poller_replicate.php:1 <file>
+  back on sink-sanitizer: cacti data_queries.php:118 form_save
+  back on sink-sanitizer: cacti graph_realtime.php:1 <file>
+  back on sink-sanitizer: cacti graphs_new.php:195 host_new_graphs_save
+  back on sink-sanitizer: cacti include/global_languages.php:45 __
+  back on sink-sanitizer: cacti lib/api_aggregate.php:1791 draw_aggregate_graph_items_list
+  back on sink-sanitizer: cacti lib/dbparallel.php:189 db_query_parallelize
+  back on sink-sanitizer: cacti lib/functions.php:9219 get_installed_rrdtool_version
+  back on sink-sanitizer: cacti lib/functions.php:6083 sanitize_unserialize_selected_graphs
+  back on sink-sanitizer: cacti lib/functions.php:6043 sanitize_unserialize_selected_items
+  back on sink-sanitizer: cacti lib/html.php:1397 draw_graph_items_list
+  back on sink-sanitizer: cacti lib/html_form.php:1163 form_callback
+  back on sink-sanitizer: cacti lib/html_form.php:1389 form_multi_dropdown
+  back on sink-sanitizer: cacti lib/remote_agent_transport.php:84 remote_graph_json_envelope
+  back on sink-sanitizer: cacti lib/reports.php:38 reports_unserialize_selected_items
+  back on sink-sanitizer: cacti lib/snmp.php:1000 cacti_snmp_walk
+  back on sink-sanitizer: cacti scripts/cacti_user_stats.php:1 <file>
+  back on sink-sanitizer: cacti scripts/query_akcp_temperature.php:1 <file>
+  back on sink-sanitizer: cacti scripts/query_baytech_circuits.php:1 <file>
+  back on sink-sanitizer: cacti scripts/ss_cpoller.php:36 ss_cpoller
+  back on sink-sanitizer: cacti scripts/ss_net_snmp_disk_bytes.php:83 ss_net_snmp_disk_bytes
+  back on sink-sanitizer: cacti scripts/ss_net_snmp_disk_io.php:82 ss_net_snmp_disk_io
+  back on sink-sanitizer: cacti scripts/ss_netsnmp_lmsensors.php:52 ss_netsnmp_lmsensors
+  back on sink-sanitizer: cacti user_admin.php:470 form_save
+  back on sink-sanitizer: cacti user_group_admin.php:514 form_save

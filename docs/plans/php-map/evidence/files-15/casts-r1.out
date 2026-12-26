@@ -1,0 +1,2 @@
+freshrss: 641 files; casts: int 125, float 2, bool 31, string 47; calls: intval 19, floatval 0, doubleval 0
+cacti: 459 files; casts: int 485, float 38, bool 14, string 595; calls: intval 310, floatval 6, doubleval 0

@@ -1,0 +1,21 @@
+# A generator emits `super(...)` inside a constructor of a class whose written
+# superclass is T (the constructor's name binds the class, so a nested class's
+# constructor is not inside its outer class's match).
+rules:
+  - id: ctor-chain
+    languages: [java]
+    severity: INFO
+    message: ctor-chain
+    patterns:
+      - pattern-either:
+          - pattern-inside: |
+              class $C extends java.io.IOException { ... }
+          - pattern-inside: |
+              class $C extends java.io.FilterOutputStream { ... }
+          - pattern-inside: |
+              class $C extends java.lang.RuntimeException { ... }
+          - pattern-inside: |
+              class $C extends RuntimeException { ... }
+      - pattern-inside: |
+          $C(...) { ... }
+      - pattern: super(...);

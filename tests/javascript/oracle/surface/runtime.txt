@@ -1,0 +1,10 @@
+fs	WriteStream
+fs	constants
+fs	exists
+fs	readFileSync
+fs	secretThing
+http	IncomingMessage
+path	join
+path	posix
+path	sep
+stream	Readable

@@ -1,0 +1,6 @@
+rules:
+- id: newbare
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: new ZipArchive(...)

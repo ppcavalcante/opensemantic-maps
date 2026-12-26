@@ -1,0 +1,6 @@
+# php-map slice 2 (P8, C55 (2)): a redeclared member labelled apart from its mapped parent needs differs:
+lang: php
+surface: tests/tools/fixtures/php-map/spl-surface.txt
+entries:
+  - {api: SPL.SplFileObject.fgets, role: source, facet: file-read}
+  - {api: SPL.SplTempFileObject.fgets, role: source, facet: ipc}

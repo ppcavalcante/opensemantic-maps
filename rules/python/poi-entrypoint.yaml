@@ -1,0 +1,4769 @@
+# GENERATED from maps/python.yaml by build/generate.py — do not edit
+rules:
+- id: poi-python-entrypoint-event--asyncio-base_events-BaseEventLoop-add_signal_handler
+  message: 'entrypoint/event: asyncio.base_events.BaseEventLoop.add_signal_handler'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.base_events.BaseEventLoop.add_signal_handler
+    pkg: asyncio.base_events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'the callback runs on an OS signal: control arrives from outside (os/signal.Notify, go.yaml
+      L987; signal.signal precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.add_signal_handler(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.base_events.BaseEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.base_events.BaseEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.BaseEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.BaseEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.proactor_events.BaseProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.proactor_events.BaseProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.selector_events.BaseSelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.selector_events.BaseSelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.unix_events.EventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.unix_events.EventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.EventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.EventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.SelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.unix_events.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.unix_events.SelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.windows_events.ProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.windows_events.ProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.ProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.ProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.windows_events.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.windows_events.SelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.SelectorEventLoop(...) as $X:
+              ...
+  - pattern: asyncio.base_events.BaseEventLoop(...).add_signal_handler(...)
+  - pattern: asyncio.BaseEventLoop(...).add_signal_handler(...)
+  - pattern: asyncio.proactor_events.BaseProactorEventLoop(...).add_signal_handler(...)
+  - pattern: asyncio.selector_events.BaseSelectorEventLoop(...).add_signal_handler(...)
+  - pattern: asyncio.unix_events.EventLoop(...).add_signal_handler(...)
+  - pattern: asyncio.EventLoop(...).add_signal_handler(...)
+  - pattern: asyncio.SelectorEventLoop(...).add_signal_handler(...)
+  - pattern: asyncio.unix_events.SelectorEventLoop(...).add_signal_handler(...)
+  - pattern: asyncio.windows_events.ProactorEventLoop(...).add_signal_handler(...)
+  - pattern: asyncio.ProactorEventLoop(...).add_signal_handler(...)
+  - pattern: asyncio.windows_events.SelectorEventLoop(...).add_signal_handler(...)
+  - pattern: asyncio.SelectorEventLoop(...).add_signal_handler(...)
+  - patterns:
+    - pattern: $X.add_signal_handler(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.base_events.BaseEventLoop
+  - patterns:
+    - pattern: $X.add_signal_handler(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.proactor_events.BaseProactorEventLoop
+  - patterns:
+    - pattern: $X.add_signal_handler(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.selector_events.BaseSelectorEventLoop
+  - patterns:
+    - pattern: $X.add_signal_handler(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.unix_events.EventLoop
+  - patterns:
+    - pattern: $X.add_signal_handler(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.windows_events.ProactorEventLoop
+  - patterns:
+    - pattern: $X.add_signal_handler(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.windows_events.SelectorEventLoop
+  - pattern: asyncio.base_events.BaseEventLoop.add_signal_handler(...)
+  - pattern: asyncio.BaseEventLoop.add_signal_handler(...)
+- id: poi-python-entrypoint-event--asyncio-base_events-BaseEventLoop-create_datagram_endpoint
+  message: 'entrypoint/event: asyncio.base_events.BaseEventLoop.create_datagram_endpoint'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.base_events.BaseEventLoop.create_datagram_endpoint
+    pkg: asyncio.base_events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'local_addr: binds a UDP endpoint whose protocol receives every inbound datagram, the asyncio
+      UDP server (net.ListenUDP, go.yaml L663; socket.create_server precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.create_datagram_endpoint(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.base_events.BaseEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.base_events.BaseEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.BaseEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.BaseEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.proactor_events.BaseProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.proactor_events.BaseProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.selector_events.BaseSelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.selector_events.BaseSelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.unix_events.EventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.unix_events.EventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.EventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.EventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.SelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.unix_events.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.unix_events.SelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.windows_events.ProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.windows_events.ProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.ProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.ProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.windows_events.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.windows_events.SelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.SelectorEventLoop(...) as $X:
+              ...
+  - pattern: asyncio.base_events.BaseEventLoop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.BaseEventLoop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.proactor_events.BaseProactorEventLoop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.selector_events.BaseSelectorEventLoop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.unix_events.EventLoop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.EventLoop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.SelectorEventLoop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.unix_events.SelectorEventLoop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.windows_events.ProactorEventLoop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.ProactorEventLoop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.windows_events.SelectorEventLoop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.SelectorEventLoop(...).create_datagram_endpoint(...)
+  - patterns:
+    - pattern: $X.create_datagram_endpoint(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.base_events.BaseEventLoop
+  - patterns:
+    - pattern: $X.create_datagram_endpoint(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.proactor_events.BaseProactorEventLoop
+  - patterns:
+    - pattern: $X.create_datagram_endpoint(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.selector_events.BaseSelectorEventLoop
+  - patterns:
+    - pattern: $X.create_datagram_endpoint(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.unix_events.EventLoop
+  - patterns:
+    - pattern: $X.create_datagram_endpoint(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.windows_events.ProactorEventLoop
+  - patterns:
+    - pattern: $X.create_datagram_endpoint(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.windows_events.SelectorEventLoop
+  - pattern: asyncio.base_events.BaseEventLoop.create_datagram_endpoint(...)
+  - pattern: asyncio.BaseEventLoop.create_datagram_endpoint(...)
+- id: poi-python-entrypoint-event--asyncio-base_events-BaseEventLoop-create_server
+  message: 'entrypoint/event: asyncio.base_events.BaseEventLoop.create_server'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.base_events.BaseEventLoop.create_server
+    pkg: asyncio.base_events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'binds and listens on the host/port given (or the sock); every accepted connection reaches the
+      protocol factory: a raw network listener (net.Listen, go.yaml L656; socket.create_server precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.create_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.base_events.BaseEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.base_events.BaseEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.BaseEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.BaseEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.proactor_events.BaseProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.proactor_events.BaseProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.selector_events.BaseSelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.selector_events.BaseSelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.unix_events.EventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.unix_events.EventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.EventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.EventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.SelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.unix_events.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.unix_events.SelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.windows_events.ProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.windows_events.ProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.ProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.ProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.windows_events.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.windows_events.SelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.SelectorEventLoop(...) as $X:
+              ...
+  - pattern: asyncio.base_events.BaseEventLoop(...).create_server(...)
+  - pattern: asyncio.BaseEventLoop(...).create_server(...)
+  - pattern: asyncio.proactor_events.BaseProactorEventLoop(...).create_server(...)
+  - pattern: asyncio.selector_events.BaseSelectorEventLoop(...).create_server(...)
+  - pattern: asyncio.unix_events.EventLoop(...).create_server(...)
+  - pattern: asyncio.EventLoop(...).create_server(...)
+  - pattern: asyncio.SelectorEventLoop(...).create_server(...)
+  - pattern: asyncio.unix_events.SelectorEventLoop(...).create_server(...)
+  - pattern: asyncio.windows_events.ProactorEventLoop(...).create_server(...)
+  - pattern: asyncio.ProactorEventLoop(...).create_server(...)
+  - pattern: asyncio.windows_events.SelectorEventLoop(...).create_server(...)
+  - pattern: asyncio.SelectorEventLoop(...).create_server(...)
+  - patterns:
+    - pattern: $X.create_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.base_events.BaseEventLoop
+  - patterns:
+    - pattern: $X.create_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.proactor_events.BaseProactorEventLoop
+  - patterns:
+    - pattern: $X.create_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.selector_events.BaseSelectorEventLoop
+  - patterns:
+    - pattern: $X.create_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.unix_events.EventLoop
+  - patterns:
+    - pattern: $X.create_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.windows_events.ProactorEventLoop
+  - patterns:
+    - pattern: $X.create_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.windows_events.SelectorEventLoop
+  - pattern: asyncio.base_events.BaseEventLoop.create_server(...)
+  - pattern: asyncio.BaseEventLoop.create_server(...)
+- id: poi-python-entrypoint-event--asyncio-base_events-Server-serve_forever
+  message: 'entrypoint/event: asyncio.base_events.Server.serve_forever'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.base_events.Server.serve_forever
+    pkg: asyncio.base_events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: the accept loop every connection of the server is reached through (net/http.Server.Serve, go.yaml
+      L792; socketserver.BaseServer.serve_forever precedent)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.base_events.Server(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.base_events.Server(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.Server(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.Server(...) as $X:
+              ...
+  - pattern: asyncio.base_events.Server(...).serve_forever(...)
+  - pattern: asyncio.Server(...).serve_forever(...)
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.base_events.Server
+  - pattern: asyncio.base_events.Server.serve_forever(...)
+  - pattern: asyncio.Server.serve_forever(...)
+- id: poi-python-entrypoint-event--asyncio-base_events-Server-start_serving
+  message: 'entrypoint/event: asyncio.base_events.Server.start_serving'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.base_events.Server.start_serving
+    pkg: asyncio.base_events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'starts accepting connections on a server created with start_serving=False: the accept loop
+      (net/http.Server.Serve, go.yaml L792; socketserver.BaseServer.serve_forever precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.start_serving(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.base_events.Server(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.base_events.Server(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.Server(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.Server(...) as $X:
+              ...
+  - pattern: asyncio.base_events.Server(...).start_serving(...)
+  - pattern: asyncio.Server(...).start_serving(...)
+  - patterns:
+    - pattern: $X.start_serving(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.base_events.Server
+  - pattern: asyncio.base_events.Server.start_serving(...)
+  - pattern: asyncio.Server.start_serving(...)
+- id: poi-python-entrypoint-event--asyncio-events-AbstractEventLoop-add_signal_handler
+  message: 'entrypoint/event: asyncio.events.AbstractEventLoop.add_signal_handler'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.events.AbstractEventLoop.add_signal_handler
+    pkg: asyncio.events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'the callback runs on an OS signal: control arrives from outside (os/signal.Notify, go.yaml
+      L987; signal.signal precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.add_signal_handler(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.AbstractEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.AbstractEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.AbstractEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.AbstractEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.new_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.new_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio.get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.get_running_loop(...) as $X:
+              ...
+  - pattern: asyncio._get_running_loop(...).add_signal_handler(...)
+  - pattern: _asyncio._get_running_loop(...).add_signal_handler(...)
+  - pattern: asyncio.events._get_running_loop(...).add_signal_handler(...)
+  - pattern: asyncio.events.AbstractEventLoop(...).add_signal_handler(...)
+  - pattern: asyncio.AbstractEventLoop(...).add_signal_handler(...)
+  - pattern: asyncio.events.new_event_loop(...).add_signal_handler(...)
+  - pattern: asyncio.new_event_loop(...).add_signal_handler(...)
+  - pattern: asyncio.get_event_loop(...).add_signal_handler(...)
+  - pattern: _asyncio.get_event_loop(...).add_signal_handler(...)
+  - pattern: asyncio.events.get_event_loop(...).add_signal_handler(...)
+  - pattern: asyncio.get_running_loop(...).add_signal_handler(...)
+  - pattern: _asyncio.get_running_loop(...).add_signal_handler(...)
+  - pattern: asyncio.events.get_running_loop(...).add_signal_handler(...)
+  - patterns:
+    - pattern: $X.add_signal_handler(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.new_event_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_event_loop(...)
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-not-inside: $X = $R.new_event_loop(...)
+    - pattern-inside: |-
+        import asyncio
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.get_event_loop(...).add_signal_handler(...)
+      - pattern: $R.get_loop(...).add_signal_handler(...)
+      - pattern: $R.new_event_loop(...).add_signal_handler(...)
+    - pattern-inside: |-
+        import asyncio
+        ...
+  - patterns:
+    - pattern: $X.add_signal_handler(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-inside: |-
+        import asyncio.base_events
+        ...
+  - patterns:
+    - pattern: $R.get_loop(...).add_signal_handler(...)
+    - pattern-inside: |-
+        import asyncio.base_events
+        ...
+  - patterns:
+    - pattern: $X.add_signal_handler(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.new_event_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_event_loop(...)
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-not-inside: $X = $R.new_event_loop(...)
+    - pattern-inside: |-
+        import asyncio.events
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.get_event_loop(...).add_signal_handler(...)
+      - pattern: $R.get_loop(...).add_signal_handler(...)
+      - pattern: $R.new_event_loop(...).add_signal_handler(...)
+    - pattern-inside: |-
+        import asyncio.events
+        ...
+  - patterns:
+    - pattern: $X.add_signal_handler(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-inside: |-
+        import asyncio.runners
+        ...
+  - patterns:
+    - pattern: $R.get_loop(...).add_signal_handler(...)
+    - pattern-inside: |-
+        import asyncio.runners
+        ...
+  - patterns:
+    - pattern: $X.add_signal_handler(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.events.AbstractEventLoop
+  - pattern: asyncio.events.AbstractEventLoop.add_signal_handler(...)
+  - pattern: asyncio.AbstractEventLoop.add_signal_handler(...)
+- id: poi-python-entrypoint-event--asyncio-events-AbstractEventLoop-create_datagram_endpoint
+  message: 'entrypoint/event: asyncio.events.AbstractEventLoop.create_datagram_endpoint'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.events.AbstractEventLoop.create_datagram_endpoint
+    pkg: asyncio.events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'local_addr: binds a UDP endpoint whose protocol receives every inbound datagram, the asyncio
+      UDP server (net.ListenUDP, go.yaml L663; socket.create_server precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.create_datagram_endpoint(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.AbstractEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.AbstractEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.AbstractEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.AbstractEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.new_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.new_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio.get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.get_running_loop(...) as $X:
+              ...
+  - pattern: asyncio._get_running_loop(...).create_datagram_endpoint(...)
+  - pattern: _asyncio._get_running_loop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.events._get_running_loop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.events.AbstractEventLoop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.AbstractEventLoop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.events.new_event_loop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.new_event_loop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.get_event_loop(...).create_datagram_endpoint(...)
+  - pattern: _asyncio.get_event_loop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.events.get_event_loop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.get_running_loop(...).create_datagram_endpoint(...)
+  - pattern: _asyncio.get_running_loop(...).create_datagram_endpoint(...)
+  - pattern: asyncio.events.get_running_loop(...).create_datagram_endpoint(...)
+  - patterns:
+    - pattern: $X.create_datagram_endpoint(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.new_event_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_event_loop(...)
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-not-inside: $X = $R.new_event_loop(...)
+    - pattern-inside: |-
+        import asyncio
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.get_event_loop(...).create_datagram_endpoint(...)
+      - pattern: $R.get_loop(...).create_datagram_endpoint(...)
+      - pattern: $R.new_event_loop(...).create_datagram_endpoint(...)
+    - pattern-inside: |-
+        import asyncio
+        ...
+  - patterns:
+    - pattern: $X.create_datagram_endpoint(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-inside: |-
+        import asyncio.base_events
+        ...
+  - patterns:
+    - pattern: $R.get_loop(...).create_datagram_endpoint(...)
+    - pattern-inside: |-
+        import asyncio.base_events
+        ...
+  - patterns:
+    - pattern: $X.create_datagram_endpoint(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.new_event_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_event_loop(...)
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-not-inside: $X = $R.new_event_loop(...)
+    - pattern-inside: |-
+        import asyncio.events
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.get_event_loop(...).create_datagram_endpoint(...)
+      - pattern: $R.get_loop(...).create_datagram_endpoint(...)
+      - pattern: $R.new_event_loop(...).create_datagram_endpoint(...)
+    - pattern-inside: |-
+        import asyncio.events
+        ...
+  - patterns:
+    - pattern: $X.create_datagram_endpoint(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-inside: |-
+        import asyncio.runners
+        ...
+  - patterns:
+    - pattern: $R.get_loop(...).create_datagram_endpoint(...)
+    - pattern-inside: |-
+        import asyncio.runners
+        ...
+  - patterns:
+    - pattern: $X.create_datagram_endpoint(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.events.AbstractEventLoop
+  - pattern: asyncio.events.AbstractEventLoop.create_datagram_endpoint(...)
+  - pattern: asyncio.AbstractEventLoop.create_datagram_endpoint(...)
+- id: poi-python-entrypoint-event--asyncio-events-AbstractEventLoop-create_server
+  message: 'entrypoint/event: asyncio.events.AbstractEventLoop.create_server'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.events.AbstractEventLoop.create_server
+    pkg: asyncio.events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'binds and listens on the host/port given (or the sock); every accepted connection reaches the
+      protocol factory: a raw network listener (net.Listen, go.yaml L656; socket.create_server precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.create_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.AbstractEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.AbstractEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.AbstractEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.AbstractEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.new_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.new_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio.get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.get_running_loop(...) as $X:
+              ...
+  - pattern: asyncio._get_running_loop(...).create_server(...)
+  - pattern: _asyncio._get_running_loop(...).create_server(...)
+  - pattern: asyncio.events._get_running_loop(...).create_server(...)
+  - pattern: asyncio.events.AbstractEventLoop(...).create_server(...)
+  - pattern: asyncio.AbstractEventLoop(...).create_server(...)
+  - pattern: asyncio.events.new_event_loop(...).create_server(...)
+  - pattern: asyncio.new_event_loop(...).create_server(...)
+  - pattern: asyncio.get_event_loop(...).create_server(...)
+  - pattern: _asyncio.get_event_loop(...).create_server(...)
+  - pattern: asyncio.events.get_event_loop(...).create_server(...)
+  - pattern: asyncio.get_running_loop(...).create_server(...)
+  - pattern: _asyncio.get_running_loop(...).create_server(...)
+  - pattern: asyncio.events.get_running_loop(...).create_server(...)
+  - patterns:
+    - pattern: $X.create_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.new_event_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_event_loop(...)
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-not-inside: $X = $R.new_event_loop(...)
+    - pattern-inside: |-
+        import asyncio
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.get_event_loop(...).create_server(...)
+      - pattern: $R.get_loop(...).create_server(...)
+      - pattern: $R.new_event_loop(...).create_server(...)
+    - pattern-inside: |-
+        import asyncio
+        ...
+  - patterns:
+    - pattern: $X.create_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-inside: |-
+        import asyncio.base_events
+        ...
+  - patterns:
+    - pattern: $R.get_loop(...).create_server(...)
+    - pattern-inside: |-
+        import asyncio.base_events
+        ...
+  - patterns:
+    - pattern: $X.create_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.new_event_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_event_loop(...)
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-not-inside: $X = $R.new_event_loop(...)
+    - pattern-inside: |-
+        import asyncio.events
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.get_event_loop(...).create_server(...)
+      - pattern: $R.get_loop(...).create_server(...)
+      - pattern: $R.new_event_loop(...).create_server(...)
+    - pattern-inside: |-
+        import asyncio.events
+        ...
+  - patterns:
+    - pattern: $X.create_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-inside: |-
+        import asyncio.runners
+        ...
+  - patterns:
+    - pattern: $R.get_loop(...).create_server(...)
+    - pattern-inside: |-
+        import asyncio.runners
+        ...
+  - patterns:
+    - pattern: $X.create_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.events.AbstractEventLoop
+  - pattern: asyncio.events.AbstractEventLoop.create_server(...)
+  - pattern: asyncio.AbstractEventLoop.create_server(...)
+- id: poi-python-entrypoint-event--asyncio-events-AbstractEventLoop-create_unix_server
+  message: 'entrypoint/event: asyncio.events.AbstractEventLoop.create_unix_server'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.events.AbstractEventLoop.create_unix_server
+    pkg: asyncio.events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: binds and listens on the AF_UNIX path given; every accepted connection reaches the protocol
+      factory (net.ListenUnix, go.yaml L664; socket.create_server precedent)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.create_unix_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events._get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events._get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.base_events.BaseEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.base_events.BaseEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.BaseEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.BaseEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.AbstractEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.AbstractEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.AbstractEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.AbstractEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.new_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.new_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _asyncio.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with _asyncio.get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.events.get_running_loop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.get_running_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.proactor_events.BaseProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.proactor_events.BaseProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.selector_events.BaseSelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.selector_events.BaseSelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.windows_events.ProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.windows_events.ProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.ProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.ProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.windows_events.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.windows_events.SelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.SelectorEventLoop(...) as $X:
+              ...
+  - pattern: asyncio._get_running_loop(...).create_unix_server(...)
+  - pattern: _asyncio._get_running_loop(...).create_unix_server(...)
+  - pattern: asyncio.events._get_running_loop(...).create_unix_server(...)
+  - pattern: asyncio.base_events.BaseEventLoop(...).create_unix_server(...)
+  - pattern: asyncio.BaseEventLoop(...).create_unix_server(...)
+  - pattern: asyncio.events.AbstractEventLoop(...).create_unix_server(...)
+  - pattern: asyncio.AbstractEventLoop(...).create_unix_server(...)
+  - pattern: asyncio.events.new_event_loop(...).create_unix_server(...)
+  - pattern: asyncio.new_event_loop(...).create_unix_server(...)
+  - pattern: asyncio.get_event_loop(...).create_unix_server(...)
+  - pattern: _asyncio.get_event_loop(...).create_unix_server(...)
+  - pattern: asyncio.events.get_event_loop(...).create_unix_server(...)
+  - pattern: asyncio.get_running_loop(...).create_unix_server(...)
+  - pattern: _asyncio.get_running_loop(...).create_unix_server(...)
+  - pattern: asyncio.events.get_running_loop(...).create_unix_server(...)
+  - pattern: asyncio.proactor_events.BaseProactorEventLoop(...).create_unix_server(...)
+  - pattern: asyncio.selector_events.BaseSelectorEventLoop(...).create_unix_server(...)
+  - pattern: asyncio.windows_events.ProactorEventLoop(...).create_unix_server(...)
+  - pattern: asyncio.ProactorEventLoop(...).create_unix_server(...)
+  - pattern: asyncio.windows_events.SelectorEventLoop(...).create_unix_server(...)
+  - pattern: asyncio.SelectorEventLoop(...).create_unix_server(...)
+  - patterns:
+    - pattern: $X.create_unix_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.new_event_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_event_loop(...)
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-not-inside: $X = $R.new_event_loop(...)
+    - pattern-inside: |-
+        import asyncio
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.get_event_loop(...).create_unix_server(...)
+      - pattern: $R.get_loop(...).create_unix_server(...)
+      - pattern: $R.new_event_loop(...).create_unix_server(...)
+    - pattern-inside: |-
+        import asyncio
+        ...
+  - patterns:
+    - pattern: $X.create_unix_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-inside: |-
+        import asyncio.base_events
+        ...
+  - patterns:
+    - pattern: $R.get_loop(...).create_unix_server(...)
+    - pattern-inside: |-
+        import asyncio.base_events
+        ...
+  - patterns:
+    - pattern: $X.create_unix_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_event_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.new_event_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.new_event_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_event_loop(...)
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-not-inside: $X = $R.new_event_loop(...)
+    - pattern-inside: |-
+        import asyncio.events
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.get_event_loop(...).create_unix_server(...)
+      - pattern: $R.get_loop(...).create_unix_server(...)
+      - pattern: $R.new_event_loop(...).create_unix_server(...)
+    - pattern-inside: |-
+        import asyncio.events
+        ...
+  - patterns:
+    - pattern: $X.create_unix_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_loop(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_loop(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_loop(...)
+    - pattern-inside: |-
+        import asyncio.runners
+        ...
+  - patterns:
+    - pattern: $R.get_loop(...).create_unix_server(...)
+    - pattern-inside: |-
+        import asyncio.runners
+        ...
+  - patterns:
+    - pattern: $X.create_unix_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.base_events.BaseEventLoop
+  - patterns:
+    - pattern: $X.create_unix_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.events.AbstractEventLoop
+  - patterns:
+    - pattern: $X.create_unix_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.proactor_events.BaseProactorEventLoop
+  - patterns:
+    - pattern: $X.create_unix_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.selector_events.BaseSelectorEventLoop
+  - patterns:
+    - pattern: $X.create_unix_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.windows_events.ProactorEventLoop
+  - patterns:
+    - pattern: $X.create_unix_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.windows_events.SelectorEventLoop
+  - pattern: asyncio.events.AbstractEventLoop.create_unix_server(...)
+  - pattern: asyncio.AbstractEventLoop.create_unix_server(...)
+- id: poi-python-entrypoint-event--asyncio-events-AbstractServer-serve_forever
+  message: 'entrypoint/event: asyncio.events.AbstractServer.serve_forever'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.events.AbstractServer.serve_forever
+    pkg: asyncio.events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: the accept loop every connection of the server is reached through (net/http.Server.Serve, go.yaml
+      L792; socketserver.BaseServer.serve_forever precedent)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.events.AbstractServer(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.AbstractServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.AbstractServer(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.AbstractServer(...) as $X:
+              ...
+  - pattern: asyncio.events.AbstractServer(...).serve_forever(...)
+  - pattern: asyncio.AbstractServer(...).serve_forever(...)
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.events.AbstractServer
+  - pattern: asyncio.events.AbstractServer.serve_forever(...)
+  - pattern: asyncio.AbstractServer.serve_forever(...)
+- id: poi-python-entrypoint-event--asyncio-events-AbstractServer-start_serving
+  message: 'entrypoint/event: asyncio.events.AbstractServer.start_serving'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.events.AbstractServer.start_serving
+    pkg: asyncio.events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'starts accepting connections on a server created with start_serving=False: the accept loop
+      (net/http.Server.Serve, go.yaml L792; socketserver.BaseServer.serve_forever precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.start_serving(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.events.AbstractServer(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.events.AbstractServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.AbstractServer(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.AbstractServer(...) as $X:
+              ...
+  - pattern: asyncio.events.AbstractServer(...).start_serving(...)
+  - pattern: asyncio.AbstractServer(...).start_serving(...)
+  - patterns:
+    - pattern: $X.start_serving(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.events.AbstractServer
+  - pattern: asyncio.events.AbstractServer.start_serving(...)
+  - pattern: asyncio.AbstractServer.start_serving(...)
+- id: poi-python-entrypoint-event--asyncio-streams-start_server
+  message: 'entrypoint/event: asyncio.streams.start_server'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.streams.start_server
+    pkg: asyncio.streams
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'binds and listens on (host, port): every accepted connection runs client_connected_cb with
+      an inbound (reader, writer) (net.Listen, go.yaml L656; socket.create_server precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: asyncio.streams.start_server(...)
+  - pattern: asyncio.start_server(...)
+- id: poi-python-entrypoint-event--asyncio-streams-start_unix_server
+  message: 'entrypoint/event: asyncio.streams.start_unix_server'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.streams.start_unix_server
+    pkg: asyncio.streams
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'binds and listens on a Unix socket path: every accepted connection runs client_connected_cb
+      with an inbound (reader, writer) (net.ListenUnix, go.yaml L664; socket.create_server precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: asyncio.streams.start_unix_server(...)
+  - pattern: asyncio.start_unix_server(...)
+- id: poi-python-entrypoint-event--asyncio-trsock-TransportSocket-listen
+  message: 'entrypoint/event: asyncio.trsock.TransportSocket.listen'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.trsock.TransportSocket.listen
+    pkg: asyncio.trsock
+    symbol_kind: method
+    since: mypy2.3.1
+    deprecated: 'yes'
+    note: 'a raw listening socket: every accepted connection is external control (syscall.Listen, go.yaml
+      L1107; net.Listen L656) (removed in 3.11; until then TransportSocket delegated it to the transport''s
+      socket with a DeprecationWarning)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.listen(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.trsock.TransportSocket(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.trsock.TransportSocket(...) as $X:
+              ...
+  - pattern: asyncio.trsock.TransportSocket(...).listen(...)
+  - patterns:
+    - pattern: $X.listen(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.trsock.TransportSocket
+  - pattern: asyncio.trsock.TransportSocket.listen(...)
+- id: poi-python-entrypoint-event--asyncio-unix_events-EventLoop-create_unix_server
+  message: 'entrypoint/event: asyncio.unix_events.EventLoop.create_unix_server'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.unix_events.EventLoop.create_unix_server
+    pkg: asyncio.unix_events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'override of AbstractEventLoop.create_unix_server: binds and listens on a Unix socket path,
+      every accepted connection is external control (net.ListenUnix, go.yaml L664; socket.create_server
+      precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.create_unix_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.unix_events.EventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.unix_events.EventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.EventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.EventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.SelectorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.unix_events.SelectorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.unix_events.SelectorEventLoop(...) as $X:
+              ...
+  - pattern: asyncio.unix_events.EventLoop(...).create_unix_server(...)
+  - pattern: asyncio.EventLoop(...).create_unix_server(...)
+  - pattern: asyncio.SelectorEventLoop(...).create_unix_server(...)
+  - pattern: asyncio.unix_events.SelectorEventLoop(...).create_unix_server(...)
+  - patterns:
+    - pattern: $X.create_unix_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.unix_events.EventLoop
+  - pattern: asyncio.unix_events.EventLoop.create_unix_server(...)
+  - pattern: asyncio.EventLoop.create_unix_server(...)
+  - pattern: asyncio.SelectorEventLoop.create_unix_server(...)
+  - pattern: asyncio.unix_events.SelectorEventLoop.create_unix_server(...)
+- id: poi-python-entrypoint-event--asyncio-windows_events-ProactorEventLoop-start_serving_pipe
+  message: 'entrypoint/event: asyncio.windows_events.ProactorEventLoop.start_serving_pipe'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncio.windows_events.ProactorEventLoop.start_serving_pipe
+    pkg: asyncio.windows_events
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'listens on a named pipe: every client connection is external control (net.ListenUnix, go.yaml
+      L664; socket.create_server precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.start_serving_pipe(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.windows_events.ProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.windows_events.ProactorEventLoop(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncio.ProactorEventLoop(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.ProactorEventLoop(...) as $X:
+              ...
+  - pattern: asyncio.windows_events.ProactorEventLoop(...).start_serving_pipe(...)
+  - pattern: asyncio.ProactorEventLoop(...).start_serving_pipe(...)
+  - patterns:
+    - pattern: $X.start_serving_pipe(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.windows_events.ProactorEventLoop
+  - pattern: asyncio.windows_events.ProactorEventLoop.start_serving_pipe(...)
+  - pattern: asyncio.ProactorEventLoop.start_serving_pipe(...)
+- id: poi-python-entrypoint-event--asyncore-dispatcher-listen
+  message: 'entrypoint/event: asyncore.dispatcher.listen'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: asyncore.dispatcher.listen
+    pkg: asyncore
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'listens on the wrapped socket: every accepted connection is external control (net.Listen, go.yaml
+      L656; socket.SocketType.listen precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.listen(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asynchat.async_chat(...)
+          ...
+      - pattern-inside: |-
+          with asynchat.async_chat(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncore.dispatcher(...)
+          ...
+      - pattern-inside: |-
+          with asyncore.dispatcher(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncore.dispatcher_with_send(...)
+          ...
+      - pattern-inside: |-
+          with asyncore.dispatcher_with_send(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = asyncore.file_dispatcher(...)
+          ...
+      - pattern-inside: |-
+          with asyncore.file_dispatcher(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = smtpd.DebuggingServer(...)
+          ...
+      - pattern-inside: |-
+          with smtpd.DebuggingServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = smtpd.MailmanProxy(...)
+          ...
+      - pattern-inside: |-
+          with smtpd.MailmanProxy(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = smtpd.PureProxy(...)
+          ...
+      - pattern-inside: |-
+          with smtpd.PureProxy(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = smtpd.SMTPChannel(...)
+          ...
+      - pattern-inside: |-
+          with smtpd.SMTPChannel(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = smtpd.SMTPServer(...)
+          ...
+      - pattern-inside: |-
+          with smtpd.SMTPServer(...) as $X:
+              ...
+  - pattern: asynchat.async_chat(...).listen(...)
+  - pattern: asyncore.dispatcher(...).listen(...)
+  - pattern: asyncore.dispatcher_with_send(...).listen(...)
+  - pattern: asyncore.file_dispatcher(...).listen(...)
+  - pattern: smtpd.DebuggingServer(...).listen(...)
+  - pattern: smtpd.MailmanProxy(...).listen(...)
+  - pattern: smtpd.PureProxy(...).listen(...)
+  - pattern: smtpd.SMTPChannel(...).listen(...)
+  - pattern: smtpd.SMTPServer(...).listen(...)
+  - patterns:
+    - pattern: $X.listen(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asynchat.async_chat
+  - patterns:
+    - pattern: $X.listen(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncore.dispatcher
+  - patterns:
+    - pattern: $X.listen(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncore.dispatcher_with_send
+  - patterns:
+    - pattern: $X.listen(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncore.file_dispatcher
+  - patterns:
+    - pattern: $X.listen(...)
+    - metavariable-type:
+        metavariable: $X
+        type: smtpd.DebuggingServer
+  - patterns:
+    - pattern: $X.listen(...)
+    - metavariable-type:
+        metavariable: $X
+        type: smtpd.MailmanProxy
+  - patterns:
+    - pattern: $X.listen(...)
+    - metavariable-type:
+        metavariable: $X
+        type: smtpd.PureProxy
+  - patterns:
+    - pattern: $X.listen(...)
+    - metavariable-type:
+        metavariable: $X
+        type: smtpd.SMTPChannel
+  - patterns:
+    - pattern: $X.listen(...)
+    - metavariable-type:
+        metavariable: $X
+        type: smtpd.SMTPServer
+  - pattern: smtpd.SMTPChannel.smtp_server.listen(...)
+  - pattern: asyncore.dispatcher.listen(...)
+- id: poi-python-entrypoint-cli-main--cmd-Cmd
+  message: 'entrypoint/cli-main: cmd.Cmd'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: cli-main
+    api: cmd.Cmd
+    pkg: cmd
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'subclassing it declares a line-oriented command interpreter: its do_* methods run with the
+      rest of each line the user types (http.server.BaseHTTPRequestHandler precedent, its do_* methods;
+      os.Args, go.yaml L910, is the nearest Go entry)'
+    map: maps/python.yaml
+  pattern: cmd.Cmd(...)
+- id: poi-python-entrypoint-http-handler--http-server-BaseHTTPRequestHandler
+  message: 'entrypoint/http-handler: http.server.BaseHTTPRequestHandler'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: http.server.BaseHTTPRequestHandler
+    pkg: http.server
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'subclassing it declares an HTTP handler: its do_* methods serve inbound requests (net/http.HandlerFunc,
+      go.yaml L728)'
+    map: maps/python.yaml
+  pattern: http.server.BaseHTTPRequestHandler(...)
+- id: poi-python-entrypoint-http-handler--http-server-HTTPSServer
+  message: 'entrypoint/http-handler: http.server.HTTPSServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: http.server.HTTPSServer
+    pkg: http.server
+    symbol_kind: class
+    since: mypy2.3.1
+    note: binds, listens and wraps TLS in its constructor (net/http.ListenAndServeTLS, go.yaml L731; ThreadingHTTPServer
+      precedent)
+    map: maps/python.yaml
+  pattern: http.server.HTTPSServer(...)
+- id: poi-python-entrypoint-http-handler--http-server-HTTPServer
+  message: 'entrypoint/http-handler: http.server.HTTPServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: http.server.HTTPServer
+    pkg: http.server
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens in its constructor (TCPServer bind_and_activate): the listener every handler
+      is reached through (net/http.ListenAndServe, go.yaml L730; ThreadingHTTPServer precedent)'
+    map: maps/python.yaml
+  pattern: http.server.HTTPServer(...)
+- id: poi-python-entrypoint-http-handler--http-server-ThreadingHTTPSServer
+  message: 'entrypoint/http-handler: http.server.ThreadingHTTPSServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: http.server.ThreadingHTTPSServer
+    pkg: http.server
+    symbol_kind: class
+    since: mypy2.3.1
+    note: binds, listens and wraps TLS in its constructor (net/http.ListenAndServeTLS, go.yaml L731; ThreadingHTTPServer
+      precedent)
+    map: maps/python.yaml
+  pattern: http.server.ThreadingHTTPSServer(...)
+- id: poi-python-entrypoint-http-handler--http-server-ThreadingHTTPServer
+  message: 'entrypoint/http-handler: http.server.ThreadingHTTPServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: http.server.ThreadingHTTPServer
+    pkg: http.server
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens in its constructor: the listener every handler is reached through (net/http.ListenAndServe,
+      go.yaml L730)'
+    map: maps/python.yaml
+  pattern: http.server.ThreadingHTTPServer(...)
+- id: poi-python-entrypoint-event--logging-config-listen
+  message: 'entrypoint/event: logging.config.listen'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: logging.config.listen
+    pkg: logging.config
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'returns a thread that, once started, binds a TCP server (localhost:9030 by default) and serves
+      each connection: a length-prefixed config from the network (net.Listen, go.yaml L656; socketserver.ThreadingTCPServer
+      precedent)'
+    map: maps/python.yaml
+  pattern: logging.config.listen(...)
+- id: poi-python-entrypoint-event--multiprocessing-connection-Listener
+  message: 'entrypoint/event: multiprocessing.connection.Listener'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: multiprocessing.connection.Listener
+    pkg: multiprocessing.connection
+    symbol_kind: class
+    since: mypy2.3.1
+    note: binds and listens on the address in its constructor; accepted peers exchange pickles, and authkey=None
+      means no authentication (net.Listen, go.yaml L656; socket.create_server precedent)
+    map: maps/python.yaml
+  pattern: multiprocessing.connection.Listener(...)
+- id: poi-python-entrypoint-rpc--multiprocessing-managers-BaseManager-get_server
+  message: 'entrypoint/rpc: multiprocessing.managers.BaseManager.get_server'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: multiprocessing.managers.BaseManager.get_server
+    pkg: multiprocessing.managers
+    symbol_kind: method
+    since: mypy2.3.1
+    note: returns a Server that binds and listens on the manager address in its constructor; clients call
+      the registered typeids with pickled requests (net/rpc.Accept, go.yaml L847; SimpleXMLRPCServer precedent)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.get_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = multiprocessing.managers.BaseManager(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.BaseManager(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.managers.SyncManager(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.SyncManager(...) as $X:
+              ...
+  - pattern: multiprocessing.managers.BaseManager(...).get_server(...)
+  - pattern: multiprocessing.managers.SyncManager(...).get_server(...)
+  - patterns:
+    - pattern: $X.get_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.Manager(...)
+          ...
+      - pattern-inside: |-
+          with $R.Manager(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.Manager(...)
+    - pattern-inside: |-
+        import multiprocessing.context
+        ...
+  - patterns:
+    - pattern: $R.Manager(...).get_server(...)
+    - pattern-inside: |-
+        import multiprocessing.context
+        ...
+  - patterns:
+    - pattern: $X.get_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.BaseManager
+  - patterns:
+    - pattern: $X.get_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.SyncManager
+  - pattern: multiprocessing.managers.BaseManager.get_server(...)
+- id: poi-python-entrypoint-rpc--multiprocessing-managers-BaseManager-register
+  message: 'entrypoint/rpc: multiprocessing.managers.BaseManager.register'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: multiprocessing.managers.BaseManager.register
+    pkg: multiprocessing.managers
+    symbol_kind: method
+    since: mypy2.3.1
+    note: exposes a callable under a typeid to remote manager clients (with no callable, only declares
+      a proxy type client-side) (net/rpc.Register, go.yaml L854; xmlrpc.server register_function precedent)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.register(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = multiprocessing.managers.BaseManager(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.BaseManager(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.managers.SharedMemoryManager(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.SharedMemoryManager(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.managers.SyncManager(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.SyncManager(...) as $X:
+              ...
+  - pattern: multiprocessing.managers.BaseManager(...).register(...)
+  - pattern: multiprocessing.managers.SharedMemoryManager(...).register(...)
+  - pattern: multiprocessing.managers.SyncManager(...).register(...)
+  - patterns:
+    - pattern: $X.register(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.Manager(...)
+          ...
+      - pattern-inside: |-
+          with $R.Manager(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.Manager(...)
+    - pattern-inside: |-
+        import multiprocessing.context
+        ...
+  - patterns:
+    - pattern: $R.Manager(...).register(...)
+    - pattern-inside: |-
+        import multiprocessing.context
+        ...
+  - patterns:
+    - pattern: $X.register(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.BaseManager
+  - patterns:
+    - pattern: $X.register(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.SharedMemoryManager
+  - patterns:
+    - pattern: $X.register(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.SyncManager
+  - pattern: multiprocessing.managers.BaseManager.register(...)
+- id: poi-python-entrypoint-rpc--multiprocessing-managers-BaseManager-start
+  message: 'entrypoint/rpc: multiprocessing.managers.BaseManager.start'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: multiprocessing.managers.BaseManager.start
+    pkg: multiprocessing.managers
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'starts the manager server process, which listens on the manager address and serves the registered
+      typeids to any client holding the authkey; requests are unpickled (net/rpc.Accept, go.yaml L847).
+      Not process-exec: the child runs the program''s own server code (slice 16 C/D reconciliation)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.start(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = multiprocessing.managers.BaseManager(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.BaseManager(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.managers.SharedMemoryManager(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.SharedMemoryManager(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.managers.SyncManager(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.SyncManager(...) as $X:
+              ...
+  - pattern: multiprocessing.managers.BaseManager(...).start(...)
+  - pattern: multiprocessing.managers.SharedMemoryManager(...).start(...)
+  - pattern: multiprocessing.managers.SyncManager(...).start(...)
+  - patterns:
+    - pattern: $X.start(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.Manager(...)
+          ...
+      - pattern-inside: |-
+          with $R.Manager(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.Manager(...)
+    - pattern-inside: |-
+        import multiprocessing.context
+        ...
+  - patterns:
+    - pattern: $R.Manager(...).start(...)
+    - pattern-inside: |-
+        import multiprocessing.context
+        ...
+  - patterns:
+    - pattern: $X.start(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.BaseManager
+  - patterns:
+    - pattern: $X.start(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.SharedMemoryManager
+  - patterns:
+    - pattern: $X.start(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.SyncManager
+  - pattern: multiprocessing.managers.BaseManager.start(...)
+- id: poi-python-entrypoint-rpc--multiprocessing-managers-Server
+  message: 'entrypoint/rpc: multiprocessing.managers.Server'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: multiprocessing.managers.Server
+    pkg: multiprocessing.managers
+    symbol_kind: class
+    since: mypy2.3.1
+    note: binds a Listener on the address in its constructor and serves registered typeids to remote callers
+      (net/rpc.Accept, go.yaml L847; SimpleXMLRPCServer precedent)
+    map: maps/python.yaml
+  pattern: multiprocessing.managers.Server(...)
+- id: poi-python-entrypoint-rpc--multiprocessing-managers-Server-handle_request
+  message: 'entrypoint/rpc: multiprocessing.managers.Server.handle_request'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: multiprocessing.managers.Server.handle_request
+    pkg: multiprocessing.managers
+    symbol_kind: method
+    since: mypy2.3.1
+    note: unpickles a new connection's request and dispatches it to a public server function (net/rpc.Server.ServeRequest,
+      go.yaml L866; socketserver.BaseServer.handle_request precedent)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = multiprocessing.managers.Server(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.Server(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.managers.SharedMemoryServer(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.SharedMemoryServer(...) as $X:
+              ...
+  - pattern: multiprocessing.managers.Server(...).handle_request(...)
+  - pattern: multiprocessing.managers.SharedMemoryServer(...).handle_request(...)
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_server(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_server(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_server(...)
+    - pattern-inside: |-
+        import multiprocessing.managers
+        ...
+  - patterns:
+    - pattern: $R.get_server(...).handle_request(...)
+    - pattern-inside: |-
+        import multiprocessing.managers
+        ...
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.Server
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.SharedMemoryServer
+  - pattern: multiprocessing.managers.Server.handle_request(...)
+- id: poi-python-entrypoint-rpc--multiprocessing-managers-Server-serve_client
+  message: 'entrypoint/rpc: multiprocessing.managers.Server.serve_client'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: multiprocessing.managers.Server.serve_client
+    pkg: multiprocessing.managers
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'serves a connected client''s method calls on exposed objects: unpickles each request and calls
+      the named method (net/rpc.Server.ServeConn, go.yaml L864)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.serve_client(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = multiprocessing.managers.Server(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.Server(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.managers.SharedMemoryServer(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.SharedMemoryServer(...) as $X:
+              ...
+  - pattern: multiprocessing.managers.Server(...).serve_client(...)
+  - pattern: multiprocessing.managers.SharedMemoryServer(...).serve_client(...)
+  - patterns:
+    - pattern: $X.serve_client(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_server(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_server(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_server(...)
+    - pattern-inside: |-
+        import multiprocessing.managers
+        ...
+  - patterns:
+    - pattern: $R.get_server(...).serve_client(...)
+    - pattern-inside: |-
+        import multiprocessing.managers
+        ...
+  - patterns:
+    - pattern: $X.serve_client(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.Server
+  - patterns:
+    - pattern: $X.serve_client(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.SharedMemoryServer
+  - pattern: multiprocessing.managers.Server.serve_client(...)
+- id: poi-python-entrypoint-rpc--multiprocessing-managers-Server-serve_forever
+  message: 'entrypoint/rpc: multiprocessing.managers.Server.serve_forever'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: multiprocessing.managers.Server.serve_forever
+    pkg: multiprocessing.managers
+    symbol_kind: method
+    since: mypy2.3.1
+    note: the serving loop every remote call is reached through (net/rpc.Server.Accept, go.yaml L859;
+      socketserver.BaseServer.serve_forever precedent)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = multiprocessing.managers.Server(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.Server(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = multiprocessing.managers.SharedMemoryServer(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.SharedMemoryServer(...) as $X:
+              ...
+  - pattern: multiprocessing.managers.Server(...).serve_forever(...)
+  - pattern: multiprocessing.managers.SharedMemoryServer(...).serve_forever(...)
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_server(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_server(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_server(...)
+    - pattern-inside: |-
+        import multiprocessing.managers
+        ...
+  - patterns:
+    - pattern: $R.get_server(...).serve_forever(...)
+    - pattern-inside: |-
+        import multiprocessing.managers
+        ...
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.Server
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.SharedMemoryServer
+  - pattern: multiprocessing.managers.Server.serve_forever(...)
+- id: poi-python-entrypoint-rpc--multiprocessing-managers-SharedMemoryManager-get_server
+  message: 'entrypoint/rpc: multiprocessing.managers.SharedMemoryManager.get_server'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: multiprocessing.managers.SharedMemoryManager.get_server
+    pkg: multiprocessing.managers
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'override: returns a SharedMemoryServer that binds and listens on the manager address (net/rpc.Accept,
+      go.yaml L847; BaseManager.get_server)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.get_server(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = multiprocessing.managers.SharedMemoryManager(...)
+          ...
+      - pattern-inside: |-
+          with multiprocessing.managers.SharedMemoryManager(...) as $X:
+              ...
+  - pattern: multiprocessing.managers.SharedMemoryManager(...).get_server(...)
+  - patterns:
+    - pattern: $X.get_server(...)
+    - metavariable-type:
+        metavariable: $X
+        type: multiprocessing.managers.SharedMemoryManager
+  - pattern: multiprocessing.managers.SharedMemoryManager.get_server(...)
+- id: poi-python-entrypoint-rpc--multiprocessing-managers-SharedMemoryServer
+  message: 'entrypoint/rpc: multiprocessing.managers.SharedMemoryServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: multiprocessing.managers.SharedMemoryServer
+    pkg: multiprocessing.managers
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'a Server subclass: binds and listens in its constructor (net/rpc.Accept, go.yaml L847; Server
+      precedent)'
+    map: maps/python.yaml
+  pattern: multiprocessing.managers.SharedMemoryServer(...)
+- id: poi-python-entrypoint-http-handler--pydoc-cli
+  message: 'entrypoint/http-handler: pydoc.cli'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: pydoc.cli
+    pkg: pydoc
+    symbol_kind: function
+    since: mypy2.3.1
+    note: '-p/-n/-b start the documentation HTTP server (browse -> _start_server, an http.server.HTTPServer)
+      on the given host and port, -n 0.0.0.0 exposing it (http.server.HTTPServer precedent; net/http.ListenAndServe,
+      go.yaml L730). Not entrypoint/cli-main: a call of the library''s main is a call, not a declaration
+      (lib2to3.main.main precedent)'
+    map: maps/python.yaml
+  pattern: pydoc.cli(...)
+- id: poi-python-entrypoint-event--signal-signal
+  message: 'entrypoint/event: signal.signal'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: signal.signal
+    pkg: signal
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'the handler runs on an OS signal: control arrives from outside (os/signal.Notify, go.yaml L987)'
+    map: maps/python.yaml
+  pattern: signal.signal(...)
+- id: poi-python-entrypoint-event--signal-sigtimedwait
+  message: 'entrypoint/event: signal.sigtimedwait'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: signal.sigtimedwait
+    pkg: signal
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'returns when an OS signal arrives: control arrives from outside, as signal.sigwait (os/signal.Notify,
+      go.yaml L987)'
+    map: maps/python.yaml
+  pattern: signal.sigtimedwait(...)
+- id: poi-python-entrypoint-event--signal-sigwait
+  message: 'entrypoint/event: signal.sigwait'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: signal.sigwait
+    pkg: signal
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'returns when an OS signal arrives: control arrives from outside (os/signal.Notify, go.yaml
+      L987)'
+    map: maps/python.yaml
+  pattern: signal.sigwait(...)
+- id: poi-python-entrypoint-event--signal-sigwaitinfo
+  message: 'entrypoint/event: signal.sigwaitinfo'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: signal.sigwaitinfo
+    pkg: signal
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'returns when an OS signal arrives: control arrives from outside, as signal.sigwait (os/signal.Notify,
+      go.yaml L987)'
+    map: maps/python.yaml
+  pattern: signal.sigwaitinfo(...)
+- id: poi-python-entrypoint-event--smtpd-DebuggingServer
+  message: 'entrypoint/event: smtpd.DebuggingServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: smtpd.DebuggingServer
+    pkg: smtpd
+    symbol_kind: class
+    since: mypy2.3.1
+    note: an SMTPServer that listens in its constructor and prints each received message to stdout (net.Listen,
+      go.yaml L656)
+    map: maps/python.yaml
+  pattern: smtpd.DebuggingServer(...)
+- id: poi-python-entrypoint-event--smtpd-MailmanProxy
+  message: 'entrypoint/event: smtpd.MailmanProxy'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: smtpd.MailmanProxy
+    pkg: smtpd
+    symbol_kind: class
+    since: mypy2.3.1
+    deprecated: 'yes'
+    note: 'removed in 3.11: an SMTPServer that listens in its constructor and hands each received message
+      to Mailman or relays it (as smtpd.PureProxy; net.Listen, go.yaml L656)'
+    map: maps/python.yaml
+  pattern: smtpd.MailmanProxy(...)
+- id: poi-python-entrypoint-event--smtpd-PureProxy
+  message: 'entrypoint/event: smtpd.PureProxy'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: smtpd.PureProxy
+    pkg: smtpd
+    symbol_kind: class
+    since: mypy2.3.1
+    note: an SMTPServer that listens in its constructor and relays each received message to remoteaddr
+      (net.Listen, go.yaml L656)
+    map: maps/python.yaml
+  pattern: smtpd.PureProxy(...)
+- id: poi-python-entrypoint-event--smtpd-SMTPServer
+  message: 'entrypoint/event: smtpd.SMTPServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: smtpd.SMTPServer
+    pkg: smtpd
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens on localaddr in its constructor: every accepted SMTP connection is external
+      control (net.Listen, go.yaml L656)'
+    map: maps/python.yaml
+  pattern: smtpd.SMTPServer(...)
+- id: poi-python-entrypoint-event--socket-SocketType-listen
+  message: 'entrypoint/event: socket.SocketType.listen'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socket.SocketType.listen
+    pkg: socket
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'a raw listening socket: every accepted connection is external control (syscall.Listen, go.yaml
+      L1107; net.Listen L656)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.listen(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = socket.SocketType(...)
+          ...
+      - pattern-inside: |-
+          with socket.SocketType(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _socket.socket(...)
+          ...
+      - pattern-inside: |-
+          with _socket.socket(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socket.create_connection(...)
+          ...
+      - pattern-inside: |-
+          with socket.create_connection(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socket.create_server(...)
+          ...
+      - pattern-inside: |-
+          with socket.create_server(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socket.fromfd(...)
+          ...
+      - pattern-inside: |-
+          with socket.fromfd(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socket.fromshare(...)
+          ...
+      - pattern-inside: |-
+          with socket.fromshare(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socket.socket(...)
+          ...
+      - pattern-inside: |-
+          with socket.socket(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLSocket(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLSocket(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.wrap_socket(...)
+          ...
+      - pattern-inside: |-
+          with ssl.wrap_socket(...) as $X:
+              ...
+  - pattern: socket.SocketType(...).listen(...)
+  - pattern: _socket.socket(...).listen(...)
+  - pattern: socket.create_connection(...).listen(...)
+  - pattern: socket.create_server(...).listen(...)
+  - pattern: socket.fromfd(...).listen(...)
+  - pattern: socket.fromshare(...).listen(...)
+  - pattern: socket.socket(...).listen(...)
+  - pattern: ssl.SSLSocket(...).listen(...)
+  - pattern: ssl.wrap_socket(...).listen(...)
+  - patterns:
+    - pattern: $X.listen(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.dup(...)
+          ...
+      - pattern-inside: |-
+          with $R.dup(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.dup(...)
+    - pattern-inside: |-
+        import asyncio.trsock
+        ...
+  - patterns:
+    - pattern: $R.dup(...).listen(...)
+    - pattern-inside: |-
+        import asyncio.trsock
+        ...
+  - patterns:
+    - pattern: $X.listen(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.makeport(...)
+          ...
+      - pattern-inside: |-
+          with $R.makeport(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.transfercmd(...)
+          ...
+      - pattern-inside: |-
+          with $R.transfercmd(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.makeport(...)
+    - pattern-not-inside: $X = $R.transfercmd(...)
+    - pattern-inside: |-
+        import ftplib
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.makeport(...).listen(...)
+      - pattern: $R.transfercmd(...).listen(...)
+    - pattern-inside: |-
+        import ftplib
+        ...
+  - patterns:
+    - pattern: $X.listen(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.socket(...)
+          ...
+      - pattern-inside: |-
+          with $R.socket(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.ssl(...)
+          ...
+      - pattern-inside: |-
+          with $R.ssl(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.socket(...)
+    - pattern-not-inside: $X = $R.ssl(...)
+    - pattern-inside: |-
+        import imaplib
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.socket(...).listen(...)
+      - pattern: $R.ssl(...).listen(...)
+    - pattern-inside: |-
+        import imaplib
+        ...
+  - patterns:
+    - pattern: $X.listen(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.makeSocket(...)
+          ...
+      - pattern-inside: |-
+          with $R.makeSocket(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.makeSocket(...)
+    - pattern-inside: |-
+        import logging.handlers
+        ...
+  - patterns:
+    - pattern: $R.makeSocket(...).listen(...)
+    - pattern-inside: |-
+        import logging.handlers
+        ...
+  - patterns:
+    - pattern: $X.listen(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.detach(...)
+          ...
+      - pattern-inside: |-
+          with $R.detach(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.detach(...)
+    - pattern-inside: |-
+        import multiprocessing.resource_sharer
+        ...
+  - patterns:
+    - pattern: $R.detach(...).listen(...)
+    - pattern-inside: |-
+        import multiprocessing.resource_sharer
+        ...
+  - patterns:
+    - pattern: $X.listen(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.dup(...)
+          ...
+      - pattern-inside: |-
+          with $R.dup(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.dup(...)
+    - pattern-inside: |-
+        import socket
+        ...
+  - patterns:
+    - pattern: $R.dup(...).listen(...)
+    - pattern-inside: |-
+        import socket
+        ...
+  - patterns:
+    - pattern: $X.listen(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.unwrap(...)
+          ...
+      - pattern-inside: |-
+          with $R.unwrap(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.wrap_socket(...)
+          ...
+      - pattern-inside: |-
+          with $R.wrap_socket(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.unwrap(...)
+    - pattern-not-inside: $X = $R.wrap_socket(...)
+    - pattern-inside: |-
+        import ssl
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.unwrap(...).listen(...)
+      - pattern: $R.wrap_socket(...).listen(...)
+    - pattern-inside: |-
+        import ssl
+        ...
+  - patterns:
+    - pattern: $X.listen(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_socket(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_socket(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_socket(...)
+    - pattern-inside: |-
+        import telnetlib
+        ...
+  - patterns:
+    - pattern: $R.get_socket(...).listen(...)
+    - pattern-inside: |-
+        import telnetlib
+        ...
+  - patterns:
+    - pattern: $X.listen(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socket.SocketType
+  - patterns:
+    - pattern: $X.listen(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socket.socket
+  - patterns:
+    - pattern: $X.listen(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLSocket
+  - pattern: asyncore.dispatcher.socket.listen(...)
+  - pattern: ftplib.FTP.sock.listen(...)
+  - pattern: http.client.HTTPConnection.sock.listen(...)
+  - pattern: http.client.HTTPSConnection.sock.listen(...)
+  - pattern: imaplib.IMAP4.sock.listen(...)
+  - pattern: imaplib.IMAP4_SSL.sslobj.listen(...)
+  - pattern: logging.handlers.SocketHandler.sock.listen(...)
+  - pattern: nntplib.NNTP.sock.listen(...)
+  - pattern: nntplib.NNTP_SSL.sock.listen(...)
+  - pattern: poplib.POP3.sock.listen(...)
+  - pattern: smtpd.SMTPChannel.conn.listen(...)
+  - pattern: smtplib.SMTP.sock.listen(...)
+  - pattern: socketserver.DatagramRequestHandler.socket.listen(...)
+  - pattern: socketserver.TCPServer.socket.listen(...)
+  - pattern: telnetlib.Telnet.sock.listen(...)
+  - pattern: socket.SocketType.listen(...)
+  - pattern: _socket.socket.listen(...)
+- id: poi-python-entrypoint-event--socket-create_server
+  message: 'entrypoint/event: socket.create_server'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socket.create_server
+    pkg: socket
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'binds and listens on the address given: a raw network listener (net.Listen, go.yaml L656)'
+    map: maps/python.yaml
+  pattern: socket.create_server(...)
+- id: poi-python-entrypoint-event--socketserver-BaseRequestHandler
+  message: 'entrypoint/event: socketserver.BaseRequestHandler'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.BaseRequestHandler
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'subclassing it declares a raw socket handler: handle() serves each inbound connection or datagram
+      (net.Listen, go.yaml L656; http.server.BaseHTTPRequestHandler precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.BaseRequestHandler(...)
+- id: poi-python-entrypoint-event--socketserver-BaseServer-handle_request
+  message: 'entrypoint/event: socketserver.BaseServer.handle_request'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.BaseServer.handle_request
+    pkg: socketserver
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'serves one request: the handler is reached through it (net/http.Server.Serve, go.yaml L792)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = http.server.HTTPSServer(...)
+          ...
+      - pattern-inside: |-
+          with http.server.HTTPSServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.server.HTTPServer(...)
+          ...
+      - pattern-inside: |-
+          with http.server.HTTPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.server.ThreadingHTTPSServer(...)
+          ...
+      - pattern-inside: |-
+          with http.server.ThreadingHTTPSServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.server.ThreadingHTTPServer(...)
+          ...
+      - pattern-inside: |-
+          with http.server.ThreadingHTTPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.BaseServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.BaseServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ForkingTCPServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ForkingTCPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ForkingUDPServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ForkingUDPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ForkingUnixDatagramServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ForkingUnixDatagramServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ForkingUnixStreamServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ForkingUnixStreamServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.TCPServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.TCPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ThreadingTCPServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ThreadingTCPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ThreadingUDPServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ThreadingUDPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ThreadingUnixDatagramServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ThreadingUnixDatagramServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ThreadingUnixStreamServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ThreadingUnixStreamServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.UDPServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.UDPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.UnixDatagramServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.UnixDatagramServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.UnixStreamServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.UnixStreamServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.simple_server.WSGIServer(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.simple_server.WSGIServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.simple_server.make_server(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.simple_server.make_server(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocXMLRPCServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.MultiPathXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.MultiPathXMLRPCServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.SimpleXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.SimpleXMLRPCServer(...) as $X:
+              ...
+  - pattern: http.server.HTTPSServer(...).handle_request(...)
+  - pattern: http.server.HTTPServer(...).handle_request(...)
+  - pattern: http.server.ThreadingHTTPSServer(...).handle_request(...)
+  - pattern: http.server.ThreadingHTTPServer(...).handle_request(...)
+  - pattern: socketserver.BaseServer(...).handle_request(...)
+  - pattern: socketserver.ForkingTCPServer(...).handle_request(...)
+  - pattern: socketserver.ForkingUDPServer(...).handle_request(...)
+  - pattern: socketserver.ForkingUnixDatagramServer(...).handle_request(...)
+  - pattern: socketserver.ForkingUnixStreamServer(...).handle_request(...)
+  - pattern: socketserver.TCPServer(...).handle_request(...)
+  - pattern: socketserver.ThreadingTCPServer(...).handle_request(...)
+  - pattern: socketserver.ThreadingUDPServer(...).handle_request(...)
+  - pattern: socketserver.ThreadingUnixDatagramServer(...).handle_request(...)
+  - pattern: socketserver.ThreadingUnixStreamServer(...).handle_request(...)
+  - pattern: socketserver.UDPServer(...).handle_request(...)
+  - pattern: socketserver.UnixDatagramServer(...).handle_request(...)
+  - pattern: socketserver.UnixStreamServer(...).handle_request(...)
+  - pattern: wsgiref.simple_server.WSGIServer(...).handle_request(...)
+  - pattern: wsgiref.simple_server.make_server(...).handle_request(...)
+  - pattern: xmlrpc.server.DocXMLRPCServer(...).handle_request(...)
+  - pattern: xmlrpc.server.MultiPathXMLRPCServer(...).handle_request(...)
+  - pattern: xmlrpc.server.SimpleXMLRPCServer(...).handle_request(...)
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.HTTPSServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.HTTPServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.ThreadingHTTPSServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.ThreadingHTTPServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.BaseServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ForkingTCPServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ForkingUDPServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ForkingUnixDatagramServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ForkingUnixStreamServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.TCPServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ThreadingTCPServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ThreadingUDPServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ThreadingUnixDatagramServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ThreadingUnixStreamServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.UDPServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.UnixDatagramServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.UnixStreamServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.simple_server.WSGIServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocXMLRPCServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.MultiPathXMLRPCServer
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.SimpleXMLRPCServer
+  - pattern: socketserver.BaseRequestHandler.server.handle_request(...)
+  - pattern: socketserver.BaseServer.handle_request(...)
+- id: poi-python-entrypoint-event--socketserver-BaseServer-serve_forever
+  message: 'entrypoint/event: socketserver.BaseServer.serve_forever'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.BaseServer.serve_forever
+    pkg: socketserver
+    symbol_kind: method
+    since: mypy2.3.1
+    note: the serving loop every handler is reached through (net/http.Server.Serve, go.yaml L792)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = http.server.HTTPSServer(...)
+          ...
+      - pattern-inside: |-
+          with http.server.HTTPSServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.server.HTTPServer(...)
+          ...
+      - pattern-inside: |-
+          with http.server.HTTPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.server.ThreadingHTTPSServer(...)
+          ...
+      - pattern-inside: |-
+          with http.server.ThreadingHTTPSServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = http.server.ThreadingHTTPServer(...)
+          ...
+      - pattern-inside: |-
+          with http.server.ThreadingHTTPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.BaseServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.BaseServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ForkingTCPServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ForkingTCPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ForkingUDPServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ForkingUDPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ForkingUnixDatagramServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ForkingUnixDatagramServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ForkingUnixStreamServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ForkingUnixStreamServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.TCPServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.TCPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ThreadingTCPServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ThreadingTCPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ThreadingUDPServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ThreadingUDPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ThreadingUnixDatagramServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ThreadingUnixDatagramServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.ThreadingUnixStreamServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.ThreadingUnixStreamServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.UDPServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.UDPServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.UnixDatagramServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.UnixDatagramServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socketserver.UnixStreamServer(...)
+          ...
+      - pattern-inside: |-
+          with socketserver.UnixStreamServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.simple_server.WSGIServer(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.simple_server.WSGIServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.simple_server.make_server(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.simple_server.make_server(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocXMLRPCServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.MultiPathXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.MultiPathXMLRPCServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.SimpleXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.SimpleXMLRPCServer(...) as $X:
+              ...
+  - pattern: http.server.HTTPSServer(...).serve_forever(...)
+  - pattern: http.server.HTTPServer(...).serve_forever(...)
+  - pattern: http.server.ThreadingHTTPSServer(...).serve_forever(...)
+  - pattern: http.server.ThreadingHTTPServer(...).serve_forever(...)
+  - pattern: socketserver.BaseServer(...).serve_forever(...)
+  - pattern: socketserver.ForkingTCPServer(...).serve_forever(...)
+  - pattern: socketserver.ForkingUDPServer(...).serve_forever(...)
+  - pattern: socketserver.ForkingUnixDatagramServer(...).serve_forever(...)
+  - pattern: socketserver.ForkingUnixStreamServer(...).serve_forever(...)
+  - pattern: socketserver.TCPServer(...).serve_forever(...)
+  - pattern: socketserver.ThreadingTCPServer(...).serve_forever(...)
+  - pattern: socketserver.ThreadingUDPServer(...).serve_forever(...)
+  - pattern: socketserver.ThreadingUnixDatagramServer(...).serve_forever(...)
+  - pattern: socketserver.ThreadingUnixStreamServer(...).serve_forever(...)
+  - pattern: socketserver.UDPServer(...).serve_forever(...)
+  - pattern: socketserver.UnixDatagramServer(...).serve_forever(...)
+  - pattern: socketserver.UnixStreamServer(...).serve_forever(...)
+  - pattern: wsgiref.simple_server.WSGIServer(...).serve_forever(...)
+  - pattern: wsgiref.simple_server.make_server(...).serve_forever(...)
+  - pattern: xmlrpc.server.DocXMLRPCServer(...).serve_forever(...)
+  - pattern: xmlrpc.server.MultiPathXMLRPCServer(...).serve_forever(...)
+  - pattern: xmlrpc.server.SimpleXMLRPCServer(...).serve_forever(...)
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.HTTPSServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.HTTPServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.ThreadingHTTPSServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: http.server.ThreadingHTTPServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.BaseServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ForkingTCPServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ForkingUDPServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ForkingUnixDatagramServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ForkingUnixStreamServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.TCPServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ThreadingTCPServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ThreadingUDPServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ThreadingUnixDatagramServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.ThreadingUnixStreamServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.UDPServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.UnixDatagramServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socketserver.UnixStreamServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.simple_server.WSGIServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocXMLRPCServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.MultiPathXMLRPCServer
+  - patterns:
+    - pattern: $X.serve_forever(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.SimpleXMLRPCServer
+  - pattern: socketserver.BaseRequestHandler.server.serve_forever(...)
+  - pattern: socketserver.BaseServer.serve_forever(...)
+- id: poi-python-entrypoint-event--socketserver-DatagramRequestHandler
+  message: 'entrypoint/event: socketserver.DatagramRequestHandler'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.DatagramRequestHandler
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'subclassing it declares a raw socket handler: handle() serves each inbound connection or datagram
+      (net.Listen, go.yaml L656; http.server.BaseHTTPRequestHandler precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.DatagramRequestHandler(...)
+- id: poi-python-entrypoint-event--socketserver-ForkingTCPServer
+  message: 'entrypoint/event: socketserver.ForkingTCPServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.ForkingTCPServer
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens in its constructor (bind_and_activate=True): every accepted connection is
+      external control (net.Listen, go.yaml L656; http.server.ThreadingHTTPServer precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.ForkingTCPServer(...)
+- id: poi-python-entrypoint-event--socketserver-ForkingUDPServer
+  message: 'entrypoint/event: socketserver.ForkingUDPServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.ForkingUDPServer
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens in its constructor (bind_and_activate=True): every accepted connection is
+      external control (net.ListenUDP, go.yaml L663; http.server.ThreadingHTTPServer precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.ForkingUDPServer(...)
+- id: poi-python-entrypoint-event--socketserver-ForkingUnixDatagramServer
+  message: 'entrypoint/event: socketserver.ForkingUnixDatagramServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.ForkingUnixDatagramServer
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens in its constructor (bind_and_activate=True): every accepted connection is
+      external control (net.ListenUnixgram, go.yaml L665; http.server.ThreadingHTTPServer precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.ForkingUnixDatagramServer(...)
+- id: poi-python-entrypoint-event--socketserver-ForkingUnixStreamServer
+  message: 'entrypoint/event: socketserver.ForkingUnixStreamServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.ForkingUnixStreamServer
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens in its constructor (bind_and_activate=True): every accepted connection is
+      external control (net.ListenUnix, go.yaml L664; http.server.ThreadingHTTPServer precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.ForkingUnixStreamServer(...)
+- id: poi-python-entrypoint-event--socketserver-StreamRequestHandler
+  message: 'entrypoint/event: socketserver.StreamRequestHandler'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.StreamRequestHandler
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'subclassing it declares a raw socket handler: handle() serves each inbound connection or datagram
+      (net.Listen, go.yaml L656; http.server.BaseHTTPRequestHandler precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.StreamRequestHandler(...)
+- id: poi-python-entrypoint-event--socketserver-TCPServer
+  message: 'entrypoint/event: socketserver.TCPServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.TCPServer
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens in its constructor (bind_and_activate=True): every accepted connection is
+      external control (net.Listen, go.yaml L656; http.server.ThreadingHTTPServer precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.TCPServer(...)
+- id: poi-python-entrypoint-event--socketserver-ThreadingTCPServer
+  message: 'entrypoint/event: socketserver.ThreadingTCPServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.ThreadingTCPServer
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens in its constructor (bind_and_activate=True): every accepted connection is
+      external control (net.Listen, go.yaml L656; http.server.ThreadingHTTPServer precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.ThreadingTCPServer(...)
+- id: poi-python-entrypoint-event--socketserver-ThreadingUDPServer
+  message: 'entrypoint/event: socketserver.ThreadingUDPServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.ThreadingUDPServer
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens in its constructor (bind_and_activate=True): every accepted connection is
+      external control (net.ListenUDP, go.yaml L663; http.server.ThreadingHTTPServer precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.ThreadingUDPServer(...)
+- id: poi-python-entrypoint-event--socketserver-ThreadingUnixDatagramServer
+  message: 'entrypoint/event: socketserver.ThreadingUnixDatagramServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.ThreadingUnixDatagramServer
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens in its constructor (bind_and_activate=True): every accepted connection is
+      external control (net.ListenUnixgram, go.yaml L665; http.server.ThreadingHTTPServer precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.ThreadingUnixDatagramServer(...)
+- id: poi-python-entrypoint-event--socketserver-ThreadingUnixStreamServer
+  message: 'entrypoint/event: socketserver.ThreadingUnixStreamServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.ThreadingUnixStreamServer
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens in its constructor (bind_and_activate=True): every accepted connection is
+      external control (net.ListenUnix, go.yaml L664; http.server.ThreadingHTTPServer precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.ThreadingUnixStreamServer(...)
+- id: poi-python-entrypoint-event--socketserver-UDPServer
+  message: 'entrypoint/event: socketserver.UDPServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.UDPServer
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens in its constructor (bind_and_activate=True): every accepted connection is
+      external control (net.ListenUDP, go.yaml L663; http.server.ThreadingHTTPServer precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.UDPServer(...)
+- id: poi-python-entrypoint-event--socketserver-UnixDatagramServer
+  message: 'entrypoint/event: socketserver.UnixDatagramServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.UnixDatagramServer
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens in its constructor (bind_and_activate=True): every accepted connection is
+      external control (net.ListenUnixgram, go.yaml L665; http.server.ThreadingHTTPServer precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.UnixDatagramServer(...)
+- id: poi-python-entrypoint-event--socketserver-UnixStreamServer
+  message: 'entrypoint/event: socketserver.UnixStreamServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: socketserver.UnixStreamServer
+    pkg: socketserver
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'binds and listens in its constructor (bind_and_activate=True): every accepted connection is
+      external control (net.ListenUnix, go.yaml L664; http.server.ThreadingHTTPServer precedent)'
+    map: maps/python.yaml
+  pattern: socketserver.UnixStreamServer(...)
+- id: poi-python-entrypoint-http-handler--wsgiref-handlers-BaseHandler-run
+  message: 'entrypoint/http-handler: wsgiref.handlers.BaseHandler.run'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: wsgiref.handlers.BaseHandler.run
+    pkg: wsgiref.handlers
+    symbol_kind: method
+    since: mypy2.3.1
+    note: runs the WSGI application on the request the handler holds — CGIHandler().run(app) is a CGI
+      program's entry (net/http/cgi.Serve, go.yaml L811)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.run(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = wsgiref.handlers.BaseCGIHandler(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.handlers.BaseCGIHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.handlers.BaseHandler(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.handlers.BaseHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.handlers.CGIHandler(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.handlers.CGIHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.handlers.IISCGIHandler(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.handlers.IISCGIHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.handlers.SimpleHandler(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.handlers.SimpleHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.simple_server.ServerHandler(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.simple_server.ServerHandler(...) as $X:
+              ...
+  - pattern: wsgiref.handlers.BaseCGIHandler(...).run(...)
+  - pattern: wsgiref.handlers.BaseHandler(...).run(...)
+  - pattern: wsgiref.handlers.CGIHandler(...).run(...)
+  - pattern: wsgiref.handlers.IISCGIHandler(...).run(...)
+  - pattern: wsgiref.handlers.SimpleHandler(...).run(...)
+  - pattern: wsgiref.simple_server.ServerHandler(...).run(...)
+  - patterns:
+    - pattern: $X.run(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.handlers.BaseCGIHandler
+  - patterns:
+    - pattern: $X.run(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.handlers.BaseHandler
+  - patterns:
+    - pattern: $X.run(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.handlers.CGIHandler
+  - patterns:
+    - pattern: $X.run(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.handlers.IISCGIHandler
+  - patterns:
+    - pattern: $X.run(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.handlers.SimpleHandler
+  - patterns:
+    - pattern: $X.run(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.simple_server.ServerHandler
+  - pattern: wsgiref.handlers.BaseHandler.run(...)
+- id: poi-python-entrypoint-http-handler--wsgiref-simple_server-WSGIServer
+  message: 'entrypoint/http-handler: wsgiref.simple_server.WSGIServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: wsgiref.simple_server.WSGIServer
+    pkg: wsgiref.simple_server
+    symbol_kind: class
+    since: mypy2.3.1
+    note: binds and listens in its constructor (net/http.ListenAndServe, go.yaml L730; ThreadingHTTPServer
+      precedent)
+    map: maps/python.yaml
+  pattern: wsgiref.simple_server.WSGIServer(...)
+- id: poi-python-entrypoint-http-handler--wsgiref-simple_server-WSGIServer-set_app
+  message: 'entrypoint/http-handler: wsgiref.simple_server.WSGIServer.set_app'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: wsgiref.simple_server.WSGIServer.set_app
+    pkg: wsgiref.simple_server
+    symbol_kind: method
+    since: mypy2.3.1
+    note: registers the WSGI application every request reaches (net/http.Handle, go.yaml L726)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.set_app(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = wsgiref.simple_server.WSGIServer(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.simple_server.WSGIServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = wsgiref.simple_server.make_server(...)
+          ...
+      - pattern-inside: |-
+          with wsgiref.simple_server.make_server(...) as $X:
+              ...
+  - pattern: wsgiref.simple_server.WSGIServer(...).set_app(...)
+  - pattern: wsgiref.simple_server.make_server(...).set_app(...)
+  - patterns:
+    - pattern: $X.set_app(...)
+    - metavariable-type:
+        metavariable: $X
+        type: wsgiref.simple_server.WSGIServer
+  - pattern: wsgiref.simple_server.WSGIServer.set_app(...)
+- id: poi-python-entrypoint-http-handler--wsgiref-simple_server-make_server
+  message: 'entrypoint/http-handler: wsgiref.simple_server.make_server'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: wsgiref.simple_server.make_server
+    pkg: wsgiref.simple_server
+    symbol_kind: function
+    since: mypy2.3.1
+    note: binds and listens a WSGIServer serving app (net/http.ListenAndServe, go.yaml L730)
+    map: maps/python.yaml
+  pattern: wsgiref.simple_server.make_server(...)
+- id: poi-python-entrypoint-rpc--xmlrpc-server-CGIXMLRPCRequestHandler-handle_request
+  message: 'entrypoint/rpc: xmlrpc.server.CGIXMLRPCRequestHandler.handle_request'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: xmlrpc.server.CGIXMLRPCRequestHandler.handle_request
+    pkg: xmlrpc.server
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'in a CGI program: reads the call from stdin (or request_text) and dispatches it (net/rpc.ServeRequest,
+      go.yaml L858; net/http/cgi.Serve L811)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = xmlrpc.server.CGIXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.CGIXMLRPCRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocCGIXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocCGIXMLRPCRequestHandler(...) as $X:
+              ...
+  - pattern: xmlrpc.server.CGIXMLRPCRequestHandler(...).handle_request(...)
+  - pattern: xmlrpc.server.DocCGIXMLRPCRequestHandler(...).handle_request(...)
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.CGIXMLRPCRequestHandler
+  - patterns:
+    - pattern: $X.handle_request(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocCGIXMLRPCRequestHandler
+  - pattern: xmlrpc.server.CGIXMLRPCRequestHandler.handle_request(...)
+- id: poi-python-entrypoint-rpc--xmlrpc-server-CGIXMLRPCRequestHandler-handle_xmlrpc
+  message: 'entrypoint/rpc: xmlrpc.server.CGIXMLRPCRequestHandler.handle_xmlrpc'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: xmlrpc.server.CGIXMLRPCRequestHandler.handle_xmlrpc
+    pkg: xmlrpc.server
+    symbol_kind: method
+    since: mypy2.3.1
+    note: dispatches the given XML-RPC request text and writes the response to stdout (net/rpc.ServeRequest,
+      go.yaml L858)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.handle_xmlrpc(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = xmlrpc.server.CGIXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.CGIXMLRPCRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocCGIXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocCGIXMLRPCRequestHandler(...) as $X:
+              ...
+  - pattern: xmlrpc.server.CGIXMLRPCRequestHandler(...).handle_xmlrpc(...)
+  - pattern: xmlrpc.server.DocCGIXMLRPCRequestHandler(...).handle_xmlrpc(...)
+  - patterns:
+    - pattern: $X.handle_xmlrpc(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.CGIXMLRPCRequestHandler
+  - patterns:
+    - pattern: $X.handle_xmlrpc(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocCGIXMLRPCRequestHandler
+  - pattern: xmlrpc.server.CGIXMLRPCRequestHandler.handle_xmlrpc(...)
+- id: poi-python-entrypoint-rpc--xmlrpc-server-DocXMLRPCServer
+  message: 'entrypoint/rpc: xmlrpc.server.DocXMLRPCServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: xmlrpc.server.DocXMLRPCServer
+    pkg: xmlrpc.server
+    symbol_kind: class
+    since: mypy2.3.1
+    note: binds and listens in its constructor and serves registered functions to remote callers; GET
+      serves HTML docs of them (net/rpc.Accept/HandleHTTP, go.yaml L847, L853; http.server.ThreadingHTTPServer
+      precedent)
+    map: maps/python.yaml
+  pattern: xmlrpc.server.DocXMLRPCServer(...)
+- id: poi-python-entrypoint-rpc--xmlrpc-server-MultiPathXMLRPCServer
+  message: 'entrypoint/rpc: xmlrpc.server.MultiPathXMLRPCServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: xmlrpc.server.MultiPathXMLRPCServer
+    pkg: xmlrpc.server
+    symbol_kind: class
+    since: mypy2.3.1
+    note: binds and listens in its constructor and serves registered functions to remote callers, per
+      path (net/rpc.Accept/HandleHTTP, go.yaml L847, L853; http.server.ThreadingHTTPServer precedent)
+    map: maps/python.yaml
+  pattern: xmlrpc.server.MultiPathXMLRPCServer(...)
+- id: poi-python-entrypoint-rpc--xmlrpc-server-MultiPathXMLRPCServer-add_dispatcher
+  message: 'entrypoint/rpc: xmlrpc.server.MultiPathXMLRPCServer.add_dispatcher'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: xmlrpc.server.MultiPathXMLRPCServer.add_dispatcher
+    pkg: xmlrpc.server
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'route registration: exposes a dispatcher''s functions at a path (net/rpc.HandleHTTP, go.yaml
+      L853)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.add_dispatcher(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = xmlrpc.server.MultiPathXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.MultiPathXMLRPCServer(...) as $X:
+              ...
+  - pattern: xmlrpc.server.MultiPathXMLRPCServer(...).add_dispatcher(...)
+  - patterns:
+    - pattern: $X.add_dispatcher(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.MultiPathXMLRPCServer
+  - pattern: xmlrpc.server.MultiPathXMLRPCServer.add_dispatcher(...)
+- id: poi-python-entrypoint-rpc--xmlrpc-server-SimpleXMLRPCDispatcher-register_function
+  message: 'entrypoint/rpc: xmlrpc.server.SimpleXMLRPCDispatcher.register_function'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: xmlrpc.server.SimpleXMLRPCDispatcher.register_function
+    pkg: xmlrpc.server
+    symbol_kind: method
+    since: mypy2.3.1
+    note: exposes a function to remote callers (net/rpc.Register, go.yaml L854)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.register_function(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = xmlrpc.server.CGIXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.CGIXMLRPCRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocCGIXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocCGIXMLRPCRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocXMLRPCServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.MultiPathXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.MultiPathXMLRPCServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.SimpleXMLRPCDispatcher(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.SimpleXMLRPCDispatcher(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.SimpleXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.SimpleXMLRPCServer(...) as $X:
+              ...
+  - pattern: xmlrpc.server.CGIXMLRPCRequestHandler(...).register_function(...)
+  - pattern: xmlrpc.server.DocCGIXMLRPCRequestHandler(...).register_function(...)
+  - pattern: xmlrpc.server.DocXMLRPCServer(...).register_function(...)
+  - pattern: xmlrpc.server.MultiPathXMLRPCServer(...).register_function(...)
+  - pattern: xmlrpc.server.SimpleXMLRPCDispatcher(...).register_function(...)
+  - pattern: xmlrpc.server.SimpleXMLRPCServer(...).register_function(...)
+  - patterns:
+    - pattern: $X.register_function(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.add_dispatcher(...)
+          ...
+      - pattern-inside: |-
+          with $R.add_dispatcher(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.get_dispatcher(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_dispatcher(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.add_dispatcher(...)
+    - pattern-not-inside: $X = $R.get_dispatcher(...)
+    - pattern-inside: |-
+        import xmlrpc.server
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.add_dispatcher(...).register_function(...)
+      - pattern: $R.get_dispatcher(...).register_function(...)
+    - pattern-inside: |-
+        import xmlrpc.server
+        ...
+  - patterns:
+    - pattern: $X.register_function(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.CGIXMLRPCRequestHandler
+  - patterns:
+    - pattern: $X.register_function(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocCGIXMLRPCRequestHandler
+  - patterns:
+    - pattern: $X.register_function(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocXMLRPCServer
+  - patterns:
+    - pattern: $X.register_function(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.MultiPathXMLRPCServer
+  - patterns:
+    - pattern: $X.register_function(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.SimpleXMLRPCDispatcher
+  - patterns:
+    - pattern: $X.register_function(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.SimpleXMLRPCServer
+  - pattern: xmlrpc.server.SimpleXMLRPCDispatcher.register_function(...)
+- id: poi-python-entrypoint-rpc--xmlrpc-server-SimpleXMLRPCDispatcher-register_instance
+  message: 'entrypoint/rpc: xmlrpc.server.SimpleXMLRPCDispatcher.register_instance'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: xmlrpc.server.SimpleXMLRPCDispatcher.register_instance
+    pkg: xmlrpc.server
+    symbol_kind: method
+    since: mypy2.3.1
+    note: exposes an object's methods to remote callers; allow_dotted_names=True lets callers walk attributes
+      to module globals (CVE-2005-0089) (net/rpc.Register, go.yaml L854)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.register_instance(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = xmlrpc.server.CGIXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.CGIXMLRPCRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocCGIXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocCGIXMLRPCRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocXMLRPCServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.MultiPathXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.MultiPathXMLRPCServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.SimpleXMLRPCDispatcher(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.SimpleXMLRPCDispatcher(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.SimpleXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.SimpleXMLRPCServer(...) as $X:
+              ...
+  - pattern: xmlrpc.server.CGIXMLRPCRequestHandler(...).register_instance(...)
+  - pattern: xmlrpc.server.DocCGIXMLRPCRequestHandler(...).register_instance(...)
+  - pattern: xmlrpc.server.DocXMLRPCServer(...).register_instance(...)
+  - pattern: xmlrpc.server.MultiPathXMLRPCServer(...).register_instance(...)
+  - pattern: xmlrpc.server.SimpleXMLRPCDispatcher(...).register_instance(...)
+  - pattern: xmlrpc.server.SimpleXMLRPCServer(...).register_instance(...)
+  - patterns:
+    - pattern: $X.register_instance(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.add_dispatcher(...)
+          ...
+      - pattern-inside: |-
+          with $R.add_dispatcher(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.get_dispatcher(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_dispatcher(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.add_dispatcher(...)
+    - pattern-not-inside: $X = $R.get_dispatcher(...)
+    - pattern-inside: |-
+        import xmlrpc.server
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.add_dispatcher(...).register_instance(...)
+      - pattern: $R.get_dispatcher(...).register_instance(...)
+    - pattern-inside: |-
+        import xmlrpc.server
+        ...
+  - patterns:
+    - pattern: $X.register_instance(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.CGIXMLRPCRequestHandler
+  - patterns:
+    - pattern: $X.register_instance(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocCGIXMLRPCRequestHandler
+  - patterns:
+    - pattern: $X.register_instance(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocXMLRPCServer
+  - patterns:
+    - pattern: $X.register_instance(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.MultiPathXMLRPCServer
+  - patterns:
+    - pattern: $X.register_instance(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.SimpleXMLRPCDispatcher
+  - patterns:
+    - pattern: $X.register_instance(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.SimpleXMLRPCServer
+  - pattern: xmlrpc.server.SimpleXMLRPCDispatcher.register_instance(...)
+- id: poi-python-entrypoint-rpc--xmlrpc-server-SimpleXMLRPCDispatcher-register_introspection_functions
+  message: 'entrypoint/rpc: xmlrpc.server.SimpleXMLRPCDispatcher.register_introspection_functions'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: xmlrpc.server.SimpleXMLRPCDispatcher.register_introspection_functions
+    pkg: xmlrpc.server
+    symbol_kind: method
+    since: mypy2.3.1
+    note: exposes system.listMethods/methodHelp/methodSignature — method names and docstrings — to remote
+      callers (net/rpc.Register, go.yaml L854)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.register_introspection_functions(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = xmlrpc.server.CGIXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.CGIXMLRPCRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocCGIXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocCGIXMLRPCRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocXMLRPCServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.MultiPathXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.MultiPathXMLRPCServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.SimpleXMLRPCDispatcher(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.SimpleXMLRPCDispatcher(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.SimpleXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.SimpleXMLRPCServer(...) as $X:
+              ...
+  - pattern: xmlrpc.server.CGIXMLRPCRequestHandler(...).register_introspection_functions(...)
+  - pattern: xmlrpc.server.DocCGIXMLRPCRequestHandler(...).register_introspection_functions(...)
+  - pattern: xmlrpc.server.DocXMLRPCServer(...).register_introspection_functions(...)
+  - pattern: xmlrpc.server.MultiPathXMLRPCServer(...).register_introspection_functions(...)
+  - pattern: xmlrpc.server.SimpleXMLRPCDispatcher(...).register_introspection_functions(...)
+  - pattern: xmlrpc.server.SimpleXMLRPCServer(...).register_introspection_functions(...)
+  - patterns:
+    - pattern: $X.register_introspection_functions(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.add_dispatcher(...)
+          ...
+      - pattern-inside: |-
+          with $R.add_dispatcher(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.get_dispatcher(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_dispatcher(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.add_dispatcher(...)
+    - pattern-not-inside: $X = $R.get_dispatcher(...)
+    - pattern-inside: |-
+        import xmlrpc.server
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.add_dispatcher(...).register_introspection_functions(...)
+      - pattern: $R.get_dispatcher(...).register_introspection_functions(...)
+    - pattern-inside: |-
+        import xmlrpc.server
+        ...
+  - patterns:
+    - pattern: $X.register_introspection_functions(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.CGIXMLRPCRequestHandler
+  - patterns:
+    - pattern: $X.register_introspection_functions(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocCGIXMLRPCRequestHandler
+  - patterns:
+    - pattern: $X.register_introspection_functions(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocXMLRPCServer
+  - patterns:
+    - pattern: $X.register_introspection_functions(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.MultiPathXMLRPCServer
+  - patterns:
+    - pattern: $X.register_introspection_functions(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.SimpleXMLRPCDispatcher
+  - patterns:
+    - pattern: $X.register_introspection_functions(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.SimpleXMLRPCServer
+  - pattern: xmlrpc.server.SimpleXMLRPCDispatcher.register_introspection_functions(...)
+- id: poi-python-entrypoint-rpc--xmlrpc-server-SimpleXMLRPCDispatcher-register_multicall_functions
+  message: 'entrypoint/rpc: xmlrpc.server.SimpleXMLRPCDispatcher.register_multicall_functions'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: xmlrpc.server.SimpleXMLRPCDispatcher.register_multicall_functions
+    pkg: xmlrpc.server
+    symbol_kind: method
+    since: mypy2.3.1
+    note: exposes system.multicall — many calls per request (net/rpc.Register, go.yaml L854)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.register_multicall_functions(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = xmlrpc.server.CGIXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.CGIXMLRPCRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocCGIXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocCGIXMLRPCRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocXMLRPCServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.MultiPathXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.MultiPathXMLRPCServer(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.SimpleXMLRPCDispatcher(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.SimpleXMLRPCDispatcher(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.SimpleXMLRPCServer(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.SimpleXMLRPCServer(...) as $X:
+              ...
+  - pattern: xmlrpc.server.CGIXMLRPCRequestHandler(...).register_multicall_functions(...)
+  - pattern: xmlrpc.server.DocCGIXMLRPCRequestHandler(...).register_multicall_functions(...)
+  - pattern: xmlrpc.server.DocXMLRPCServer(...).register_multicall_functions(...)
+  - pattern: xmlrpc.server.MultiPathXMLRPCServer(...).register_multicall_functions(...)
+  - pattern: xmlrpc.server.SimpleXMLRPCDispatcher(...).register_multicall_functions(...)
+  - pattern: xmlrpc.server.SimpleXMLRPCServer(...).register_multicall_functions(...)
+  - patterns:
+    - pattern: $X.register_multicall_functions(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.add_dispatcher(...)
+          ...
+      - pattern-inside: |-
+          with $R.add_dispatcher(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.get_dispatcher(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_dispatcher(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.add_dispatcher(...)
+    - pattern-not-inside: $X = $R.get_dispatcher(...)
+    - pattern-inside: |-
+        import xmlrpc.server
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.add_dispatcher(...).register_multicall_functions(...)
+      - pattern: $R.get_dispatcher(...).register_multicall_functions(...)
+    - pattern-inside: |-
+        import xmlrpc.server
+        ...
+  - patterns:
+    - pattern: $X.register_multicall_functions(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.CGIXMLRPCRequestHandler
+  - patterns:
+    - pattern: $X.register_multicall_functions(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocCGIXMLRPCRequestHandler
+  - patterns:
+    - pattern: $X.register_multicall_functions(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocXMLRPCServer
+  - patterns:
+    - pattern: $X.register_multicall_functions(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.MultiPathXMLRPCServer
+  - patterns:
+    - pattern: $X.register_multicall_functions(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.SimpleXMLRPCDispatcher
+  - patterns:
+    - pattern: $X.register_multicall_functions(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.SimpleXMLRPCServer
+  - pattern: xmlrpc.server.SimpleXMLRPCDispatcher.register_multicall_functions(...)
+- id: poi-python-entrypoint-rpc--xmlrpc-server-SimpleXMLRPCRequestHandler
+  message: 'entrypoint/rpc: xmlrpc.server.SimpleXMLRPCRequestHandler'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: xmlrpc.server.SimpleXMLRPCRequestHandler
+    pkg: xmlrpc.server
+    symbol_kind: class
+    since: mypy2.3.1
+    note: subclassing it declares the XML-RPC HTTP handler — overrides of do_POST/parse_request serve
+      inbound calls (net/rpc.Server.ServeHTTP, go.yaml L865; http.server.BaseHTTPRequestHandler precedent)
+    map: maps/python.yaml
+  pattern: xmlrpc.server.SimpleXMLRPCRequestHandler(...)
+- id: poi-python-entrypoint-rpc--xmlrpc-server-SimpleXMLRPCRequestHandler-do_POST
+  message: 'entrypoint/rpc: xmlrpc.server.SimpleXMLRPCRequestHandler.do_POST'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: xmlrpc.server.SimpleXMLRPCRequestHandler.do_POST
+    pkg: xmlrpc.server
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'serves an inbound call: reads the body, decodes it and dispatches (net/rpc.Server.ServeHTTP,
+      go.yaml L865)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.do_POST(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = xmlrpc.server.DocXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.DocXMLRPCRequestHandler(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = xmlrpc.server.SimpleXMLRPCRequestHandler(...)
+          ...
+      - pattern-inside: |-
+          with xmlrpc.server.SimpleXMLRPCRequestHandler(...) as $X:
+              ...
+  - pattern: xmlrpc.server.DocXMLRPCRequestHandler(...).do_POST(...)
+  - pattern: xmlrpc.server.SimpleXMLRPCRequestHandler(...).do_POST(...)
+  - patterns:
+    - pattern: $X.do_POST(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.DocXMLRPCRequestHandler
+  - patterns:
+    - pattern: $X.do_POST(...)
+    - metavariable-type:
+        metavariable: $X
+        type: xmlrpc.server.SimpleXMLRPCRequestHandler
+  - pattern: xmlrpc.server.SimpleXMLRPCRequestHandler.do_POST(...)
+- id: poi-python-entrypoint-rpc--xmlrpc-server-SimpleXMLRPCServer
+  message: 'entrypoint/rpc: xmlrpc.server.SimpleXMLRPCServer'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: xmlrpc.server.SimpleXMLRPCServer
+    pkg: xmlrpc.server
+    symbol_kind: class
+    since: mypy2.3.1
+    note: binds and listens in its constructor and serves registered functions to remote callers (net/rpc.Accept/HandleHTTP,
+      go.yaml L847, L853; http.server.ThreadingHTTPServer precedent)
+    map: maps/python.yaml
+  pattern: xmlrpc.server.SimpleXMLRPCServer(...)

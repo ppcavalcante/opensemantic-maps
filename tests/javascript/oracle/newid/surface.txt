@@ -1,0 +1,8 @@
+# FIXTURE surface for tests/javascript/oracle/newid (js-map slice 7, C99 (2)(c), T75):
+# the class a `new` site names, and its base, which no site must take; the Node
+# class a dependency's class (deps/node_modules/cmddep) extends.
+# node-runtime: v26.7.0
+# typings: 6.0.3/26.6.4
+events.EventEmitter	class	node22	-	bases=globalThis.NodeJS.EventEmitter;aliases=stream.EventEmitter
+stream.PassThrough	class	node22	-	bases=stream.Transform
+stream.Transform	class	node22	-	bases=stream.Duplex

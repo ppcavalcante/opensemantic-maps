@@ -1,0 +1,8 @@
+# A fixture Express surface for E24 (express-map slice 3 rework 3): members spelled as a
+# metavariable and with a quote, which the no-typings-text property must refuse.
+# split: module
+# package express express
+# symbol	kind	since	deprecated	detail
+express.Request	interface	express4	-	bases=http.IncomingMessage
+express.Request.$EVIL	property	express4	-	-
+express.Request.a"b	property	express4	-	-

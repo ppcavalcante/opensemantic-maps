@@ -1,0 +1,81 @@
+rules:
+- id: new-lit
+  languages:
+  - php
+  severity: INFO
+  message: x
+  pattern: new PDO(...)
+- id: new-fq
+  languages:
+  - php
+  severity: INFO
+  message: x
+  pattern: new \PDO(...)
+- id: new-mv-unq
+  languages:
+  - php
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: new $C(...)
+  - metavariable-regex:
+      metavariable: $C
+      regex: (?i)^PDO$
+- id: new-mv-fq
+  languages:
+  - php
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: new $C(...)
+  - metavariable-regex:
+      metavariable: $C
+      regex: (?i)^\\PDO$
+- id: whole-rule-p1
+  languages:
+  - php
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-either:
+    - pattern: new PDO(...)
+    - pattern: new \PDO(...)
+    - pattern: class $K extends PDO {...}
+  - pattern-not-regex: (?smi)\A<\?php(?:\s++|/\*.*?\*/|//[^\n]*+|#(?!\[)[^\n]*+|declare\s*+\([^)]{0,256}\)\s*+;)*+namespace\s++[A-Za-z_\\][A-Za-z0-9_\\]{0,256}+\s*+[;{](?!.*?\bnamespace\s*+\{)(?!.*?^[ \t]*+use\s[^;]{0,4096}?\bPDO\b).*\z
+- id: branch-p1
+  languages:
+  - php
+  severity: INFO
+  message: x
+  pattern-either:
+  - patterns:
+    - pattern: new $C(...)
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^PDO$
+    - pattern-not-regex: (?smi)\A<\?php(?:\s++|/\*.*?\*/|//[^\n]*+|#(?!\[)[^\n]*+|declare\s*+\([^)]{0,256}\)\s*+;)*+namespace\s++[A-Za-z_\\][A-Za-z0-9_\\]{0,256}+\s*+[;{](?!.*?\bnamespace\s*+\{)(?!.*?^[ \t]*+use\s[^;]{0,4096}?\bPDO\b).*\z
+  - patterns:
+    - pattern: new $C(...)
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\PDO$
+- id: ext-mv
+  languages:
+  - php
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: class $K extends $C {...}
+  - metavariable-regex:
+      metavariable: $C
+      regex: (?i)^\\?PDO$
+- id: ext-mv-unq
+  languages:
+  - php
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: class $K extends $C {...}
+  - metavariable-regex:
+      metavariable: $C
+      regex: (?i)^PDO$

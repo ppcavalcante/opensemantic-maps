@@ -1,0 +1,12 @@
+#typings	express5 5555555555555555555555555555555555555555555555555555555555555555
+#package	express
+express.Application	interface	express	bases=events.EventEmitter,express.IRouter;callable
+express.Application.get	property	express	type=express.IRouterMatcher;callback=1+:2=express.Request,express.Response/3=express.Request,express.Response,express.NextFunction;callable
+express.Application.router	property	express	type=express.Router;callable
+express.Handler	interface	express	bases=express.RequestHandler
+express.ParamsFlatDictionary	interface	express	-
+express.Request	interface	express	bases=http.IncomingMessage
+express.Request.body	property	express	-
+express.Request.event:data	event	express	inherited
+express.Request.host	property	express	-
+express.Request.url	property	express	inherited

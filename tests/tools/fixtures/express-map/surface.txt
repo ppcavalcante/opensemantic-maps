@@ -1,0 +1,16 @@
+# A fixture Express surface for validate (express-map slice 2, E26-E28): an Express owner per
+# Node base, inherited rows into maps/javascript.yaml's entries, and one callback row of each form.
+# split: module
+# package express express
+# symbol	kind	since	deprecated	detail
+express.Application	interface	express4	-	bases=events.EventEmitter,express.IRouter;callable
+express.Application.param	method	express4	-	returns=express.Application;callback=1:5=express.Request,express.Response,express.NextFunction,-,-
+express.Application.use	property	express4	-	callback=0+:2=express.Request,express.Response/3=express.Request,express.Response,express.NextFunction/4=-,express.Request,express.Response,express.NextFunction|1+:2=express.Request,express.Response/3=express.Request,express.Response,express.NextFunction/4=-,express.Request,express.Response,express.NextFunction;callable
+express.IRouter	interface	express4	-	-
+express.NextFunction	interface	express4	-	callable
+express.Request	interface	express4	-	bases=http.IncomingMessage
+express.Request.body	property	express4	-	-
+express.Request.headers	property	express4	-	type=http.IncomingHttpHeaders;inherited
+express.Request.url	property	express4	-	inherited
+express.Response	interface	express4	-	bases=http.ServerResponse
+express.Response.end	method	express4	-	returns=stream.Writable;inherited

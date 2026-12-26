@@ -1,0 +1,91 @@
+# GENERATED from maps/go-ext-chi.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-guard-authn--github-com_go-chi_chi_v5_middleware-BasicAuth
+  message: 'guard/authn: github.com/go-chi/chi/v5/middleware.BasicAuth'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/go-chi/chi/v5/middleware.BasicAuth
+    pkg: github.com/go-chi/chi/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern: middleware.BasicAuth(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5/middleware"
+      ...
+- id: poi-go-guard-ratelimit--github-com_go-chi_chi_v5_middleware-Throttle
+  message: 'guard/ratelimit: github.com/go-chi/chi/v5/middleware.Throttle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: ratelimit
+    api: github.com/go-chi/chi/v5/middleware.Throttle
+    pkg: github.com/go-chi/chi/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern: middleware.Throttle(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5/middleware"
+      ...
+- id: poi-go-guard-ratelimit--github-com_go-chi_chi_v5_middleware-ThrottleBacklog
+  message: 'guard/ratelimit: github.com/go-chi/chi/v5/middleware.ThrottleBacklog'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: ratelimit
+    api: github.com/go-chi/chi/v5/middleware.ThrottleBacklog
+    pkg: github.com/go-chi/chi/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern: middleware.ThrottleBacklog(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5/middleware"
+      ...
+- id: poi-go-guard-ratelimit--github-com_go-chi_chi_v5_middleware-ThrottleWithOpts
+  message: 'guard/ratelimit: github.com/go-chi/chi/v5/middleware.ThrottleWithOpts'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: ratelimit
+    api: github.com/go-chi/chi/v5/middleware.ThrottleWithOpts
+    pkg: github.com/go-chi/chi/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern: middleware.ThrottleWithOpts(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5/middleware"
+      ...

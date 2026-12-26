@@ -1,0 +1,60 @@
+rules:
+- id: t-prop
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-either:
+    - pattern-inside: |
+        class $C { ... PDO $P; ... }
+    - pattern-inside: |
+        class $C { ... \PDO $P; ... }
+    - pattern-inside: |
+        class $C { ... ?PDO $P; ... }
+    - pattern-inside: |
+        class $C { ... ?\PDO $P; ... }
+    - pattern-inside: |
+        class $C { ... function __construct(..., ?PDO $P, ...) { ... } ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: str($P) == f"${$Q}"
+- id: t-static
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C { ... static PDO $P; ... }
+  - pattern-either:
+    - pattern: self::$P->query(...)
+    - pattern: static::$P->query(...)
+- id: t-trait
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      trait $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: str($P) == f"${$Q}"
+- id: t-union
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO|null $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: str($P) == f"${$Q}"
+- id: t-nullsafe
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q?->query(...)
+  - metavariable-comparison:
+      comparison: str($P) == f"${$Q}"

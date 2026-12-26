@@ -1,0 +1,6 @@
+# FIXTURE surface for tests/tools/test_overlay_javascript.py T95d (js-map slice 11): one
+# owner with one member, so a built-ins list naming it leaves no entry.
+# split: module
+# package globalThis globalThis
+globalThis.JSON	variable	node22	-	-
+globalThis.JSON.parse	method	node22	-	-

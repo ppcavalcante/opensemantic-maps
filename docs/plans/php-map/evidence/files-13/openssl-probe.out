@@ -1,0 +1,142 @@
+(1) openssl_pkey_new: a new key; openssl_pkey_export returns the private key as PEM
+  pkey_new: OpenSSLAsymmetricKey
+  export with a passphrase begins: -----BEGIN ENCRYPTED PRIVATE KEY-----
+(2) which calls read a key or certificate from a file:// path, from a bare path, and from PEM text
+  openssl_pkey_get_private: file:// OpenSSLAsymmetricKey; bare path false; PEM text OpenSSLAsymmetricKey
+  openssl_get_privatekey: file:// OpenSSLAsymmetricKey; bare path false; PEM text OpenSSLAsymmetricKey
+  openssl_pkey_get_public: file:// OpenSSLAsymmetricKey; bare path false; PEM text OpenSSLAsymmetricKey
+  openssl_get_publickey: file:// OpenSSLAsymmetricKey; bare path false; PEM text OpenSSLAsymmetricKey
+  warning: openssl_x509_read(): X.509 Certificate cannot be retrieved
+  openssl_x509_read: file:// OpenSSLCertificate; bare path false; PEM text OpenSSLCertificate
+  openssl_x509_parse: file:// array; bare path false; PEM text array
+  warning: openssl_x509_fingerprint(): X.509 Certificate cannot be retrieved
+  openssl_x509_fingerprint: file:// string; bare path false; PEM text string
+  openssl_csr_get_subject: file:// array; bare path false; PEM text array
+  openssl_csr_get_public_key: file:// OpenSSLAsymmetricKey; bare path false; PEM text OpenSSLAsymmetricKey
+  openssl_pkey_get_public also takes a certificate: OpenSSLAsymmetricKey
+  a file:// path that does not exist, openssl_pkey_get_private: false
+(3) a file:// path through another wrapper: compress.zlib:// and data:// as the key argument
+  openssl_pkey_get_private("file://compress.zlib://…"): false
+  openssl_pkey_get_private("compress.zlib://…"): false
+  openssl_pkey_get_private("data://text/plain;base64,…"): false
+(4) openssl_pkey_get_details on a private key returns its private components
+  top keys: bits key rsa type
+  rsa keys: n e d p q dmp1 dmq1 iqmp
+  on the public key, rsa keys: n e
+(5) the *_to_file exporters write the path given; a compress.zlib:// or file:// path is refused
+  pkey_export_to_file: true
+  x509_export_to_file: true
+  csr_export_to_file: true
+  pkcs12_export_to_file: true
+  out-key.pem exists: true
+  out-crt.pem exists: true
+  out-csr.pem exists: true
+  out.p12 exists: true
+  pkey_export_to_file to compress.zlib://: false
+  out-key.pem.gz exists: false
+  warning: openssl_x509_export_to_file(): Error opening file <cwd>/file:<tmp>/out-crt2.pem
+  x509_export_to_file to file://: false
+  out-crt2.pem exists: false
+(6) pkcs12: export returns the bundle; openssl_pkcs12_read parses it with the passphrase, the private key included
+  pkcs12_read, right passphrase: true
+  parts: cert pkey
+  pkcs12_read, wrong passphrase: false
+(7) openssl_sign / openssl_verify, with key objects and with file:// keys
+  sign: true
+  verify, right data: 1
+  verify, other data: 0
+  sign with file:// key: true
+  warning: openssl_verify(): Supplied key param cannot be coerced into a public key
+  verify with a garbage key: false
+(8) private_encrypt is the PKCS#1 type-1 signature primitive; public_decrypt recovers it; public_encrypt/private_decrypt round-trip
+  public_decrypt recovers: 'secret'
+  private_decrypt (file:// key) recovers: 'secret'
+  the raw block begins 00 01 ff (type 1): 0001ff
+  private_encrypt equals openssl_sign of the same input (openssl_sign hashes it first): false
+(9) openssl_encrypt / openssl_decrypt: ECB takes no IV; a fixed IV gives the same ciphertext twice; GCM returns a tag that decrypt checks
+  aes-256-ecb, twice equal: true
+  aes-256-cbc with a fixed IV, twice equal: true
+  gcm decrypt, right tag: 'block'
+  gcm decrypt, wrong tag: false
+  cbc decrypt, wrong key: false
+  openssl_cipher_iv_length aes-256-cbc: 16
+  openssl_cipher_key_length aes-256-cbc: 32
+(10) openssl_seal / openssl_open round-trip
+  seal: 16
+  open: true
+  opened: 'sealed data'
+(11) pkcs7: sign reads the input file and writes the output file; verify reads it and writes the signers' certificates and content files
+  pkcs7_sign: true
+  signed.txt exists: true
+  pkcs7_verify, NOVERIFY: true
+  signers.pem exists: true
+  content.txt exists: true
+  p7.pem exists: true
+  pkcs7_verify, with the self-signed certificate as CA: true
+  pkcs7_verify, no CA: false
+  warning: openssl_pkcs7_sign(): Error opening input file compress.zlib://<tmp>/msg.txt!
+  pkcs7_sign, input through compress.zlib://: false
+  pkcs7_encrypt: true
+  pkcs7_decrypt: true
+  decrypted file: 'probe message
+'
+  pkcs7_read: true
+  certificates read: 1
+(12) cms: sign, verify, encrypt and decrypt read and write files; cms_read reads the data given, not a file at its path
+  cms_sign: true
+  cms_verify, NOVERIFY: true
+  cms-signers.pem exists: true
+  cms-content.txt exists: true
+  cms-p7.pem exists: true
+  cms_encrypt: true
+  cms_decrypt: true
+  decrypted file: 'probe message
+'
+  cms_sign, PEM encoding: true
+  cms_read of the PEM-encoded signed file: false
+  its OpenSSL errors: error:0480006C:PEM routines::no start line
+  cms_read of a file that does not exist: false
+  its OpenSSL errors: error:0480006C:PEM routines::no start line
+  cms_read given the PEM file's CONTENT, not its path: true
+  certificates read: 1
+(13) openssl_x509_checkpurpose with a CA file, and without; openssl_x509_verify; openssl_x509_check_private_key
+  checkpurpose SSL server, CA file is the self-signed certificate: true
+  warning: openssl_x509_checkpurpose(): Unable to stat <tmp>/none.pem
+  checkpurpose, CA file does not exist: false
+  checkpurpose, no CA list: false
+  x509_verify with its own key: 1
+  x509_verify with another key: 0
+  x509_check_private_key, its key: true
+  x509_check_private_key, another key: false
+(14) openssl_spki_new / verify / export / export_challenge, on the SPKAC without its SPKAC= prefix
+  spki_new returns a string beginning: SPKAC=
+  spki_verify: true
+  spki_export begins: -----BEGIN PUBLIC KEY-----
+  spki_export_challenge: 'challenge-string'
+(15) key agreement: openssl_pkey_derive (EC) and openssl_dh_compute_key (DH) give a shared secret
+  derive: both sides equal: true, 32 bytes
+  dh_compute_key: 128 bytes
+(16) openssl_digest and openssl_pbkdf2
+  openssl_digest md5 equals md5(): true
+  openssl_pbkdf2 equals hash_pbkdf2 sha1: true
+(17) openssl_random_pseudo_bytes: the strong flag
+  16 bytes, strong: true
+(18) the *_free functions on 8.5.12, and the key object after
+  warning: Function openssl_pkey_free() is deprecated since 8.0, as OpenSSLAsymmetricKey objects are freed automatically
+  openssl_pkey_free: NULL
+  key still usable: true
+  warning: Function openssl_free_key() is deprecated since 8.0, as OpenSSLAsymmetricKey objects are freed automatically
+  openssl_free_key: NULL
+  warning: Function openssl_x509_free() is deprecated since 8.0, as OpenSSLCertificate objects are freed automatically
+  openssl_x509_free: NULL
+(19) the key, certificate and CSR classes cannot be constructed
+  new OpenSSLAsymmetricKey: Error: Cannot directly construct OpenSSLAsymmetricKey, use openssl_pkey_new() instead
+  new OpenSSLCertificate: Error: Cannot directly construct OpenSSLCertificate, use openssl_x509_read() instead
+  new OpenSSLCertificateSigningRequest: Error: Cannot directly construct OpenSSLCertificateSigningRequest, use openssl_csr_new() instead
+(20) openssl_get_cert_locations: the keys it returns (values are this build's paths, not printed)
+  default_cert_file default_cert_file_env default_cert_dir default_cert_dir_env default_private_dir default_default_cert_area ini_cafile ini_capath
+  cipher methods: 135, md methods: 22, curves: 82
+(21) openssl_csr_new with no key object fills the variable with a new key
+  csr: OpenSSLCertificateSigningRequest
+  the key variable after: OpenSSLAsymmetricKey
+done

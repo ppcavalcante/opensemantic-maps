@@ -1,0 +1,22 @@
+(1) new SQLite3('compress.zlib://<tmp>/s.db')
+  files now: []
+  Exception: Unable to open database: unable to open database file
+(2) new PDO('sqlite:compress.zlib://<tmp>/p.db')
+  files now: []
+  PDOException: SQLSTATE[HY000] [14] unable to open database file
+(3) dba_open('compress.zlib://<tmp>/d.db', 'c', 'flatfile'): a writable mode
+  warning: dba_open(compress.zlib://<tmp>/d.db): Failed to open stream: operation failed
+bool(false)
+  files now: []
+(4) dba_open('compress.zlib://<tmp>/app.ini.gz', 'r', 'inifile') on a gzip file written first
+  warning: dba_open(): Cannot represent a stream of type ZLIB as a File Descriptor
+  warning: dba_open(): Could not cast stream
+  dba_open gave bool; [db]password: -
+(5) new SQLite3('https://example.invalid/h.db') and new PDO('sqlite:https://example.invalid/p.db'), the working directory <tmp>: SQLite takes the URL as a relative path (no wrapper; .invalid never resolves)
+  new SQLite3: Exception: Unable to open database: unable to open database file
+  files now: ["app.ini.gz"]
+  new PDO: PDOException: SQLSTATE[HY000] [14] unable to open database file
+  files now: ["app.ini.gz"]
+  with <tmp>/https:/example.invalid/ made first, new SQLite3 opened
+  files now: ["app.ini.gz","https:/example.invalid/h.db"]
+done

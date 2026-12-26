@@ -1,0 +1,9 @@
+# php-map slice 2 (B4): qualified class names in any letter case, over the pinned surface
+lang: php
+surface: coverage/php-api-surface.txt
+entries:
+  - {api: dom.DOMDocument, role: sink, facet: deserialize}
+  - {api: dom.DOMDocument.loadXML, role: sink, facet: deserialize}
+  - {api: PDO.PDO.getAvailableDrivers, role: source, facet: env}
+  - {api: PDO.PDO.query, role: sink, facet: sql}
+  - {api: PDO.PDOException.errorInfo, role: source, facet: database}

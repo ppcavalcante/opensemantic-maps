@@ -1,0 +1,3 @@
+sendmail_path: <files-11>/mail-recorder.sh x$((1+1)) a'b'
+mail() returned true
+argv: [x2] [ab]

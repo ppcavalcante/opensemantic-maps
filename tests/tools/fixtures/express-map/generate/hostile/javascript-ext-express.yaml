@@ -1,0 +1,7 @@
+# A fixture Express map for E24 (express-map slice 3 rework 3): its rules must fail the
+# no-typings-text property, one through a member spelled `$EVIL`, one through a quote.
+lang: javascript
+surface: tests/tools/fixtures/express-map/generate/hostile/surface.txt
+entries:
+  - {api: express.Request.$EVIL, role: source, facet: http-request}
+  - {api: 'express.Request.a"b', role: source, facet: http-request}

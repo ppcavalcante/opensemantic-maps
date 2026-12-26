@@ -1,0 +1,154 @@
+freshrss standard.file_get_contents lines 47, a network scheme in a quote 0, a whole literal at argument 0 0
+  freshrss runtime: app/Models/Feed.php:1470	if (($hubFile = @file_get_contents($hubFilename)) != false) { $hubJson = json_decode($hubFile, true); if (!is_array($hubJson) || empty($hubJson['key']) || !is_string($hubJson[
+  freshrss runtime: app/Models/Feed.php:1536	$hubFile = @file_get_contents($hubFilename); if ($hubFile === false) { Minz_Log::warning('JSON not found for WebSub: ' . $this->url); return false; } 
+  freshrss runtime: app/Models/Feed.php:462	if (@file_get_contents($txt) !== $url) { file_put_contents($txt, $url); } if (FreshRSS_Context::$isCli || $force) { $ico = FAVICONS_DIR . $this->hashFavicon() . '.ico'; 
+  freshrss runtime: app/Utils/httpUtil.php:490	$body = @file_get_contents($cachePath); if ($body != false) { if (FreshRSS_Context::systemConf()->simplepie_syslog_enabled) { syslog(LOG_DEBUG, 'FreshRSS uses cache for ' . 
+  freshrss runtime: lib/Minz/Request.php:572	$ORIGINAL_INPUT = file_get_contents('php://input', false, null, 0, 1048576); if ($ORIGINAL_INPUT == false) { return; } if (!is_array($json = json_decode($ORIGINAL_INPUT, true)
+  freshrss runtime: p/api/fever.php:36	$ORIGINAL_INPUT = file_get_contents('php://input', false, null, 0, 1_048_576) ?: '';  function debugInfo(): string { if (function_exists('getallheaders')) { $ALL_HEADERS = getallhea
+  freshrss runtime: p/api/greader.php:1148	self::$ORIGINAL_INPUT = file_get_contents('php://input', false, null, 0, 1048576) ?: '';  if ($pathInfos[1] === 'accounts') { if ($pathInfos[2] === 'ClientLogin') { $email = $_P
+  freshrss runtime: p/api/pshb.php:12	$ORIGINAL_INPUT = file_get_contents('php://input', false, null, 0, MAX_PAYLOAD) ?: '';  FreshRSS_Context::initSystem(); if (!FreshRSS_Context::hasSystemConf()) { header('HTTP/1.1 500
+  freshrss runtime: p/f.php:49	$url = file_get_contents($txt); if ($url === false) { show_default_favicon(1800); exit(); } 
+freshrss standard.fopen lines 10, a network scheme in a quote 0, a whole literal at argument 0 0
+  freshrss runtime: lib/lib_rss.php:12	define('STDERR', fopen('php://stderr', 'w')); } function syslog(int $priority, string $message): bool { if (COPY_SYSLOG_TO_STDERR && defined('STDERR') && is_resource(STDERR)) { retu
+freshrss standard.file lines 2, a network scheme in a quote 0, a whole literal at argument 0 0
+freshrss standard.copy lines 5, a network scheme in a quote 0, a whole literal at argument 0 0
+  freshrss runtime: lib/favicons.php:106	return @copy(DEFAULT_FAVICON, $dest); } $favicon = searchFavicon($url); if ($favicon == '') { $rootUrl = preg_replace('%^(https?://[^/]+).*$%i', '$1/', $url) ?? $url; 
+freshrss standard.get_headers lines 0, a network scheme in a quote 0, a whole literal at argument 0 0
+freshrss standard.get_meta_tags lines 0, a network scheme in a quote 0, a whole literal at argument 0 0
+freshrss standard.fsockopen lines 0, a network scheme in a quote 0, a whole literal at argument 0 0
+freshrss standard.pfsockopen lines 0, a network scheme in a quote 0, a whole literal at argument 0 0
+freshrss standard.stream_socket_client lines 0, a network scheme in a quote 0, a whole literal at argument 0 0
+freshrss standard.stream_socket_server lines 0, a network scheme in a quote 0, a whole literal at argument 0 0
+freshrss network stream-row sites 0
+freshrss lines curl.curl_error 3
+freshrss lines curl.curl_exec 3
+freshrss lines curl.curl_getinfo 5
+freshrss lines curl.curl_init 3
+freshrss lines curl.curl_setopt 8
+freshrss lines curl.curl_setopt_array 6
+freshrss lines curl.curl_version 2
+freshrss lines standard.dns_get_record 2
+freshrss lines standard.parse_url 21
+  freshrss curl.curl_setopt: app/Controllers/updateController.php:233	curl_setopt($curlResource, CURLOPT_RETURNTRANSFER, true);
+  freshrss curl.curl_setopt: app/Controllers/updateController.php:234	curl_setopt($curlResource, CURLOPT_SSL_VERIFYPEER, true);
+  freshrss curl.curl_setopt: app/Controllers/updateController.php:235	curl_setopt($curlResource, CURLOPT_SSL_VERIFYHOST, 2);
+  freshrss curl.curl_setopt: app/Utils/httpUtil.php:628	curl_setopt($ch, CURLOPT_HEADERFUNCTION, function (\CurlHandle $ch, string $header) use (&$responseHeaders) {
+  freshrss curl.curl_setopt: app/Utils/httpUtil.php:636	curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, empty($attributes['ssl_verify']) ? 0 : 2);
+  freshrss curl.curl_setopt: app/Utils/httpUtil.php:637	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, (bool)$attributes['ssl_verify']);
+  freshrss curl.curl_setopt: app/Utils/httpUtil.php:639	curl_setopt($ch, CURLOPT_SSL_CIPHER_LIST, 'DEFAULT@SECLEVEL=1');
+  freshrss curl.curl_setopt: app/Utils/httpUtil.php:659	curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);	// We handle HTTP redirections manually for security
+  freshrss curl.curl_setopt_array: app/Controllers/updateController.php:252	curl_setopt_array($curlResource, $curl_options);
+  freshrss curl.curl_setopt_array: app/Utils/httpUtil.php:613	curl_setopt_array($ch, [
+  freshrss curl.curl_setopt_array: app/Utils/httpUtil.php:624	curl_setopt_array($ch, $options);
+  freshrss curl.curl_setopt_array: app/Utils/httpUtil.php:625	curl_setopt_array($ch, FreshRSS_Context::systemConf()->curl_options);
+  freshrss curl.curl_setopt_array: app/Utils/httpUtil.php:658	curl_setopt_array($ch, $curl_options);
+  freshrss curl.curl_setopt_array: cli/health.php:17	curl_setopt_array($ch, [
+  freshrss curl.curl_init: app/Controllers/updateController.php:222	$curlResource = curl_init($auto_update_url);
+  freshrss curl.curl_init: app/Utils/httpUtil.php:609	$ch = curl_init();
+  freshrss curl.curl_init: cli/health.php:12	$ch = curl_init($address);
+  freshrss curl.curl_exec: app/Controllers/updateController.php:254	$result = curl_exec($curlResource);
+  freshrss curl.curl_exec: app/Utils/httpUtil.php:661	$body = curl_exec($ch);
+  freshrss curl.curl_exec: cli/health.php:26	$content = curl_exec($ch);
+cacti standard.file_get_contents lines 58, a network scheme in a quote 1, a whole literal at argument 0 0
+  cacti url: help.php:66	$contents      = @file_get_contents('https://docs.cacti.net/' . $page, false, $fgc_context); $response_code = http_response_code(); } else { $contents      = ''; $response_code = 200; 
+  cacti runtime: docs/index.php:31	print file_get_contents(CACTI_PATH_BASE . '/' . CACTI_DOCUMENTATION_TOC); } else { // Redirect to GitHub documentation header('Location: https://github.com/Cacti/documentation/blob/d
+  cacti runtime: lib/functions.php:8262	$output = file_get_contents( get_url_type() . '://' . $connect_host . $port . $url, false, $fgc_context, 0, 
+  cacti runtime: lib/plugins.php:1678	$output = file_get_contents("phar://my.tgz{$pharpath}");  if (strlen((string) $output)) { $rfile = ltrim($basefile, '/');  
+  cacti runtime: scripts/ss_apache_stats.php:39	$result       = file_get_contents($url); $array_result = []; $array_result =  explode("\n",(string) $result); $i            = 0; $output       = ''; 
+cacti standard.fopen lines 36, a network scheme in a quote 0, a whole literal at argument 0 0
+  cacti runtime: cli/clone_device_template.php:266	$fin = fopen('php://stdin', 'r');  if ($fin === false) { exit(1); } 
+  cacti runtime: host.php:628	$stdout = fopen('php://output', 'w');  header('Content-type: application/excel'); header('Content-Disposition: attachment; filename=cacti-devices-' . time() . '.csv');  
+  cacti runtime: lib/csp_report_endpoint.php:166	$inputStream = fopen('php://input', 'rb');  if ($inputStream !== false) { $rawBody = (string) stream_get_contents($inputStream, 16384); fclose($inputStream); 
+  cacti runtime: lib/package.php:750	$f = fopen("compress.zlib://$tmpdir/" . $archive_name . '.xml.gz','wb');  if (!is_resource($f)) { $debug .= "ERROR: Could not open package file for writing\n";  
+  cacti runtime: lib/plugins.php:2441	$fh = fopen($file, 'w');  curl_setopt($ch, CURLOPT_FILE, $fh); curl_setopt($ch, CURLOPT_AUTOREFERER, true); curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true); 
+  cacti runtime: script_server.php:50	define('STDIN', fopen('php://stdin', 'r')); define('STDOUT', fopen('php://stdout', 'w')); }  // make sure data is flushed immediately 
+  cacti runtime: script_server.php:51	define('STDOUT', fopen('php://stdout', 'w')); }  // make sure data is flushed immediately ob_implicit_flush(); 
+cacti standard.file lines 14, a network scheme in a quote 0, a whole literal at argument 0 0
+  cacti runtime: include/themes/midwinter/update_hash.php:54	$fileContents = file($cssFile); $fileUpdated  = preg_replace_callback_array( [ '/(@import url\(\')([^?]*)(\?.*)*(\'\))/' => 'file_hash', '/(@import url\(")(
+cacti standard.copy lines 9, a network scheme in a quote 0, a whole literal at argument 0 0
+cacti standard.get_headers lines 0, a network scheme in a quote 0, a whole literal at argument 0 0
+cacti standard.get_meta_tags lines 0, a network scheme in a quote 0, a whole literal at argument 0 0
+cacti standard.fsockopen lines 3, a network scheme in a quote 3, a whole literal at argument 0 0
+  cacti url: lib/api_automation.php:4359	$handle = @fsockopen("udp://$dns", 53);  if ($handle === false) { return cacti_strtoupper($ip); } 
+  cacti url: lib/api_automation.php:4438	$handle = @fsockopen("udp://$ip", 137);  if (is_resource($handle)) { stream_set_timeout($handle, intval(floor($timeout_ms / 1000)), ($timeout_ms * 1000) % 1000000); stream_
+  cacti url: lib/functions.php:7311	$handle = @fsockopen("udp://$dns", 53);  if ($handle === false) { return $ip; } 
+cacti standard.pfsockopen lines 0, a network scheme in a quote 0, a whole literal at argument 0 0
+cacti standard.stream_socket_client lines 0, a network scheme in a quote 0, a whole literal at argument 0 0
+cacti standard.stream_socket_server lines 0, a network scheme in a quote 0, a whole literal at argument 0 0
+cacti network stream-row sites 0
+cacti lines curl.curl_close 1
+cacti lines curl.curl_errno 1
+cacti lines curl.curl_error 3
+cacti lines curl.curl_exec 4
+cacti lines curl.curl_getinfo 2
+cacti lines curl.curl_init 4
+cacti lines curl.curl_setopt 17
+cacti lines curl.curl_setopt_array 2
+cacti lines snmp.SNMP 1
+cacti lines snmp.SNMP.max_oids 1
+cacti lines snmp.SNMP.oid_increasing_check 1
+cacti lines snmp.SNMP.oid_output_format 1
+cacti lines snmp.SNMP.quick_print 1
+cacti lines snmp.SNMP.setSecurity 1
+cacti lines snmp.SNMP.valueretrieval 1
+cacti lines snmp.snmp2_get 3
+cacti lines snmp.snmp2_getnext 1
+cacti lines snmp.snmp2_real_walk 1
+cacti lines snmp.snmp3_get 3
+cacti lines snmp.snmp3_getnext 1
+cacti lines snmp.snmp_set_enum_print 3
+cacti lines snmp.snmp_set_oid_numeric_print 1
+cacti lines snmp.snmp_set_oid_output_format 1
+cacti lines snmp.snmp_set_quick_print 5
+cacti lines snmp.snmpget 3
+cacti lines snmp.snmpgetnext 1
+cacti lines snmp.snmprealwalk 1
+cacti lines sockets.socket_clear_error 2
+cacti lines sockets.socket_close 11
+cacti lines sockets.socket_connect 3
+cacti lines sockets.socket_create 6
+cacti lines sockets.socket_get_option 1
+cacti lines sockets.socket_last_error 5
+cacti lines sockets.socket_read 1
+cacti lines sockets.socket_recv 1
+cacti lines sockets.socket_select 3
+cacti lines sockets.socket_set_block 5
+cacti lines sockets.socket_set_nonblock 1
+cacti lines sockets.socket_set_option 6
+cacti lines sockets.socket_shutdown 2
+cacti lines sockets.socket_strerror 4
+cacti lines sockets.socket_write 2
+cacti lines standard.dns_get_record 6
+cacti lines standard.fsockopen 3
+cacti lines standard.gethostbyaddr 4
+cacti lines standard.gethostbyname 9
+cacti lines standard.http_get_last_response_headers 1
+cacti lines standard.parse_url 13
+cacti lines standard.stream_context_create 2
+  cacti curl.curl_setopt: cli/add_site.php:552	curl_setopt($curl, CURLOPT_URL, $url);
+  cacti curl.curl_setopt: cli/add_site.php:553	curl_setopt($curl, CURLOPT_HTTPHEADER, $header);
+  cacti curl.curl_setopt: cli/add_site.php:554	curl_setopt($curl, CURLOPT_TIMEOUT, 10);
+  cacti curl.curl_setopt: cli/add_site.php:555	curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, true);
+  cacti curl.curl_setopt: cli/add_site.php:556	curl_setopt($curl, CURLOPT_FOLLOWLOCATION, true);
+  cacti curl.curl_setopt: cli/add_site.php:557	curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+  cacti curl.curl_setopt: cli/add_site.php:558	curl_setopt($curl, CURLOPT_HEADER, false);
+  cacti curl.curl_setopt: cli/add_site.php:565	curl_setopt($curl, CURLOPT_PROXY, $httpsProxy);
+  cacti curl.curl_setopt: lib/functions.php:116	curl_setopt($ch, CURLOPT_POSTFIELDS, $options['body']);
+  cacti curl.curl_setopt: lib/functions.php:120	curl_setopt($ch, CURLOPT_HTTPHEADER, $options['headers']);
+  cacti curl.curl_setopt: lib/plugins.php:2429	curl_setopt($ch, CURLOPT_URL, $url);
+  cacti curl.curl_setopt: lib/plugins.php:2430	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  cacti curl.curl_setopt: lib/plugins.php:2431	curl_setopt($ch, CURLOPT_USERAGENT, 'CactiServer ' . CACTI_VERSION);
+  cacti curl.curl_setopt: lib/plugins.php:2443	curl_setopt($ch, CURLOPT_FILE, $fh);
+  cacti curl.curl_setopt: lib/plugins.php:2444	curl_setopt($ch, CURLOPT_AUTOREFERER, true);
+  cacti curl.curl_setopt: lib/plugins.php:2445	curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+  cacti curl.curl_setopt: lib/plugins.php:2453	curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+  cacti curl.curl_setopt_array: lib/auth.php:4221	curl_setopt_array($ch, $options);
+  cacti curl.curl_setopt_array: lib/functions.php:101	curl_setopt_array($ch, [
+  cacti curl.curl_init: cli/add_site.php:543	$curl     = curl_init();
+  cacti curl.curl_init: lib/auth.php:4220	$ch = curl_init('https://api.pwnedpasswords.com/range/' . substr($sha1,0,5));
+  cacti curl.curl_init: lib/functions.php:85	$ch = curl_init();
+  cacti curl.curl_init: lib/plugins.php:2424	$ch   = curl_init();
+  cacti curl.curl_exec: cli/add_site.php:568	$buffer = curl_exec($curl);
+  cacti curl.curl_exec: lib/auth.php:4223	$content  = curl_exec($ch);
+  cacti curl.curl_exec: lib/functions.php:123	$body   = curl_exec($ch);
+  cacti curl.curl_exec: lib/plugins.php:2456	$data  = curl_exec($ch);

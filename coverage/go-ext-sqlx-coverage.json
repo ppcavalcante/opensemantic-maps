@@ -1,0 +1,52 @@
+{
+ "_generated": "by build/coverage.py from coverage/go-ext-sqlx-api-surface.txt \u2014 do not edit",
+ "lang": "go",
+ "surface": "coverage/go-ext-sqlx-api-surface.txt",
+ "summary": {
+  "symbols": 167,
+  "mapped": 87,
+  "excluded": 80,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 1,
+  "packages_done": 1,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "field": {
+   "excluded": 9
+  },
+  "func": {
+   "excluded": 7,
+   "mapped": 22
+  },
+  "imethod": {
+   "excluded": 3,
+   "mapped": 10
+  },
+  "method": {
+   "excluded": 44,
+   "mapped": 55
+  },
+  "type": {
+   "excluded": 16
+  },
+  "var": {
+   "excluded": 1
+  }
+ },
+ "packages": {
+  "github.com/jmoiron/sqlx": {
+   "symbols": 167,
+   "mapped": 87,
+   "excluded": 80,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 69,
+    "source": 32
+   }
+  }
+ }
+}

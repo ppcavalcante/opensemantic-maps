@@ -1,0 +1,61 @@
+# Semantic map for github.com/go-chi/chi/v5 v5.3.1 — a Go framework map (design §6.4).
+# Surface pinned in coverage/go-ext.yaml. Policy as the stdlib map (DECISIONS.md D18).
+
+lang: go
+surface: coverage/go-ext-chi-api-surface.txt
+
+entries:
+  # ── github.com/go-chi/chi/v5 ────────────────────────────────────
+  - {api: github.com/go-chi/chi/v5.Context.URLParam, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/go-chi/chi/v5.Mux.Connect, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Mux.Delete, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Mux.Get, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Mux.Handle, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Mux.HandleFunc, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Mux.Head, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Mux.Method, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Mux.MethodFunc, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Mux.Mount, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Mux.Options, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Mux.Patch, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Mux.Post, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Mux.Put, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Mux.Trace, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Router.Connect, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Router.Delete, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Router.Get, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Router.Handle, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Router.HandleFunc, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Router.Head, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Router.Method, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Router.MethodFunc, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Router.Mount, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Router.Options, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Router.Patch, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Router.Post, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Router.Put, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.Router.Trace, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/go-chi/chi/v5.URLParam, role: source, facet: http-request, args: [1], returns: [0]}
+  - {api: github.com/go-chi/chi/v5.URLParamFromCtx, role: source, facet: http-request, returns: [0]}
+  # ── github.com/go-chi/chi/v5/middleware ─────────────────────────
+  - {api: github.com/go-chi/chi/v5/middleware.AllowContentType, role: sanitizer, facet: allowlist}
+  - {api: github.com/go-chi/chi/v5/middleware.BasicAuth, role: guard, facet: authn, args: [0, 1]}
+  - {api: github.com/go-chi/chi/v5/middleware.CleanPath, role: sanitizer, facet: path-normalize}
+  - {api: github.com/go-chi/chi/v5/middleware.ClientIPFromHeader, role: config, facet: header, note: trusts a client-settable header}
+  - {api: github.com/go-chi/chi/v5/middleware.ClientIPFromXFF, role: config, facet: header, note: trusts X-Forwarded-For}
+  - {api: github.com/go-chi/chi/v5/middleware.NoCache, role: config, facet: header}
+  - {api: github.com/go-chi/chi/v5/middleware.Profiler, role: entrypoint, facet: http-handler, note: mounts net/http/pprof handlers}
+  - {api: github.com/go-chi/chi/v5/middleware.RealIP, role: config, facet: header, note: 'trusts X-Forwarded-For / X-Real-IP: RemoteAddr becomes client-controlled unless behind a trusted proxy'}
+  - {api: github.com/go-chi/chi/v5/middleware.RedirectSlashes, role: sink, facet: redirect, note: redirects to a request-derived path}
+  - {api: github.com/go-chi/chi/v5/middleware.RequestSize, role: config, facet: header}
+  - {api: github.com/go-chi/chi/v5/middleware.SetHeader, role: config, facet: header, args: [0, 1]}
+  - {api: github.com/go-chi/chi/v5/middleware.Throttle, role: guard, facet: ratelimit, args: [0]}
+  - {api: github.com/go-chi/chi/v5/middleware.ThrottleBacklog, role: guard, facet: ratelimit}
+  - {api: github.com/go-chi/chi/v5/middleware.ThrottleWithOpts, role: guard, facet: ratelimit}
+  - {api: github.com/go-chi/chi/v5/middleware.Timeout, role: config, facet: header}
+
+exclusions:
+  # ── github.com/go-chi/chi/v5 ────────────────────────────────────
+  - {match: github.com/go-chi/chi/v5.*, as_of: v5.3.1, reason: 'reviewed at v5.3.1: the rest of the package — routing plumbing, types, option structs, errors and helpers with no role'}
+  # ── github.com/go-chi/chi/v5/middleware ─────────────────────────
+  - {match: github.com/go-chi/chi/v5/middleware.*, as_of: v5.3.1, reason: 'reviewed at v5.3.1: the rest of the package — routing plumbing, types, option structs, errors and helpers with no role'}

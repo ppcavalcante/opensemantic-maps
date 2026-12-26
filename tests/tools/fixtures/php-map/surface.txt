@@ -1,0 +1,19 @@
+# PHP fixture surface (php-map slice 1, P4, P5a): a few ids of each kind, in build/surface_php.py's row format
+# split: module
+# package PDO PDO
+# package language language
+# package random random
+# package standard standard
+# package stream stream
+# package superglobals superglobals
+PDO.PDO	class	php7.4	-	-
+PDO.PDO.query	method	php7.4	-	returns=PDO.PDOStatement
+PDO.PDOStatement	class	php7.4	-	-
+language.include	construct	php7.4	-	-
+random.Random\Randomizer.getInt	method	php8.2	-	added=8.2
+standard.exec	function	php7.4	-	-
+standard.system	function	php7.4	-	-
+stream.compress.zlib://	stream	php7.4	-	-
+stream.php://input	stream	php7.4	-	-
+stream.tcp://	stream	php7.4	-	-
+superglobals.$_GET	variable	php7.4	-	-

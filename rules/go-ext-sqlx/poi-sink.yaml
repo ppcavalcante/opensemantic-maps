@@ -1,0 +1,4010 @@
+# GENERATED from maps/go-ext-sqlx.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Conn-GetContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.Conn.GetContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Conn.GetContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 2
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Conn).GetContext(...)'
+    - pattern: '($X : sqlx.Conn).GetContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Connx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Connx(...)
+            ...
+      - pattern: $X.GetContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Conn-PreparexContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.Conn.PreparexContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Conn.PreparexContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Conn).PreparexContext(...)'
+    - pattern: '($X : sqlx.Conn).PreparexContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Connx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Connx(...)
+            ...
+      - pattern: $X.PreparexContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Conn-QueryRowxContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.Conn.QueryRowxContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Conn.QueryRowxContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Conn).QueryRowxContext(...)'
+    - pattern: '($X : sqlx.Conn).QueryRowxContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Connx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Connx(...)
+            ...
+      - pattern: $X.QueryRowxContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Conn-QueryxContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.Conn.QueryxContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Conn.QueryxContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Conn).QueryxContext(...)'
+    - pattern: '($X : sqlx.Conn).QueryxContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Connx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Connx(...)
+            ...
+      - pattern: $X.QueryxContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Conn-SelectContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.Conn.SelectContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Conn.SelectContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 2
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Conn).SelectContext(...)'
+    - pattern: '($X : sqlx.Conn).SelectContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Connx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Connx(...)
+            ...
+      - pattern: $X.SelectContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-net-outbound--github-com_jmoiron_sqlx-Connect
+  message: 'sink/net-outbound: github.com/jmoiron/sqlx.Connect'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: github.com/jmoiron/sqlx.Connect
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 1
+    note: 'the DSN: host, credentials and driver options'
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.Connect(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-net-outbound--github-com_jmoiron_sqlx-ConnectContext
+  message: 'sink/net-outbound: github.com/jmoiron/sqlx.ConnectContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: github.com/jmoiron/sqlx.ConnectContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 2
+    note: 'the DSN: host, credentials and driver options'
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.ConnectContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-Get
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.Get'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.Get
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).Get(...)'
+    - pattern: '($X : sqlx.DB).Get(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.Get(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).Get(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).Get(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).Get(...)'
+    - pattern: sqlx.MustConnect(...).Get(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).Get(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).Get(...)
+    - pattern: sqlx.MustOpen(...).Get(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).Get(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).Get(...)
+    - pattern: sqlx.NewDb(...).Get(...)
+    - pattern: sqlx.NewDb(...).$M1(...).Get(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).Get(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-GetContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.GetContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.GetContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 2
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).GetContext(...)'
+    - pattern: '($X : sqlx.DB).GetContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.GetContext(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).GetContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).GetContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).GetContext(...)'
+    - pattern: sqlx.MustConnect(...).GetContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).GetContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).GetContext(...)
+    - pattern: sqlx.MustOpen(...).GetContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).GetContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).GetContext(...)
+    - pattern: sqlx.NewDb(...).GetContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).GetContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).GetContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-MustExec
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.MustExec'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.MustExec
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).MustExec(...)'
+    - pattern: '($X : sqlx.DB).MustExec(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.MustExec(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).MustExec(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).MustExec(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).MustExec(...)'
+    - pattern: sqlx.MustConnect(...).MustExec(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).MustExec(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).MustExec(...)
+    - pattern: sqlx.MustOpen(...).MustExec(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).MustExec(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).MustExec(...)
+    - pattern: sqlx.NewDb(...).MustExec(...)
+    - pattern: sqlx.NewDb(...).$M1(...).MustExec(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).MustExec(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-MustExecContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.MustExecContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.MustExecContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).MustExecContext(...)'
+    - pattern: '($X : sqlx.DB).MustExecContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.MustExecContext(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).MustExecContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).MustExecContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).MustExecContext(...)'
+    - pattern: sqlx.MustConnect(...).MustExecContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).MustExecContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).MustExecContext(...)
+    - pattern: sqlx.MustOpen(...).MustExecContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).MustExecContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).MustExecContext(...)
+    - pattern: sqlx.NewDb(...).MustExecContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).MustExecContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).MustExecContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-NamedExec
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.NamedExec'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.NamedExec
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).NamedExec(...)'
+    - pattern: '($X : sqlx.DB).NamedExec(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.NamedExec(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).NamedExec(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).NamedExec(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).NamedExec(...)'
+    - pattern: sqlx.MustConnect(...).NamedExec(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).NamedExec(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).NamedExec(...)
+    - pattern: sqlx.MustOpen(...).NamedExec(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).NamedExec(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).NamedExec(...)
+    - pattern: sqlx.NewDb(...).NamedExec(...)
+    - pattern: sqlx.NewDb(...).$M1(...).NamedExec(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).NamedExec(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-NamedExecContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.NamedExecContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.NamedExecContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).NamedExecContext(...)'
+    - pattern: '($X : sqlx.DB).NamedExecContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.NamedExecContext(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).NamedExecContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).NamedExecContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).NamedExecContext(...)'
+    - pattern: sqlx.MustConnect(...).NamedExecContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).NamedExecContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).NamedExecContext(...)
+    - pattern: sqlx.MustOpen(...).NamedExecContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).NamedExecContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).NamedExecContext(...)
+    - pattern: sqlx.NewDb(...).NamedExecContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).NamedExecContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).NamedExecContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-NamedQuery
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.NamedQuery'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.NamedQuery
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).NamedQuery(...)'
+    - pattern: '($X : sqlx.DB).NamedQuery(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.NamedQuery(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).NamedQuery(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).NamedQuery(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).NamedQuery(...)'
+    - pattern: sqlx.MustConnect(...).NamedQuery(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).NamedQuery(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).NamedQuery(...)
+    - pattern: sqlx.MustOpen(...).NamedQuery(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).NamedQuery(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).NamedQuery(...)
+    - pattern: sqlx.NewDb(...).NamedQuery(...)
+    - pattern: sqlx.NewDb(...).$M1(...).NamedQuery(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).NamedQuery(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-NamedQueryContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.NamedQueryContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.NamedQueryContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).NamedQueryContext(...)'
+    - pattern: '($X : sqlx.DB).NamedQueryContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.NamedQueryContext(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).NamedQueryContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).NamedQueryContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).NamedQueryContext(...)'
+    - pattern: sqlx.MustConnect(...).NamedQueryContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).NamedQueryContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).NamedQueryContext(...)
+    - pattern: sqlx.MustOpen(...).NamedQueryContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).NamedQueryContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).NamedQueryContext(...)
+    - pattern: sqlx.NewDb(...).NamedQueryContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).NamedQueryContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).NamedQueryContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-PrepareNamed
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.PrepareNamed'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.PrepareNamed
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).PrepareNamed(...)'
+    - pattern: '($X : sqlx.DB).PrepareNamed(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.PrepareNamed(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).PrepareNamed(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).PrepareNamed(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).PrepareNamed(...)'
+    - pattern: sqlx.MustConnect(...).PrepareNamed(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).PrepareNamed(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).PrepareNamed(...)
+    - pattern: sqlx.MustOpen(...).PrepareNamed(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).PrepareNamed(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).PrepareNamed(...)
+    - pattern: sqlx.NewDb(...).PrepareNamed(...)
+    - pattern: sqlx.NewDb(...).$M1(...).PrepareNamed(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).PrepareNamed(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-PrepareNamedContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.PrepareNamedContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.PrepareNamedContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).PrepareNamedContext(...)'
+    - pattern: '($X : sqlx.DB).PrepareNamedContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.PrepareNamedContext(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).PrepareNamedContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).PrepareNamedContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).PrepareNamedContext(...)'
+    - pattern: sqlx.MustConnect(...).PrepareNamedContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).PrepareNamedContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).PrepareNamedContext(...)
+    - pattern: sqlx.MustOpen(...).PrepareNamedContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).PrepareNamedContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).PrepareNamedContext(...)
+    - pattern: sqlx.NewDb(...).PrepareNamedContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).PrepareNamedContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).PrepareNamedContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-Preparex
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.Preparex'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.Preparex
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).Preparex(...)'
+    - pattern: '($X : sqlx.DB).Preparex(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.Preparex(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).Preparex(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).Preparex(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).Preparex(...)'
+    - pattern: sqlx.MustConnect(...).Preparex(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).Preparex(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).Preparex(...)
+    - pattern: sqlx.MustOpen(...).Preparex(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).Preparex(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).Preparex(...)
+    - pattern: sqlx.NewDb(...).Preparex(...)
+    - pattern: sqlx.NewDb(...).$M1(...).Preparex(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).Preparex(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-PreparexContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.PreparexContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.PreparexContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).PreparexContext(...)'
+    - pattern: '($X : sqlx.DB).PreparexContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.PreparexContext(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).PreparexContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).PreparexContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).PreparexContext(...)'
+    - pattern: sqlx.MustConnect(...).PreparexContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).PreparexContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).PreparexContext(...)
+    - pattern: sqlx.MustOpen(...).PreparexContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).PreparexContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).PreparexContext(...)
+    - pattern: sqlx.NewDb(...).PreparexContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).PreparexContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).PreparexContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-QueryRowx
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.QueryRowx'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.QueryRowx
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).QueryRowx(...)'
+    - pattern: '($X : sqlx.DB).QueryRowx(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.QueryRowx(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).QueryRowx(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).QueryRowx(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).QueryRowx(...)'
+    - pattern: sqlx.MustConnect(...).QueryRowx(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).QueryRowx(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).QueryRowx(...)
+    - pattern: sqlx.MustOpen(...).QueryRowx(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).QueryRowx(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).QueryRowx(...)
+    - pattern: sqlx.NewDb(...).QueryRowx(...)
+    - pattern: sqlx.NewDb(...).$M1(...).QueryRowx(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).QueryRowx(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-QueryRowxContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.QueryRowxContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.QueryRowxContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).QueryRowxContext(...)'
+    - pattern: '($X : sqlx.DB).QueryRowxContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.QueryRowxContext(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).QueryRowxContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).QueryRowxContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).QueryRowxContext(...)'
+    - pattern: sqlx.MustConnect(...).QueryRowxContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).QueryRowxContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).QueryRowxContext(...)
+    - pattern: sqlx.MustOpen(...).QueryRowxContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).QueryRowxContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).QueryRowxContext(...)
+    - pattern: sqlx.NewDb(...).QueryRowxContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).QueryRowxContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).QueryRowxContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-Queryx
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.Queryx'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.Queryx
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).Queryx(...)'
+    - pattern: '($X : sqlx.DB).Queryx(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.Queryx(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).Queryx(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).Queryx(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).Queryx(...)'
+    - pattern: sqlx.MustConnect(...).Queryx(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).Queryx(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).Queryx(...)
+    - pattern: sqlx.MustOpen(...).Queryx(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).Queryx(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).Queryx(...)
+    - pattern: sqlx.NewDb(...).Queryx(...)
+    - pattern: sqlx.NewDb(...).$M1(...).Queryx(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).Queryx(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-QueryxContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.QueryxContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.QueryxContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).QueryxContext(...)'
+    - pattern: '($X : sqlx.DB).QueryxContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.QueryxContext(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).QueryxContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).QueryxContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).QueryxContext(...)'
+    - pattern: sqlx.MustConnect(...).QueryxContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).QueryxContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).QueryxContext(...)
+    - pattern: sqlx.MustOpen(...).QueryxContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).QueryxContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).QueryxContext(...)
+    - pattern: sqlx.NewDb(...).QueryxContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).QueryxContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).QueryxContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-Select
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.Select'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.Select
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).Select(...)'
+    - pattern: '($X : sqlx.DB).Select(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.Select(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).Select(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).Select(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).Select(...)'
+    - pattern: sqlx.MustConnect(...).Select(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).Select(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).Select(...)
+    - pattern: sqlx.MustOpen(...).Select(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).Select(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).Select(...)
+    - pattern: sqlx.NewDb(...).Select(...)
+    - pattern: sqlx.NewDb(...).$M1(...).Select(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).Select(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-DB-SelectContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.DB.SelectContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.DB.SelectContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 2
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.DB).SelectContext(...)'
+    - pattern: '($X : sqlx.DB).SelectContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Connect(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.ConnectContext(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustConnect(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.MustOpen(...)
+            ...
+        - pattern-inside: |
+            $X := sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            var $X = sqlx.NewDb(...)
+            ...
+        - pattern-inside: |
+            $X, $E := sqlx.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = sqlx.Open(...)
+            ...
+      - pattern: $X.SelectContext(...)
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).SelectContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).SelectContext(...)'
+    - pattern: '($Y : *sqlx.DB).Unsafe(...).$M1(...).$M2(...).SelectContext(...)'
+    - pattern: sqlx.MustConnect(...).SelectContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).SelectContext(...)
+    - pattern: sqlx.MustConnect(...).$M1(...).$M2(...).SelectContext(...)
+    - pattern: sqlx.MustOpen(...).SelectContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).SelectContext(...)
+    - pattern: sqlx.MustOpen(...).$M1(...).$M2(...).SelectContext(...)
+    - pattern: sqlx.NewDb(...).SelectContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).SelectContext(...)
+    - pattern: sqlx.NewDb(...).$M1(...).$M2(...).SelectContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Execer-Exec
+  message: 'sink/sql: github.com/jmoiron/sqlx.Execer.Exec'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Execer.Exec
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: imethod
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Execer).Exec(...)'
+    - pattern: '($X : sqlx.Execer).Exec(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-ExecerContext-ExecContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.ExecerContext.ExecContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.ExecerContext.ExecContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: imethod
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.ExecerContext).ExecContext(...)'
+    - pattern: '($X : sqlx.ExecerContext).ExecContext(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Get
+  message: 'sink/sql: github.com/jmoiron/sqlx.Get'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Get
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 2
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.Get(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-GetContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.GetContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.GetContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 3
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.GetContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-LoadFile
+  message: 'sink/sql: github.com/jmoiron/sqlx.LoadFile'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.LoadFile
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 1
+    note: executes the SQL in a file at a host path
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.LoadFile(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-LoadFileContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.LoadFileContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.LoadFileContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 2
+    note: executes the SQL in a file at a host path
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.LoadFileContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-net-outbound--github-com_jmoiron_sqlx-MustConnect
+  message: 'sink/net-outbound: github.com/jmoiron/sqlx.MustConnect'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: github.com/jmoiron/sqlx.MustConnect
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 1
+    note: 'the DSN: host, credentials and driver options'
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.MustConnect(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-MustExec
+  message: 'sink/sql: github.com/jmoiron/sqlx.MustExec'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.MustExec
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.MustExec(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-MustExecContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.MustExecContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.MustExecContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 2
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.MustExecContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-net-outbound--github-com_jmoiron_sqlx-MustOpen
+  message: 'sink/net-outbound: github.com/jmoiron/sqlx.MustOpen'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: github.com/jmoiron/sqlx.MustOpen
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 1
+    note: 'the DSN: host, credentials and driver options'
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.MustOpen(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-NamedExec
+  message: 'sink/sql: github.com/jmoiron/sqlx.NamedExec'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.NamedExec
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.NamedExec(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-NamedExecContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.NamedExecContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.NamedExecContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 2
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.NamedExecContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-NamedQuery
+  message: 'sink/sql: github.com/jmoiron/sqlx.NamedQuery'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.NamedQuery
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.NamedQuery(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-NamedQueryContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.NamedQueryContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.NamedQueryContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 2
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.NamedQueryContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-net-outbound--github-com_jmoiron_sqlx-Open
+  message: 'sink/net-outbound: github.com/jmoiron/sqlx.Open'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: net-outbound
+    api: github.com/jmoiron/sqlx.Open
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 1
+    note: 'the DSN: host, credentials and driver options'
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.Open(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Preparer-Prepare
+  message: 'sink/sql: github.com/jmoiron/sqlx.Preparer.Prepare'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Preparer.Prepare
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: imethod
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Preparer).Prepare(...)'
+    - pattern: '($X : sqlx.Preparer).Prepare(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-PreparerContext-PrepareContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.PreparerContext.PrepareContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.PreparerContext.PrepareContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: imethod
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.PreparerContext).PrepareContext(...)'
+    - pattern: '($X : sqlx.PreparerContext).PrepareContext(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Preparex
+  message: 'sink/sql: github.com/jmoiron/sqlx.Preparex'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Preparex
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.Preparex(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-PreparexContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.PreparexContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.PreparexContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 2
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.PreparexContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Queryer-Query
+  message: 'sink/sql: github.com/jmoiron/sqlx.Queryer.Query'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Queryer.Query
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: imethod
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Queryer).Query(...)'
+    - pattern: '($X : sqlx.Queryer).Query(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Queryer-QueryRowx
+  message: 'sink/sql: github.com/jmoiron/sqlx.Queryer.QueryRowx'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Queryer.QueryRowx
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: imethod
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Queryer).QueryRowx(...)'
+    - pattern: '($X : sqlx.Queryer).QueryRowx(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Queryer-Queryx
+  message: 'sink/sql: github.com/jmoiron/sqlx.Queryer.Queryx'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Queryer.Queryx
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: imethod
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Queryer).Queryx(...)'
+    - pattern: '($X : sqlx.Queryer).Queryx(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-QueryerContext-QueryContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.QueryerContext.QueryContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.QueryerContext.QueryContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: imethod
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.QueryerContext).QueryContext(...)'
+    - pattern: '($X : sqlx.QueryerContext).QueryContext(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-QueryerContext-QueryRowxContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.QueryerContext.QueryRowxContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.QueryerContext.QueryRowxContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: imethod
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.QueryerContext).QueryRowxContext(...)'
+    - pattern: '($X : sqlx.QueryerContext).QueryRowxContext(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-QueryerContext-QueryxContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.QueryerContext.QueryxContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.QueryerContext.QueryxContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: imethod
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.QueryerContext).QueryxContext(...)'
+    - pattern: '($X : sqlx.QueryerContext).QueryxContext(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Select
+  message: 'sink/sql: github.com/jmoiron/sqlx.Select'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Select
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 2
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.Select(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-SelectContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.SelectContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.SelectContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: func
+    since: v1.4.0
+    args:
+    - 3
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern: sqlx.SelectContext(...)
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-Get
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.Get'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.Get
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).Get(...)'
+    - pattern: '($X : sqlx.Tx).Get(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.Get(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).Get(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).Get(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).Get(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).Get(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).Get(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).Get(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).Get(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).Get(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).Get(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-GetContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.GetContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.GetContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 2
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).GetContext(...)'
+    - pattern: '($X : sqlx.Tx).GetContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.GetContext(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).GetContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).GetContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).GetContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).GetContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).GetContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).GetContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).GetContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).GetContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).GetContext(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-MustExec
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.MustExec'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.MustExec
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).MustExec(...)'
+    - pattern: '($X : sqlx.Tx).MustExec(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.MustExec(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).MustExec(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).MustExec(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).MustExec(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).MustExec(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).MustExec(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).MustExec(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).MustExec(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).MustExec(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).MustExec(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-MustExecContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.MustExecContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.MustExecContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).MustExecContext(...)'
+    - pattern: '($X : sqlx.Tx).MustExecContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.MustExecContext(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).MustExecContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).MustExecContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).MustExecContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).MustExecContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).MustExecContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).MustExecContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).MustExecContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).MustExecContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).MustExecContext(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-NamedExec
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.NamedExec'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.NamedExec
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).NamedExec(...)'
+    - pattern: '($X : sqlx.Tx).NamedExec(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.NamedExec(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).NamedExec(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).NamedExec(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).NamedExec(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).NamedExec(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).NamedExec(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).NamedExec(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).NamedExec(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).NamedExec(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).NamedExec(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-NamedExecContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.NamedExecContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.NamedExecContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).NamedExecContext(...)'
+    - pattern: '($X : sqlx.Tx).NamedExecContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.NamedExecContext(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).NamedExecContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).NamedExecContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).NamedExecContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).NamedExecContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).NamedExecContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).NamedExecContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).NamedExecContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).NamedExecContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).NamedExecContext(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-NamedQuery
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.NamedQuery'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.NamedQuery
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).NamedQuery(...)'
+    - pattern: '($X : sqlx.Tx).NamedQuery(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.NamedQuery(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).NamedQuery(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).NamedQuery(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).NamedQuery(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).NamedQuery(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).NamedQuery(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).NamedQuery(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).NamedQuery(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).NamedQuery(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).NamedQuery(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-PrepareNamed
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.PrepareNamed'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.PrepareNamed
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).PrepareNamed(...)'
+    - pattern: '($X : sqlx.Tx).PrepareNamed(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.PrepareNamed(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).PrepareNamed(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).PrepareNamed(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).PrepareNamed(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).PrepareNamed(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).PrepareNamed(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).PrepareNamed(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).PrepareNamed(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).PrepareNamed(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).PrepareNamed(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-PrepareNamedContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.PrepareNamedContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.PrepareNamedContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).PrepareNamedContext(...)'
+    - pattern: '($X : sqlx.Tx).PrepareNamedContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.PrepareNamedContext(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).PrepareNamedContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).PrepareNamedContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).PrepareNamedContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).PrepareNamedContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).PrepareNamedContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).PrepareNamedContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).PrepareNamedContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).PrepareNamedContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).PrepareNamedContext(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-Preparex
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.Preparex'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.Preparex
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).Preparex(...)'
+    - pattern: '($X : sqlx.Tx).Preparex(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.Preparex(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).Preparex(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).Preparex(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).Preparex(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).Preparex(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).Preparex(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).Preparex(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).Preparex(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).Preparex(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).Preparex(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-PreparexContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.PreparexContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.PreparexContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).PreparexContext(...)'
+    - pattern: '($X : sqlx.Tx).PreparexContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.PreparexContext(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).PreparexContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).PreparexContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).PreparexContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).PreparexContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).PreparexContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).PreparexContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).PreparexContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).PreparexContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).PreparexContext(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-QueryRowx
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.QueryRowx'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.QueryRowx
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).QueryRowx(...)'
+    - pattern: '($X : sqlx.Tx).QueryRowx(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.QueryRowx(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).QueryRowx(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).QueryRowx(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).QueryRowx(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).QueryRowx(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).QueryRowx(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).QueryRowx(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).QueryRowx(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).QueryRowx(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).QueryRowx(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-QueryRowxContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.QueryRowxContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.QueryRowxContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).QueryRowxContext(...)'
+    - pattern: '($X : sqlx.Tx).QueryRowxContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.QueryRowxContext(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).QueryRowxContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).QueryRowxContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).QueryRowxContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).QueryRowxContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).QueryRowxContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).QueryRowxContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).QueryRowxContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).QueryRowxContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).QueryRowxContext(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-Queryx
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.Queryx'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.Queryx
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 0
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).Queryx(...)'
+    - pattern: '($X : sqlx.Tx).Queryx(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.Queryx(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).Queryx(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).Queryx(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).Queryx(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).Queryx(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).Queryx(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).Queryx(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).Queryx(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).Queryx(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).Queryx(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-QueryxContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.QueryxContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.QueryxContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).QueryxContext(...)'
+    - pattern: '($X : sqlx.Tx).QueryxContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.QueryxContext(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).QueryxContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).QueryxContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).QueryxContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).QueryxContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).QueryxContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).QueryxContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).QueryxContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).QueryxContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).QueryxContext(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-Select
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.Select'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.Select
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 1
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).Select(...)'
+    - pattern: '($X : sqlx.Tx).Select(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.Select(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).Select(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).Select(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).Select(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).Select(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).Select(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).Select(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).Select(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).Select(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).Select(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...
+- id: poi-go-sink-sql--github-com_jmoiron_sqlx-Tx-SelectContext
+  message: 'sink/sql: github.com/jmoiron/sqlx.Tx.SelectContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: github.com/jmoiron/sqlx.Tx.SelectContext
+    pkg: github.com/jmoiron/sqlx
+    symbol_kind: method
+    since: v1.4.0
+    args:
+    - 2
+    note: the query TEXT; the values are bound parameters
+    map: maps/go-ext-sqlx.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *sqlx.Tx).SelectContext(...)'
+    - pattern: '($X : sqlx.Tx).SelectContext(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.Conn).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).BeginTxx(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *sqlx.DB).Beginx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBegin(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.DB).MustBeginTx(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *sqlx.Tx).Unsafe(...)
+            ...
+      - pattern: $X.SelectContext(...)
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).SelectContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).SelectContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBegin(...).$M1(...).$M2(...).SelectContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).SelectContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).SelectContext(...)'
+    - pattern: '($Y : *sqlx.DB).MustBeginTx(...).$M1(...).$M2(...).SelectContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).SelectContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).SelectContext(...)'
+    - pattern: '($Y : *sqlx.Tx).Unsafe(...).$M1(...).$M2(...).SelectContext(...)'
+  - pattern-inside: |
+      import "github.com/jmoiron/sqlx"
+      ...

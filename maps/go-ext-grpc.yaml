@@ -1,0 +1,83 @@
+# Semantic map for google.golang.org/grpc v1.83.1 — a Go framework map (design §6.4).
+# Surface pinned in coverage/go-ext.yaml. Policy as the stdlib map (DECISIONS.md D18).
+# A gRPC request is HTTP/2: inbound messages and metadata are source/http-request.
+
+lang: go
+surface: coverage/go-ext-grpc-api-surface.txt
+
+entries:
+  # ── google.golang.org/grpc ──────────────────────────────────────
+  - {api: google.golang.org/grpc.BidiStreamingClient.Recv, role: source, facet: network, returns: [0], note: a message from the server}
+  - {api: google.golang.org/grpc.BidiStreamingServer.Recv, role: source, facet: http-request, returns: [0], note: the next client message on a stream}
+  - {api: google.golang.org/grpc.ClientConn.Invoke, role: sink, facet: net-outbound, args: [1, 2], note: 'a unary RPC: method name and request message'}
+  - {api: google.golang.org/grpc.ClientConn.NewStream, role: sink, facet: net-outbound, args: [2], note: opens a streaming RPC}
+  - {api: google.golang.org/grpc.ClientConnInterface.Invoke, role: sink, facet: net-outbound, args: [1, 2], note: 'a unary RPC: method name and request message'}
+  - {api: google.golang.org/grpc.ClientConnInterface.NewStream, role: sink, facet: net-outbound, args: [2], note: opens a streaming RPC}
+  - {api: google.golang.org/grpc.ClientStream.Header, role: source, facet: network, returns: [0], note: response metadata}
+  - {api: google.golang.org/grpc.ClientStream.RecvMsg, role: source, facet: network, args: [0], note: decodes the next server message INTO the argument}
+  - {api: google.golang.org/grpc.ClientStream.Trailer, role: source, facet: network, returns: [0], note: response trailer metadata}
+  - {api: google.golang.org/grpc.ClientStreamingClient.CloseAndRecv, role: source, facet: network, returns: [0], note: a message from the server}
+  - {api: google.golang.org/grpc.ClientStreamingServer.Recv, role: source, facet: http-request, returns: [0], note: the next client message on a stream}
+  - {api: google.golang.org/grpc.ConnectionTimeout, role: config, facet: header, args: [0], note: handshake deadline}
+  - {api: google.golang.org/grpc.Creds, role: config, facet: tls, args: [0], note: server transport credentials}
+  - {api: google.golang.org/grpc.Dial, role: sink, facet: net-outbound, args: [0], note: a connection to a target; its one fate is RPCs}
+  - {api: google.golang.org/grpc.DialContext, role: sink, facet: net-outbound, args: [1], note: a connection to a target; its one fate is RPCs}
+  - {api: google.golang.org/grpc.GenericClientStream.CloseAndRecv, role: source, facet: network, returns: [0], note: a message from the server}
+  - {api: google.golang.org/grpc.GenericClientStream.Recv, role: source, facet: network, returns: [0], note: a message from the server}
+  - {api: google.golang.org/grpc.GenericServerStream.Recv, role: source, facet: http-request, returns: [0], note: the next client message on a stream}
+  - {api: google.golang.org/grpc.Invoke, role: sink, facet: net-outbound, args: [1, 2]}
+  - {api: google.golang.org/grpc.KeepaliveEnforcementPolicy, role: config, facet: header, args: [0], note: client keepalive abuse limit}
+  - {api: google.golang.org/grpc.MaxCallRecvMsgSize, role: config, facet: header, args: [0], note: largest response message the client accepts}
+  - {api: google.golang.org/grpc.MaxConcurrentStreams, role: config, facet: header, args: [0], note: streams per connection}
+  - {api: google.golang.org/grpc.MaxHeaderListSize, role: config, facet: header, args: [0], note: header list size limit}
+  - {api: google.golang.org/grpc.MaxMsgSize, role: config, facet: header, args: [0], note: largest message the server accepts}
+  - {api: google.golang.org/grpc.MaxRecvMsgSize, role: config, facet: header, args: [0], note: largest message the server accepts}
+  - {api: google.golang.org/grpc.NewClient, role: sink, facet: net-outbound, args: [0], note: a connection to a target; its one fate is RPCs}
+  - {api: google.golang.org/grpc.NewClientStream, role: sink, facet: net-outbound, args: [3]}
+  - {api: google.golang.org/grpc.Server.RegisterService, role: entrypoint, facet: rpc, args: [1], note: 'the service implementation: its methods are the RPC handlers'}
+  - {api: google.golang.org/grpc.Server.Serve, role: entrypoint, facet: rpc, note: 'server start: the listener every RPC is reached through'}
+  - {api: google.golang.org/grpc.ServerStream.RecvMsg, role: source, facet: http-request, args: [0], note: decodes the next client message INTO the argument}
+  - {api: google.golang.org/grpc.ServerStreamingClient.Recv, role: source, facet: network, returns: [0], note: a message from the server}
+  - {api: google.golang.org/grpc.ServiceRegistrar.RegisterService, role: entrypoint, facet: rpc, args: [1], note: generated pb.RegisterXServer calls this}
+  - {api: google.golang.org/grpc.Stream.RecvMsg, role: source, facet: http-request, args: [0], note: decodes the next client message INTO the argument}
+  - {api: google.golang.org/grpc.UnknownServiceHandler, role: entrypoint, facet: rpc, args: [0], note: handles every unregistered method}
+  - {api: google.golang.org/grpc.WithCredentialsBundle, role: config, facet: tls, args: [0]}
+  - {api: google.golang.org/grpc.WithInsecure, role: config, facet: tls, note: plaintext transport}
+  - {api: google.golang.org/grpc.WithTransportCredentials, role: config, facet: tls, args: [0]}
+  # ── google.golang.org/grpc/credentials ──────────────────────────
+  - {api: google.golang.org/grpc/credentials.CheckSecurityLevel, role: guard, facet: authn, args: [1], note: checks the connection's security level}
+  - {api: google.golang.org/grpc/credentials.NewClientTLSFromCert, role: config, facet: tls, args: [0, 1]}
+  - {api: google.golang.org/grpc/credentials.NewClientTLSFromFile, role: config, facet: tls, args: [0, 1]}
+  - {api: google.golang.org/grpc/credentials.NewServerTLSFromCert, role: config, facet: tls, args: [0]}
+  - {api: google.golang.org/grpc/credentials.NewServerTLSFromFile, role: config, facet: tls, args: [0, 1]}
+  - {api: google.golang.org/grpc/credentials.NewTLS, role: config, facet: tls, args: [0]}
+  - {api: google.golang.org/grpc/credentials.TransportCredentials.OverrideServerName, role: config, facet: tls, args: [0], note: changes the name the server certificate is verified against}
+  # ── google.golang.org/grpc/credentials/insecure ─────────────────
+  - {api: google.golang.org/grpc/credentials/insecure.NewBundle, role: config, facet: tls, note: plaintext transport}
+  - {api: google.golang.org/grpc/credentials/insecure.NewCredentials, role: config, facet: tls, note: 'plaintext transport: no TLS, no authentication'}
+  # ── google.golang.org/grpc/metadata ─────────────────────────────
+  - {api: google.golang.org/grpc/metadata.FromIncomingContext, role: source, facet: http-request, returns: [0], note: 'request metadata: the gRPC request headers'}
+  - {api: google.golang.org/grpc/metadata.ValueFromIncomingContext, role: source, facet: http-request, returns: [0], note: a request metadata value}
+  # ── google.golang.org/grpc/peer ─────────────────────────────────
+  - {api: google.golang.org/grpc/peer.FromContext, role: source, facet: http-request, returns: [0], note: the peer address and auth info}
+
+exclusions:
+  # ── google.golang.org/grpc ──────────────────────────────────────
+  - {match: google.golang.org/grpc.ChainStreamInterceptor, as_of: v1.83.1, reason: interceptor registration (as Use)}
+  - {match: google.golang.org/grpc.ChainUnaryInterceptor, as_of: v1.83.1, reason: interceptor registration (as Use)}
+  - {match: google.golang.org/grpc.Method, as_of: v1.83.1, reason: 'the method name being served, set by the server'}
+  - {match: google.golang.org/grpc.PerRPCCredentials, as_of: v1.83.1, reason: attaches client credentials to a call}
+  - {match: google.golang.org/grpc.Server.ServeHTTP, as_of: v1.83.1, reason: an http.Handler adapter; entry is the registered services}
+  - {match: google.golang.org/grpc.StreamInterceptor, as_of: v1.83.1, reason: interceptor registration (as Use)}
+  - {match: google.golang.org/grpc.UnaryInterceptor, as_of: v1.83.1, reason: 'interceptor registration: gRPC''s middleware, where auth usually lives; the interceptor''s own calls carry the roles (as echo/gin Use)'}
+  - {match: google.golang.org/grpc.WithPerRPCCredentials, as_of: v1.83.1, reason: attaches client credentials to outbound calls; the credential source is what to look at}
+  - {match: google.golang.org/grpc.*, as_of: v1.83.1, reason: 'reviewed at v1.83.1: the rest — dial/server tuning options, call options, compressors, backoff, service config, descriptors, stream plumbing, send/header setters, error helpers'}
+  - {match: google.golang.org/grpc.Codec*, as_of: v1.83.1, reason: 'message codecs: the RPC messages themselves are the mapped sources'}
+  - {match: google.golang.org/grpc.With*Interceptor, as_of: v1.83.1, reason: client interceptor registration}
+  # ── google.golang.org/grpc/credentials ──────────────────────────
+  - {match: google.golang.org/grpc/credentials.*, as_of: v1.83.1, reason: 'reviewed at v1.83.1: the rest — auth-info and handshake plumbing, channelz security values, request info'}
+  # ── google.golang.org/grpc/metadata ─────────────────────────────
+  - {match: google.golang.org/grpc/metadata.*, as_of: v1.83.1, reason: 'reviewed at v1.83.1: the rest — outgoing-metadata construction and helpers'}
+  - {match: google.golang.org/grpc/metadata.MD.*, as_of: v1.83.1, reason: map accessors; whether an MD is input is decided by where it came from (FromIncomingContext is the mapped source)}
+  # ── google.golang.org/grpc/peer ─────────────────────────────────
+  - {match: google.golang.org/grpc/peer.*, as_of: v1.83.1, reason: 'reviewed at v1.83.1: the rest — the Peer struct, read through the mapped FromContext'}

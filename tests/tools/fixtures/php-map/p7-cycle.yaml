@@ -1,0 +1,5 @@
+# php-map slice 2 (P7, a two-row bases= cycle): validate exits 1 naming the id
+lang: php
+surface: tests/tools/fixtures/php-map/bases-cycle.txt
+entries:
+  - {api: standard.exec, role: sink, facet: process-exec}

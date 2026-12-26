@@ -1,0 +1,2 @@
+rules:
+- {id: 'poi-php-ns-Foo\Bar', languages: [php], severity: INFO, message: x, pattern: exec(...)}

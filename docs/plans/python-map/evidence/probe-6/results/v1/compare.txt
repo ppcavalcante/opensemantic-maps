@@ -1,0 +1,15 @@
+== pip: v1 vs v0 — entries whose found or extra changed
+api                                          role       oracle       found       extra
+io.IOBase.read                               source          0     0->0         9->0    
+io.IOBase.write                              sink            0     0->0         4->0    
+io.RawIOBase.read                            source          0     0->0         9->0    
+io.TextIOBase.readline                       source          0     0->0         2->0    
+-- lost true sites: 0
+== borg: v1 vs v0 — entries whose found or extra changed
+api                                          role       oracle       found       extra
+io.IOBase.read                               source          0     0->0        16->0    
+io.IOBase.write                              sink            0     0->0        18->0    
+io.RawIOBase.read                            source          0     0->0        14->0    
+typing.IO.read                               source          2     0->0        16->14   
+typing.IO.write                              sink            8     6->6        18->9    
+-- lost true sites: 0

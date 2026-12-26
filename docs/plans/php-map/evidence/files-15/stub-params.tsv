@@ -1,0 +1,2138 @@
+intl	IntlChar.hasBinaryProperty	$codepoint,$property
+intl	IntlChar.charAge	$codepoint
+intl	IntlChar.charDigitValue	$codepoint
+intl	IntlChar.charDirection	$codepoint
+intl	IntlChar.charFromName	$name,$type
+intl	IntlChar.charMirror	$codepoint
+intl	IntlChar.charName	$codepoint,$type
+intl	IntlChar.charType	$codepoint
+intl	IntlChar.chr	$codepoint
+intl	IntlChar.digit	$codepoint,$base
+intl	IntlChar.enumCharNames	$start,$end,$callback,$type
+intl	IntlChar.enumCharTypes	$callback,$callback
+intl	IntlChar.foldCase	$codepoint,$options
+intl	IntlChar.forDigit	$digit,$base
+intl	IntlChar.getBidiPairedBracket	$codepoint
+intl	IntlChar.getBlockCode	$codepoint
+intl	IntlChar.getCombiningClass	$codepoint
+intl	IntlChar.getFC_NFKC_Closure	$codepoint
+intl	IntlChar.getIntPropertyMaxValue	$property
+intl	IntlChar.getIntPropertyMinValue	$property
+intl	IntlChar.getIntPropertyValue	$codepoint,$property
+intl	IntlChar.getNumericValue	$codepoint
+intl	IntlChar.getPropertyEnum	$alias
+intl	IntlChar.getPropertyName	$property,$type
+intl	IntlChar.getPropertyValueEnum	$property,$name
+intl	IntlChar.getPropertyValueName	$property,$value,$type
+intl	IntlChar.getUnicodeVersion	
+intl	IntlChar.isalnum	$codepoint
+intl	IntlChar.isalpha	$codepoint
+intl	IntlChar.isbase	$codepoint
+intl	IntlChar.isblank	$codepoint
+intl	IntlChar.iscntrl	$codepoint
+intl	IntlChar.isdefined	$codepoint
+intl	IntlChar.isdigit	$codepoint
+intl	IntlChar.isgraph	$codepoint
+intl	IntlChar.isIDIgnorable	$codepoint
+intl	IntlChar.isIDPart	$codepoint
+intl	IntlChar.isIDStart	$codepoint
+intl	IntlChar.isISOControl	$codepoint
+intl	IntlChar.isJavaIDPart	$codepoint
+intl	IntlChar.isJavaIDStart	$codepoint
+intl	IntlChar.isJavaSpaceChar	$codepoint
+intl	IntlChar.islower	$codepoint
+intl	IntlChar.isMirrored	$codepoint
+intl	IntlChar.isprint	$codepoint
+intl	IntlChar.ispunct	$codepoint
+intl	IntlChar.isspace	$codepoint
+intl	IntlChar.istitle	$codepoint
+intl	IntlChar.isUAlphabetic	$codepoint
+intl	IntlChar.isULowercase	$codepoint
+intl	IntlChar.isupper	$codepoint
+intl	IntlChar.isUUppercase	$codepoint
+intl	IntlChar.isUWhiteSpace	$codepoint
+intl	IntlChar.isWhitespace	$codepoint
+intl	IntlChar.isxdigit	$codepoint
+intl	IntlChar.ord	$character
+intl	IntlChar.tolower	$codepoint
+intl	IntlChar.totitle	$codepoint
+intl	IntlChar.toupper	$codepoint
+intl	IntlDatePatternGenerator.__construct	$locale
+intl	IntlDatePatternGenerator.create	$locale
+intl	IntlDatePatternGenerator.getBestPattern	$skeleton
+intl	IntlDatePatternGenerator.getSkeleton	$pattern
+intl	IntlDatePatternGenerator.getBaseSkeleton	$pattern
+intl	IntlListFormatter.__construct	$locale,$type,$width
+intl	IntlListFormatter.format	$strings
+intl	IntlListFormatter.getErrorCode	
+intl	IntlListFormatter.getErrorMessage	
+intl	IntlNumberRangeFormatter.__construct	
+intl	IntlNumberRangeFormatter.createFromSkeleton	$skeleton,$locale,$collapse,$identityFallback
+intl	IntlNumberRangeFormatter.format	$start,$end
+intl	IntlNumberRangeFormatter.getErrorCode	
+intl	IntlNumberRangeFormatter.getErrorMessage	
+intl	Collator.__construct	$locale
+intl	Collator.create	$locale
+intl	Collator.compare	$string1,$string2
+intl	Collator.sort	$array,$flags
+intl	Collator.sortWithSortKeys	$array,$flags
+intl	Collator.asort	$array,$flags
+intl	Collator.getAttribute	$attribute
+intl	Collator.setAttribute	$attribute,$value
+intl	Collator.getStrength	
+intl	Collator.setStrength	$strength
+intl	Collator.getErrorCode	
+intl	Collator.getLocale	$type
+intl	Collator.getErrorMessage	
+intl	Collator.getSortKey	$string,$arg2
+intl	NumberFormatter.__construct	$locale,$style,$pattern
+intl	NumberFormatter.create	$locale,$style,$pattern
+intl	NumberFormatter.format	$num,$type
+intl	NumberFormatter.parse	$string,$type,$offset
+intl	NumberFormatter.formatCurrency	$amount,$currency
+intl	NumberFormatter.parseCurrency	$string,$currency,$offset
+intl	NumberFormatter.setAttribute	$attribute,$value
+intl	NumberFormatter.getAttribute	$attribute
+intl	NumberFormatter.setTextAttribute	$attribute,$value
+intl	NumberFormatter.getTextAttribute	$attribute
+intl	NumberFormatter.setSymbol	$symbol,$value
+intl	NumberFormatter.getSymbol	$symbol
+intl	NumberFormatter.setPattern	$pattern
+intl	NumberFormatter.getPattern	
+intl	NumberFormatter.getLocale	$type
+intl	NumberFormatter.getErrorCode	
+intl	NumberFormatter.getErrorMessage	
+intl	Normalizer.normalize	$string,$form,$form,$arg3
+intl	Normalizer.isNormalized	$string,$form,$form,$arg3
+intl	Normalizer.getRawDecomposition	$string,$form
+intl	Locale.getDefault	
+intl	Locale.setDefault	$locale
+intl	Locale.getPrimaryLanguage	$locale
+intl	Locale.getScript	$locale
+intl	Locale.getRegion	$locale
+intl	Locale.getKeywords	$locale
+intl	Locale.getDisplayScript	$locale,$displayLocale,$displayLocale
+intl	Locale.getDisplayRegion	$locale,$displayLocale,$displayLocale
+intl	Locale.getDisplayName	$locale,$displayLocale,$displayLocale
+intl	Locale.getDisplayKeyword	$keyword,$displayLocale
+intl	Locale.getDisplayKeywordValue	$locale,$keyword,$displayLocale
+intl	Locale.getDisplayLanguage	$locale,$displayLocale,$displayLocale
+intl	Locale.getDisplayVariant	$locale,$displayLocale,$displayLocale
+intl	Locale.composeLocale	$subtags
+intl	Locale.parseLocale	$locale
+intl	Locale.getAllVariants	$locale
+intl	Locale.filterMatches	$languageTag,$locale,$canonicalize,$canonicalize
+intl	Locale.lookup	$languageTag,$locale,$canonicalize,$defaultLocale,$canonicalize,$defaultLocale
+intl	Locale.canonicalize	$locale
+intl	Locale.acceptFromHttp	$header
+intl	Locale.isRightToLeft	$locale
+intl	Locale.addLikelySubtags	$locale
+intl	Locale.minimizeSubtags	$locale
+intl	MessageFormatter.__construct	$locale,$pattern
+intl	MessageFormatter.create	$locale,$pattern
+intl	MessageFormatter.format	$values
+intl	MessageFormatter.formatMessage	$locale,$pattern,$values
+intl	MessageFormatter.parse	$string
+intl	MessageFormatter.parseMessage	$locale,$pattern,$message
+intl	MessageFormatter.setPattern	$pattern
+intl	MessageFormatter.getPattern	
+intl	MessageFormatter.getLocale	
+intl	MessageFormatter.getErrorCode	
+intl	MessageFormatter.getErrorMessage	
+intl	IntlDateFormatter.__construct	$locale,$dateType,$timeType,$dateType,$timeType,$timezone,$calendar,$pattern
+intl	IntlDateFormatter.create	$locale,$dateType,$timeType,$dateType,$timeType,$timezone,$calendar,$pattern
+intl	IntlDateFormatter.getDateType	
+intl	IntlDateFormatter.getTimeType	
+intl	IntlDateFormatter.getCalendar	
+intl	IntlDateFormatter.setCalendar	$calendar
+intl	IntlDateFormatter.getTimeZoneId	
+intl	IntlDateFormatter.getCalendarObject	
+intl	IntlDateFormatter.getTimeZone	
+intl	IntlDateFormatter.setTimeZoneId	$zone
+intl	IntlDateFormatter.setTimeZone	$timezone
+intl	IntlDateFormatter.setPattern	$pattern
+intl	IntlDateFormatter.getPattern	
+intl	IntlDateFormatter.getLocale	$type
+intl	IntlDateFormatter.setLenient	$lenient
+intl	IntlDateFormatter.isLenient	
+intl	IntlDateFormatter.format	$datetime,$datetime,$array
+intl	IntlDateFormatter.formatObject	$datetime,$format,$locale
+intl	IntlDateFormatter.parse	$string,$offset
+intl	IntlDateFormatter.localtime	$string,$offset
+intl	IntlDateFormatter.getErrorCode	
+intl	IntlDateFormatter.getErrorMessage	
+intl	IntlDateFormatter.parseToCalendar	$string,$offset
+intl	ResourceBundle.__construct	$locale,$bundle,$fallback
+intl	ResourceBundle.create	$locale,$bundle,$fallback
+intl	ResourceBundle.get	$index,$fallback
+intl	ResourceBundle.count	
+intl	ResourceBundle.getLocales	$bundle
+intl	ResourceBundle.getErrorCode	
+intl	ResourceBundle.getErrorMessage	
+intl	ResourceBundle.getIterator	
+intl	Transliterator.__construct	
+intl	Transliterator.create	$id,$direction
+intl	Transliterator.createFromRules	$rules,$direction
+intl	Transliterator.createInverse	
+intl	Transliterator.listIDs	
+intl	Transliterator.transliterate	$string,$start,$end
+intl	Transliterator.getErrorCode	
+intl	Transliterator.getErrorMessage	
+intl	Spoofchecker.__construct	
+intl	Spoofchecker.isSuspicious	$string,$errorCode
+intl	Spoofchecker.areConfusable	$string1,$string2,$errorCode
+intl	Spoofchecker.setAllowedLocales	$locales
+intl	Spoofchecker.setChecks	$checks
+intl	Spoofchecker.setRestrictionLevel	$level
+intl	Spoofchecker.setAllowedChars	$pattern,$patternOptions
+intl	Spoofchecker.getSkeleton	$string
+intl	Spoofchecker.getBidiSkeleton	$direction,$string
+intl	Spoofchecker.areBidiConfusable	$direction,$string1,$string2,$errorCode
+intl	IntlGregorianCalendar.__construct	$timezoneOrYear,$localeOrMonth,$day,$hour,$minute,$second
+intl	IntlGregorianCalendar.setGregorianChange	$timestamp
+intl	IntlGregorianCalendar.getGregorianChange	
+intl	IntlGregorianCalendar.isLeapYear	$year
+intl	IntlGregorianCalendar.createFromDate	$year,$month,$dayOfMonth
+intl	IntlGregorianCalendar.createFromDateTime	$year,$month,$dayOfMonth,$hour,$minute,$second
+intl	IntlCalendar.add	$field,$value
+intl	IntlCalendar.after	$other
+intl	IntlCalendar.before	$other
+intl	IntlCalendar.clear	$field
+intl	IntlCalendar.__construct	
+intl	IntlCalendar.createInstance	$timezone,$locale
+intl	IntlCalendar.equals	$other
+intl	IntlCalendar.fieldDifference	$timestamp,$field
+intl	IntlCalendar.fromDateTime	$datetime,$locale
+intl	IntlCalendar.get	$field
+intl	IntlCalendar.getActualMaximum	$field
+intl	IntlCalendar.getActualMinimum	$field
+intl	IntlCalendar.getAvailableLocales	
+intl	IntlCalendar.getDayOfWeekType	$dayOfWeek
+intl	IntlCalendar.getErrorCode	
+intl	IntlCalendar.getErrorMessage	
+intl	IntlCalendar.getFirstDayOfWeek	
+intl	IntlCalendar.getGreatestMinimum	$field
+intl	IntlCalendar.getKeywordValuesForLocale	$keyword,$locale,$onlyCommon
+intl	IntlCalendar.getLeastMaximum	$field
+intl	IntlCalendar.getLocale	$type
+intl	IntlCalendar.getMaximum	$field
+intl	IntlCalendar.getMinimalDaysInFirstWeek	
+intl	IntlCalendar.getMinimum	$field
+intl	IntlCalendar.getNow	
+intl	IntlCalendar.getRepeatedWallTimeOption	
+intl	IntlCalendar.getSkippedWallTimeOption	
+intl	IntlCalendar.getTime	
+intl	IntlCalendar.getTimeZone	
+intl	IntlCalendar.getType	
+intl	IntlCalendar.getWeekendTransition	$dayOfWeek
+intl	IntlCalendar.inDaylightTime	
+intl	IntlCalendar.isEquivalentTo	$other
+intl	IntlCalendar.isLenient	
+intl	IntlCalendar.isWeekend	$timestamp
+intl	IntlCalendar.roll	$field,$value
+intl	IntlCalendar.PS_UNRESERVE_PREFIX_isSet	$field
+intl	IntlCalendar.set	$year,$month,$dayOfMonth,$hour,$minute,$second
+intl	IntlCalendar.set	$field,$value
+intl	IntlCalendar.setFirstDayOfWeek	$dayOfWeek
+intl	IntlCalendar.setLenient	$lenient
+intl	IntlCalendar.setRepeatedWallTimeOption	$option
+intl	IntlCalendar.setSkippedWallTimeOption	$option
+intl	IntlCalendar.setTime	$timestamp
+intl	IntlCalendar.setTimeZone	$timezone
+intl	IntlCalendar.toDateTime	
+intl	IntlCalendar.setMinimalDaysInFirstWeek	$days
+intl	IntlCalendar.setDate	$year,$month,$dayOfMonth
+intl	IntlCalendar.setDateTime	$year,$month,$dayOfMonth,$hour,$minute,$second
+intl	IntlIterator.current	
+intl	IntlIterator.key	
+intl	IntlIterator.next	
+intl	IntlIterator.rewind	
+intl	IntlIterator.valid	
+intl	IntlTimeZone.__construct	
+intl	IntlTimeZone.countEquivalentIDs	$timezoneId
+intl	IntlTimeZone.createDefault	
+intl	IntlTimeZone.createEnumeration	$countryOrRawOffset
+intl	IntlTimeZone.createTimeZone	$timezoneId
+intl	IntlTimeZone.createTimeZoneIDEnumeration	$type,$region,$rawOffset
+intl	IntlTimeZone.fromDateTimeZone	$timezone
+intl	IntlTimeZone.getCanonicalID	$timezoneId,$isSystemId
+intl	IntlTimeZone.getDisplayName	$dst,$style,$locale
+intl	IntlTimeZone.getDSTSavings	
+intl	IntlTimeZone.getEquivalentID	$timezoneId,$offset
+intl	IntlTimeZone.getErrorCode	
+intl	IntlTimeZone.getErrorMessage	
+intl	IntlTimeZone.getGMT	
+intl	IntlTimeZone.getID	
+intl	IntlTimeZone.getOffset	$timestamp,$local,$rawOffset,$dstOffset
+intl	IntlTimeZone.getRawOffset	
+intl	IntlTimeZone.getRegion	$timezoneId
+intl	IntlTimeZone.getTZDataVersion	
+intl	IntlTimeZone.getUnknown	
+intl	IntlTimeZone.getWindowsID	$timezoneId
+intl	IntlTimeZone.getIDForWindowsID	$timezoneId,$region
+intl	IntlTimeZone.hasSameRules	$other
+intl	IntlTimeZone.toDateTimeZone	
+intl	IntlTimeZone.useDaylightTime	
+intl	IntlTimeZone.getIanaID	$timezoneId
+intl	collator_create	$locale
+intl	collator_compare	$object,$string1,$string2
+intl	collator_get_attribute	$object,$attribute
+intl	collator_set_attribute	$object,$attribute,$value
+intl	collator_get_strength	$object
+intl	collator_set_strength	$object,$strength
+intl	collator_sort	$object,$array,$flags
+intl	collator_sort_with_sort_keys	$object,$array,$sort_flags
+intl	collator_asort	$object,$array,$flags
+intl	collator_get_locale	$object,$type
+intl	collator_get_error_code	$object
+intl	collator_get_error_message	$object
+intl	collator_get_sort_key	$object,$string,$arg3
+intl	numfmt_create	$locale,$style,$pattern
+intl	numfmt_format	$formatter,$num,$type
+intl	numfmt_parse	$formatter,$string,$type,$offset
+intl	numfmt_format_currency	$formatter,$amount,$currency
+intl	numfmt_parse_currency	$formatter,$string,$currency,$offset
+intl	numfmt_set_attribute	$formatter,$attribute,$value
+intl	numfmt_get_attribute	$formatter,$attribute
+intl	numfmt_set_text_attribute	$formatter,$attribute,$value
+intl	numfmt_get_text_attribute	$formatter,$attribute
+intl	numfmt_set_symbol	$formatter,$symbol,$value
+intl	numfmt_get_symbol	$formatter,$symbol
+intl	numfmt_set_pattern	$formatter,$pattern
+intl	numfmt_get_pattern	$formatter
+intl	numfmt_get_locale	$formatter,$type
+intl	numfmt_get_error_code	$formatter
+intl	numfmt_get_error_message	$formatter
+intl	normalizer_normalize	$string,$form
+intl	normalizer_is_normalized	$string,$form
+intl	locale_get_default	
+intl	locale_set_default	$locale
+intl	locale_get_primary_language	$locale
+intl	locale_get_script	$locale
+intl	locale_get_region	$locale
+intl	locale_get_keywords	$locale
+intl	locale_get_display_script	$locale,$displayLocale,$displayLocale
+intl	locale_get_display_region	$locale,$displayLocale,$displayLocale
+intl	locale_get_display_name	$locale,$displayLocale,$displayLocale
+intl	locale_get_display_language	$locale,$displayLocale,$displayLocale
+intl	locale_get_display_variant	$locale,$displayLocale,$displayLocale
+intl	locale_get_display_keyword	$keyword,$displayLocale
+intl	locale_get_display_keyword_value	$locale,$keyword,$displayLocale
+intl	locale_compose	$subtags
+intl	locale_parse	$locale
+intl	locale_get_all_variants	$locale
+intl	locale_filter_matches	$languageTag,$locale,$canonicalize,$canonicalize
+intl	locale_canonicalize	$locale
+intl	locale_lookup	$languageTag,$locale,$canonicalize,$defaultLocale,$canonicalize,$defaultLocale
+intl	locale_accept_from_http	$header
+intl	msgfmt_create	$locale,$pattern
+intl	msgfmt_format	$formatter,$values
+intl	msgfmt_format_message	$locale,$pattern,$values
+intl	msgfmt_parse	$formatter,$string
+intl	msgfmt_parse_message	$locale,$pattern,$message
+intl	msgfmt_set_pattern	$formatter,$pattern
+intl	msgfmt_get_pattern	$formatter
+intl	msgfmt_get_locale	$formatter
+intl	msgfmt_get_error_code	$formatter
+intl	msgfmt_get_error_message	$formatter
+intl	datefmt_create	$locale,$dateType,$dateType,$timeType,$timeType,$timezone,$calendar,$pattern
+intl	datefmt_get_datetype	$formatter
+intl	datefmt_get_timetype	$formatter
+intl	datefmt_get_calendar	$formatter
+intl	datefmt_set_calendar	$formatter,$calendar
+intl	datefmt_get_locale	$formatter,$type
+intl	datefmt_get_timezone_id	$formatter
+intl	datefmt_get_calendar_object	$formatter
+intl	datefmt_get_timezone	$formatter
+intl	datefmt_set_timezone_id	$mf,$zone
+intl	datefmt_set_timezone	$formatter,$timezone
+intl	datefmt_get_pattern	$formatter
+intl	datefmt_set_pattern	$formatter,$pattern
+intl	datefmt_is_lenient	$formatter
+intl	datefmt_set_lenient	$formatter,$lenient
+intl	datefmt_format	$formatter,$formatter,$datetime,$datetime
+intl	datefmt_format_object	$datetime,$format,$locale
+intl	datefmt_parse	$formatter,$string,$offset
+intl	datefmt_localtime	$formatter,$string,$offset
+intl	datefmt_get_error_code	$formatter
+intl	datefmt_get_error_message	$formatter
+intl	grapheme_strlen	$string
+intl	grapheme_strpos	$haystack,$needle,$offset,$locale
+intl	grapheme_stripos	$haystack,$needle,$offset,$locale
+intl	grapheme_strrpos	$haystack,$needle,$offset,$locale
+intl	grapheme_strripos	$haystack,$needle,$offset,$locale
+intl	grapheme_substr	$string,$offset,$length,$locale
+intl	grapheme_strrev	$string
+intl	grapheme_strstr	$haystack,$needle,$beforeNeedle,$locale
+intl	grapheme_stristr	$haystack,$needle,$beforeNeedle,$locale
+intl	grapheme_extract	$haystack,$size,$type,$offset,$next
+intl	idn_to_ascii	$domain,$flags,$variant,$idna_info
+intl	idn_to_utf8	$domain,$flags,$variant,$idna_info
+intl	intlcal_create_instance	$timezone,$locale
+intl	intlcal_get_keyword_values_for_locale	$keyword,$locale,$onlyCommon
+intl	intlcal_get_now	
+intl	intlcal_get_available_locales	
+intl	intl_get	$calendar,$field
+intl	intlcal_get_time	$calendar
+intl	intlcal_set_time	$calendar,$timestamp
+intl	intlcal_add	$calendar,$field,$value
+intl	intlcal_set_time_zone	$calendar,$timezone
+intl	intlcal_after	$calendar,$other
+intl	intlcal_before	$calendar,$other
+intl	intlcal_set	$calendar,$year,$month,$dayOfMonth,$hour,$minute,$second
+intl	intlcal_roll	$calendar,$field,$value,$value
+intl	intlcal_clear	$calendar,$field
+intl	intlcal_field_difference	$calendar,$timestamp,$field
+intl	intlcal_get_actual_maximum	$calendar,$field
+intl	intlcal_get_actual_minimum	$calendar,$field
+intl	intlcal_get_day_of_week_type	$calendar,$dayOfWeek
+intl	intlcal_get_first_day_of_week	$calendar
+intl	intlcal_greates_minimum	$calendar,$field
+intl	intlcal_get	$calendar,$field
+intl	intlcal_get_least_maximum	$calendar,$field
+intl	intlcal_get_greatest_minimum	$calendar,$field
+intl	intlcal_get_locale	$calendar,$type
+intl	intcal_get_maximum	$calendar,$field
+intl	intlcal_get_minimal_days_in_first_week	$calendar
+intl	intlcal_get_minimum	$calendar,$field
+intl	intlcal_get_time_zone	$calendar
+intl	intlcal_get_type	$calendar
+intl	intlcal_get_weekend_transition	$calendar,$dayOfWeek
+intl	intlcal_in_daylight_time	$calendar
+intl	intlcal_is_lenient	$calendar
+intl	intlcal_is_set	$calendar,$field
+intl	intlcal_get_maximum	$calendar,$field
+intl	intlcal_is_equivalent_to	$calendar,$other
+intl	intlcal_is_weekend	$calendar,$timestamp
+intl	intlcal_set_first_day_of_week	$calendar,$dayOfWeek
+intl	intlcal_set_lenient	$calendar,$lenient
+intl	intlcal_get_repeated_wall_time_option	$calendar
+intl	intlcal_equals	$calendar,$other
+intl	intlcal_get_skipped_wall_time_option	$calendar
+intl	intlcal_set_repeated_wall_time_option	$calendar,$option
+intl	intlcal_set_skipped_wall_time_option	$calendar,$option
+intl	intlcal_from_date_time	$datetime,$locale
+intl	intlcal_to_date_time	$calendar
+intl	intlcal_get_error_code	$calendar
+intl	intlcal_get_error_message	$calendar
+intl	intltz_count_equivalent_ids	$timezoneId
+intl	intlz_create_default	
+intl	intltz_create_enumeration	$countryOrRawOffset
+intl	intltz_create_time_zone	$timezoneId
+intl	intltz_from_date_time_zone	$timezone
+intl	intltz_get_canonical_id	$timezoneId,$isSystemId
+intl	intltz_get_display_name	$timezone,$dst,$style,$locale
+intl	intltz_get_dst_savings	$timezone
+intl	intltz_get_equivalent_id	$timezoneId,$offset
+intl	intltz_get_error_code	$timezone
+intl	intltz_get_error_message	$timezone
+intl	intltz_getGMT	
+intl	intltz_get_id	$timezone
+intl	intltz_get_offset	$timezone,$timestamp,$local,$rawOffset,$dstOffset
+intl	intltz_get_raw_offset	$timezone
+intl	intltz_get_tz_data_version	
+intl	intltz_has_same_rules	$timezone,$other,$other
+intl	intltz_to_date_time_zone	$timezone
+intl	intltz_use_daylight_time	$timezone
+intl	intlgregcal_create_instance	$timezoneOrYear,$localeOrMonth,$day,$hour,$minute,$second
+intl	intlgregcal_set_gregorian_change	$calendar,$timestamp
+intl	intlgregcal_get_gregorian_change	$calendar
+intl	intlgregcal_is_leap_year	$calendar,$year
+intl	resourcebundle_create	$locale,$bundle,$fallback
+intl	resourcebundle_get	$bundle,$index,$fallback
+intl	resourcebundle_count	$bundle
+intl	resourcebundle_locales	$bundle
+intl	resourcebundle_get_error_code	$bundle
+intl	resourcebundle_get_error_message	$bundle
+intl	transliterator_create	$id,$direction
+intl	transliterator_create_from_rules	$rules,$direction
+intl	transliterator_list_ids	
+intl	transliterator_create_inverse	$transliterator
+intl	transliterator_transliterate	$transliterator,$string,$start,$end
+intl	transliterator_get_error_code	$transliterator
+intl	transliterator_get_error_message	$transliterator
+intl	intl_get_error_code	
+intl	intl_get_error_message	
+intl	intl_is_failure	$errorCode
+intl	intl_error_name	$errorCode
+intl	normalizer_get_raw_decomposition	$string,$form
+intl	intltz_create_default	
+intl	intltz_get_gmt	
+intl	intltz_get_unknown	
+intl	intltz_create_time_zone_id_enumeration	$type,$region,$rawOffset
+intl	intltz_get_region	$timezoneId
+intl	intlcal_set_minimal_days_in_first_week	$calendar,$days
+intl	intltz_get_windows_id	$timezoneId
+intl	intltz_get_id_for_windows_id	$timezoneId,$region
+intl	grapheme_str_split	$string,$length
+intl	intltz_get_iana_id	$timezoneId
+intl	grapheme_levenshtein	$string1,$string2,$insertion_cost,$replacement_cost,$deletion_cost,$locale
+intl	locale_is_right_to_left	$locale
+intl	locale_add_likely_subtags	$locale
+intl	locale_minimize_subtags	$locale
+intl	IntlBreakIterator.__construct	
+intl	IntlBreakIterator.createCharacterInstance	$locale
+intl	IntlBreakIterator.createCodePointInstance	
+intl	IntlBreakIterator.createLineInstance	$locale
+intl	IntlBreakIterator.createSentenceInstance	$locale
+intl	IntlBreakIterator.createTitleInstance	$locale
+intl	IntlBreakIterator.createWordInstance	$locale
+intl	IntlBreakIterator.current	
+intl	IntlBreakIterator.first	
+intl	IntlBreakIterator.following	$offset
+intl	IntlBreakIterator.getErrorCode	
+intl	IntlBreakIterator.getErrorMessage	
+intl	IntlBreakIterator.getLocale	$type
+intl	IntlBreakIterator.getPartsIterator	$type
+intl	IntlBreakIterator.getText	
+intl	IntlBreakIterator.isBoundary	$offset
+intl	IntlBreakIterator.last	
+intl	IntlBreakIterator.next	$offset
+intl	IntlBreakIterator.preceding	$offset
+intl	IntlBreakIterator.previous	
+intl	IntlBreakIterator.setText	$text
+intl	IntlBreakIterator.getIterator	
+intl	IntlRuleBasedBreakIterator.__construct	$rules,$compiled
+intl	IntlRuleBasedBreakIterator.getBinaryRules	
+intl	IntlRuleBasedBreakIterator.getRules	
+intl	IntlRuleBasedBreakIterator.getRuleStatus	
+intl	IntlRuleBasedBreakIterator.getRuleStatusVec	
+intl	IntlPartsIterator.getBreakIterator	
+intl	IntlPartsIterator.getRuleStatus	
+intl	IntlCodePointBreakIterator.getLastCodePoint	
+intl	UConverter.__construct	$destination_encoding,$source_encoding
+intl	UConverter.convert	$str,$reverse
+intl	UConverter.fromUCallback	$reason,$source,$codePoint,$error
+intl	UConverter.getAliases	$name,$name
+intl	UConverter.getAvailable	
+intl	UConverter.getDestinationEncoding	
+intl	UConverter.getDestinationType	
+intl	UConverter.getErrorCode	
+intl	UConverter.getErrorMessage	
+intl	UConverter.getSourceEncoding	
+intl	UConverter.getSourceType	
+intl	UConverter.getStandards	
+intl	UConverter.getSubstChars	
+intl	UConverter.reasonText	$reason,$reason
+intl	UConverter.setDestinationEncoding	$encoding
+intl	UConverter.setSourceEncoding	$encoding
+intl	UConverter.setSubstChars	$chars
+intl	UConverter.toUCallback	$reason,$source,$codeUnits,$error
+intl	UConverter.transcode	$str,$toEncoding,$fromEncoding,$options
+date	strtotime	$datetime,$baseTimestamp
+date	date	$format,$timestamp
+date	idate	$format,$timestamp
+date	gmdate	$format,$timestamp
+date	mktime	$hour,$hour,$minute,$second,$month,$day,$year,$is_dst
+date	gmmktime	$hour,$hour,$minute,$second,$month,$day,$year,$is_dst
+date	checkdate	$month,$day,$year
+date	strftime	$format,$timestamp
+date	gmstrftime	$format,$timestamp
+date	time	
+date	localtime	$timestamp,$associative
+date	getdate	$timestamp
+date	date_create	$datetime,$timezone
+date	date_create_immutable	$datetime,$timezone
+date	date_create_immutable_from_format	$format,$datetime,$timezone
+date	date_create_immutable_from_format	$format,$datetime,$timezone
+date	date_create_from_format	$format,$datetime,$timezone
+date	date_create_from_format	$format,$datetime,$timezone
+date	date_parse	$datetime
+date	date_parse_from_format	$format,$datetime
+date	date_get_last_errors	
+date	date_format	$object,$format
+date	date_modify	$object,$modifier
+date	date_add	$object,$interval
+date	date_sub	$object,$interval
+date	date_timezone_get	$object
+date	date_timezone_set	$object,$timezone
+date	date_offset_get	$object
+date	date_diff	$baseObject,$targetObject,$absolute
+date	date_time_set	$object,$hour,$minute,$second,$microsecond
+date	date_date_set	$object,$year,$month,$day
+date	date_isodate_set	$object,$year,$week,$dayOfWeek
+date	date_timestamp_set	$object,$timestamp
+date	date_timestamp_get	$object
+date	timezone_open	$timezone
+date	timezone_name_get	$object
+date	timezone_name_from_abbr	$abbr,$utcOffset,$isDST
+date	timezone_offset_get	$object,$datetime
+date	timezone_transitions_get	$object,$timestampBegin,$timestampEnd
+date	timezone_location_get	$object
+date	timezone_identifiers_list	$timezoneGroup,$countryCode
+date	timezone_abbreviations_list	
+date	timezone_version_get	
+date	date_interval_create_from_date_string	$datetime
+date	date_interval_format	$object,$format
+date	date_default_timezone_set	$timezoneId
+date	date_default_timezone_get	
+date	date_sunrise	$timestamp,$returnFormat,$latitude,$longitude,$zenith,$utcOffset
+date	date_sunset	$timestamp,$returnFormat,$latitude,$longitude,$zenith,$utcOffset
+date	date_sun_info	$timestamp,$latitude,$longitude
+date	DateTimeInterface.diff	$targetObject,$absolute
+date	DateTimeInterface.format	$format
+date	DateTimeInterface.getOffset	
+date	DateTimeInterface.getTimestamp	
+date	DateTimeInterface.getTimezone	
+date	DateTimeInterface.__wakeup	
+date	DateTimeInterface.__serialize	
+date	DateTimeInterface.__unserialize	$data
+date	DateTimeInterface.getMicrosecond	
+date	DateTimeImmutable.__construct	$datetime,$timezone
+date	DateTimeImmutable.__construct	$datetime,$timezone
+date	DateTimeImmutable.add	$interval
+date	DateTimeImmutable.createFromFormat	$format,$datetime,$timezone
+date	DateTimeImmutable.createFromFormat	$format,$datetime,$timezone
+date	DateTimeImmutable.createFromMutable	$object
+date	DateTimeImmutable.getLastErrors	
+date	DateTimeImmutable.modify	$modifier
+date	DateTimeImmutable.modify	$modifier
+date	DateTimeImmutable.__set_state	$array
+date	DateTimeImmutable.setDate	$year,$month,$day
+date	DateTimeImmutable.setISODate	$year,$week,$dayOfWeek
+date	DateTimeImmutable.setTime	$hour,$minute,$second,$microsecond
+date	DateTimeImmutable.setTimestamp	$timestamp
+date	DateTimeImmutable.setTimezone	$timezone
+date	DateTimeImmutable.sub	$interval
+date	DateTimeImmutable.diff	$targetObject,$absolute
+date	DateTimeImmutable.format	$format
+date	DateTimeImmutable.getOffset	
+date	DateTimeImmutable.getTimestamp	
+date	DateTimeImmutable.getTimezone	
+date	DateTimeImmutable.__wakeup	
+date	DateTimeImmutable.createFromInterface	$object
+date	DateTimeImmutable.createFromInterface	$object
+date	DateTimeImmutable.__serialize	
+date	DateTimeImmutable.__unserialize	$data
+date	DateTimeImmutable.createFromTimestamp	$timestamp
+date	DateTimeImmutable.getMicrosecond	
+date	DateTimeImmutable.setMicrosecond	$microsecond
+date	DateTime.__construct	$datetime,$timezone
+date	DateTime.__construct	$datetime,$timezone
+date	DateTime.__wakeup	
+date	DateTime.format	$format
+date	DateTime.modify	$modifier
+date	DateTime.modify	$modifier
+date	DateTime.add	$interval
+date	DateTime.createFromImmutable	$object
+date	DateTime.sub	$interval
+date	DateTime.getTimezone	
+date	DateTime.setTimezone	$timezone
+date	DateTime.getOffset	
+date	DateTime.setTime	$hour,$minute,$second,$microsecond
+date	DateTime.setDate	$year,$month,$day
+date	DateTime.setISODate	$year,$week,$dayOfWeek
+date	DateTime.setTimestamp	$timestamp
+date	DateTime.getTimestamp	
+date	DateTime.diff	$targetObject,$absolute
+date	DateTime.createFromFormat	$format,$datetime,$timezone
+date	DateTime.createFromFormat	$format,$datetime,$timezone
+date	DateTime.getLastErrors	
+date	DateTime.__set_state	$array
+date	DateTime.createFromInterface	$object
+date	DateTime.createFromInterface	$object
+date	DateTime.__serialize	
+date	DateTime.__unserialize	$data
+date	DateTime.createFromTimestamp	$timestamp
+date	DateTime.getMicrosecond	
+date	DateTime.setMicrosecond	$microsecond
+date	DateTimeZone.__construct	$timezone
+date	DateTimeZone.getName	
+date	DateTimeZone.getLocation	
+date	DateTimeZone.getOffset	$datetime
+date	DateTimeZone.getTransitions	$timestampBegin,$timestampEnd,$timestampBegin,$timestampEnd
+date	DateTimeZone.listAbbreviations	
+date	DateTimeZone.listIdentifiers	$timezoneGroup,$countryCode
+date	DateTimeZone.__wakeup	
+date	DateTimeZone.__set_state	$array
+date	DateTimeZone.__serialize	
+date	DateTimeZone.__unserialize	$data
+date	DateInterval.__construct	$duration
+date	DateInterval.__construct	$duration
+date	DateInterval.format	$format
+date	DateInterval.createFromDateString	$datetime
+date	DateInterval.createFromDateString	$datetime
+date	DateInterval.__wakeup	
+date	DateInterval.__set_state	$array
+date	DateInterval.__serialize	
+date	DateInterval.__unserialize	$data
+date	DatePeriod.__construct	$start,$interval,$end,$options
+date	DatePeriod.__construct	$start,$interval,$recurrences,$options
+date	DatePeriod.__construct	$isostr,$options
+date	DatePeriod.__construct	$isostr,$options
+date	DatePeriod.getDateInterval	
+date	DatePeriod.getEndDate	
+date	DatePeriod.getStartDate	
+date	DatePeriod.__set_state	$array
+date	DatePeriod.__wakeup	
+date	DatePeriod.getRecurrences	
+date	DatePeriod.getIterator	
+date	DatePeriod.__serialize	
+date	DatePeriod.__unserialize	$data
+date	DatePeriod.createFromISO8601String	$specification,$options
+date	Duration.__construct	
+date	Duration.__unserialize	$data
+date	Duration.fromSeconds	$seconds,$nanoseconds
+date	Duration.fromNanoseconds	$nanoseconds
+date	Duration.fromMicroseconds	$microseconds
+date	Duration.fromMilliseconds	$milliseconds
+date	Duration.fromMinutes	$minutes
+date	Duration.fromHours	$hours
+date	Duration.fromIso8601DurationString	$specification
+date	Duration.negate	
+date	Duration.absolute	
+date	Duration.add	$duration
+date	Duration.sub	$duration
+date	Duration.multiplyBy	$factor
+date	Duration.divideBy	$divisor
+date	Duration.compare	$a,$b
+gd	gd_info	
+gd	imagearc	$image,$center_x,$center_y,$width,$height,$start_angle,$end_angle,$color
+gd	imageellipse	$image,$center_x,$center_y,$width,$height,$color
+gd	imagechar	$image,$font,$x,$y,$char,$color
+gd	imagecharup	$image,$font,$x,$y,$char,$color
+gd	imagecolorat	$image,$x,$y
+gd	imagecolorallocate	$image,$red,$green,$blue
+gd	imagepalettecopy	$dst,$src
+gd	imagecreatefromstring	$data
+gd	imagecolorclosest	$image,$red,$green,$blue
+gd	imagecolorclosesthwb	$image,$red,$green,$blue
+gd	imagecolordeallocate	$image,$color
+gd	imagecolorresolve	$image,$red,$green,$blue
+gd	imagecolorexact	$image,$red,$green,$blue
+gd	imagecolorset	$image,$color,$red,$green,$blue,$alpha
+gd	imagecolortransparent	$image,$color
+gd	imagecolorstotal	$image
+gd	imagecolorsforindex	$image,$color
+gd	imagecopy	$dst_image,$src_image,$dst_x,$dst_y,$src_x,$src_y,$src_width,$src_height
+gd	imagecopymerge	$dst_image,$src_image,$dst_x,$dst_y,$src_x,$src_y,$src_width,$src_height,$pct
+gd	imagecopymergegray	$dst_image,$src_image,$dst_x,$dst_y,$src_x,$src_y,$src_width,$src_height,$pct
+gd	imagecopyresized	$dst_image,$src_image,$dst_x,$dst_y,$src_x,$src_y,$dst_width,$dst_height,$src_width,$src_height
+gd	imagecreate	$width,$height
+gd	imagecreatetruecolor	$width,$height
+gd	imageistruecolor	$image
+gd	imagetruecolortopalette	$image,$dither,$num_colors
+gd	imagesetthickness	$image,$thickness
+gd	imagefilledarc	$image,$center_x,$center_y,$width,$height,$start_angle,$end_angle,$color,$style
+gd	imagefilledellipse	$image,$center_x,$center_y,$width,$height,$color
+gd	imagealphablending	$image,$enable
+gd	imagesavealpha	$image,$enable
+gd	imagecolorallocatealpha	$image,$red,$green,$blue,$alpha
+gd	imagecolorresolvealpha	$image,$red,$green,$blue,$alpha
+gd	imagecolorclosestalpha	$image,$red,$green,$blue,$alpha
+gd	imagecolorexactalpha	$image,$red,$green,$blue,$alpha
+gd	imagecopyresampled	$dst_image,$src_image,$dst_x,$dst_y,$src_x,$src_y,$dst_width,$dst_height,$src_width,$src_height
+gd	imagerotate	$image,$angle,$background_color,$ignore_transparent
+gd	imageantialias	$image,$enable
+gd	imagesettile	$image,$tile
+gd	imagesetbrush	$image,$brush
+gd	imagesetstyle	$image,$style
+gd	imagecreatefrompng	$filename
+gd	imagecreatefromavif	$filename
+gd	imagecreatefromgif	$filename
+gd	imagecreatefromjpeg	$filename
+gd	imagecreatefromwbmp	$filename
+gd	imagecreatefromwebp	$filename
+gd	imagecreatefromxbm	$filename
+gd	imagecreatefromxpm	$filename
+gd	imagecreatefromgd	$filename
+gd	imagecreatefromgd2	$filename
+gd	imagecreatefromgd2part	$filename,$x,$y,$width,$height
+gd	imagepng	$image,$file,$quality,$filters
+gd	imagewebp	$image,$file,$quality
+gd	imagegif	$image,$file
+gd	imagejpeg	$image,$file,$quality
+gd	imagewbmp	$image,$file,$foreground_color
+gd	imagegd	$image,$file
+gd	imagegd2	$image,$file,$chunk_size,$mode
+gd	imagedestroy	$image
+gd	imagegammacorrect	$image,$input_gamma,$output_gamma
+gd	imagefill	$image,$x,$y,$color
+gd	imagefilledpolygon	$image,$points,$num_points_or_color,$color
+gd	imagefilledpolygon	$image,$points,$color
+gd	imagefilledrectangle	$image,$x1,$y1,$x2,$y2,$color
+gd	imagefilltoborder	$image,$x,$y,$border_color,$color
+gd	imagefontwidth	$font
+gd	imagefontheight	$font
+gd	imageinterlace	$image,$enable
+gd	imageline	$image,$x1,$y1,$x2,$y2,$color
+gd	imageloadfont	$filename
+gd	imagepolygon	$image,$points,$num_points_or_color,$color,$color
+gd	imagerectangle	$image,$x1,$y1,$x2,$y2,$color
+gd	imagesetpixel	$image,$x,$y,$color
+gd	imagestring	$image,$font,$x,$y,$string,$color
+gd	imagestringup	$image,$font,$x,$y,$string,$color
+gd	imagesx	$image
+gd	imagesy	$image
+gd	imagedashedline	$image,$x1,$y1,$x2,$y2,$color
+gd	imagettfbbox	$size,$angle,$font_filename,$string,$options
+gd	imagettftext	$image,$size,$angle,$x,$y,$color,$font_filename,$text,$options
+gd	imageftbbox	$size,$angle,$font_filename,$string,$options
+gd	imagefttext	$image,$size,$angle,$x,$y,$color,$font_filename,$text,$options
+gd	imagepsloadfont	$filename
+gd	imagepsfreefont	$font_index
+gd	imagepsencodefont	$font_index,$encodingfile
+gd	imagepsextendfont	$font_index,$extend
+gd	imagepsslantfont	$font_index,$slant
+gd	imagepstext	$image,$text,$font_index,$size,$foreground,$background,$x,$y,$space,$tightness,$angle,$antialias_steps
+gd	imagepsbbox	$text,$font,$size
+gd	imagetypes	
+gd	jpeg2wbmp	$jpegname,$wbmpname,$dest_height,$dest_width,$threshold
+gd	png2wbmp	$pngname,$wbmpname,$dest_height,$dest_width,$threshold
+gd	image2wbmp	$image,$filename,$threshold
+gd	imagelayereffect	$image,$effect
+gd	imagecolormatch	$image1,$image2
+gd	imagexbm	$image,$filename,$foreground_color
+gd	imagefilter	$image,$filter,$arg1,$arg2,$arg3,$arg4,$args
+gd	imageconvolution	$image,$matrix,$divisor,$offset
+gd	imageresolution	$image,$resolution_x,$resolution_y
+gd	imagesetclip	$image,$x1,$y1,$x2,$y2
+gd	imagegetclip	$image
+gd	imageopenpolygon	$image,$points,$num_points_or_color,$color,$color
+gd	imagecreatefrombmp	$filename
+gd	imagebmp	$image,$file,$compressed
+gd	imagecreatefromtga	$filename
+gd	imagegrabscreen	
+gd	imagegrabwindow	$handle,$client_area
+gd	imagegetinterpolation	$image
+gd	imageavif	$image,$file,$quality,$speed
+gd	imageaffine	$image,$affine,$clip
+gd	imageaffinematrixconcat	$matrix1,$matrix2
+gd	imageaffinematrixget	$type,$options,$options
+gd	imagecrop	$image,$rectangle
+gd	imagecropauto	$image,$mode,$threshold,$color
+gd	imageflip	$image,$mode
+gd	imagepalettetotruecolor	$image
+gd	imagescale	$image,$width,$height,$mode
+gd	imagesetinterpolation	$image,$method
+gd	GdImage.__construct	
+gd	GdImage.__clone	
+bcmath	bcadd	$num1,$num2,$scale
+bcmath	bcsub	$num1,$num2,$scale
+bcmath	bcmul	$num1,$num2,$scale
+bcmath	bcdiv	$num1,$num2,$scale
+bcmath	bcdiv	$num1,$num2,$scale
+bcmath	bcmod	$num1,$num2,$scale
+bcmath	bcmod	$num1,$num2,$scale
+bcmath	bcpow	$num,$exponent,$scale
+bcmath	bcsqrt	$num,$scale
+bcmath	bcscale	$scale,$scale
+bcmath	bccomp	$num1,$num2,$scale
+bcmath	bcpowmod	$num,$exponent,$modulus,$scale
+bcmath	bcfloor	$num
+bcmath	bcceil	$num
+bcmath	bcround	$num,$precision,$mode
+bcmath	bcdivmod	$num1,$num2,$scale
+bcmath	Number.__construct	$num
+bcmath	Number.add	$num,$scale
+bcmath	Number.sub	$num,$scale
+bcmath	Number.mul	$num,$scale
+bcmath	Number.div	$num,$scale
+bcmath	Number.mod	$num,$scale
+bcmath	Number.divmod	$num,$scale
+bcmath	Number.powmod	$exponent,$modulus,$scale
+bcmath	Number.pow	$exponent,$scale
+bcmath	Number.sqrt	$scale
+bcmath	Number.floor	
+bcmath	Number.ceil	
+bcmath	Number.round	$precision,$mode
+bcmath	Number.compare	$num,$scale
+bcmath	Number.__toString	
+bcmath	Number.__serialize	
+bcmath	Number.__unserialize	$data
+enchant	enchant_broker_init	
+enchant	enchant_broker_free	$broker
+enchant	enchant_broker_get_error	$broker
+enchant	enchant_broker_set_dict_path	$broker,$type,$path
+enchant	enchant_broker_get_dict_path	$broker,$type
+enchant	enchant_broker_list_dicts	$broker
+enchant	enchant_broker_request_dict	$broker,$tag
+enchant	enchant_broker_request_pwl_dict	$broker,$filename
+enchant	enchant_broker_free_dict	$dictionary
+enchant	enchant_broker_dict_exists	$broker,$tag
+enchant	enchant_broker_set_ordering	$broker,$tag,$ordering
+enchant	enchant_broker_describe	$broker
+enchant	enchant_dict_check	$dictionary,$word
+enchant	enchant_dict_suggest	$dictionary,$word
+enchant	enchant_dict_add_to_personal	$dictionary,$word
+enchant	enchant_dict_add_to_session	$dictionary,$word
+enchant	enchant_dict_add	$dictionary,$word
+enchant	enchant_dict_is_in_session	$dictionary,$word
+enchant	enchant_dict_store_replacement	$dictionary,$misspelled,$correct
+enchant	enchant_dict_get_error	$dictionary
+enchant	enchant_dict_is_added	$dictionary,$word
+enchant	enchant_dict_describe	$dictionary
+enchant	enchant_dict_quick_check	$dictionary,$word,$suggestions
+enchant	enchant_dict_remove	$dictionary,$word
+enchant	enchant_dict_remove_from_session	$dictionary,$word
+pspell	pspell_new	$language,$spelling,$jargon,$encoding,$mode
+pspell	pspell_new_personal	$filename,$language,$spelling,$jargon,$encoding,$mode
+pspell	pspell_new_config	$config
+pspell	pspell_check	$dictionary,$word
+pspell	pspell_suggest	$dictionary,$word
+pspell	pspell_store_replacement	$dictionary,$misspelled,$correct
+pspell	pspell_add_to_personal	$dictionary,$word
+pspell	pspell_add_to_session	$dictionary,$word
+pspell	pspell_clear_session	$dictionary
+pspell	pspell_save_wordlist	$dictionary
+pspell	pspell_config_create	$language,$spelling,$jargon,$encoding
+pspell	pspell_config_runtogether	$config,$allow
+pspell	pspell_config_mode	$config,$mode
+pspell	pspell_config_ignore	$config,$min_length
+pspell	pspell_config_personal	$config,$filename
+pspell	pspell_config_dict_dir	$config,$directory
+pspell	pspell_config_data_dir	$config,$directory
+pspell	pspell_config_repl	$config,$filename
+pspell	pspell_config_save_repl	$config,$save
+calendar	jdtogregorian	$julian_day
+calendar	gregoriantojd	$month,$day,$year
+calendar	jdtojulian	$julian_day
+calendar	juliantojd	$month,$day,$year
+calendar	jdtojewish	$julian_day,$hebrew,$flags
+calendar	jewishtojd	$month,$day,$year
+calendar	jdtofrench	$julian_day
+calendar	frenchtojd	$month,$day,$year
+calendar	jddayofweek	$julian_day,$mode
+calendar	jdmonthname	$julian_day,$mode
+calendar	easter_date	$year,$mode
+calendar	easter_days	$year,$mode
+calendar	unixtojd	$timestamp
+calendar	jdtounix	$julian_day
+calendar	cal_to_jd	$calendar,$month,$day,$year
+calendar	cal_from_jd	$julian_day,$calendar
+calendar	cal_days_in_month	$calendar,$month,$year
+calendar	cal_info	$calendar
+iconv	iconv	$from_encoding,$to_encoding,$string
+iconv	ob_iconv_handler	$contents,$status
+iconv	iconv_get_encoding	$type
+iconv	iconv_set_encoding	$type,$encoding
+iconv	iconv_strlen	$string,$encoding
+iconv	iconv_substr	$string,$offset,$length,$encoding
+iconv	iconv_strpos	$haystack,$needle,$offset,$encoding
+iconv	iconv_strrpos	$haystack,$needle,$encoding
+iconv	iconv_mime_encode	$field_name,$field_value,$options
+iconv	iconv_mime_decode	$string,$mode,$encoding
+iconv	iconv_mime_decode_headers	$headers,$mode,$encoding
+ctype	ctype_alnum	$text
+ctype	ctype_alpha	$text
+ctype	ctype_cntrl	$text
+ctype	ctype_digit	$text
+ctype	ctype_lower	$text
+ctype	ctype_graph	$text
+ctype	ctype_print	$text
+ctype	ctype_punct	$text
+ctype	ctype_space	$text
+ctype	ctype_upper	$text
+ctype	ctype_xdigit	$text
+gettext	textdomain	$domain
+gettext	_	$message
+gettext	gettext	$message
+gettext	dgettext	$domain,$message
+gettext	dcgettext	$domain,$message,$category
+gettext	bindtextdomain	$domain,$directory
+gettext	ngettext	$singular,$plural,$count
+gettext	dngettext	$domain,$singular,$plural,$count
+gettext	dcngettext	$domain,$singular,$plural,$count,$category
+gettext	bind_textdomain_codeset	$domain,$codeset
+SPL	EmptyIterator.current	
+SPL	EmptyIterator.next	
+SPL	EmptyIterator.key	
+SPL	EmptyIterator.valid	
+SPL	EmptyIterator.rewind	
+SPL	CallbackFilterIterator.__construct	$iterator,$callback
+SPL	CallbackFilterIterator.accept	
+SPL	RecursiveCallbackFilterIterator.__construct	$iterator,$callback
+SPL	RecursiveCallbackFilterIterator.hasChildren	
+SPL	RecursiveCallbackFilterIterator.getChildren	
+SPL	RecursiveIterator.hasChildren	
+SPL	RecursiveIterator.getChildren	
+SPL	RecursiveIteratorIterator.__construct	$iterator,$mode,$flags
+SPL	RecursiveIteratorIterator.rewind	
+SPL	RecursiveIteratorIterator.valid	
+SPL	RecursiveIteratorIterator.key	
+SPL	RecursiveIteratorIterator.current	
+SPL	RecursiveIteratorIterator.next	
+SPL	RecursiveIteratorIterator.getDepth	
+SPL	RecursiveIteratorIterator.getSubIterator	$level
+SPL	RecursiveIteratorIterator.getInnerIterator	
+SPL	RecursiveIteratorIterator.beginIteration	
+SPL	RecursiveIteratorIterator.endIteration	
+SPL	RecursiveIteratorIterator.callHasChildren	
+SPL	RecursiveIteratorIterator.callGetChildren	
+SPL	RecursiveIteratorIterator.beginChildren	
+SPL	RecursiveIteratorIterator.endChildren	
+SPL	RecursiveIteratorIterator.nextElement	
+SPL	RecursiveIteratorIterator.setMaxDepth	$maxDepth
+SPL	RecursiveIteratorIterator.getMaxDepth	
+SPL	OuterIterator.getInnerIterator	
+SPL	IteratorIterator.__construct	$iterator,$class
+SPL	IteratorIterator.getInnerIterator	
+SPL	IteratorIterator.rewind	
+SPL	IteratorIterator.valid	
+SPL	IteratorIterator.key	
+SPL	IteratorIterator.current	
+SPL	IteratorIterator.next	
+SPL	FilterIterator.accept	
+SPL	FilterIterator.__construct	$iterator
+SPL	FilterIterator.rewind	
+SPL	FilterIterator.valid	
+SPL	FilterIterator.key	
+SPL	FilterIterator.current	
+SPL	FilterIterator.next	
+SPL	FilterIterator.getInnerIterator	
+SPL	RecursiveFilterIterator.__construct	$iterator
+SPL	RecursiveFilterIterator.hasChildren	
+SPL	RecursiveFilterIterator.getChildren	
+SPL	ParentIterator.accept	
+SPL	ParentIterator.__construct	$iterator
+SPL	ParentIterator.hasChildren	
+SPL	ParentIterator.getChildren	
+SPL	SeekableIterator.seek	$offset
+SPL	LimitIterator.__construct	$iterator,$offset,$limit
+SPL	LimitIterator.rewind	
+SPL	LimitIterator.valid	
+SPL	LimitIterator.key	
+SPL	LimitIterator.current	
+SPL	LimitIterator.next	
+SPL	LimitIterator.seek	$offset
+SPL	LimitIterator.getPosition	
+SPL	LimitIterator.getInnerIterator	
+SPL	CachingIterator.__construct	$iterator,$flags
+SPL	CachingIterator.rewind	
+SPL	CachingIterator.valid	
+SPL	CachingIterator.key	
+SPL	CachingIterator.current	
+SPL	CachingIterator.next	
+SPL	CachingIterator.hasNext	
+SPL	CachingIterator.__toString	
+SPL	CachingIterator.getInnerIterator	
+SPL	CachingIterator.getFlags	
+SPL	CachingIterator.setFlags	$flags
+SPL	CachingIterator.offsetGet	$key
+SPL	CachingIterator.offsetSet	$key,$value
+SPL	CachingIterator.offsetUnset	$key
+SPL	CachingIterator.offsetExists	$key
+SPL	CachingIterator.getCache	
+SPL	CachingIterator.count	
+SPL	RecursiveCachingIterator.__construct	$iterator,$flags
+SPL	RecursiveCachingIterator.hasChildren	
+SPL	RecursiveCachingIterator.getChildren	
+SPL	NoRewindIterator.__construct	$iterator
+SPL	NoRewindIterator.rewind	
+SPL	NoRewindIterator.valid	
+SPL	NoRewindIterator.key	
+SPL	NoRewindIterator.current	
+SPL	NoRewindIterator.next	
+SPL	NoRewindIterator.getInnerIterator	
+SPL	AppendIterator.__construct	
+SPL	AppendIterator.append	$iterator
+SPL	AppendIterator.rewind	
+SPL	AppendIterator.valid	
+SPL	AppendIterator.key	
+SPL	AppendIterator.current	
+SPL	AppendIterator.next	
+SPL	AppendIterator.getInnerIterator	
+SPL	AppendIterator.getIteratorIndex	
+SPL	AppendIterator.getArrayIterator	
+SPL	InfiniteIterator.__construct	$iterator
+SPL	InfiniteIterator.next	
+SPL	RegexIterator.__construct	$iterator,$pattern,$mode,$flags,$pregFlags
+SPL	RegexIterator.accept	
+SPL	RegexIterator.getMode	
+SPL	RegexIterator.setMode	$mode
+SPL	RegexIterator.getFlags	
+SPL	RegexIterator.setFlags	$flags
+SPL	RegexIterator.getRegex	
+SPL	RegexIterator.getPregFlags	
+SPL	RegexIterator.setPregFlags	$pregFlags
+SPL	RecursiveRegexIterator.__construct	$iterator,$pattern,$mode,$flags,$pregFlags
+SPL	RecursiveRegexIterator.hasChildren	
+SPL	RecursiveRegexIterator.getChildren	
+SPL	RecursiveTreeIterator.__construct	$iterator,$flags,$cachingIteratorFlags,$mode
+SPL	RecursiveTreeIterator.rewind	
+SPL	RecursiveTreeIterator.valid	
+SPL	RecursiveTreeIterator.key	
+SPL	RecursiveTreeIterator.current	
+SPL	RecursiveTreeIterator.next	
+SPL	RecursiveTreeIterator.beginIteration	
+SPL	RecursiveTreeIterator.endIteration	
+SPL	RecursiveTreeIterator.callHasChildren	
+SPL	RecursiveTreeIterator.callGetChildren	
+SPL	RecursiveTreeIterator.beginChildren	
+SPL	RecursiveTreeIterator.endChildren	
+SPL	RecursiveTreeIterator.nextElement	
+SPL	RecursiveTreeIterator.getPrefix	
+SPL	RecursiveTreeIterator.setPostfix	$postfix
+SPL	RecursiveTreeIterator.setPrefixPart	$part,$value
+SPL	RecursiveTreeIterator.getEntry	
+SPL	RecursiveTreeIterator.getPostfix	
+SPL	ArrayObject.__construct	$array,$flags,$iteratorClass
+SPL	ArrayObject.offsetExists	$key
+SPL	ArrayObject.offsetGet	$key
+SPL	ArrayObject.offsetSet	$key,$value
+SPL	ArrayObject.offsetUnset	$key
+SPL	ArrayObject.append	$value
+SPL	ArrayObject.getArrayCopy	
+SPL	ArrayObject.count	
+SPL	ArrayObject.getFlags	
+SPL	ArrayObject.setFlags	$flags
+SPL	ArrayObject.asort	$flags
+SPL	ArrayObject.ksort	$flags
+SPL	ArrayObject.uasort	$callback
+SPL	ArrayObject.uksort	$callback
+SPL	ArrayObject.natsort	
+SPL	ArrayObject.natcasesort	
+SPL	ArrayObject.unserialize	$data
+SPL	ArrayObject.serialize	
+SPL	ArrayObject.__debugInfo	
+SPL	ArrayObject.__serialize	
+SPL	ArrayObject.__unserialize	$data
+SPL	ArrayObject.getIterator	
+SPL	ArrayObject.exchangeArray	$array
+SPL	ArrayObject.setIteratorClass	$iteratorClass
+SPL	ArrayObject.getIteratorClass	
+SPL	ArrayIterator.__construct	$array,$flags,$iterator_class
+SPL	ArrayIterator.offsetExists	$key
+SPL	ArrayIterator.offsetGet	$key
+SPL	ArrayIterator.offsetSet	$key,$value
+SPL	ArrayIterator.offsetUnset	$key
+SPL	ArrayIterator.append	$value
+SPL	ArrayIterator.getArrayCopy	
+SPL	ArrayIterator.count	
+SPL	ArrayIterator.getFlags	
+SPL	ArrayIterator.setFlags	$flags
+SPL	ArrayIterator.asort	$flags
+SPL	ArrayIterator.ksort	$flags
+SPL	ArrayIterator.uasort	$callback
+SPL	ArrayIterator.uksort	$callback
+SPL	ArrayIterator.natsort	
+SPL	ArrayIterator.natcasesort	
+SPL	ArrayIterator.unserialize	$data
+SPL	ArrayIterator.serialize	
+SPL	ArrayIterator.rewind	
+SPL	ArrayIterator.current	
+SPL	ArrayIterator.key	
+SPL	ArrayIterator.next	
+SPL	ArrayIterator.valid	
+SPL	ArrayIterator.seek	$offset
+SPL	ArrayIterator.__debugInfo	
+SPL	ArrayIterator.__serialize	
+SPL	ArrayIterator.__unserialize	$data
+SPL	RecursiveArrayIterator.hasChildren	
+SPL	RecursiveArrayIterator.getChildren	
+SPL	RecursiveArrayIterator.key	
+SPL	SplFileInfo.__construct	$filename
+SPL	SplFileInfo.getPath	
+SPL	SplFileInfo.getFilename	
+SPL	SplFileInfo.getExtension	
+SPL	SplFileInfo.getBasename	$suffix
+SPL	SplFileInfo.getPathname	
+SPL	SplFileInfo.getPerms	
+SPL	SplFileInfo.getInode	
+SPL	SplFileInfo.getSize	
+SPL	SplFileInfo.getOwner	
+SPL	SplFileInfo.getGroup	
+SPL	SplFileInfo.getATime	
+SPL	SplFileInfo.getMTime	
+SPL	SplFileInfo.getCTime	
+SPL	SplFileInfo.getType	
+SPL	SplFileInfo.isWritable	
+SPL	SplFileInfo.isReadable	
+SPL	SplFileInfo.isExecutable	
+SPL	SplFileInfo.isFile	
+SPL	SplFileInfo.isDir	
+SPL	SplFileInfo.isLink	
+SPL	SplFileInfo.getLinkTarget	
+SPL	SplFileInfo.getRealPath	
+SPL	SplFileInfo.getFileInfo	$class
+SPL	SplFileInfo.getPathInfo	$class
+SPL	SplFileInfo.openFile	$mode,$useIncludePath,$context
+SPL	SplFileInfo.setFileClass	$class
+SPL	SplFileInfo.setInfoClass	$class
+SPL	SplFileInfo.__toString	
+SPL	SplFileInfo._bad_state_ex	
+SPL	SplFileInfo.__wakeup	
+SPL	SplFileInfo.__debugInfo	
+SPL	DirectoryIterator.__construct	$directory
+SPL	DirectoryIterator.isDot	
+SPL	DirectoryIterator.rewind	
+SPL	DirectoryIterator.valid	
+SPL	DirectoryIterator.key	
+SPL	DirectoryIterator.current	
+SPL	DirectoryIterator.next	
+SPL	DirectoryIterator.seek	$offset
+SPL	FilesystemIterator.__construct	$directory,$flags
+SPL	FilesystemIterator.rewind	
+SPL	FilesystemIterator.next	
+SPL	FilesystemIterator.key	
+SPL	FilesystemIterator.current	
+SPL	FilesystemIterator.getFlags	
+SPL	FilesystemIterator.setFlags	$flags,$flags
+SPL	RecursiveDirectoryIterator.__construct	$directory,$flags
+SPL	RecursiveDirectoryIterator.hasChildren	$allowLinks
+SPL	RecursiveDirectoryIterator.getChildren	
+SPL	RecursiveDirectoryIterator.getSubPath	
+SPL	RecursiveDirectoryIterator.getSubPathname	
+SPL	RecursiveDirectoryIterator.rewind	
+SPL	RecursiveDirectoryIterator.next	
+SPL	RecursiveDirectoryIterator.key	
+SPL	RecursiveDirectoryIterator.current	
+SPL	GlobIterator.__construct	$pattern,$flags
+SPL	GlobIterator.count	
+SPL	SplFileObject.__construct	$filename,$mode,$useIncludePath,$context
+SPL	SplFileObject.rewind	
+SPL	SplFileObject.eof	
+SPL	SplFileObject.valid	
+SPL	SplFileObject.fgets	
+SPL	SplFileObject.fread	$length
+SPL	SplFileObject.fgetcsv	$separator,$enclosure,$escape
+SPL	SplFileObject.fputcsv	$fields,$separator,$enclosure,$escape,$eol
+SPL	SplFileObject.setCsvControl	$separator,$enclosure,$escape
+SPL	SplFileObject.getCsvControl	
+SPL	SplFileObject.flock	$operation,$wouldBlock
+SPL	SplFileObject.fflush	
+SPL	SplFileObject.ftell	
+SPL	SplFileObject.fseek	$offset,$whence
+SPL	SplFileObject.fgetc	
+SPL	SplFileObject.fpassthru	
+SPL	SplFileObject.fgetss	$allowable_tags
+SPL	SplFileObject.fscanf	$format,$vars
+SPL	SplFileObject.fwrite	$data,$length
+SPL	SplFileObject.fstat	
+SPL	SplFileObject.ftruncate	$size
+SPL	SplFileObject.current	
+SPL	SplFileObject.key	
+SPL	SplFileObject.next	
+SPL	SplFileObject.setFlags	$flags
+SPL	SplFileObject.getFlags	
+SPL	SplFileObject.setMaxLineLen	$maxLength
+SPL	SplFileObject.getMaxLineLen	
+SPL	SplFileObject.hasChildren	
+SPL	SplFileObject.getChildren	
+SPL	SplFileObject.seek	$line
+SPL	SplFileObject.getCurrentLine	
+SPL	SplFileObject.__toString	
+SPL	SplTempFileObject.__construct	$maxMemory
+SPL	SplDoublyLinkedList.add	$index,$value
+SPL	SplDoublyLinkedList.pop	
+SPL	SplDoublyLinkedList.shift	
+SPL	SplDoublyLinkedList.push	$value
+SPL	SplDoublyLinkedList.unshift	$value
+SPL	SplDoublyLinkedList.top	
+SPL	SplDoublyLinkedList.bottom	
+SPL	SplDoublyLinkedList.count	
+SPL	SplDoublyLinkedList.isEmpty	
+SPL	SplDoublyLinkedList.setIteratorMode	$mode
+SPL	SplDoublyLinkedList.getIteratorMode	
+SPL	SplDoublyLinkedList.offsetExists	$index
+SPL	SplDoublyLinkedList.offsetGet	$index
+SPL	SplDoublyLinkedList.offsetSet	$index,$value
+SPL	SplDoublyLinkedList.offsetUnset	$index
+SPL	SplDoublyLinkedList.rewind	
+SPL	SplDoublyLinkedList.current	
+SPL	SplDoublyLinkedList.key	
+SPL	SplDoublyLinkedList.next	
+SPL	SplDoublyLinkedList.prev	
+SPL	SplDoublyLinkedList.valid	
+SPL	SplDoublyLinkedList.unserialize	$data
+SPL	SplDoublyLinkedList.serialize	
+SPL	SplDoublyLinkedList.__debugInfo	
+SPL	SplDoublyLinkedList.__serialize	
+SPL	SplDoublyLinkedList.__unserialize	$data
+SPL	SplQueue.enqueue	$value
+SPL	SplQueue.dequeue	
+SPL	SplQueue.setIteratorMode	$mode
+SPL	SplStack.setIteratorMode	$mode
+SPL	SplHeap.extract	
+SPL	SplHeap.insert	$value
+SPL	SplHeap.top	
+SPL	SplHeap.count	
+SPL	SplHeap.isEmpty	
+SPL	SplHeap.rewind	
+SPL	SplHeap.current	
+SPL	SplHeap.key	
+SPL	SplHeap.next	
+SPL	SplHeap.valid	
+SPL	SplHeap.recoverFromCorruption	
+SPL	SplHeap.compare	$value1,$value2
+SPL	SplHeap.isCorrupted	
+SPL	SplHeap.__debugInfo	
+SPL	SplHeap.__serialize	
+SPL	SplHeap.__unserialize	$data
+SPL	SplMinHeap.compare	$value1,$value2
+SPL	SplMinHeap.extract	
+SPL	SplMinHeap.insert	$value
+SPL	SplMinHeap.top	
+SPL	SplMinHeap.count	
+SPL	SplMinHeap.isEmpty	
+SPL	SplMinHeap.rewind	
+SPL	SplMinHeap.current	
+SPL	SplMinHeap.key	
+SPL	SplMinHeap.next	
+SPL	SplMinHeap.valid	
+SPL	SplMinHeap.recoverFromCorruption	
+SPL	SplMaxHeap.compare	$value1,$value2
+SPL	SplPriorityQueue.compare	$priority1,$priority2
+SPL	SplPriorityQueue.insert	$value,$priority
+SPL	SplPriorityQueue.setExtractFlags	$flags
+SPL	SplPriorityQueue.top	
+SPL	SplPriorityQueue.extract	
+SPL	SplPriorityQueue.count	
+SPL	SplPriorityQueue.isEmpty	
+SPL	SplPriorityQueue.rewind	
+SPL	SplPriorityQueue.current	
+SPL	SplPriorityQueue.key	
+SPL	SplPriorityQueue.next	
+SPL	SplPriorityQueue.valid	
+SPL	SplPriorityQueue.recoverFromCorruption	
+SPL	SplPriorityQueue.isCorrupted	
+SPL	SplPriorityQueue.getExtractFlags	
+SPL	SplPriorityQueue.__debugInfo	
+SPL	SplPriorityQueue.__serialize	
+SPL	SplPriorityQueue.__unserialize	$data
+SPL	SplFixedArray.__construct	$size
+SPL	SplFixedArray.count	
+SPL	SplFixedArray.toArray	
+SPL	SplFixedArray.fromArray	$array,$preserveKeys
+SPL	SplFixedArray.getSize	
+SPL	SplFixedArray.setSize	$size
+SPL	SplFixedArray.offsetExists	$index
+SPL	SplFixedArray.offsetGet	$index
+SPL	SplFixedArray.offsetSet	$index,$value
+SPL	SplFixedArray.offsetUnset	$index
+SPL	SplFixedArray.rewind	
+SPL	SplFixedArray.current	
+SPL	SplFixedArray.key	
+SPL	SplFixedArray.next	
+SPL	SplFixedArray.valid	
+SPL	SplFixedArray.__wakeup	
+SPL	SplFixedArray.__serialize	
+SPL	SplFixedArray.__unserialize	$data
+SPL	SplFixedArray.getIterator	
+SPL	SplFixedArray.jsonSerialize	
+SPL	SplObserver.update	$subject
+SPL	SplSubject.attach	$observer
+SPL	SplSubject.detach	$observer
+SPL	SplSubject.notify	
+SPL	SplObjectStorage.attach	$object,$info
+SPL	SplObjectStorage.detach	$object
+SPL	SplObjectStorage.contains	$object
+SPL	SplObjectStorage.addAll	$storage
+SPL	SplObjectStorage.removeAll	$storage
+SPL	SplObjectStorage.removeAllExcept	$storage
+SPL	SplObjectStorage.getInfo	
+SPL	SplObjectStorage.setInfo	$info
+SPL	SplObjectStorage.count	$mode
+SPL	SplObjectStorage.rewind	
+SPL	SplObjectStorage.valid	
+SPL	SplObjectStorage.key	
+SPL	SplObjectStorage.current	
+SPL	SplObjectStorage.next	
+SPL	SplObjectStorage.unserialize	$data
+SPL	SplObjectStorage.serialize	
+SPL	SplObjectStorage.offsetExists	$object
+SPL	SplObjectStorage.offsetSet	$object,$info
+SPL	SplObjectStorage.offsetUnset	$object
+SPL	SplObjectStorage.offsetGet	$object
+SPL	SplObjectStorage.getHash	$object
+SPL	SplObjectStorage.__serialize	
+SPL	SplObjectStorage.__unserialize	$data
+SPL	SplObjectStorage.__debugInfo	
+SPL	SplObjectStorage.seek	$offset
+SPL	MultipleIterator.__construct	$flags,$flags
+SPL	MultipleIterator.getFlags	
+SPL	MultipleIterator.setFlags	$flags
+SPL	MultipleIterator.attachIterator	$iterator,$info
+SPL	MultipleIterator.detachIterator	$iterator
+SPL	MultipleIterator.containsIterator	$iterator
+SPL	MultipleIterator.countIterators	
+SPL	MultipleIterator.rewind	
+SPL	MultipleIterator.valid	
+SPL	MultipleIterator.key	
+SPL	MultipleIterator.current	
+SPL	MultipleIterator.next	
+SPL	MultipleIterator.__debugInfo	
+SPL	spl_classes	
+SPL	spl_autoload	$class,$file_extensions
+SPL	spl_autoload_extensions	$file_extensions
+SPL	spl_autoload_register	$callback,$throw,$prepend
+SPL	spl_autoload_unregister	$callback
+SPL	spl_autoload_functions	
+SPL	spl_autoload_call	$class
+SPL	class_parents	$object_or_class,$autoload
+SPL	class_implements	$object_or_class,$autoload
+SPL	spl_object_hash	$object
+SPL	iterator_to_array	$iterator,$preserve_keys
+SPL	iterator_count	$iterator
+SPL	iterator_apply	$iterator,$callback,$args
+SPL	class_uses	$object_or_class,$autoload
+SPL	spl_object_id	$object
+standard	PS_UNRESERVE_PREFIX___halt_compiler	
+standard	hex2bin	$string
+standard	http_response_code	$response_code
+standard	PS_UNRESERVE_PREFIX_array	$_
+standard	PS_UNRESERVE_PREFIX_list	$var1,$_
+standard	PS_UNRESERVE_PREFIX_die	$status
+standard	PS_UNRESERVE_PREFIX_exit	$status
+standard	PS_UNRESERVE_PREFIX_empty	$var
+standard	PS_UNRESERVE_PREFIX_isset	$var,$_
+standard	PS_UNRESERVE_PREFIX_unset	$var,$_
+standard	PS_UNRESERVE_PREFIX_eval	$code
+standard	Generator.rewind	
+standard	Generator.valid	
+standard	Generator.current	
+standard	Generator.key	
+standard	Generator.next	
+standard	Generator.send	$value
+standard	Generator.PS_UNRESERVE_PREFIX_throw	$exception
+standard	Generator.getReturn	
+standard	Generator.__wakeup	
+standard	Generator.__debugInfo	
+standard	object.__construct	
+standard	object.__destruct	
+standard	object.__call	$name,$arguments
+standard	object.__callStatic	$name,$arguments
+standard	object.__get	$name
+standard	object.__set	$name,$value
+standard	object.__isset	$name
+standard	object.__unset	$name
+standard	object.__sleep	
+standard	object.__wakeup	
+standard	object.__toString	
+standard	object.__invoke	
+standard	object.__debugInfo	
+standard	object.__set_state	$an_array
+standard	object.__clone	
+standard	object.__serialize	
+standard	object.__unserialize	$data
+standard	dl	$extension_filename
+standard	cli_set_process_title	$title
+standard	cli_get_process_title	
+standard	is_iterable	$value
+standard	utf8_encode	$string
+standard	utf8_decode	$string
+standard	error_clear_last	
+standard	sapi_windows_cp_get	$kind
+standard	sapi_windows_cp_set	$codepage
+standard	sapi_windows_cp_conv	$in_codepage,$out_codepage,$subject
+standard	sapi_windows_cp_is_utf8	
+standard	sapi_windows_vt100_support	$stream,$enable
+standard	sapi_windows_set_ctrl_handler	$handler,$add
+standard	sapi_windows_generate_ctrl_event	$event,$pid
+standard	password_get_info	$hash
+standard	password_hash	$password,$algo,$options
+standard	password_needs_rehash	$hash,$algo,$options
+standard	password_verify	$password,$hash
+standard	password_algos	
+standard	php_user_filter.filter	$in,$out,$consumed,$closing
+standard	php_user_filter.onCreate	
+standard	php_user_filter.onClose	
+standard	php_user_filter.seek	$offset,$whence,$chain
+standard	Directory.close	$dir_handle
+standard	Directory.rewind	$dir_handle
+standard	Directory.read	$dir_handle
+standard	constant	$name
+standard	bin2hex	$string
+standard	sleep	$seconds
+standard	usleep	$microseconds
+standard	time_nanosleep	$seconds,$nanoseconds
+standard	time_sleep_until	$timestamp
+standard	strptime	$timestamp,$format
+standard	flush	
+standard	wordwrap	$string,$width,$break,$cut_long_words
+standard	htmlspecialchars	$string,$flags,$encoding,$double_encode
+standard	htmlentities	$string,$flags,$encoding,$double_encode
+standard	html_entity_decode	$string,$flags,$encoding
+standard	htmlspecialchars_decode	$string,$flags
+standard	get_html_translation_table	$table,$flags,$encoding
+standard	sha1	$string,$binary
+standard	sha1_file	$filename,$binary
+standard	md5	$string,$binary
+standard	md5_file	$filename,$binary
+standard	crc32	$string
+standard	iptcparse	$iptc_block
+standard	iptcembed	$iptc_data,$filename,$spool
+standard	getimagesize	$filename,$image_info
+standard	image_type_to_mime_type	$image_type
+standard	image_type_to_extension	$image_type,$include_dot
+standard	phpinfo	$flags
+standard	phpversion	$extension
+standard	phpcredits	$flags
+standard	php_logo_guid	
+standard	php_real_logo_guid	
+standard	php_egg_logo_guid	
+standard	zend_logo_guid	
+standard	php_sapi_name	
+standard	php_uname	$mode
+standard	php_ini_scanned_files	
+standard	php_ini_loaded_file	
+standard	strnatcmp	$string1,$string2
+standard	strnatcasecmp	$string1,$string2
+standard	substr_count	$haystack,$needle,$offset,$length
+standard	strspn	$string,$characters,$offset,$length
+standard	strcspn	$string,$characters,$offset,$length
+standard	strtok	$string,$token,$token
+standard	strtoupper	$string
+standard	strtolower	$string
+standard	strpos	$haystack,$needle,$offset
+standard	stripos	$haystack,$needle,$offset
+standard	strrpos	$haystack,$needle,$offset
+standard	strripos	$haystack,$needle,$offset
+standard	strrev	$string
+standard	hebrev	$string,$max_chars_per_line
+standard	hebrevc	$hebrew_text,$max_chars_per_line
+standard	nl2br	$string,$use_xhtml
+standard	basename	$path,$suffix
+standard	dirname	$path,$levels
+standard	pathinfo	$path,$flags
+standard	stripslashes	$string
+standard	stripcslashes	$string
+standard	strstr	$haystack,$needle,$before_needle
+standard	stristr	$haystack,$needle,$before_needle
+standard	strrchr	$haystack,$needle,$before_needle
+standard	str_shuffle	$string
+standard	str_word_count	$string,$format,$characters
+standard	str_split	$string,$length
+standard	strpbrk	$string,$char_list,$characters
+standard	substr_compare	$haystack,$needle,$offset,$length,$case_insensitive
+standard	strcoll	$string1,$string2
+standard	money_format	$format,$number
+standard	substr	$string,$offset,$length
+standard	substr_replace	$string,$replace,$offset,$length
+standard	quotemeta	$string
+standard	ucfirst	$string
+standard	lcfirst	$string
+standard	ucwords	$string,$separators
+standard	strtr	$string,$from,$to
+standard	strtr	$str,$replace_pairs
+standard	addslashes	$string
+standard	addcslashes	$string,$characters
+standard	rtrim	$string,$characters,$characters
+standard	str_replace	$search,$replace,$subject,$count
+standard	str_ireplace	$search,$replace,$subject,$count
+standard	str_repeat	$string,$times
+standard	count_chars	$string,$mode
+standard	chunk_split	$string,$length,$separator
+standard	trim	$string,$characters,$characters
+standard	ltrim	$string,$characters,$characters
+standard	strip_tags	$string,$allowed_tags
+standard	similar_text	$string1,$string2,$percent
+standard	explode	$separator,$string,$limit
+standard	implode	$separator,$array
+standard	join	$separator,$array
+standard	setlocale	$category,$locales,$rest,$rest
+standard	localeconv	
+standard	array_find	$array,$callback
+standard	array_find_key	$array,$callback
+standard	array_any	$array,$callback
+standard	array_all	$array,$callback
+standard	http_get_last_response_headers	
+standard	http_clear_last_response_headers	
+standard	request_parse_body	$options
+standard	fpow	$num,$exponent
+standard	RoundingMode.cases	
+standard	nl_langinfo	$item
+standard	soundex	$string
+standard	levenshtein	$string1,$string2,$insertion_cost,$replacement_cost,$deletion_cost
+standard	chr	$codepoint
+standard	ord	$character
+standard	parse_str	$string,$result,$result
+standard	str_getcsv	$string,$separator,$enclosure,$escape
+standard	str_pad	$string,$length,$pad_string,$pad_type
+standard	chop	$string,$characters,$characters
+standard	strchr	$haystack,$needle,$before_needle
+standard	sprintf	$format,$values,$values
+standard	printf	$format,$values
+standard	vprintf	$format,$values
+standard	vsprintf	$format,$values
+standard	fprintf	$stream,$format,$values
+standard	vfprintf	$stream,$format,$values
+standard	sscanf	$string,$format,$vars
+standard	fscanf	$stream,$format,$vars
+standard	parse_url	$url,$component
+standard	urlencode	$string
+standard	urldecode	$string
+standard	rawurlencode	$string
+standard	rawurldecode	$string
+standard	http_build_query	$data,$numeric_prefix,$arg_separator,$encoding_type
+standard	readlink	$path
+standard	linkinfo	$path
+standard	symlink	$target,$link
+standard	link	$target,$link
+standard	unlink	$filename,$context
+standard	exec	$command,$output,$result_code
+standard	system	$command,$result_code
+standard	escapeshellcmd	$command
+standard	escapeshellarg	$arg
+standard	passthru	$command,$result_code
+standard	shell_exec	$command
+standard	proc_open	$command,$descriptor_spec,$pipes,$cwd,$env_vars,$options
+standard	proc_close	$process
+standard	proc_terminate	$process,$signal
+standard	proc_get_status	$process
+standard	proc_nice	$priority
+standard	getservbyname	$service,$protocol
+standard	getservbyport	$port,$protocol
+standard	getprotobyname	$protocol
+standard	getprotobynumber	$protocol
+standard	getmyuid	
+standard	getmygid	
+standard	getmypid	
+standard	getmyinode	
+standard	getlastmod	
+standard	base64_decode	$string,$strict
+standard	base64_encode	$string
+standard	convert_uuencode	$string
+standard	convert_uudecode	$string
+standard	abs	$num
+standard	ceil	$num
+standard	floor	$num
+standard	round	$num,$precision,$mode,$mode
+standard	sin	$num
+standard	cos	$num
+standard	tan	$num
+standard	asin	$num
+standard	acos	$num
+standard	atan	$num
+standard	atanh	$num
+standard	atan2	$y,$x
+standard	sinh	$num
+standard	cosh	$num
+standard	tanh	$num
+standard	asinh	$num
+standard	acosh	$num
+standard	expm1	$num
+standard	log1p	$num
+standard	pi	
+standard	is_finite	$num
+standard	is_nan	$num
+standard	intdiv	$num1,$num2
+standard	is_infinite	$num
+standard	pow	$num,$exponent
+standard	exp	$num
+standard	log	$num,$base
+standard	log10	$num
+standard	sqrt	$num
+standard	hypot	$x,$y
+standard	deg2rad	$num
+standard	rad2deg	$num
+standard	bindec	$binary_string
+standard	hexdec	$hex_string
+standard	octdec	$octal_string
+standard	decbin	$num
+standard	decoct	$num
+standard	dechex	$num
+standard	base_convert	$num,$from_base,$to_base
+standard	number_format	$num,$decimals,$decimal_separator,$thousands_separator
+standard	fmod	$num1,$num2
+standard	fdiv	$num1,$num2
+standard	inet_ntop	$ip
+standard	inet_pton	$ip
+standard	ip2long	$ip
+standard	long2ip	$ip
+standard	getenv	$varname,$name,$local_only
+standard	putenv	$assignment
+standard	getopt	$short_options,$long_options,$rest_index
+standard	sys_getloadavg	
+standard	microtime	$as_float
+standard	gettimeofday	$as_float
+standard	getrusage	$mode
+standard	uniqid	$prefix,$more_entropy
+standard	quoted_printable_decode	$string
+standard	quoted_printable_encode	$string
+standard	convert_cyr_string	$str,$from,$to
+standard	get_current_user	
+standard	set_time_limit	$seconds
+standard	get_cfg_var	$option
+standard	magic_quotes_runtime	$new_setting
+standard	set_magic_quotes_runtime	$new_setting
+standard	get_magic_quotes_gpc	
+standard	get_magic_quotes_runtime	
+standard	import_request_variables	$types,$prefix
+standard	error_log	$message,$message_type,$destination,$additional_headers
+standard	clamp	$value,$min,$max
+standard	error_get_last	
+standard	call_user_func	$callback,$args
+standard	call_user_func_array	$callback,$args
+standard	call_user_method	$method_name,$obj,$parameter
+standard	call_user_method_array	$method_name,$obj,$params
+standard	forward_static_call	$callback,$args
+standard	forward_static_call_array	$callback,$args
+standard	serialize	$value
+standard	unserialize	$data,$options
+standard	var_dump	$value,$values
+standard	var_dump	$vars
+standard	var_export	$value,$return
+standard	debug_zval_dump	$value,$values,$values
+standard	print_r	$value,$return
+standard	memory_get_usage	$real_usage
+standard	memory_get_peak_usage	$real_usage
+standard	memory_reset_peak_usage	
+standard	register_shutdown_function	$callback,$args
+standard	register_tick_function	$callback,$args
+standard	unregister_tick_function	$callback
+standard	highlight_file	$filename,$return
+standard	show_source	$filename,$return
+standard	highlight_string	$string,$return
+standard	hrtime	$as_number
+standard	php_strip_whitespace	$filename
+standard	ini_get	$option
+standard	ini_get_all	$extension,$details
+standard	ini_set	$option,$value
+standard	ini_alter	$option,$value
+standard	ini_restore	$option
+standard	ini_parse_quantity	$shorthand
+standard	get_include_path	
+standard	set_include_path	$include_path
+standard	restore_include_path	
+standard	setcookie	$name,$value,$expires_or_options,$path,$domain,$secure,$httponly
+standard	setcookie	$name,$value,$options
+standard	setrawcookie	$name,$value,$expires_or_options,$path,$domain,$secure,$httponly
+standard	setrawcookie	$name,$value,$options
+standard	header	$header,$replace,$response_code
+standard	header_remove	$name
+standard	headers_sent	$filename,$line
+standard	headers_list	
+standard	apache_request_headers	
+standard	getallheaders	
+standard	connection_aborted	
+standard	connection_status	
+standard	ignore_user_abort	$enable
+standard	parse_ini_file	$filename,$process_sections,$scanner_mode
+standard	parse_ini_string	$ini_string,$process_sections,$scanner_mode
+standard	is_uploaded_file	$filename
+standard	move_uploaded_file	$from,$to
+standard	net_get_interfaces	
+standard	gethostbyaddr	$ip
+standard	gethostbyname	$hostname
+standard	gethostbynamel	$hostname
+standard	gethostname	
+standard	dns_check_record	$hostname,$type
+standard	checkdnsrr	$hostname,$type
+standard	dns_get_mx	$hostname,$hosts,$weights
+standard	getmxrr	$hostname,$hosts,$weights
+standard	dns_get_record	$hostname,$type,$authoritative_name_servers,$additional_records,$raw
+standard	boolval	$value
+standard	intval	$value,$base
+standard	floatval	$value
+standard	doubleval	$value
+standard	strval	$value
+standard	gettype	$value
+standard	settype	$var,$type
+standard	is_null	$value
+standard	is_resource	$value
+standard	is_bool	$value
+standard	is_long	$value
+standard	is_float	$value
+standard	is_int	$value
+standard	is_integer	$value
+standard	is_double	$value
+standard	is_real	$var
+standard	is_numeric	$value
+standard	is_string	$value
+standard	is_array	$value
+standard	is_object	$value
+standard	is_scalar	$value
+standard	is_callable	$value,$syntax_only,$callable_name
+standard	is_countable	$value
+standard	pclose	$handle
+standard	popen	$command,$mode
+standard	readfile	$filename,$use_include_path,$context
+standard	rewind	$stream
+standard	rmdir	$directory,$context
+standard	umask	$mask
+standard	fclose	$stream
+standard	feof	$stream
+standard	fgetc	$stream
+standard	fgets	$stream,$length
+standard	fgetss	$handle,$length,$allowable_tags
+standard	fread	$stream,$length
+standard	fopen	$filename,$mode,$use_include_path,$context
+standard	fpassthru	$stream
+standard	ftruncate	$stream,$size
+standard	fstat	$stream
+standard	fseek	$stream,$offset,$whence
+standard	ftell	$stream
+standard	fflush	$stream
+standard	fsync	$stream
+standard	fdatasync	$stream
+standard	fwrite	$stream,$data,$length
+standard	fputs	$stream,$data,$length
+standard	mkdir	$directory,$permissions,$recursive,$context
+standard	rename	$from,$to,$context
+standard	copy	$from,$to,$context
+standard	tempnam	$directory,$prefix
+standard	tmpfile	
+standard	file	$filename,$flags,$context
+standard	file_get_contents	$filename,$use_include_path,$context,$offset,$length
+standard	file_put_contents	$filename,$data,$flags,$context
+standard	stream_select	$read,$write,$except,$seconds,$microseconds,$context
+standard	stream_context_create	$options,$params
+standard	stream_context_set_params	$context,$params
+standard	stream_context_get_params	$context
+standard	stream_context_set_option	$context,$wrapper_or_options,$option_name,$value
+standard	stream_context_set_option	$stream_or_context,$options
+standard	stream_context_set_options	$context,$options
+standard	stream_context_get_options	$stream_or_context
+standard	stream_context_get_default	$options
+standard	stream_context_set_default	$options
+standard	stream_filter_prepend	$stream,$filter_name,$mode,$params
+standard	stream_filter_append	$stream,$filter_name,$mode,$params
+standard	stream_filter_remove	$stream_filter
+standard	stream_socket_client	$address,$error_code,$error_message,$timeout,$flags,$context
+standard	stream_socket_server	$address,$error_code,$error_message,$flags,$context
+standard	stream_socket_accept	$socket,$timeout,$peer_name
+standard	stream_socket_get_name	$socket,$remote
+standard	stream_socket_recvfrom	$socket,$length,$flags,$address
+standard	stream_socket_sendto	$socket,$data,$flags,$address
+standard	stream_socket_enable_crypto	$stream,$enable,$crypto_method,$session_stream
+standard	stream_socket_shutdown	$stream,$mode
+standard	stream_socket_pair	$domain,$type,$protocol,$context
+standard	stream_copy_to_stream	$from,$to,$length,$offset,$context
+standard	stream_get_contents	$stream,$length,$offset
+standard	stream_supports_lock	$stream
+standard	fgetcsv	$stream,$length,$separator,$enclosure,$escape
+standard	fputcsv	$stream,$fields,$separator,$enclosure,$escape,$eol
+standard	flock	$stream,$operation,$would_block
+standard	get_meta_tags	$filename,$use_include_path
+standard	stream_set_write_buffer	$stream,$size
+standard	stream_set_read_buffer	$stream,$size
+standard	set_file_buffer	$stream,$size
+standard	set_socket_blocking	$socket,$mode
+standard	stream_set_blocking	$stream,$enable
+standard	socket_set_blocking	$stream,$enable
+standard	stream_get_meta_data	$stream
+standard	stream_get_line	$stream,$length,$ending
+standard	stream_wrapper_register	$protocol,$class,$flags
+standard	stream_register_wrapper	$protocol,$class,$flags
+standard	stream_resolve_include_path	$filename
+standard	stream_wrapper_unregister	$protocol
+standard	stream_wrapper_restore	$protocol
+standard	stream_get_wrappers	
+standard	stream_get_transports	
+standard	stream_is_local	$stream,$context
+standard	get_headers	$url,$associative,$context
+standard	stream_set_timeout	$stream,$seconds,$microseconds,$microseconds
+standard	socket_set_timeout	$stream,$seconds,$microseconds,$microseconds
+standard	socket_get_status	$stream
+standard	realpath	$path
+standard	fnmatch	$pattern,$filename,$flags
+standard	fsockopen	$hostname,$port,$port,$error_code,$error_message,$timeout
+standard	pfsockopen	$hostname,$port,$port,$error_code,$error_message,$timeout
+standard	pack	$format,$values,$values
+standard	unpack	$format,$string,$offset
+standard	get_browser	$user_agent,$return_array
+standard	crypt	$string,$salt
+standard	crypt	$string,$salt
+standard	opendir	$directory,$context
+standard	closedir	$dir_handle
+standard	chdir	$directory
+standard	chroot	$directory
+standard	getcwd	
+standard	rewinddir	$dir_handle
+standard	readdir	$dir_handle
+standard	dir	$directory,$context
+standard	getdir	$directory,$context
+standard	scandir	$directory,$sorting_order,$context
+standard	glob	$pattern,$flags
+standard	fileatime	$filename
+standard	filectime	$filename
+standard	filegroup	$filename
+standard	fileinode	$filename
+standard	filemtime	$filename
+standard	fileowner	$filename
+standard	fileperms	$filename
+standard	filesize	$filename
+standard	filetype	$filename
+standard	file_exists	$filename
+standard	is_writable	$filename
+standard	is_writeable	$filename
+standard	is_readable	$filename
+standard	is_executable	$filename
+standard	is_file	$filename
+standard	is_dir	$filename
+standard	is_link	$filename
+standard	stat	$filename
+standard	lstat	$filename
+standard	chown	$filename,$user
+standard	chgrp	$filename,$group
+standard	lchown	$filename,$user
+standard	lchgrp	$filename,$group
+standard	chmod	$filename,$permissions
+standard	touch	$filename,$mtime,$atime
+standard	clearstatcache	$clear_realpath_cache,$filename
+standard	disk_total_space	$directory
+standard	disk_free_space	$directory
+standard	diskfreespace	$directory
+standard	mail	$to,$subject,$message,$additional_headers,$additional_params
+standard	ezmlm_hash	$addr
+standard	openlog	$prefix,$flags,$facility
+standard	syslog	$priority,$message
+standard	closelog	
+standard	header_register_callback	$callback
+standard	getimagesizefromstring	$string,$image_info
+standard	stream_set_chunk_size	$stream,$size
+standard	define_syslog_variables	
+standard	metaphone	$string,$max_phonemes
+standard	ob_start	$callback,$chunk_size,$flags
+standard	ob_flush	
+standard	ob_clean	
+standard	ob_end_flush	
+standard	ob_end_clean	
+standard	ob_get_flush	
+standard	ob_get_clean	
+standard	ob_get_length	
+standard	ob_get_level	
+standard	ob_get_status	$full_status
+standard	ob_get_contents	
+standard	ob_implicit_flush	$enable
+standard	ob_list_handlers	
+standard	ksort	$array,$flags
+standard	krsort	$array,$flags
+standard	natsort	$array
+standard	natcasesort	$array
+standard	asort	$array,$flags
+standard	arsort	$array,$flags
+standard	sort	$array,$flags
+standard	rsort	$array,$flags
+standard	usort	$array,$callback
+standard	uasort	$array,$callback
+standard	uksort	$array,$callback
+standard	shuffle	$array
+standard	array_walk	$array,$callback,$arg
+standard	array_walk_recursive	$array,$callback,$arg
+standard	count	$value,$mode
+standard	end	$array
+standard	prev	$array
+standard	next	$array
+standard	reset	$array
+standard	current	$array
+standard	key	$array
+standard	min	$value,$values,$values
+standard	max	$value,$values,$values
+standard	in_array	$needle,$haystack,$strict
+standard	array_search	$needle,$haystack,$strict
+standard	extract	$array,$flags,$prefix
+standard	compact	$var_name,$var_names,$var_names
+standard	array_fill	$start_index,$count,$value
+standard	array_fill_keys	$keys,$value
+standard	range	$start,$end,$step
+standard	array_multisort	$array,$sort_order,$sort_flags,$rest
+standard	array_push	$array,$values,$values
+standard	array_pop	$array
+standard	array_shift	$array
+standard	array_unshift	$array,$values,$values
+standard	array_splice	$array,$offset,$length,$replacement
+standard	array_slice	$array,$offset,$length,$preserve_keys
+standard	array_merge	$array,$arrays,$arrays
+standard	array_first	$array
+standard	array_last	$array
+standard	array_merge_recursive	$arr1,$arrays,$arrays
+standard	array_replace	$array,$replacements,$replacements
+standard	array_replace_recursive	$array,$replacements,$replacements
+standard	array_keys	$array,$filter_value,$strict
+standard	array_values	$array
+standard	array_count_values	$array
+standard	array_column	$array,$column_key,$index_key
+standard	array_reverse	$array,$preserve_keys
+standard	array_reduce	$array,$callback,$initial
+standard	array_pad	$array,$length,$value
+standard	array_flip	$array
+standard	array_change_key_case	$array,$case
+standard	array_rand	$array,$num
+standard	array_unique	$array,$flags
+standard	array_intersect	$array,$arrays,$arrays
+standard	array_intersect_key	$array,$arrays,$arrays
+standard	array_intersect_ukey	$array,$array2,$key_compare_func,$rest
+standard	array_uintersect	$array,$array2,$data_compare_func,$rest
+standard	array_intersect_assoc	$array,$arrays,$arrays
+standard	array_uintersect_assoc	$array,$array2,$data_compare_func,$rest
+standard	array_intersect_uassoc	$array,$array2,$key_compare_func,$rest
+standard	array_uintersect_uassoc	$array,$array2,$data_compare_func,$key_compare_func,$rest
+standard	array_diff	$array,$arrays,$arrays
+standard	array_diff_key	$array,$arrays,$arrays
+standard	array_diff_ukey	$array,$array2,$key_compare_func,$rest
+standard	array_udiff	$array,$array2,$data_compare_func,$rest
+standard	array_diff_assoc	$array,$arrays,$arrays
+standard	array_udiff_assoc	$array,$array2,$data_compare_func,$rest
+standard	array_diff_uassoc	$array,$array2,$key_compare_func,$rest
+standard	array_udiff_uassoc	$array,$array2,$data_compare_func,$key_compare_func,$rest
+standard	array_sum	$array
+standard	array_product	$array
+standard	array_filter	$array,$callback,$mode
+standard	array_map	$callback,$array,$arrays,$arrays
+standard	array_chunk	$array,$length,$preserve_keys
+standard	array_combine	$keys,$values
+standard	array_combine	$keys,$values
+standard	array_key_exists	$key,$array
+standard	array_key_first	$array
+standard	array_key_last	$array
+standard	array_is_list	$array
+standard	pos	$array
+standard	sizeof	$value,$mode
+standard	key_exists	$key,$array
+standard	assert	$assertion,$description
+standard	assert_options	$option,$value
+standard	version_compare	$version1,$version2,$operator
+standard	version_compare	$version1,$version2,$operator
+standard	ftok	$filename,$project_id
+standard	str_rot13	$string
+standard	stream_get_filters	
+standard	stream_isatty	$stream
+standard	stream_filter_register	$filter_name,$class
+standard	stream_bucket_make_writeable	$brigade
+standard	stream_bucket_prepend	$brigade,$bucket
+standard	stream_bucket_append	$brigade,$bucket
+standard	stream_bucket_new	$stream,$buffer
+standard	output_add_rewrite_var	$name,$value
+standard	output_reset_rewrite_vars	
+standard	sys_get_temp_dir	
+standard	realpath_cache_get	
+standard	realpath_cache_size	
+standard	get_mangled_object_vars	$object
+standard	get_debug_type	$value
+standard	get_resource_id	$resource
+standard	StreamException.getErrors	
+standard	StreamPollHandle.__construct	$stream
+standard	StreamPollHandle.getStream	
+standard	StreamPollHandle.isValid	
+standard	stream_clear_errors	
+standard	stream_last_errors	
+standard	stream_socket_get_crypto_status	$stream
+mbstring	mb_convert_case	$string,$mode,$encoding
+mbstring	mb_strtoupper	$string,$encoding
+mbstring	mb_strtolower	$string,$encoding
+mbstring	mb_language	$language
+mbstring	mb_internal_encoding	$encoding
+mbstring	mb_http_input	$type
+mbstring	mb_http_output	$encoding
+mbstring	mb_detect_order	$encoding
+mbstring	mb_substitute_character	$substitute_character
+mbstring	mb_parse_str	$string,$result
+mbstring	mb_parse_str	$string,$result
+mbstring	mb_output_handler	$string,$status
+mbstring	mb_preferred_mime_name	$encoding
+mbstring	mb_strlen	$string,$encoding
+mbstring	mb_strpos	$haystack,$needle,$offset,$encoding
+mbstring	mb_strrpos	$haystack,$needle,$offset,$encoding
+mbstring	mb_stripos	$haystack,$needle,$offset,$encoding
+mbstring	mb_strripos	$haystack,$needle,$offset,$encoding
+mbstring	mb_strstr	$haystack,$needle,$before_needle,$encoding
+mbstring	mb_strrchr	$haystack,$needle,$before_needle,$encoding
+mbstring	mb_stristr	$haystack,$needle,$before_needle,$encoding
+mbstring	mb_strrichr	$haystack,$needle,$before_needle,$encoding
+mbstring	mb_substr_count	$haystack,$needle,$encoding
+mbstring	mb_substr	$string,$start,$length,$encoding
+mbstring	mb_strcut	$string,$start,$length,$encoding
+mbstring	mb_strwidth	$string,$encoding
+mbstring	mb_strimwidth	$string,$start,$width,$trim_marker,$encoding
+mbstring	mb_convert_encoding	$string,$to_encoding,$from_encoding
+mbstring	mb_detect_encoding	$string,$encodings,$strict
+mbstring	mb_list_encodings	
+mbstring	mb_encoding_aliases	$encoding
+mbstring	mb_convert_kana	$string,$mode,$encoding
+mbstring	mb_encode_mimeheader	$string,$charset,$transfer_encoding,$newline,$indent
+mbstring	mb_decode_mimeheader	$string
+mbstring	mb_convert_variables	$to_encoding,$from_encoding,$vars,$var,$vars
+mbstring	mb_encode_numericentity	$string,$map,$encoding,$hex
+mbstring	mb_decode_numericentity	$string,$map,$encoding,$is_hex
+mbstring	mb_send_mail	$to,$subject,$message,$additional_headers,$additional_params
+mbstring	mb_get_info	$type
+mbstring	mb_check_encoding	$value,$encoding
+mbstring	mb_regex_encoding	$encoding
+mbstring	mb_regex_set_options	$options
+mbstring	mb_ereg	$pattern,$string,$matches
+mbstring	mb_eregi	$pattern,$string,$matches
+mbstring	mb_ereg_replace	$pattern,$replacement,$string,$options
+mbstring	mb_ereg_replace_callback	$pattern,$callback,$string,$options
+mbstring	mb_eregi_replace	$pattern,$replacement,$string,$options
+mbstring	mb_split	$pattern,$string,$limit
+mbstring	mb_ereg_match	$pattern,$string,$options
+mbstring	mb_ereg_search	$pattern,$options
+mbstring	mb_ereg_search_pos	$pattern,$options
+mbstring	mb_ereg_search_regs	$pattern,$options
+mbstring	mb_ereg_search_init	$string,$pattern,$options
+mbstring	mb_ereg_search_getregs	
+mbstring	mb_ereg_search_getpos	
+mbstring	mb_ereg_search_setpos	$offset
+mbstring	mbregex_encoding	$encoding
+mbstring	mbereg	$pattern,$string,$registers
+mbstring	mberegi	$pattern,$string,$registers
+mbstring	mbereg_replace	$pattern,$replacement,$string,$option
+mbstring	mberegi_replace	$pattern,$replacement,$string,$option
+mbstring	mbsplit	$pattern,$string,$limit
+mbstring	mbereg_match	$pattern,$string,$option
+mbstring	mbereg_search	$pattern,$option
+mbstring	mbereg_search_pos	$pattern,$option
+mbstring	mbereg_search_regs	$pattern,$option
+mbstring	mbereg_search_init	$string,$pattern,$option
+mbstring	mbereg_search_getregs	
+mbstring	mbereg_search_getpos	
+mbstring	mb_chr	$codepoint,$encoding
+mbstring	mb_ord	$string,$encoding
+mbstring	mb_scrub	$string,$encoding
+mbstring	mbereg_search_setpos	$position
+mbstring	mb_str_split	$string,$length,$encoding
+mbstring	mb_str_pad	$string,$length,$pad_string,$pad_type,$encoding
+mbstring	mb_ucfirst	$string,$encoding
+mbstring	mb_lcfirst	$string,$encoding
+mbstring	mb_trim	$string,$characters,$encoding
+mbstring	mb_ltrim	$string,$characters,$encoding
+mbstring	mb_rtrim	$string,$characters,$encoding
+gmp	gmp_init	$num,$base
+gmp	gmp_intval	$num
+gmp	gmp_random_seed	$seed
+gmp	gmp_strval	$num,$base
+gmp	gmp_add	$num1,$num2
+gmp	gmp_sub	$num1,$num2
+gmp	gmp_mul	$num1,$num2
+gmp	gmp_div_qr	$num1,$num2,$rounding_mode
+gmp	gmp_div_q	$num1,$num2,$rounding_mode
+gmp	gmp_div_r	$num1,$num2,$rounding_mode
+gmp	gmp_div	$num1,$num2,$rounding_mode
+gmp	gmp_mod	$num1,$num2
+gmp	gmp_divexact	$num1,$num2
+gmp	gmp_neg	$num
+gmp	gmp_abs	$num
+gmp	gmp_fact	$num
+gmp	gmp_sqrt	$num
+gmp	gmp_sqrtrem	$num
+gmp	gmp_pow	$num,$exponent
+gmp	gmp_powm	$num,$exponent,$modulus
+gmp	gmp_powm_sec	$num,$exponent,$modulus
+gmp	gmp_perfect_square	$num
+gmp	gmp_prob_prime	$num,$repetitions
+gmp	gmp_random_bits	$bits
+gmp	gmp_random_range	$min,$max
+gmp	gmp_gcd	$num1,$num2
+gmp	gmp_gcdext	$num1,$num2
+gmp	gmp_invert	$num1,$num2
+gmp	gmp_jacobi	$num1,$num2
+gmp	gmp_legendre	$num1,$num2
+gmp	gmp_cmp	$num1,$num2
+gmp	gmp_sign	$num
+gmp	gmp_random	$limiter
+gmp	gmp_and	$num1,$num2
+gmp	gmp_or	$num1,$num2
+gmp	gmp_com	$num
+gmp	gmp_xor	$num1,$num2
+gmp	gmp_setbit	$num,$index,$value
+gmp	gmp_clrbit	$num,$index
+gmp	gmp_scan0	$num1,$start
+gmp	gmp_scan1	$num1,$start
+gmp	gmp_testbit	$num,$index
+gmp	gmp_popcount	$num
+gmp	gmp_hamdist	$num1,$num2
+gmp	gmp_import	$data,$word_size,$flags
+gmp	gmp_export	$num,$word_size,$flags
+gmp	gmp_root	$num,$nth
+gmp	gmp_rootrem	$num,$nth
+gmp	gmp_nextprime	$num
+gmp	gmp_prevprime	$num,$definitely_prime
+gmp	gmp_binomial	$n,$k
+gmp	gmp_kronecker	$num1,$num2
+gmp	gmp_lcm	$num1,$num2
+gmp	gmp_perfect_power	$num
+gmp	GMP.__construct	$num,$base
+gmp	GMP.__serialize	
+gmp	GMP.__unserialize	$data

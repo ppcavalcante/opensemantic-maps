@@ -1,0 +1,3 @@
+rules:
+- {id: exec, languages: [php], severity: INFO, message: x, pattern: exec(...)}
+- {id: strlen-fcc, languages: [php], severity: INFO, message: x, pattern: strlen(...)}

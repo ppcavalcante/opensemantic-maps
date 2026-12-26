@@ -1,0 +1,11 @@
+rules:
+- id: lit-input
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: file_get_contents("php://input")
+- id: inc-lit
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: include "..."

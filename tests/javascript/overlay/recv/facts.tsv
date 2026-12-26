@@ -1,0 +1,8 @@
+#fact	receiver	src/a.ts	this.context.stderr	globalThis.NodeJS.WriteStream,tty.WriteStream,net.Socket,stream.Duplex,stream.Stream,stream.Readable,stream.Writable,events.EventEmitter,globalThis.NodeJS.EventEmitter
+#file	-	src/a.ts	1
+#file	-	src/b.ts	1
+#file	-	src/c.ts	1
+globalThis.NodeJS.WriteStream.write	call	src/a.ts	5
+globalThis.NodeJS.WriteStream.write	call	src/a.ts	6
+globalThis.NodeJS.WriteStream.write	call	src/a.ts	7
+globalThis.NodeJS.WriteStream.write	call	src/c.ts	5

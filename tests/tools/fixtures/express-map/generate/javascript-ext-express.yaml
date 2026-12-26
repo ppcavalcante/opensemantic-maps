@@ -1,0 +1,16 @@
+# A fixture Express map for the generator (express-map slice 3, E17-E24, C78 (2)): entries on
+# the committed Express surface, one or two per claimed shape. The labels are fixture labels for
+# exercising the forms, not classification decisions (those are slices 7-10). The file is named
+# for the map's stem, so its rule ids carry `poi-javascript-ext-express-` (C45).
+lang: javascript
+surface: coverage/javascript-ext-express-api-surface.txt
+entries:
+  - {api: express.Request.body, role: source, facet: http-request}
+  - {api: express.Request.headers, roles: [{role: source, facet: http-request}, {role: source, facet: network}]}
+  - {api: express.Response.json, role: sink, facet: html-render, args: [0]}
+  - {api: express.IRouter.get, role: entrypoint, facet: http-handler}
+  - {api: express.Application.get, role: entrypoint, facet: http-handler}
+  - {api: express.IRoute.get, role: entrypoint, facet: http-handler}
+  - {api: express.Router, role: entrypoint, facet: http-handler}
+  - {api: express.json, role: sink, facet: deserialize}
+  - {api: express.static, role: sink, facet: file-read, args: [0]}

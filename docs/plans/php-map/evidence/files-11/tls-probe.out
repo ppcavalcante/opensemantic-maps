@@ -1,0 +1,21 @@
+== (1) ftp_ssl_connect to a listener with a self-signed certificate (CN probe.invalid)
+ftp_ssl_connect returned: FTP\Connection
+ftp_login returned: true
+  server got: AUTH TLS
+  server handshake: done
+  server got: PBSZ 0
+  server got: PROT P
+  server got: USER probe
+  server got: PASS <hidden>
+  server got: QUIT
+== (2) fsockopen with udp://, unix://, tls:// and ssl://
+udp:// listener received: ping-udp
+unix:// listener received: ping-unix
+fsockopen tls:// with the default context: false
+fsockopen ssl:// with the default context: false
+fsockopen tls:// after stream_context_set_default(verify_peer false): false
+stream_socket_client tls:// after the same: read hello
+  server connection 0: handshake failed: error:0A000418:SSL routines::tlsv1 alert unknown ca
+  server connection 1: handshake failed: error:0A000418:SSL routines::tlsv1 alert unknown ca
+  server connection 2: handshake failed: error:0A000418:SSL routines::tlsv1 alert unknown ca
+  server connection 3: handshake done

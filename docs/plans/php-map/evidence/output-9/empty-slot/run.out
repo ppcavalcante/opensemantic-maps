@@ -1,0 +1,3 @@
+slot {"points":[[4,"language-print"],[5,"standard-printf"],[6,"standard-exec"]],"errors":[]}
+lead {"points":[[4,"language-print"]],"errors":[]}
+noslot {"points":[[3,"language-echo"],[4,"language-print"],[7,"language-echo"]],"errors":[]}

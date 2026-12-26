@@ -1,0 +1,25 @@
+# A generator emits, for an id t.m, `<holder>.m(...)` for every JDK field whose
+# type= is t (or a JDK subtype): a static field by its qualified name (and simple
+# name for java.lang); an inherited instance field by name, `this.` or `super.`,
+# inside a class whose written supertype declares it.
+rules:
+  - id: holder-call
+    languages: [java]
+    severity: INFO
+    message: holder-call
+    pattern-either:
+      - pattern: java.lang.System.out.println(...)
+      - pattern: System.out.println(...)
+      - pattern: java.lang.System.err.println(...)
+      - pattern: System.err.println(...)
+      - pattern: java.util.concurrent.TimeUnit.SECONDS.toNanos(...)
+      - patterns:
+          - pattern-inside: |
+              class $C extends java.io.FilterOutputStream { ... }
+          - pattern-either:
+              - pattern: out.write(...)
+              - pattern: this.out.write(...)
+              - pattern: super.out.write(...)
+              - pattern: out.flush(...)
+              - pattern: this.out.flush(...)
+              - pattern: super.out.flush(...)

@@ -1,0 +1,9 @@
+freshrss: oracle bind sites 179 (PDO.PDOStatement.bindValue, PDO.PDOStatement.execute); name-only matches 146, on an oracle bind site 140
+  +overlay: sink/sql functions 79; on sink-sanitizer --facet sql 79; of those holding PDO.PDO.prepare 52; holding a bound value 49 by the oracle's type, 49 by name only (would leave the list as sanitizer/escape-sql)
+  map: sink/sql functions 3; on sink-sanitizer --facet sql 3; of those holding PDO.PDO.prepare 1; holding a bound value 0 by the oracle's type, 0 by name only (would leave the list as sanitizer/escape-sql)
+cacti: oracle bind sites 1 (PDO.PDOStatement.execute); name-only matches 13, on an oracle bind site 0
+  +overlay: sink/sql functions 8; on sink-sanitizer --facet sql 8; of those holding PDO.PDO.prepare 2; holding a bound value 0 by the oracle's type, 3 by name only (would leave the list as sanitizer/escape-sql)
+    by name only: lib/database.php:576 db_execute_prepared (bind lines 662)
+    by name only: lib/package.php:170 get_packager_metadata (bind lines 176)
+    by name only: lib/package.php:68 save_packager_metadata (bind lines 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85)
+  map: sink/sql functions 2; on sink-sanitizer --facet sql 2; of those holding PDO.PDO.prepare 0; holding a bound value 0 by the oracle's type, 0 by name only (would leave the list as sanitizer/escape-sql)

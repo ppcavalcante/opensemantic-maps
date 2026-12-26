@@ -1,0 +1,39 @@
+# GENERATED from maps/go-ext-httprouter.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-config-header--github-com_julienschmidt_httprouter-Router-RedirectFixedPath
+  message: 'config/header: github.com/julienschmidt/httprouter.Router.RedirectFixedPath'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/julienschmidt/httprouter.Router.RedirectFixedPath
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: field
+    since: v1.3.0
+    note: redirects to a cleaned path
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'httprouter.Router{..., RedirectFixedPath: $V, ...}'
+    - pattern: '($X : *httprouter.Router).RedirectFixedPath = $V'
+    - pattern: '($X : httprouter.Router).RedirectFixedPath = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := httprouter.New(...)
+            ...
+        - pattern-inside: |
+            $X = httprouter.New(...)
+            ...
+        - pattern-inside: |
+            var $X = httprouter.New(...)
+            ...
+      - pattern: $X.RedirectFixedPath = $V
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...

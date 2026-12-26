@@ -1,0 +1,15 @@
+# The receiver-call, subtype-receiver-call, instance-field-ref and field-write
+# shapes for the ids used.
+rules:
+  - id: foreign-field-receiver
+    languages: [java]
+    severity: INFO
+    message: foreign-field-receiver
+    pattern-either:
+      - pattern: (java.util.List $X).add(...)
+      - pattern: (java.util.List<$A> $X).add(...)
+      - pattern: (java.lang.StringBuilder $X).append(...)
+      - pattern: (StringBuilder $X).append(...)
+      - pattern: (java.nio.ByteBuffer $X).remaining(...)
+      - pattern: (java.awt.Point $X).x
+      - pattern: (java.awt.Point $X).y = $V

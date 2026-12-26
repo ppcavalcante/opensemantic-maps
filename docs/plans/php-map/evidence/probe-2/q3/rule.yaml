@@ -1,0 +1,51 @@
+rules:
+- id: bare
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern-either:
+  - pattern: include $X
+  - pattern: include_once $X
+  - pattern: require $X
+  - pattern: require_once $X
+# L: literal skip only (the JS skip_literal analogue), with constant propagation
+- id: litonly
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-either:
+    - pattern: include $X
+    - pattern: include_once $X
+    - pattern: require $X
+    - pattern: require_once $X
+  - pattern-not: include "..."
+  - pattern-not: include_once "..."
+  - pattern-not: require "..."
+  - pattern-not: require_once "..."
+# D: point only when the operand holds a dynamic part: a variable, or a call other than dirname
+- id: dynamic
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-either:
+    - pattern: include $X
+    - pattern: include_once $X
+    - pattern: require $X
+    - pattern: require_once $X
+  - metavariable-pattern:
+      metavariable: $X
+      pattern-either:
+      - patterns:
+        - pattern: $V
+        - metavariable-regex:
+            metavariable: $V
+            regex: ^\$
+      - patterns:
+        - pattern: $F(...)
+        - metavariable-regex:
+            metavariable: $F
+            regex: (?i)^(?!\\?dirname$)
+      - pattern: $C::$M(...)
+      - pattern: $O->$M(...)

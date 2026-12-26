@@ -1,0 +1,55 @@
+{
+ "_generated": "by build/coverage.py from coverage/go-ext-jwt-api-surface.txt \u2014 do not edit",
+ "lang": "go",
+ "surface": "coverage/go-ext-jwt-api-surface.txt",
+ "summary": {
+  "symbols": 166,
+  "mapped": 33,
+  "excluded": 133,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 1,
+  "packages_done": 1,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "field": {
+   "excluded": 23,
+   "mapped": 1
+  },
+  "func": {
+   "excluded": 14,
+   "mapped": 17
+  },
+  "imethod": {
+   "excluded": 10
+  },
+  "method": {
+   "excluded": 24,
+   "mapped": 14
+  },
+  "type": {
+   "excluded": 20
+  },
+  "var": {
+   "excluded": 42,
+   "mapped": 1
+  }
+ },
+ "packages": {
+  "github.com/golang-jwt/jwt/v5": {
+   "symbols": 166,
+   "mapped": 33,
+   "excluded": 133,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 20,
+    "guard": 7,
+    "sanitizer": 5,
+    "sink": 1
+   }
+  }
+ }
+}

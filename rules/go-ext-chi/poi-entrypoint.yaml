@@ -1,0 +1,1830 @@
+# GENERATED from maps/go-ext-chi.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Mux-Connect
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Mux.Connect'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Mux.Connect
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Mux).Connect(...)'
+    - pattern: '($X : chi.Mux).Connect(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/go-chi/chi/v5"
+          ...
+      - pattern: $X.Connect(...)
+      - pattern-not: chi.Connect(...)
+      - pattern-not: middleware.Connect(...)
+      - pattern-not: '($X : *chi.Router).Connect(...)'
+      - pattern-not: '($X : chi.Router).Connect(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X := chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouter(...)
+            ...
+      - pattern: $X.Connect(...)
+    - pattern: chi.NewMux(...).Connect(...)
+    - pattern: chi.NewMux(...).$M1(...).Connect(...)
+    - pattern: chi.NewMux(...).$M1(...).$M2(...).Connect(...)
+    - pattern: chi.NewRouter(...).Connect(...)
+    - pattern: chi.NewRouter(...).$M1(...).Connect(...)
+    - pattern: chi.NewRouter(...).$M1(...).$M2(...).Connect(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Mux-Delete
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Mux.Delete'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Mux.Delete
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Mux).Delete(...)'
+    - pattern: '($X : chi.Mux).Delete(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/go-chi/chi/v5"
+          ...
+      - pattern: $X.Delete(...)
+      - pattern-not: chi.Delete(...)
+      - pattern-not: middleware.Delete(...)
+      - pattern-not: '($X : *chi.Router).Delete(...)'
+      - pattern-not: '($X : chi.Router).Delete(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X := chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouter(...)
+            ...
+      - pattern: $X.Delete(...)
+    - pattern: chi.NewMux(...).Delete(...)
+    - pattern: chi.NewMux(...).$M1(...).Delete(...)
+    - pattern: chi.NewMux(...).$M1(...).$M2(...).Delete(...)
+    - pattern: chi.NewRouter(...).Delete(...)
+    - pattern: chi.NewRouter(...).$M1(...).Delete(...)
+    - pattern: chi.NewRouter(...).$M1(...).$M2(...).Delete(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Mux-Get
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Mux.Get'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Mux.Get
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Mux).Get(...)'
+    - pattern: '($X : chi.Mux).Get(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/go-chi/chi/v5"
+          ...
+      - pattern: $X.Get(...)
+      - pattern-not: chi.Get(...)
+      - pattern-not: middleware.Get(...)
+      - pattern-not: '($X : *chi.Router).Get(...)'
+      - pattern-not: '($X : chi.Router).Get(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X := chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouter(...)
+            ...
+      - pattern: $X.Get(...)
+    - pattern: chi.NewMux(...).Get(...)
+    - pattern: chi.NewMux(...).$M1(...).Get(...)
+    - pattern: chi.NewMux(...).$M1(...).$M2(...).Get(...)
+    - pattern: chi.NewRouter(...).Get(...)
+    - pattern: chi.NewRouter(...).$M1(...).Get(...)
+    - pattern: chi.NewRouter(...).$M1(...).$M2(...).Get(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Mux-Handle
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Mux.Handle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Mux.Handle
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Mux).Handle(...)'
+    - pattern: '($X : chi.Mux).Handle(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/go-chi/chi/v5"
+          ...
+      - pattern: $X.Handle(...)
+      - pattern-not: chi.Handle(...)
+      - pattern-not: middleware.Handle(...)
+      - pattern-not: '($X : *chi.Router).Handle(...)'
+      - pattern-not: '($X : chi.Router).Handle(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X := chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouter(...)
+            ...
+      - pattern: $X.Handle(...)
+    - pattern: chi.NewMux(...).Handle(...)
+    - pattern: chi.NewMux(...).$M1(...).Handle(...)
+    - pattern: chi.NewMux(...).$M1(...).$M2(...).Handle(...)
+    - pattern: chi.NewRouter(...).Handle(...)
+    - pattern: chi.NewRouter(...).$M1(...).Handle(...)
+    - pattern: chi.NewRouter(...).$M1(...).$M2(...).Handle(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Mux-HandleFunc
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Mux.HandleFunc'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Mux.HandleFunc
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Mux).HandleFunc(...)'
+    - pattern: '($X : chi.Mux).HandleFunc(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/go-chi/chi/v5"
+          ...
+      - pattern: $X.HandleFunc(...)
+      - pattern-not: chi.HandleFunc(...)
+      - pattern-not: middleware.HandleFunc(...)
+      - pattern-not: '($X : *chi.Router).HandleFunc(...)'
+      - pattern-not: '($X : chi.Router).HandleFunc(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X := chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouter(...)
+            ...
+      - pattern: $X.HandleFunc(...)
+    - pattern: chi.NewMux(...).HandleFunc(...)
+    - pattern: chi.NewMux(...).$M1(...).HandleFunc(...)
+    - pattern: chi.NewMux(...).$M1(...).$M2(...).HandleFunc(...)
+    - pattern: chi.NewRouter(...).HandleFunc(...)
+    - pattern: chi.NewRouter(...).$M1(...).HandleFunc(...)
+    - pattern: chi.NewRouter(...).$M1(...).$M2(...).HandleFunc(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Mux-Head
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Mux.Head'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Mux.Head
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Mux).Head(...)'
+    - pattern: '($X : chi.Mux).Head(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/go-chi/chi/v5"
+          ...
+      - pattern: $X.Head(...)
+      - pattern-not: chi.Head(...)
+      - pattern-not: middleware.Head(...)
+      - pattern-not: '($X : *chi.Router).Head(...)'
+      - pattern-not: '($X : chi.Router).Head(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X := chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouter(...)
+            ...
+      - pattern: $X.Head(...)
+    - pattern: chi.NewMux(...).Head(...)
+    - pattern: chi.NewMux(...).$M1(...).Head(...)
+    - pattern: chi.NewMux(...).$M1(...).$M2(...).Head(...)
+    - pattern: chi.NewRouter(...).Head(...)
+    - pattern: chi.NewRouter(...).$M1(...).Head(...)
+    - pattern: chi.NewRouter(...).$M1(...).$M2(...).Head(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Mux-Method
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Mux.Method'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Mux.Method
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Mux).Method(...)'
+    - pattern: '($X : chi.Mux).Method(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/go-chi/chi/v5"
+          ...
+      - pattern: $X.Method(...)
+      - pattern-not: chi.Method(...)
+      - pattern-not: middleware.Method(...)
+      - pattern-not: '($X : *chi.Router).Method(...)'
+      - pattern-not: '($X : chi.Router).Method(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X := chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouter(...)
+            ...
+      - pattern: $X.Method(...)
+    - pattern: chi.NewMux(...).Method(...)
+    - pattern: chi.NewMux(...).$M1(...).Method(...)
+    - pattern: chi.NewMux(...).$M1(...).$M2(...).Method(...)
+    - pattern: chi.NewRouter(...).Method(...)
+    - pattern: chi.NewRouter(...).$M1(...).Method(...)
+    - pattern: chi.NewRouter(...).$M1(...).$M2(...).Method(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Mux-MethodFunc
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Mux.MethodFunc'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Mux.MethodFunc
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Mux).MethodFunc(...)'
+    - pattern: '($X : chi.Mux).MethodFunc(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/go-chi/chi/v5"
+          ...
+      - pattern: $X.MethodFunc(...)
+      - pattern-not: chi.MethodFunc(...)
+      - pattern-not: middleware.MethodFunc(...)
+      - pattern-not: '($X : *chi.Router).MethodFunc(...)'
+      - pattern-not: '($X : chi.Router).MethodFunc(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X := chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouter(...)
+            ...
+      - pattern: $X.MethodFunc(...)
+    - pattern: chi.NewMux(...).MethodFunc(...)
+    - pattern: chi.NewMux(...).$M1(...).MethodFunc(...)
+    - pattern: chi.NewMux(...).$M1(...).$M2(...).MethodFunc(...)
+    - pattern: chi.NewRouter(...).MethodFunc(...)
+    - pattern: chi.NewRouter(...).$M1(...).MethodFunc(...)
+    - pattern: chi.NewRouter(...).$M1(...).$M2(...).MethodFunc(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Mux-Mount
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Mux.Mount'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Mux.Mount
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Mux).Mount(...)'
+    - pattern: '($X : chi.Mux).Mount(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/go-chi/chi/v5"
+          ...
+      - pattern: $X.Mount(...)
+      - pattern-not: chi.Mount(...)
+      - pattern-not: middleware.Mount(...)
+      - pattern-not: '($X : *chi.Router).Mount(...)'
+      - pattern-not: '($X : chi.Router).Mount(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X := chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouter(...)
+            ...
+      - pattern: $X.Mount(...)
+    - pattern: chi.NewMux(...).Mount(...)
+    - pattern: chi.NewMux(...).$M1(...).Mount(...)
+    - pattern: chi.NewMux(...).$M1(...).$M2(...).Mount(...)
+    - pattern: chi.NewRouter(...).Mount(...)
+    - pattern: chi.NewRouter(...).$M1(...).Mount(...)
+    - pattern: chi.NewRouter(...).$M1(...).$M2(...).Mount(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Mux-Options
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Mux.Options'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Mux.Options
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Mux).Options(...)'
+    - pattern: '($X : chi.Mux).Options(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/go-chi/chi/v5"
+          ...
+      - pattern: $X.Options(...)
+      - pattern-not: chi.Options(...)
+      - pattern-not: middleware.Options(...)
+      - pattern-not: '($X : *chi.Router).Options(...)'
+      - pattern-not: '($X : chi.Router).Options(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X := chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouter(...)
+            ...
+      - pattern: $X.Options(...)
+    - pattern: chi.NewMux(...).Options(...)
+    - pattern: chi.NewMux(...).$M1(...).Options(...)
+    - pattern: chi.NewMux(...).$M1(...).$M2(...).Options(...)
+    - pattern: chi.NewRouter(...).Options(...)
+    - pattern: chi.NewRouter(...).$M1(...).Options(...)
+    - pattern: chi.NewRouter(...).$M1(...).$M2(...).Options(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Mux-Patch
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Mux.Patch'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Mux.Patch
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Mux).Patch(...)'
+    - pattern: '($X : chi.Mux).Patch(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/go-chi/chi/v5"
+          ...
+      - pattern: $X.Patch(...)
+      - pattern-not: chi.Patch(...)
+      - pattern-not: middleware.Patch(...)
+      - pattern-not: '($X : *chi.Router).Patch(...)'
+      - pattern-not: '($X : chi.Router).Patch(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X := chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouter(...)
+            ...
+      - pattern: $X.Patch(...)
+    - pattern: chi.NewMux(...).Patch(...)
+    - pattern: chi.NewMux(...).$M1(...).Patch(...)
+    - pattern: chi.NewMux(...).$M1(...).$M2(...).Patch(...)
+    - pattern: chi.NewRouter(...).Patch(...)
+    - pattern: chi.NewRouter(...).$M1(...).Patch(...)
+    - pattern: chi.NewRouter(...).$M1(...).$M2(...).Patch(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Mux-Post
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Mux.Post'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Mux.Post
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Mux).Post(...)'
+    - pattern: '($X : chi.Mux).Post(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/go-chi/chi/v5"
+          ...
+      - pattern: $X.Post(...)
+      - pattern-not: chi.Post(...)
+      - pattern-not: middleware.Post(...)
+      - pattern-not: '($X : *chi.Router).Post(...)'
+      - pattern-not: '($X : chi.Router).Post(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X := chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouter(...)
+            ...
+      - pattern: $X.Post(...)
+    - pattern: chi.NewMux(...).Post(...)
+    - pattern: chi.NewMux(...).$M1(...).Post(...)
+    - pattern: chi.NewMux(...).$M1(...).$M2(...).Post(...)
+    - pattern: chi.NewRouter(...).Post(...)
+    - pattern: chi.NewRouter(...).$M1(...).Post(...)
+    - pattern: chi.NewRouter(...).$M1(...).$M2(...).Post(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Mux-Put
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Mux.Put'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Mux.Put
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Mux).Put(...)'
+    - pattern: '($X : chi.Mux).Put(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/go-chi/chi/v5"
+          ...
+      - pattern: $X.Put(...)
+      - pattern-not: chi.Put(...)
+      - pattern-not: middleware.Put(...)
+      - pattern-not: '($X : *chi.Router).Put(...)'
+      - pattern-not: '($X : chi.Router).Put(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X := chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouter(...)
+            ...
+      - pattern: $X.Put(...)
+    - pattern: chi.NewMux(...).Put(...)
+    - pattern: chi.NewMux(...).$M1(...).Put(...)
+    - pattern: chi.NewMux(...).$M1(...).$M2(...).Put(...)
+    - pattern: chi.NewRouter(...).Put(...)
+    - pattern: chi.NewRouter(...).$M1(...).Put(...)
+    - pattern: chi.NewRouter(...).$M1(...).$M2(...).Put(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Mux-Trace
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Mux.Trace'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Mux.Trace
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Mux).Trace(...)'
+    - pattern: '($X : chi.Mux).Trace(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/go-chi/chi/v5"
+          ...
+      - pattern: $X.Trace(...)
+      - pattern-not: chi.Trace(...)
+      - pattern-not: middleware.Trace(...)
+      - pattern-not: '($X : *chi.Router).Trace(...)'
+      - pattern-not: '($X : chi.Router).Trace(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewMux(...)
+            ...
+        - pattern-inside: |
+            $X := chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            $X = chi.NewRouter(...)
+            ...
+        - pattern-inside: |
+            var $X = chi.NewRouter(...)
+            ...
+      - pattern: $X.Trace(...)
+    - pattern: chi.NewMux(...).Trace(...)
+    - pattern: chi.NewMux(...).$M1(...).Trace(...)
+    - pattern: chi.NewMux(...).$M1(...).$M2(...).Trace(...)
+    - pattern: chi.NewRouter(...).Trace(...)
+    - pattern: chi.NewRouter(...).$M1(...).Trace(...)
+    - pattern: chi.NewRouter(...).$M1(...).$M2(...).Trace(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Router-Connect
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Router.Connect'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Router.Connect
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Router).Connect(...)'
+    - pattern: '($X : chi.Router).Connect(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).With(...)
+            ...
+      - pattern: $X.Connect(...)
+    - pattern: '($Y : *chi.Mux).Group(...).Connect(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).Connect(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).$M2(...).Connect(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).Connect(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).Connect(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).$M2(...).Connect(...)'
+    - pattern: '($Y : *chi.Mux).With(...).Connect(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).Connect(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).$M2(...).Connect(...)'
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Router-Delete
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Router.Delete'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Router.Delete
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Router).Delete(...)'
+    - pattern: '($X : chi.Router).Delete(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).With(...)
+            ...
+      - pattern: $X.Delete(...)
+    - pattern: '($Y : *chi.Mux).Group(...).Delete(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).Delete(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).$M2(...).Delete(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).Delete(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).Delete(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).$M2(...).Delete(...)'
+    - pattern: '($Y : *chi.Mux).With(...).Delete(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).Delete(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).$M2(...).Delete(...)'
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Router-Get
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Router.Get'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Router.Get
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Router).Get(...)'
+    - pattern: '($X : chi.Router).Get(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).With(...)
+            ...
+      - pattern: $X.Get(...)
+    - pattern: '($Y : *chi.Mux).Group(...).Get(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).Get(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).$M2(...).Get(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).Get(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).Get(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).$M2(...).Get(...)'
+    - pattern: '($Y : *chi.Mux).With(...).Get(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).Get(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).$M2(...).Get(...)'
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Router-Handle
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Router.Handle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Router.Handle
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Router).Handle(...)'
+    - pattern: '($X : chi.Router).Handle(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).With(...)
+            ...
+      - pattern: $X.Handle(...)
+    - pattern: '($Y : *chi.Mux).Group(...).Handle(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).Handle(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *chi.Mux).With(...).Handle(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).$M2(...).Handle(...)'
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Router-HandleFunc
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Router.HandleFunc'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Router.HandleFunc
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Router).HandleFunc(...)'
+    - pattern: '($X : chi.Router).HandleFunc(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).With(...)
+            ...
+      - pattern: $X.HandleFunc(...)
+    - pattern: '($Y : *chi.Mux).Group(...).HandleFunc(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).HandleFunc(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).$M2(...).HandleFunc(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).HandleFunc(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).HandleFunc(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).$M2(...).HandleFunc(...)'
+    - pattern: '($Y : *chi.Mux).With(...).HandleFunc(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).HandleFunc(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).$M2(...).HandleFunc(...)'
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Router-Head
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Router.Head'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Router.Head
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Router).Head(...)'
+    - pattern: '($X : chi.Router).Head(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).With(...)
+            ...
+      - pattern: $X.Head(...)
+    - pattern: '($Y : *chi.Mux).Group(...).Head(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).Head(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).$M2(...).Head(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).Head(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).Head(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).$M2(...).Head(...)'
+    - pattern: '($Y : *chi.Mux).With(...).Head(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).Head(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).$M2(...).Head(...)'
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Router-Method
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Router.Method'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Router.Method
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Router).Method(...)'
+    - pattern: '($X : chi.Router).Method(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).With(...)
+            ...
+      - pattern: $X.Method(...)
+    - pattern: '($Y : *chi.Mux).Group(...).Method(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).Method(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).$M2(...).Method(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).Method(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).Method(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).$M2(...).Method(...)'
+    - pattern: '($Y : *chi.Mux).With(...).Method(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).Method(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).$M2(...).Method(...)'
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Router-MethodFunc
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Router.MethodFunc'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Router.MethodFunc
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Router).MethodFunc(...)'
+    - pattern: '($X : chi.Router).MethodFunc(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).With(...)
+            ...
+      - pattern: $X.MethodFunc(...)
+    - pattern: '($Y : *chi.Mux).Group(...).MethodFunc(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).MethodFunc(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).$M2(...).MethodFunc(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).MethodFunc(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).MethodFunc(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).$M2(...).MethodFunc(...)'
+    - pattern: '($Y : *chi.Mux).With(...).MethodFunc(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).MethodFunc(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).$M2(...).MethodFunc(...)'
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Router-Mount
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Router.Mount'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Router.Mount
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Router).Mount(...)'
+    - pattern: '($X : chi.Router).Mount(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).With(...)
+            ...
+      - pattern: $X.Mount(...)
+    - pattern: '($Y : *chi.Mux).Group(...).Mount(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).Mount(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).$M2(...).Mount(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).Mount(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).Mount(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).$M2(...).Mount(...)'
+    - pattern: '($Y : *chi.Mux).With(...).Mount(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).Mount(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).$M2(...).Mount(...)'
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Router-Options
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Router.Options'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Router.Options
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Router).Options(...)'
+    - pattern: '($X : chi.Router).Options(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).With(...)
+            ...
+      - pattern: $X.Options(...)
+    - pattern: '($Y : *chi.Mux).Group(...).Options(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).Options(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).$M2(...).Options(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).Options(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).Options(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).$M2(...).Options(...)'
+    - pattern: '($Y : *chi.Mux).With(...).Options(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).Options(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).$M2(...).Options(...)'
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Router-Patch
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Router.Patch'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Router.Patch
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Router).Patch(...)'
+    - pattern: '($X : chi.Router).Patch(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).With(...)
+            ...
+      - pattern: $X.Patch(...)
+    - pattern: '($Y : *chi.Mux).Group(...).Patch(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).Patch(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).$M2(...).Patch(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).Patch(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).Patch(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).$M2(...).Patch(...)'
+    - pattern: '($Y : *chi.Mux).With(...).Patch(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).Patch(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).$M2(...).Patch(...)'
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Router-Post
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Router.Post'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Router.Post
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Router).Post(...)'
+    - pattern: '($X : chi.Router).Post(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).With(...)
+            ...
+      - pattern: $X.Post(...)
+    - pattern: '($Y : *chi.Mux).Group(...).Post(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).Post(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).$M2(...).Post(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).Post(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).Post(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).$M2(...).Post(...)'
+    - pattern: '($Y : *chi.Mux).With(...).Post(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).Post(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).$M2(...).Post(...)'
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Router-Put
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Router.Put'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Router.Put
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Router).Put(...)'
+    - pattern: '($X : chi.Router).Put(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).With(...)
+            ...
+      - pattern: $X.Put(...)
+    - pattern: '($Y : *chi.Mux).Group(...).Put(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).Put(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).$M2(...).Put(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).Put(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).Put(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).$M2(...).Put(...)'
+    - pattern: '($Y : *chi.Mux).With(...).Put(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).Put(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).$M2(...).Put(...)'
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5-Router-Trace
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5.Router.Trace'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5.Router.Trace
+    pkg: github.com/go-chi/chi/v5
+    symbol_kind: imethod
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *chi.Router).Trace(...)'
+    - pattern: '($X : chi.Router).Trace(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Group(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).Route(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *chi.Mux).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *chi.Mux).With(...)
+            ...
+      - pattern: $X.Trace(...)
+    - pattern: '($Y : *chi.Mux).Group(...).Trace(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).Trace(...)'
+    - pattern: '($Y : *chi.Mux).Group(...).$M1(...).$M2(...).Trace(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).Trace(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).Trace(...)'
+    - pattern: '($Y : *chi.Mux).Route(...).$M1(...).$M2(...).Trace(...)'
+    - pattern: '($Y : *chi.Mux).With(...).Trace(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).Trace(...)'
+    - pattern: '($Y : *chi.Mux).With(...).$M1(...).$M2(...).Trace(...)'
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_go-chi_chi_v5_middleware-Profiler
+  message: 'entrypoint/http-handler: github.com/go-chi/chi/v5/middleware.Profiler'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/go-chi/chi/v5/middleware.Profiler
+    pkg: github.com/go-chi/chi/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    note: mounts net/http/pprof handlers
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern: middleware.Profiler(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5/middleware"
+      ...

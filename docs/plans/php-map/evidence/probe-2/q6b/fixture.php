@@ -1,0 +1,6 @@
+<?php
+class D1 extends PDO { function q($s) { return $this->query($s); } }          // L2: $this in a direct subclass
+class D2 extends A { function q($s) { return $this->query($s); } }            // L3: $this in an indirect subclass (A in a.php)
+class D3 extends A { function q($s) { return parent::query($s); } }           // L4: parent:: in an indirect subclass
+class A2 extends PDO {}
+class D4 extends A2 { function q($s) { return parent::query($s); } }          // L6: indirect, A2 in this file

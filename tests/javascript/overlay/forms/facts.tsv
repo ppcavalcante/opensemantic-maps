@@ -1,0 +1,4 @@
+#fact	receiver	src/a.ts	hdrs	http2.IncomingHttpHeaders,http.IncomingHttpHeaders
+#fact	receiver	src/a.ts	sock	net.Socket,stream.Duplex,stream.Stream,stream.Readable,stream.Writable,events.EventEmitter,globalThis.NodeJS.EventEmitter
+#fact	receiver	src/a.ts	this.ctl	globalThis.AbortController
+#file	-	src/a.ts	1

@@ -1,0 +1,1667 @@
+{
+ "_generated": "by build/coverage.py from coverage/go-api-surface.txt \u2014 do not edit",
+ "lang": "go",
+ "surface": "coverage/go-api-surface.txt",
+ "summary": {
+  "symbols": 10303,
+  "mapped": 1116,
+  "excluded": 9187,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 171,
+  "packages_done": 171,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "field": {
+   "excluded": 2894,
+   "mapped": 114
+  },
+  "func": {
+   "excluded": 1528,
+   "mapped": 598
+  },
+  "imethod": {
+   "excluded": 444,
+   "mapped": 22
+  },
+  "method": {
+   "excluded": 2655,
+   "mapped": 360
+  },
+  "type": {
+   "excluded": 1207,
+   "mapped": 17
+  },
+  "var": {
+   "excluded": 459,
+   "mapped": 5
+  }
+ },
+ "packages": {
+  "archive/tar": {
+   "symbols": 47,
+   "mapped": 7,
+   "excluded": 40,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 1,
+    "sink": 1,
+    "source": 5
+   }
+  },
+  "archive/zip": {
+   "symbols": 64,
+   "mapped": 5,
+   "excluded": 59,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 1,
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "bufio": {
+   "symbols": 76,
+   "mapped": 0,
+   "excluded": 76,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "bytes": {
+   "symbols": 97,
+   "mapped": 0,
+   "excluded": 97,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "cmp": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "compress/bzip2": {
+   "symbols": 3,
+   "mapped": 1,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1
+   }
+  },
+  "compress/flate": {
+   "symbols": 26,
+   "mapped": 1,
+   "excluded": 25,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1
+   }
+  },
+  "compress/gzip": {
+   "symbols": 21,
+   "mapped": 1,
+   "excluded": 20,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1
+   }
+  },
+  "compress/lzw": {
+   "symbols": 11,
+   "mapped": 1,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1
+   }
+  },
+  "compress/zlib": {
+   "symbols": 15,
+   "mapped": 1,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1
+   }
+  },
+  "container/heap": {
+   "symbols": 11,
+   "mapped": 0,
+   "excluded": 11,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "container/list": {
+   "symbols": 21,
+   "mapped": 0,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "container/ring": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "context": {
+   "symbols": 21,
+   "mapped": 1,
+   "excluded": 20,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1
+   }
+  },
+  "crypto": {
+   "symbols": 23,
+   "mapped": 5,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 5
+   }
+  },
+  "crypto/aes": {
+   "symbols": 3,
+   "mapped": 1,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 1
+   }
+  },
+  "crypto/cipher": {
+   "symbols": 34,
+   "mapped": 16,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 16
+   }
+  },
+  "crypto/des": {
+   "symbols": 4,
+   "mapped": 2,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 2
+   }
+  },
+  "crypto/dsa": {
+   "symbols": 14,
+   "mapped": 4,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 4
+   }
+  },
+  "crypto/ecdh": {
+   "symbols": 18,
+   "mapped": 4,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 4
+   }
+  },
+  "crypto/ecdsa": {
+   "symbols": 32,
+   "mapped": 10,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 10
+   }
+  },
+  "crypto/ed25519": {
+   "symbols": 16,
+   "mapped": 7,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 7
+   }
+  },
+  "crypto/elliptic": {
+   "symbols": 30,
+   "mapped": 3,
+   "excluded": 27,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 3
+   }
+  },
+  "crypto/fips140": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "crypto/hkdf": {
+   "symbols": 3,
+   "mapped": 3,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 3
+   }
+  },
+  "crypto/hmac": {
+   "symbols": 2,
+   "mapped": 2,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 1,
+    "guard": 1
+   }
+  },
+  "crypto/md5": {
+   "symbols": 2,
+   "mapped": 2,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 2
+   }
+  },
+  "crypto/mlkem": {
+   "symbols": 20,
+   "mapped": 10,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 10
+   }
+  },
+  "crypto/pbkdf2": {
+   "symbols": 1,
+   "mapped": 1,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 1
+   }
+  },
+  "crypto/rand": {
+   "symbols": 5,
+   "mapped": 5,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 5
+   }
+  },
+  "crypto/rc4": {
+   "symbols": 6,
+   "mapped": 2,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 2
+   }
+  },
+  "crypto/rsa": {
+   "symbols": 49,
+   "mapped": 14,
+   "excluded": 35,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 14
+   }
+  },
+  "crypto/sha1": {
+   "symbols": 2,
+   "mapped": 2,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 2
+   }
+  },
+  "crypto/sha256": {
+   "symbols": 4,
+   "mapped": 4,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 4
+   }
+  },
+  "crypto/sha3": {
+   "symbols": 32,
+   "mapped": 14,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 14
+   }
+  },
+  "crypto/sha512": {
+   "symbols": 8,
+   "mapped": 8,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 8
+   }
+  },
+  "crypto/subtle": {
+   "symbols": 8,
+   "mapped": 1,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "guard": 1
+   }
+  },
+  "crypto/tls": {
+   "symbols": 181,
+   "mapped": 37,
+   "excluded": 144,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 25,
+    "crypto": 2,
+    "entrypoint": 2,
+    "guard": 1,
+    "sink": 5,
+    "source": 3
+   }
+  },
+  "crypto/x509": {
+   "symbols": 189,
+   "mapped": 45,
+   "excluded": 144,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 17,
+    "crypto": 26,
+    "guard": 2
+   }
+  },
+  "crypto/x509/pkix": {
+   "symbols": 49,
+   "mapped": 0,
+   "excluded": 49,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "database/sql": {
+   "symbols": 149,
+   "mapped": 23,
+   "excluded": 126,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 21,
+    "source": 2
+   }
+  },
+  "database/sql/driver": {
+   "symbols": 115,
+   "mapped": 0,
+   "excluded": 115,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "debug/buildinfo": {
+   "symbols": 3,
+   "mapped": 2,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "debug/dwarf": {
+   "symbols": 197,
+   "mapped": 0,
+   "excluded": 197,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "debug/elf": {
+   "symbols": 304,
+   "mapped": 2,
+   "excluded": 302,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "debug/gosym": {
+   "symbols": 52,
+   "mapped": 0,
+   "excluded": 52,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "debug/macho": {
+   "symbols": 274,
+   "mapped": 4,
+   "excluded": 270,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4
+   }
+  },
+  "debug/pe": {
+   "symbols": 150,
+   "mapped": 2,
+   "excluded": 148,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "debug/plan9obj": {
+   "symbols": 27,
+   "mapped": 0,
+   "excluded": 27,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "embed": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encoding": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encoding/ascii85": {
+   "symbols": 7,
+   "mapped": 0,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "encoding/asn1": {
+   "symbols": 29,
+   "mapped": 2,
+   "excluded": 27,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "encoding/base32": {
+   "symbols": 17,
+   "mapped": 2,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2
+   }
+  },
+  "encoding/base64": {
+   "symbols": 20,
+   "mapped": 2,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2
+   }
+  },
+  "encoding/binary": {
+   "symbols": 30,
+   "mapped": 2,
+   "excluded": 28,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "encoding/csv": {
+   "symbols": 32,
+   "mapped": 4,
+   "excluded": 28,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2,
+    "source": 2
+   }
+  },
+  "encoding/gob": {
+   "symbols": 17,
+   "mapped": 3,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 2,
+    "source": 2
+   }
+  },
+  "encoding/hex": {
+   "symbols": 15,
+   "mapped": 2,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2
+   }
+  },
+  "encoding/json": {
+   "symbols": 68,
+   "mapped": 10,
+   "excluded": 58,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3,
+    "sanitizer": 4,
+    "sink": 2,
+    "source": 3
+   }
+  },
+  "encoding/pem": {
+   "symbols": 7,
+   "mapped": 3,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 3
+   }
+  },
+  "encoding/xml": {
+   "symbols": 81,
+   "mapped": 10,
+   "excluded": 71,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 3,
+    "sanitizer": 2,
+    "sink": 3,
+    "source": 5
+   }
+  },
+  "errors": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "expvar": {
+   "symbols": 39,
+   "mapped": 1,
+   "excluded": 38,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1
+   }
+  },
+  "flag": {
+   "symbols": 87,
+   "mapped": 46,
+   "excluded": 41,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 46
+   }
+  },
+  "fmt": {
+   "symbols": 43,
+   "mapped": 21,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 14,
+    "sink": 4,
+    "source": 3
+   }
+  },
+  "go/ast": {
+   "symbols": 432,
+   "mapped": 0,
+   "excluded": 432,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "go/build": {
+   "symbols": 96,
+   "mapped": 0,
+   "excluded": 96,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "go/build/constraint": {
+   "symbols": 29,
+   "mapped": 0,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "go/constant": {
+   "symbols": 36,
+   "mapped": 0,
+   "excluded": 36,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "go/doc": {
+   "symbols": 67,
+   "mapped": 0,
+   "excluded": 67,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "go/doc/comment": {
+   "symbols": 53,
+   "mapped": 0,
+   "excluded": 53,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "go/format": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "go/importer": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "go/parser": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "go/printer": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "go/scanner": {
+   "symbols": 21,
+   "mapped": 0,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "go/token": {
+   "symbols": 49,
+   "mapped": 0,
+   "excluded": 49,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "go/types": {
+   "symbols": 395,
+   "mapped": 0,
+   "excluded": 395,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "go/version": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "hash": {
+   "symbols": 32,
+   "mapped": 0,
+   "excluded": 32,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "hash/adler32": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "hash/crc32": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "hash/crc64": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "hash/fnv": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "hash/maphash": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 18,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "html": {
+   "symbols": 2,
+   "mapped": 2,
+   "excluded": 0,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 1
+   }
+  },
+  "html/template": {
+   "symbols": 47,
+   "mapped": 23,
+   "excluded": 24,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 7,
+    "sink": 16
+   }
+  },
+  "image": {
+   "symbols": 266,
+   "mapped": 2,
+   "excluded": 264,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 1,
+    "sink": 1
+   }
+  },
+  "image/color": {
+   "symbols": 77,
+   "mapped": 0,
+   "excluded": 77,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "image/color/palette": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "image/draw": {
+   "symbols": 21,
+   "mapped": 0,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "image/gif": {
+   "symbols": 16,
+   "mapped": 3,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 1,
+    "sink": 2
+   }
+  },
+  "image/jpeg": {
+   "symbols": 12,
+   "mapped": 2,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 1,
+    "sink": 1
+   }
+  },
+  "image/png": {
+   "symbols": 16,
+   "mapped": 2,
+   "excluded": 14,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 1,
+    "sink": 1
+   }
+  },
+  "index/suffixarray": {
+   "symbols": 7,
+   "mapped": 0,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "io": {
+   "symbols": 101,
+   "mapped": 10,
+   "excluded": 91,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 10
+   }
+  },
+  "io/fs": {
+   "symbols": 75,
+   "mapped": 7,
+   "excluded": 68,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 1,
+    "sink": 5,
+    "source": 1
+   }
+  },
+  "io/ioutil": {
+   "symbols": 8,
+   "mapped": 6,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sink": 5,
+    "source": 1
+   }
+  },
+  "iter": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "log": {
+   "symbols": 35,
+   "mapped": 20,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 20
+   }
+  },
+  "log/slog": {
+   "symbols": 130,
+   "mapped": 20,
+   "excluded": 110,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 20
+   }
+  },
+  "log/syslog": {
+   "symbols": 15,
+   "mapped": 10,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 10
+   }
+  },
+  "maps": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "math": {
+   "symbols": 67,
+   "mapped": 0,
+   "excluded": 67,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "math/big": {
+   "symbols": 153,
+   "mapped": 0,
+   "excluded": 153,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "math/bits": {
+   "symbols": 49,
+   "mapped": 0,
+   "excluded": 49,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "math/cmplx": {
+   "symbols": 27,
+   "mapped": 0,
+   "excluded": 27,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "math/rand": {
+   "symbols": 45,
+   "mapped": 32,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 32
+   }
+  },
+  "math/rand/v2": {
+   "symbols": 59,
+   "mapped": 38,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "crypto": 38
+   }
+  },
+  "mime": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 12,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "mime/multipart": {
+   "symbols": 37,
+   "mapped": 13,
+   "excluded": 24,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "source": 13
+   }
+  },
+  "mime/quotedprintable": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 8,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "net": {
+   "symbols": 357,
+   "mapped": 64,
+   "excluded": 293,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 10,
+    "sanitizer": 9,
+    "sink": 28,
+    "source": 19
+   }
+  },
+  "net/http": {
+   "symbols": 311,
+   "mapped": 101,
+   "excluded": 210,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 26,
+    "entrypoint": 13,
+    "guard": 3,
+    "sink": 25,
+    "source": 34
+   }
+  },
+  "net/http/cgi": {
+   "symbols": 14,
+   "mapped": 11,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "sink": 8,
+    "source": 2
+   }
+  },
+  "net/http/cookiejar": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 9,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "net/http/fcgi": {
+   "symbols": 4,
+   "mapped": 2,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "source": 1
+   }
+  },
+  "net/http/httptest": {
+   "symbols": 29,
+   "mapped": 0,
+   "excluded": 29,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "net/http/httptrace": {
+   "symbols": 32,
+   "mapped": 0,
+   "excluded": 32,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "net/http/httputil": {
+   "symbols": 44,
+   "mapped": 12,
+   "excluded": 32,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "propagator": 3,
+    "sink": 6,
+    "source": 2
+   }
+  },
+  "net/http/pprof": {
+   "symbols": 6,
+   "mapped": 1,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1
+   }
+  },
+  "net/mail": {
+   "symbols": 20,
+   "mapped": 5,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 4,
+    "sink": 1
+   }
+  },
+  "net/netip": {
+   "symbols": 79,
+   "mapped": 9,
+   "excluded": 70,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 9
+   }
+  },
+  "net/rpc": {
+   "symbols": 53,
+   "mapped": 20,
+   "excluded": 33,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 15,
+    "sink": 5
+   }
+  },
+  "net/rpc/jsonrpc": {
+   "symbols": 5,
+   "mapped": 2,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "sink": 1
+   }
+  },
+  "net/smtp": {
+   "symbols": 27,
+   "mapped": 5,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "sink": 4
+   }
+  },
+  "net/textproto": {
+   "symbols": 61,
+   "mapped": 22,
+   "excluded": 39,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 4,
+    "source": 18
+   }
+  },
+  "net/url": {
+   "symbols": 60,
+   "mapped": 9,
+   "excluded": 51,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 6,
+    "sanitizer": 3
+   }
+  },
+  "os": {
+   "symbols": 183,
+   "mapped": 58,
+   "excluded": 125,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 8,
+    "sanitizer": 2,
+    "sink": 40,
+    "source": 11
+   }
+  },
+  "os/exec": {
+   "symbols": 48,
+   "mapped": 17,
+   "excluded": 31,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 1,
+    "sink": 13,
+    "source": 3
+   }
+  },
+  "os/signal": {
+   "symbols": 6,
+   "mapped": 2,
+   "excluded": 4,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "entrypoint": 2
+   }
+  },
+  "os/user": {
+   "symbols": 23,
+   "mapped": 0,
+   "excluded": 23,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "path": {
+   "symbols": 9,
+   "mapped": 3,
+   "excluded": 6,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 2
+   }
+  },
+  "path/filepath": {
+   "symbols": 25,
+   "mapped": 12,
+   "excluded": 13,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1,
+    "sanitizer": 8,
+    "sink": 3
+   }
+  },
+  "plugin": {
+   "symbols": 4,
+   "mapped": 2,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 2
+   }
+  },
+  "reflect": {
+   "symbols": 186,
+   "mapped": 21,
+   "excluded": 165,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 21
+   }
+  },
+  "regexp": {
+   "symbols": 49,
+   "mapped": 6,
+   "excluded": 43,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 6
+   }
+  },
+  "regexp/syntax": {
+   "symbols": 48,
+   "mapped": 0,
+   "excluded": 48,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "runtime": {
+   "symbols": 112,
+   "mapped": 1,
+   "excluded": 111,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1
+   }
+  },
+  "runtime/cgo": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "runtime/coverage": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "runtime/debug": {
+   "symbols": 37,
+   "mapped": 1,
+   "excluded": 36,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 1
+   }
+  },
+  "runtime/metrics": {
+   "symbols": 19,
+   "mapped": 0,
+   "excluded": 19,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "runtime/pprof": {
+   "symbols": 19,
+   "mapped": 0,
+   "excluded": 19,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "runtime/trace": {
+   "symbols": 21,
+   "mapped": 0,
+   "excluded": 21,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "slices": {
+   "symbols": 40,
+   "mapped": 0,
+   "excluded": 40,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "sort": {
+   "symbols": 40,
+   "mapped": 0,
+   "excluded": 40,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "strconv": {
+   "symbols": 42,
+   "mapped": 8,
+   "excluded": 34,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "propagator": 2,
+    "sanitizer": 6
+   }
+  },
+  "strings": {
+   "symbols": 82,
+   "mapped": 0,
+   "excluded": 82,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "structs": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 1,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "sync": {
+   "symbols": 46,
+   "mapped": 0,
+   "excluded": 46,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "sync/atomic": {
+   "symbols": 94,
+   "mapped": 0,
+   "excluded": 94,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "syscall": {
+   "symbols": 1639,
+   "mapped": 149,
+   "excluded": 1490,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 48,
+    "crypto": 1,
+    "entrypoint": 1,
+    "guard": 1,
+    "sink": 84,
+    "source": 14
+   }
+  },
+  "testing": {
+   "symbols": 163,
+   "mapped": 0,
+   "excluded": 163,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "testing/fstest": {
+   "symbols": 15,
+   "mapped": 0,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "testing/iotest": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 10,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "testing/quick": {
+   "symbols": 20,
+   "mapped": 0,
+   "excluded": 20,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "testing/slogtest": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "testing/synctest": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 2,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "text/scanner": {
+   "symbols": 22,
+   "mapped": 0,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "text/tabwriter": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 5,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "text/template": {
+   "symbols": 38,
+   "mapped": 16,
+   "excluded": 22,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sanitizer": 7,
+    "sink": 9
+   }
+  },
+  "text/template/parse": {
+   "symbols": 173,
+   "mapped": 0,
+   "excluded": 173,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "time": {
+   "symbols": 101,
+   "mapped": 0,
+   "excluded": 101,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unicode": {
+   "symbols": 299,
+   "mapped": 0,
+   "excluded": 299,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unicode/utf16": {
+   "symbols": 7,
+   "mapped": 0,
+   "excluded": 7,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unicode/utf8": {
+   "symbols": 15,
+   "mapped": 0,
+   "excluded": 15,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unique": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  },
+  "unsafe": {
+   "symbols": 9,
+   "mapped": 6,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 6
+   }
+  },
+  "weak": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 3,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {}
+  }
+ }
+}

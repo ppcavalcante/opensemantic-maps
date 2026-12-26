@@ -1,0 +1,43 @@
+rules:
+- id: plusonly
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $_SESSION
+  - pattern-not-inside:
+      patterns:
+      - pattern-either:
+        - pattern: $L = $R
+        - pattern: $L += $R
+      - focus-metavariable: $L
+- id: all-sg
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $V
+  - metavariable-regex:
+      metavariable: $V
+      regex: ^\$(_(GET|POST|COOKIE|REQUEST|FILES|SERVER|ENV|SESSION)|GLOBALS)$
+  - pattern-not-inside:
+      patterns:
+      - pattern-either:
+        - pattern: $L = $R
+        - pattern: $L = &$R
+        - pattern: $L .= $R
+        - pattern: $L += $R
+        - pattern: $L -= $R
+        - pattern: $L *= $R
+        - pattern: $L /= $R
+        - pattern: $L %= $R
+        - pattern: $L **= $R
+        - pattern: $L |= $R
+        - pattern: $L &= $R
+        - pattern: $L ^= $R
+        - pattern: $L <<= $R
+        - pattern: $L >>= $R
+        - pattern: $L ??= $R
+        - pattern: '[..., $L, ...] = $R'
+      - focus-metavariable: $L
+  - pattern-not-inside: unset(...);

@@ -1,0 +1,55 @@
+{
+ "_generated": "by build/coverage.py from coverage/go-ext-gorilla-websocket-api-surface.txt \u2014 do not edit",
+ "lang": "go",
+ "surface": "coverage/go-ext-gorilla-websocket-api-surface.txt",
+ "summary": {
+  "symbols": 76,
+  "mapped": 11,
+  "excluded": 65,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 1,
+  "packages_done": 1,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "field": {
+   "excluded": 21,
+   "mapped": 1
+  },
+  "func": {
+   "excluded": 9,
+   "mapped": 2
+  },
+  "imethod": {
+   "excluded": 2
+  },
+  "method": {
+   "excluded": 23,
+   "mapped": 7
+  },
+  "type": {
+   "excluded": 6,
+   "mapped": 1
+  },
+  "var": {
+   "excluded": 4
+  }
+ },
+ "packages": {
+  "github.com/gorilla/websocket": {
+   "symbols": 76,
+   "mapped": 11,
+   "excluded": 65,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "config": 3,
+    "entrypoint": 2,
+    "sink": 2,
+    "source": 4
+   }
+  }
+ }
+}

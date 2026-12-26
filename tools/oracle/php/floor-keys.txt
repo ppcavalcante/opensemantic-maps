@@ -1,0 +1,78 @@
+# The PHP floor's keys (php-map C20, C58): PHP_CodeSniffer codes or sniffs whose suppression
+# names a built-in, each with the surface ids it fires on. floor.py --phpcs counts a
+# `phpcs:ignore` or `phpcs:disable` naming a code a key covers (the key, or a code beneath it
+# on a `.` boundary) as a floor site. One `<code>\t<surface id>[,<surface id>...]` per line;
+# a comment starts in column 1.
+#
+# Read from evidence/research-2.md §3 (WPCS 3.4.1, PHPCS 3.13.6/4.0.4, phpcs-security-audit
+# 2.0.1): not re-fetched here. Left out, per C20, the codes on built-ins that are no security
+# point (fclose, is_writable/is_writeable, parse_url, json_encode, strip_tags, urlencode,
+# serialize, error_reporting, the obfuscation group, curl_version) and the WordPress-only
+# checks (PreparedSQL, SafeRedirect). WPCS codes are `<group>_<function>`; the
+# `file_system_read_` prefix is the pre-3.0.0 spelling of `file_system_operations_`.
+# Neither FreshRSS nor Cacti holds a phpcs marker (C20): the floor reads 0/0 on both.
+WordPress.WP.AlternativeFunctions.curl_curl_init	curl.curl_init
+WordPress.WP.AlternativeFunctions.curl_curl_exec	curl.curl_exec
+WordPress.WP.AlternativeFunctions.curl_curl_multi_exec	curl.curl_multi_exec
+WordPress.WP.AlternativeFunctions.curl_curl_setopt	curl.curl_setopt
+WordPress.WP.AlternativeFunctions.curl_curl_setopt_array	curl.curl_setopt_array
+WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents	standard.file_get_contents
+WordPress.WP.AlternativeFunctions.unlink_unlink	standard.unlink
+WordPress.WP.AlternativeFunctions.rename_rename	standard.rename
+WordPress.WP.AlternativeFunctions.file_system_operations_chgrp	standard.chgrp
+WordPress.WP.AlternativeFunctions.file_system_read_chgrp	standard.chgrp
+WordPress.WP.AlternativeFunctions.file_system_operations_chmod	standard.chmod
+WordPress.WP.AlternativeFunctions.file_system_read_chmod	standard.chmod
+WordPress.WP.AlternativeFunctions.file_system_operations_chown	standard.chown
+WordPress.WP.AlternativeFunctions.file_system_read_chown	standard.chown
+WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents	standard.file_put_contents
+WordPress.WP.AlternativeFunctions.file_system_read_file_put_contents	standard.file_put_contents
+WordPress.WP.AlternativeFunctions.file_system_operations_fopen	standard.fopen
+WordPress.WP.AlternativeFunctions.file_system_read_fopen	standard.fopen
+WordPress.WP.AlternativeFunctions.file_system_operations_fputs	standard.fputs
+WordPress.WP.AlternativeFunctions.file_system_read_fputs	standard.fputs
+WordPress.WP.AlternativeFunctions.file_system_operations_fread	standard.fread
+WordPress.WP.AlternativeFunctions.file_system_read_fread	standard.fread
+WordPress.WP.AlternativeFunctions.file_system_operations_fsockopen	standard.fsockopen
+WordPress.WP.AlternativeFunctions.file_system_read_fsockopen	standard.fsockopen
+WordPress.WP.AlternativeFunctions.file_system_operations_fwrite	standard.fwrite
+WordPress.WP.AlternativeFunctions.file_system_read_fwrite	standard.fwrite
+WordPress.WP.AlternativeFunctions.file_system_operations_mkdir	standard.mkdir
+WordPress.WP.AlternativeFunctions.file_system_read_mkdir	standard.mkdir
+WordPress.WP.AlternativeFunctions.file_system_operations_pfsockopen	standard.pfsockopen
+WordPress.WP.AlternativeFunctions.file_system_read_pfsockopen	standard.pfsockopen
+WordPress.WP.AlternativeFunctions.file_system_operations_readfile	standard.readfile
+WordPress.WP.AlternativeFunctions.file_system_read_readfile	standard.readfile
+WordPress.WP.AlternativeFunctions.file_system_operations_rmdir	standard.rmdir
+WordPress.WP.AlternativeFunctions.file_system_read_rmdir	standard.rmdir
+WordPress.WP.AlternativeFunctions.file_system_operations_touch	standard.touch
+WordPress.WP.AlternativeFunctions.file_system_read_touch	standard.touch
+WordPress.WP.AlternativeFunctions.rand_seeding_mt_srand	random.mt_srand
+WordPress.WP.AlternativeFunctions.rand_seeding_srand	random.srand
+WordPress.WP.AlternativeFunctions.rand_mt_rand	random.mt_rand
+WordPress.WP.AlternativeFunctions.rand_rand	random.rand
+WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize	standard.unserialize
+WordPress.PHP.DiscouragedPHPFunctions.runtime_configuration_putenv	standard.putenv
+WordPress.PHP.DiscouragedPHPFunctions.runtime_configuration_set_include_path	standard.set_include_path
+WordPress.PHP.DiscouragedPHPFunctions.runtime_configuration_dl	standard.dl
+WordPress.PHP.DiscouragedPHPFunctions.runtime_configuration_ini_restore	standard.ini_restore
+WordPress.PHP.DiscouragedPHPFunctions.runtime_configuration_apache_setenv	apache.apache_setenv
+WordPress.PHP.DiscouragedPHPFunctions.system_calls_exec	standard.exec
+WordPress.PHP.DiscouragedPHPFunctions.system_calls_passthru	standard.passthru
+WordPress.PHP.DiscouragedPHPFunctions.system_calls_proc_open	standard.proc_open
+WordPress.PHP.DiscouragedPHPFunctions.system_calls_shell_exec	standard.shell_exec
+WordPress.PHP.DiscouragedPHPFunctions.system_calls_system	standard.system
+WordPress.PHP.DiscouragedPHPFunctions.system_calls_popen	standard.popen
+WordPress.DB.RestrictedClasses	PDO.PDO,PDO.PDOStatement,mysqli.mysqli
+WordPress.DB.RestrictedFunctions	mysqli.mysqli_connect,mysqli.mysqli_query,mysqli.mysqli_real_query,mysqli.mysqli_multi_query,mysqli.mysqli_prepare
+WordPress.PHP.RestrictedPHPFunctions	Core.create_function
+WordPress.Security.ValidatedSanitizedInput	superglobals.$_GET,superglobals.$_POST,superglobals.$_COOKIE,superglobals.$_REQUEST,superglobals.$_SERVER,superglobals.$_FILES,superglobals.$_ENV,superglobals.$_SESSION
+WordPress.Security.NonceVerification	superglobals.$_POST,superglobals.$_FILES,superglobals.$_GET,superglobals.$_REQUEST
+WordPress.Security.EscapeOutput	language.echo,language.print,language.exit,standard.printf,standard.vprintf,Core.trigger_error,Core.user_error
+Squiz.PHP.Eval	language.eval
+Generic.PHP.BacktickOperator	language.backtick
+Security.BadFunctions.SystemExecFunctions	standard.exec,standard.passthru,standard.proc_open,standard.popen,standard.shell_exec,standard.system,pcntl.pcntl_exec
+Security.BadFunctions.NoEvals	language.eval
+Security.BadFunctions.Backticks	language.backtick
+Security.BadFunctions.EasyRFI	language.include,language.include_once,language.require,language.require_once
+Security.BadFunctions.EasyXSS	language.echo,language.print

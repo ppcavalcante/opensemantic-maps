@@ -1,0 +1,10 @@
+rules:
+  - id: c22-unicode-escape
+    languages: [java]
+    severity: INFO
+    message: c22-unicode-escape
+    pattern-either:
+      - pattern: java.lang.Runtime.getRuntime(...).exec(...)
+      - pattern: Runtime.getRuntime(...).exec(...)
+      - pattern: new java.lang.ProcessBuilder(...)
+      - pattern: new ProcessBuilder(...)

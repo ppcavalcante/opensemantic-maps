@@ -1,0 +1,65 @@
+(1) openssl_pkcs7_verify: the verdict on the signature and the signer's chain to the CA files given
+  the signer as CA: true
+  another certificate as CA: false
+  no CA list: false
+  the altered file differs: true
+  altered content, PKCS7_NOVERIFY: false
+  the two-argument form wrote no file: true
+(2) openssl_cms_verify: the same verdicts (DER encoding, so the content is in clear)
+  the signer as CA: true
+  another certificate as CA: false
+  no CA list: false
+  the altered file differs: true
+  altered content, OPENSSL_CMS_NOVERIFY: false
+  no output path given: wrote no file: true
+(3) openssl_csr_export returns the request as PEM; openssl_csr_sign with no CA certificate self-signs, with one the CA is the issuer
+  csr_export begins: '-----BEGIN CERTIFICATE REQUEST-----'
+  no CA: issuer CN: 'leaf.invalid'
+  with a CA: issuer CN: 'other.invalid'
+  with a CA: subject CN: 'leaf.invalid'
+(4) Random\Engine\Secure::generate: 8 bytes, two calls differ
+  length: 8
+  differ: true
+(5) sodium box: open(box) round trip, false on altered data; the key-pair parts
+  box_open: 'm'
+  box_open, altered: false
+  box_keypair_from_secretkey_and_publickey of a pair's own halves === the pair: true
+  box_secretkey length: 32
+  kx_secretkey length: 32
+  sign_keypair_from_secretkey_and_publickey === the pair: true
+  sign_secretkey length: 64
+  a signature made with sign_secretkey verifies: true
+(6) sodium_crypto_scalarmult: X25519, both sides reach one 32-byte secret
+  equal: true
+  length: 32
+(7) sodium_crypto_sign_ed25519_sk_to_curve25519: the X25519 secret key whose public key is pk_to_curve25519 of the Ed25519 one
+  scalarmult_base(sk_to_curve25519(sk)) === pk_to_curve25519(pk): true
+(8) ristretto255: the random point and scalar, and scalar multiplication of the base
+  random point: length, valid, two calls differ: array (
+  0 => 32,
+  1 => true,
+  2 => true,
+)
+  random scalar: length, two calls differ: array (
+  0 => 32,
+  1 => true,
+)
+  scalarmult_ristretto255(a, b*G) === scalarmult_ristretto255(b, a*G): true
+(9) the scrypt password hash: str and str_verify
+  begins: '$7$'
+  verify right: true
+  verify wrong: false
+(10) secretstream rekey: both sides rekeyed still agree; one side alone does not
+  pull before rekey: 'one'
+  both rekeyed: 'two'
+  only the pusher rekeyed: false
+  rekey returns: 'NULL'
+(11) sodium_crypto_auth_verify: a tag of the wrong length
+  SodiumException: sodium_crypto_auth_verify(): Argument #1 ($mac) must be SODIUM_CRYPTO_AUTH_BYTES bytes long
+(12) the engines' __debugInfo keys
+  Random\Engine\Mt19937: '__states'
+  Random\Engine\PcgOneseq128XslRr64: '__states'
+  Random\Engine\Xoshiro256StarStar: '__states'
+(13) sodium_crypto_sign_publickey_from_secretkey of a pair's secret key === its public key
+  equal: true
+done

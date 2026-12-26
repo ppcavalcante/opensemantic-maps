@@ -1,0 +1,34 @@
+freshrss +overlay: group-13 sink points 0 in 0 functions; sink-sanitizer 323 as classified, 323 without them, only through them 0; source-sink 33 as classified, 33 without them, only through them 0
+freshrss map: group-13 sink points 0 in 0 functions; sink-sanitizer 254 as classified, 254 without them, only through them 0; source-sink 33 as classified, 33 without them, only through them 0
+cacti +overlay: group-13 sink points 17 in 13 functions; sink-sanitizer 1084 as classified, 1082 without them, only through them 2; source-sink 243 as classified, 243 without them, only through them 0
+  cli/genkey.php:1 <file> [on sink-sanitizer]: 228 openssl.openssl_pkey_get_private file-read, 229 openssl.openssl_pkey_get_public file-read, 287 openssl.openssl_x509_export_to_file file-write, 307 openssl.openssl_pkey_export_to_file file-write
+  include/themes/midwinter/update_hash.php:43 file_hash [not on sink-sanitizer]: 47 standard.md5_file file-read
+  lib/CactiMd5FileFinder.php:19 findHashes [not on sink-sanitizer]: 56 standard.md5_file file-read
+  lib/functions.php:9265 get_md5_hash [on sink-sanitizer]: 9278 standard.md5_file file-read
+  lib/html_form.php:786 form_cert_box [on sink-sanitizer]: 811 openssl.openssl_x509_parse file-read
+  lib/htmx.php:145 htmx_script_tag [not on sink-sanitizer]: 160 standard.md5_file file-read
+  lib/import.php:685 import_package [not on sink-sanitizer]: 850 standard.md5_file file-read
+  lib/import.php:366 import_public_key_meets_minimum [on sink-sanitizer]: 367 openssl.openssl_pkey_get_public file-read
+  lib/package.php:388 get_package_public_key [on sink-sanitizer]: 390 openssl.openssl_pkey_get_public file-read
+  lib/poller.php:1517 cache_in_path [not on sink-sanitizer]: 1572 standard.md5_file file-read
+  lib/poller.php:1835 md5sum_path [on sink-sanitizer]: 1869 standard.md5_file file-read
+  lib/poller.php:1706 resource_cache_out [on sink-sanitizer]: 1730 standard.md5_file file-read
+  lib/poller.php:1599 update_db_from_path [not on sink-sanitizer]: 1648 standard.md5_file file-read, 1685 standard.md5_file file-read
+  only through them, sink-sanitizer: lib/functions.php:9265 get_md5_hash
+  only through them, sink-sanitizer: lib/import.php:366 import_public_key_meets_minimum
+cacti map: group-13 sink points 17 in 13 functions; sink-sanitizer 1081 as classified, 1079 without them, only through them 2; source-sink 243 as classified, 243 without them, only through them 0
+  cli/genkey.php:1 <file> [on sink-sanitizer]: 228 openssl.openssl_pkey_get_private file-read, 229 openssl.openssl_pkey_get_public file-read, 287 openssl.openssl_x509_export_to_file file-write, 307 openssl.openssl_pkey_export_to_file file-write
+  include/themes/midwinter/update_hash.php:43 file_hash [not on sink-sanitizer]: 47 standard.md5_file file-read
+  lib/CactiMd5FileFinder.php:19 findHashes [on sink-sanitizer]: 56 standard.md5_file file-read
+  lib/functions.php:9265 get_md5_hash [on sink-sanitizer]: 9278 standard.md5_file file-read
+  lib/html_form.php:786 form_cert_box [on sink-sanitizer]: 811 openssl.openssl_x509_parse file-read
+  lib/htmx.php:145 htmx_script_tag [not on sink-sanitizer]: 160 standard.md5_file file-read
+  lib/import.php:685 import_package [not on sink-sanitizer]: 850 standard.md5_file file-read
+  lib/import.php:366 import_public_key_meets_minimum [on sink-sanitizer]: 367 openssl.openssl_pkey_get_public file-read
+  lib/package.php:388 get_package_public_key [on sink-sanitizer]: 390 openssl.openssl_pkey_get_public file-read
+  lib/poller.php:1517 cache_in_path [not on sink-sanitizer]: 1572 standard.md5_file file-read
+  lib/poller.php:1835 md5sum_path [on sink-sanitizer]: 1869 standard.md5_file file-read
+  lib/poller.php:1706 resource_cache_out [on sink-sanitizer]: 1730 standard.md5_file file-read
+  lib/poller.php:1599 update_db_from_path [not on sink-sanitizer]: 1648 standard.md5_file file-read, 1685 standard.md5_file file-read
+  only through them, sink-sanitizer: lib/functions.php:9265 get_md5_hash
+  only through them, sink-sanitizer: lib/import.php:366 import_public_key_meets_minimum

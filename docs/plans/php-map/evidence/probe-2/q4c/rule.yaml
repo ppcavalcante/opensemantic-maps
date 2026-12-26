@@ -1,0 +1,121 @@
+rules:
+- id: c01
+  languages: [php]
+  severity: INFO
+  message: "str($Q) in str($P)"
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: "str($Q) in str($P)"
+- id: c02
+  languages: [php]
+  severity: INFO
+  message: "\"$\" + str($Q) == str($P)"
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: "\"$\" + str($Q) == str($P)"
+- id: c03
+  languages: [php]
+  severity: INFO
+  message: "str($P) == \"$\" + str($Q)"
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: "str($P) == \"$\" + str($Q)"
+- id: c04
+  languages: [php]
+  severity: INFO
+  message: "str($P) == \"$db\""
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: "str($P) == \"$db\""
+- id: c05
+  languages: [php]
+  severity: INFO
+  message: "str($Q) == \"db\""
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: "str($Q) == \"db\""
+- id: c06
+  languages: [php]
+  severity: INFO
+  message: "str($P)[1:] == str($Q)"
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: "str($P)[1:] == str($Q)"
+- id: c07
+  languages: [php]
+  severity: INFO
+  message: "re.match(str($Q), str($P))"
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: "re.match(str($Q), str($P))"
+- id: c08
+  languages: [php]
+  severity: INFO
+  message: "str($Q) in str($P) and len(str($P)) == len(str($Q)) + 1"
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: "str($Q) in str($P) and len(str($P)) == len(str($Q)) + 1"
+- id: c09
+  languages: [php]
+  severity: INFO
+  message: "str($Q) in str($P) and str($P).endswith(str($Q))"
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: "str($Q) in str($P) and str($P).endswith(str($Q))"
+- id: c10
+  languages: [php]
+  severity: INFO
+  message: "str($P) == f\"${str($Q)}\""
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: "str($P) == f\"${str($Q)}\""
+- id: c11
+  languages: [php]
+  severity: INFO
+  message: "str($P) == f\"${$Q}\""
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: "str($P) == f\"${$Q}\""
+- id: c12
+  languages: [php]
+  severity: INFO
+  message: "f\"${$Q}\" == str($P)"
+  patterns:
+  - pattern-inside: |
+      class $C { ... PDO $P; ... }
+  - pattern: $this->$Q->query(...)
+  - metavariable-comparison:
+      comparison: "f\"${$Q}\" == str($P)"

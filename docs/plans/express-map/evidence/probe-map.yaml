@@ -1,0 +1,58 @@
+# The step-5 PROBE map (express-map C27 (5), C66): evidence only, never generated
+# into rules/ (C77). `make feasibility-express` generates it into
+# scan-results/express-map/feasibility/rules/probe-map/, builds its overlay from each
+# Express corpus's regress oracle TSV, scans that corpus with both, and scores it with
+# tools/recall.py before any classification (slice 6, C71).
+#
+# What it holds: the seed map's 20 entries with the seed's labels, plus 12 ids that
+# carry the most claimed-shape sites on verdaccio and growthbook (slice-6.md), so each
+# claimed shape (C30, C43) is measured on the sites that dominate it:
+#   inline-route  Response.status, Request.params, Request.body, Response.set
+#   typed         Response.status (growthbook 1,175), IRouter.get, IRouter.delete
+#   chain         Response.json (growthbook 1,158), Response.send, Response.end
+#   module        express.Router (growthbook 55), express.json, express.urlencoded
+#   maker         IRouter.post/put/delete/patch/options/use/param, Application.use/get
+# and every id of the 65 C9 rows' inherited rows (Request.url, .headers, .method,
+# .event:data; Response.end, .setHeader), each with its Node parent's labels (C19).
+#
+# The labels of the 12 added entries are PLACEHOLDERS: each gives the id a rule, so the
+# generator's forms can be scored on its sites. None is a classification; slices 7-10
+# decide every id (C70), and the seed's exclusion of Response.json stands until slice 8.
+lang: javascript
+surface: coverage/javascript-ext-express-api-surface.txt
+
+entries:
+  # ── the seed's entries (maps/javascript-ext-express.yaml, C77), labels unchanged ──
+  - {api: express.Application.get, role: entrypoint, facet: http-handler, note: 'probe (C66): as the seed'}
+  - {api: express.Application.use, role: entrypoint, facet: http-handler, note: 'probe (C66): as the seed'}
+  - {api: express.IRoute.get, role: entrypoint, facet: http-handler, note: 'probe (C66): as the seed'}
+  - {api: express.IRouter.get, role: entrypoint, facet: http-handler, note: 'probe (C66): as the seed'}
+  - {api: express.IRouter.post, role: entrypoint, facet: http-handler, note: 'probe (C66): as the seed'}
+  - {api: express.IRouter.use, role: entrypoint, facet: http-handler, note: 'probe (C66): as the seed'}
+  - {api: express.Request.body, role: source, facet: http-request, note: 'probe (C66): as the seed'}
+  - {api: express.Request.headers, roles: [{role: source, facet: http-request}, {role: source, facet: network}], note: 'probe (C66): as the seed'}
+  - {api: express.Request.method, role: source, facet: http-request, note: 'probe (C66): as the seed'}
+  - {api: express.Request.params, role: source, facet: http-request, note: 'probe (C66): as the seed'}
+  - {api: express.Request.query, role: source, facet: http-request, note: 'probe (C66): as the seed'}
+  - {api: express.Request.url, role: source, facet: http-request, note: 'probe (C66): as the seed'}
+  - {api: express.Response.end, role: sink, facet: html-render, args: [0], note: 'probe (C66): as the seed'}
+  - {api: express.Response.redirect, role: sink, facet: redirect, args: [0, 1], note: 'probe (C66): as the seed'}
+  - {api: express.Response.send, role: sink, facet: html-render, args: [0], note: 'probe (C66): as the seed'}
+  - {api: express.Response.sendFile, role: sink, facet: file-read, args: [0], note: 'probe (C66): as the seed'}
+  - {api: express.Response.setHeader, role: config, facet: header, args: [0, 1], note: 'probe (C66): as the seed'}
+  - {api: express.json, role: sink, facet: deserialize, note: 'probe (C66): as the seed'}
+  - {api: express.static, role: sink, facet: file-read, args: [0], note: 'probe (C66): as the seed'}
+  - {api: express.urlencoded, role: sink, facet: deserialize, note: 'probe (C66): as the seed'}
+  # ── added for the probe: placeholder labels (see the header) ──
+  - {api: 'express.Request.event:data', roles: [{role: source, facet: http-request}, {role: source, facet: network}], note: 'probe (C66): the sixth C9 id; its Node parent''s labels (C19)'}
+  - {api: express.Request.get, role: source, facet: http-request, note: 'probe (C66): placeholder; a method call on a request'}
+  - {api: express.Response.status, role: config, facet: header, args: [0], note: 'probe (C66): placeholder; the typed and inline-route method call, and the head of chains'}
+  - {api: express.Response.json, role: sink, facet: html-render, args: [0], note: 'probe (C66): placeholder for the chain form (the seed excludes it until slice 8)'}
+  - {api: express.Response.set, role: config, facet: header, args: [0, 1], note: 'probe (C66): placeholder; an inline-route method call'}
+  - {api: express.Response.header, role: config, facet: header, args: [0, 1], note: 'probe (C66): placeholder; an inline-route method call'}
+  - {api: express.IRouter.put, role: entrypoint, facet: http-handler, note: 'probe (C66): placeholder; a maker-bound route call'}
+  - {api: express.IRouter.delete, role: entrypoint, facet: http-handler, note: 'probe (C66): placeholder; a maker-bound and typed route call'}
+  - {api: express.IRouter.patch, role: entrypoint, facet: http-handler, note: 'probe (C66): placeholder; a maker-bound route call'}
+  - {api: express.IRouter.options, role: entrypoint, facet: http-handler, note: 'probe (C66): placeholder; a maker-bound route call'}
+  - {api: express.IRouter.param, role: entrypoint, facet: http-handler, note: 'probe (C66): placeholder; a maker-bound call with a 5-parameter callback row'}
+  - {api: express.Router, role: entrypoint, facet: http-handler, note: 'probe (C66): placeholder; the module shape (express.Router())'}

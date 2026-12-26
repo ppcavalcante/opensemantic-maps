@@ -1,0 +1,65 @@
+rules:
+- id: static-dt
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: DateTime::createFromFormat(...)
+- id: static-bsdt
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: \DateTime::createFromFormat(...)
+- id: getmessage-typed
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $E->getMessage()
+  - metavariable-type:
+      metavariable: $E
+      type: Exception
+- id: getmessage-catch
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      try { ... } catch (Exception $E) { ... }
+  - pattern: $E->getMessage()
+- id: prop-read
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $X->errorInfo
+  - metavariable-type:
+      metavariable: $X
+      type: PDOException
+- id: prop-read-name
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: $X->errorInfo
+- id: this-prop-typed
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $this->$P->query(...)
+- id: this-prop-classguard
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      class $C { ... private PDO $db; ... }
+  - pattern: $this->db->query(...)
+- id: this-prop-mvtype
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $this->db->query(...)
+  - metavariable-type:
+      metavariable: $this->db
+      type: PDO

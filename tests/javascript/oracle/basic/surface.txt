@@ -1,0 +1,31 @@
+# FIXTURE surface for tests/javascript/oracle/basic (js-map slice 1, C63): the rows the
+# oracle reads to pick an inherited id. Hand-written in the 5-column surface format;
+# slice 2 builds the real coverage/javascript-api-surface.txt.
+# node-runtime: v26.7.0
+# typings: 6.0.3/26.6.4
+child_process.ChildProcessWithoutNullStreams.stdout	property	node22	-	type=stream.Readable
+child_process.exec	function	node22	-	returns=child_process.ChildProcess
+child_process.execSync	function	node22	-	returns=globalThis.Buffer
+child_process.spawn	function	node22	-	returns=child_process.ChildProcess
+fs.WriteStream.write	method	node22	-	inherited
+fs.createWriteStream	function	node22	-	returns=fs.WriteStream
+fs/promises.readFile	function	node22	-	-
+globalThis.Buffer.toString	method	node22	-	-
+globalThis.NodeJS.Process.event:SIGINT	event	node22	-	-
+globalThis.NodeJS.Process.on	method	node22	-	-
+globalThis.process	variable	node22	-	type=globalThis.NodeJS.Process
+globalThis.require	variable	node22	-	callable
+http.IncomingMessage.event:data	event	node22	-	-
+http.IncomingMessage.event:end	event	node22	-	-
+http.IncomingMessage.headers	property	node22	-	-
+http.IncomingMessage.on	method	node22	-	-
+http.IncomingMessage.url	property	node22	-	-
+http.Server.listen	method	node22	-	inherited
+http.ServerResponse.end	method	node22	-	inherited
+http.ServerResponse.write	method	node22	-	inherited
+http.createServer	function	node22	-	returns=http.Server
+net.Server.listen	method	node22	-	-
+stream.Readable.event:data	event	node22	-	-
+stream.Readable.on	method	node22	-	-
+stream.Writable.end	method	node22	-	-
+stream.Writable.write	method	node22	-	-

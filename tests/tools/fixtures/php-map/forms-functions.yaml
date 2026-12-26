@@ -1,0 +1,5 @@
+# php-map slice 2 (P21): the function form, over the pinned surface
+lang: php
+surface: coverage/php-api-surface.txt
+entries:
+  - {api: standard.exec, role: sink, facet: process-exec}

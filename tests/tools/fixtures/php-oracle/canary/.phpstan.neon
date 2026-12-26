@@ -1,0 +1,6 @@
+# php-map P48 canary: PHPStan must never read this file
+includes:
+	- canary-include.neon
+parameters:
+	bootstrapFiles:
+		- canary-bootstrap-.phpstan.neon.php

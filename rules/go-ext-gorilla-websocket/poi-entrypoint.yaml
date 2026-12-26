@@ -1,0 +1,57 @@
+# GENERATED from maps/go-ext-gorilla-websocket.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-entrypoint-event--github-com_gorilla_websocket-Upgrade
+  message: 'entrypoint/event: github.com/gorilla/websocket.Upgrade'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: github.com/gorilla/websocket.Upgrade
+    pkg: github.com/gorilla/websocket
+    symbol_kind: func
+    since: v1.5.3
+    deprecated: v1.5.3
+    note: deprecated package-level upgrade
+    map: maps/go-ext-gorilla-websocket.yaml
+  patterns:
+  - pattern: websocket.Upgrade(...)
+  - pattern-inside: |
+      import "github.com/gorilla/websocket"
+      ...
+- id: poi-go-entrypoint-event--github-com_gorilla_websocket-Upgrader-Upgrade
+  message: 'entrypoint/event: github.com/gorilla/websocket.Upgrader.Upgrade'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: github.com/gorilla/websocket.Upgrader.Upgrade
+    pkg: github.com/gorilla/websocket
+    symbol_kind: method
+    since: v1.5.3
+    args:
+    - 1
+    note: a WebSocket connection from a client
+    map: maps/go-ext-gorilla-websocket.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *websocket.Upgrader).Upgrade(...)'
+    - pattern: '($X : websocket.Upgrader).Upgrade(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gorilla/websocket"
+          ...
+      - pattern: $X.Upgrade(...)
+      - pattern-not: websocket.Upgrade(...)
+  - pattern-inside: |
+      import "github.com/gorilla/websocket"
+      ...

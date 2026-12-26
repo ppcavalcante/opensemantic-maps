@@ -1,0 +1,13 @@
+rules:
+  - id: field-write
+    languages: [java]
+    severity: INFO
+    message: field-write
+    pattern-either:
+      - pattern: (java.awt.Point $X).x = $V
+      - pattern: (java.awt.Point $X).y = $V
+      - pattern: (java.awt.Point $X).x += $V
+      - pattern: (java.awt.Point $X).y += $V
+      - pattern: (java.awt.Point $X).x++
+      - pattern: (java.awt.Point $X).y++
+      - pattern: (java.io.InterruptedIOException $X).bytesTransferred = $V

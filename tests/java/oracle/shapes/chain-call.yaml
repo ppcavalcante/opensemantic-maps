@@ -1,0 +1,26 @@
+# A generator emits, for an id t.m, `<producer>.m(...)` for every surface method
+# whose returns= is t (or a JDK subtype of t): a static producer by its qualified
+# name, an instance producer by name on any receiver or on none (03 shapes: chained
+# call-result receiver; §9's Go chained constructors).
+rules:
+  - id: chain-call
+    languages: [java]
+    severity: INFO
+    message: chain-call
+    pattern-either:
+      - pattern: java.lang.Runtime.getRuntime(...).exec(...)
+      - pattern: Runtime.getRuntime(...).exec(...)
+      - pattern: $X.getClass(...).getName(...)
+      - pattern: getClass(...).getName(...)
+      - pattern: $X.append(...).append(...)
+      - pattern: $X.stream(...).map(...)
+      - pattern: $X.map(...).collect(...)
+      - pattern: $X.filter(...).collect(...)
+      - pattern: java.lang.String.valueOf(...).trim(...)
+      - pattern: String.valueOf(...).trim(...)
+      - pattern: $X.toString(...).trim(...)
+      - pattern: $X.substring(...).trim(...)
+      - pattern: java.lang.Thread.currentThread(...).interrupt(...)
+      - pattern: Thread.currentThread(...).interrupt(...)
+      - pattern: $X.getName(...).isEmpty(...)
+      - pattern: $X.toString(...).isEmpty(...)

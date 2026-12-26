@@ -1,0 +1,1451 @@
+# GENERATED from maps/go.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-entrypoint-event--crypto_tls-Listen
+  message: 'entrypoint/event: crypto/tls.Listen'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: crypto/tls.Listen
+    pkg: crypto/tls
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    - 2
+    map: maps/go.yaml
+  patterns:
+  - pattern: tls.Listen(...)
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-entrypoint-event--crypto_tls-NewListener
+  message: 'entrypoint/event: crypto/tls.NewListener'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: crypto/tls.NewListener
+    pkg: crypto/tls
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: tls.NewListener(...)
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-entrypoint-http-handler--expvar-Handler
+  message: 'entrypoint/http-handler: expvar.Handler'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: expvar.Handler
+    pkg: expvar
+    symbol_kind: func
+    since: go1.8
+    note: 'a blank import registers /debug/vars on DefaultServeMux: cmdline and memstats exposed'
+    map: maps/go.yaml
+  pattern-either:
+  - pattern: import _ "expvar"
+  - pattern: expvar.Handler(...)
+- id: poi-go-entrypoint-event--net-Listen
+  message: 'entrypoint/event: net.Listen'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: net.Listen
+    pkg: net
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'a raw network listener: every accepted connection is external control'
+    map: maps/go.yaml
+  patterns:
+  - pattern: net.Listen(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-entrypoint-event--net-ListenConfig-Listen
+  message: 'entrypoint/event: net.ListenConfig.Listen'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: net.ListenConfig.Listen
+    pkg: net
+    symbol_kind: method
+    since: go1.11
+    args:
+    - 1
+    - 2
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *net.ListenConfig).Listen(...)'
+    - pattern: '($X : net.ListenConfig).Listen(...)'
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-entrypoint-event--net-ListenConfig-ListenPacket
+  message: 'entrypoint/event: net.ListenConfig.ListenPacket'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: net.ListenConfig.ListenPacket
+    pkg: net
+    symbol_kind: method
+    since: go1.11
+    args:
+    - 1
+    - 2
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *net.ListenConfig).ListenPacket(...)'
+    - pattern: '($X : net.ListenConfig).ListenPacket(...)'
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-entrypoint-event--net-ListenIP
+  message: 'entrypoint/event: net.ListenIP'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: net.ListenIP
+    pkg: net
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'a raw network listener: every accepted connection is external control'
+    map: maps/go.yaml
+  patterns:
+  - pattern: net.ListenIP(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-entrypoint-event--net-ListenMulticastUDP
+  message: 'entrypoint/event: net.ListenMulticastUDP'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: net.ListenMulticastUDP
+    pkg: net
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'a raw network listener: every accepted connection is external control'
+    map: maps/go.yaml
+  patterns:
+  - pattern: net.ListenMulticastUDP(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-entrypoint-event--net-ListenPacket
+  message: 'entrypoint/event: net.ListenPacket'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: net.ListenPacket
+    pkg: net
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'a raw network listener: every accepted connection is external control'
+    map: maps/go.yaml
+  patterns:
+  - pattern: net.ListenPacket(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-entrypoint-event--net-ListenTCP
+  message: 'entrypoint/event: net.ListenTCP'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: net.ListenTCP
+    pkg: net
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'a raw network listener: every accepted connection is external control'
+    map: maps/go.yaml
+  patterns:
+  - pattern: net.ListenTCP(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-entrypoint-event--net-ListenUDP
+  message: 'entrypoint/event: net.ListenUDP'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: net.ListenUDP
+    pkg: net
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'a raw network listener: every accepted connection is external control'
+    map: maps/go.yaml
+  patterns:
+  - pattern: net.ListenUDP(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-entrypoint-event--net-ListenUnix
+  message: 'entrypoint/event: net.ListenUnix'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: net.ListenUnix
+    pkg: net
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'a raw network listener: every accepted connection is external control'
+    map: maps/go.yaml
+  patterns:
+  - pattern: net.ListenUnix(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-entrypoint-event--net-ListenUnixgram
+  message: 'entrypoint/event: net.ListenUnixgram'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: net.ListenUnixgram
+    pkg: net
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'a raw network listener: every accepted connection is external control'
+    map: maps/go.yaml
+  patterns:
+  - pattern: net.ListenUnixgram(...)
+  - pattern-inside: |
+      import "net"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http-Handle
+  message: 'entrypoint/http-handler: net/http.Handle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http.Handle
+    pkg: net/http
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'route registration: the pattern names the reachable path'
+    map: maps/go.yaml
+  patterns:
+  - pattern: http.Handle(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http-HandleFunc
+  message: 'entrypoint/http-handler: net/http.HandleFunc'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http.HandleFunc
+    pkg: net/http
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'route registration: the pattern names the reachable path'
+    map: maps/go.yaml
+  patterns:
+  - pattern: http.HandleFunc(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http-HandlerFunc
+  message: 'entrypoint/http-handler: net/http.HandlerFunc'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http.HandlerFunc
+    pkg: net/http
+    symbol_kind: type
+    since: go1
+    note: 'matched as a SIGNATURE: any func/method/literal taking (ResponseWriter, *Request)'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: func $F($P0 http.ResponseWriter, $P1 *http.Request) { ... }
+    - pattern: func ($S $T) $F($P0 http.ResponseWriter, $P1 *http.Request) { ... }
+    - pattern: func ($T) $F($P0 http.ResponseWriter, $P1 *http.Request) { ... }
+    - pattern: func($P0 http.ResponseWriter, $P1 *http.Request) { ... }
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http-ListenAndServe
+  message: 'entrypoint/http-handler: net/http.ListenAndServe'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http.ListenAndServe
+    pkg: net/http
+    symbol_kind: func
+    since: go1
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go.yaml
+  patterns:
+  - pattern: http.ListenAndServe(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http-ListenAndServeTLS
+  message: 'entrypoint/http-handler: net/http.ListenAndServeTLS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http.ListenAndServeTLS
+    pkg: net/http
+    symbol_kind: func
+    since: go1
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go.yaml
+  patterns:
+  - pattern: http.ListenAndServeTLS(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http-Serve
+  message: 'entrypoint/http-handler: net/http.Serve'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http.Serve
+    pkg: net/http
+    symbol_kind: func
+    since: go1
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go.yaml
+  patterns:
+  - pattern: http.Serve(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http-ServeMux-Handle
+  message: 'entrypoint/http-handler: net/http.ServeMux.Handle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http.ServeMux.Handle
+    pkg: net/http
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'route registration: the pattern names the reachable path'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *http.ServeMux).Handle(...)'
+    - pattern: '($X : http.ServeMux).Handle(...)'
+    - pattern: http.DefaultServeMux.Handle(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := http.NewServeMux(...)
+            ...
+        - pattern-inside: |
+            $X = http.NewServeMux(...)
+            ...
+        - pattern-inside: |
+            var $X = http.NewServeMux(...)
+            ...
+      - pattern: $X.Handle(...)
+    - pattern: http.NewServeMux(...).Handle(...)
+    - pattern: http.NewServeMux(...).$M1(...).Handle(...)
+    - pattern: http.NewServeMux(...).$M1(...).$M2(...).Handle(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *http.DefaultServeMux
+            ...
+        - pattern-inside: |
+            $X = *http.DefaultServeMux
+            ...
+        - pattern-inside: |
+            $X := http.DefaultServeMux
+            ...
+        - pattern-inside: |
+            $X = http.DefaultServeMux
+            ...
+      - pattern: $X.Handle(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http-ServeMux-HandleFunc
+  message: 'entrypoint/http-handler: net/http.ServeMux.HandleFunc'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http.ServeMux.HandleFunc
+    pkg: net/http
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'route registration: the pattern names the reachable path'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *http.ServeMux).HandleFunc(...)'
+    - pattern: '($X : http.ServeMux).HandleFunc(...)'
+    - pattern: http.DefaultServeMux.HandleFunc(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := http.NewServeMux(...)
+            ...
+        - pattern-inside: |
+            $X = http.NewServeMux(...)
+            ...
+        - pattern-inside: |
+            var $X = http.NewServeMux(...)
+            ...
+      - pattern: $X.HandleFunc(...)
+    - pattern: http.NewServeMux(...).HandleFunc(...)
+    - pattern: http.NewServeMux(...).$M1(...).HandleFunc(...)
+    - pattern: http.NewServeMux(...).$M1(...).$M2(...).HandleFunc(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *http.DefaultServeMux
+            ...
+        - pattern-inside: |
+            $X = *http.DefaultServeMux
+            ...
+        - pattern-inside: |
+            $X := http.DefaultServeMux
+            ...
+        - pattern-inside: |
+            $X = http.DefaultServeMux
+            ...
+      - pattern: $X.HandleFunc(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http-ServeTLS
+  message: 'entrypoint/http-handler: net/http.ServeTLS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http.ServeTLS
+    pkg: net/http
+    symbol_kind: func
+    since: go1.9
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go.yaml
+  patterns:
+  - pattern: http.ServeTLS(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http-Server-ListenAndServe
+  message: 'entrypoint/http-handler: net/http.Server.ListenAndServe'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http.Server.ListenAndServe
+    pkg: net/http
+    symbol_kind: method
+    since: go1
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *http.Server).ListenAndServe(...)'
+    - pattern: '($X : http.Server).ListenAndServe(...)'
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http-Server-ListenAndServeTLS
+  message: 'entrypoint/http-handler: net/http.Server.ListenAndServeTLS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http.Server.ListenAndServeTLS
+    pkg: net/http
+    symbol_kind: method
+    since: go1
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *http.Server).ListenAndServeTLS(...)'
+    - pattern: '($X : http.Server).ListenAndServeTLS(...)'
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http-Server-Serve
+  message: 'entrypoint/http-handler: net/http.Server.Serve'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http.Server.Serve
+    pkg: net/http
+    symbol_kind: method
+    since: go1
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *http.Server).Serve(...)'
+    - pattern: '($X : http.Server).Serve(...)'
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http-Server-ServeTLS
+  message: 'entrypoint/http-handler: net/http.Server.ServeTLS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http.Server.ServeTLS
+    pkg: net/http
+    symbol_kind: method
+    since: go1.9
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *http.Server).ServeTLS(...)'
+    - pattern: '($X : http.Server).ServeTLS(...)'
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http_cgi-Serve
+  message: 'entrypoint/http-handler: net/http/cgi.Serve'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http/cgi.Serve
+    pkg: net/http/cgi
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: cgi.Serve(...)
+  - pattern-inside: |
+      import "net/http/cgi"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http_fcgi-Serve
+  message: 'entrypoint/http-handler: net/http/fcgi.Serve'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http/fcgi.Serve
+    pkg: net/http/fcgi
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: fcgi.Serve(...)
+  - pattern-inside: |
+      import "net/http/fcgi"
+      ...
+- id: poi-go-entrypoint-http-handler--net_http_pprof-Handler
+  message: 'entrypoint/http-handler: net/http/pprof.Handler'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: net/http/pprof.Handler
+    pkg: net/http/pprof
+    symbol_kind: func
+    since: go1
+    note: 'profiling endpoints: a blank import registers /debug/pprof/ on DefaultServeMux; the handlers
+      are usually passed as VALUES, never called — hence the match override'
+    map: maps/go.yaml
+  pattern-either:
+  - pattern: import _ "net/http/pprof"
+  - pattern: pprof.Handler(...)
+  - pattern: pprof.Index
+  - pattern: pprof.Profile
+  - pattern: pprof.Cmdline
+  - pattern: pprof.Symbol
+  - pattern: pprof.Trace
+- id: poi-go-entrypoint-rpc--net_rpc-Accept
+  message: 'entrypoint/rpc: net/rpc.Accept'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.Accept
+    pkg: net/rpc
+    symbol_kind: func
+    since: go1
+    note: exposes methods to remote callers; the default codec is gob, which decodes attacker bytes
+    map: maps/go.yaml
+  patterns:
+  - pattern: rpc.Accept(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc-HandleHTTP
+  message: 'entrypoint/rpc: net/rpc.HandleHTTP'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.HandleHTTP
+    pkg: net/rpc
+    symbol_kind: func
+    since: go1
+    note: exposes methods to remote callers; the default codec is gob, which decodes attacker bytes
+    map: maps/go.yaml
+  patterns:
+  - pattern: rpc.HandleHTTP(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc-Register
+  message: 'entrypoint/rpc: net/rpc.Register'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.Register
+    pkg: net/rpc
+    symbol_kind: func
+    since: go1
+    note: exposes methods to remote callers; the default codec is gob, which decodes attacker bytes
+    map: maps/go.yaml
+  patterns:
+  - pattern: rpc.Register(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc-RegisterName
+  message: 'entrypoint/rpc: net/rpc.RegisterName'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.RegisterName
+    pkg: net/rpc
+    symbol_kind: func
+    since: go1
+    note: exposes methods to remote callers; the default codec is gob, which decodes attacker bytes
+    map: maps/go.yaml
+  patterns:
+  - pattern: rpc.RegisterName(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc-ServeCodec
+  message: 'entrypoint/rpc: net/rpc.ServeCodec'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.ServeCodec
+    pkg: net/rpc
+    symbol_kind: func
+    since: go1
+    note: exposes methods to remote callers; the default codec is gob, which decodes attacker bytes
+    map: maps/go.yaml
+  patterns:
+  - pattern: rpc.ServeCodec(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc-ServeConn
+  message: 'entrypoint/rpc: net/rpc.ServeConn'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.ServeConn
+    pkg: net/rpc
+    symbol_kind: func
+    since: go1
+    note: exposes methods to remote callers; the default codec is gob, which decodes attacker bytes
+    map: maps/go.yaml
+  patterns:
+  - pattern: rpc.ServeConn(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc-ServeRequest
+  message: 'entrypoint/rpc: net/rpc.ServeRequest'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.ServeRequest
+    pkg: net/rpc
+    symbol_kind: func
+    since: go1
+    note: exposes methods to remote callers; the default codec is gob, which decodes attacker bytes
+    map: maps/go.yaml
+  patterns:
+  - pattern: rpc.ServeRequest(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc-Server-Accept
+  message: 'entrypoint/rpc: net/rpc.Server.Accept'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.Server.Accept
+    pkg: net/rpc
+    symbol_kind: method
+    since: go1
+    note: exposes methods to remote callers
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rpc.Server).Accept(...)'
+    - pattern: '($X : rpc.Server).Accept(...)'
+    - pattern: rpc.DefaultServer.Accept(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            $X = rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            var $X = rpc.NewServer(...)
+            ...
+      - pattern: $X.Accept(...)
+    - pattern: rpc.NewServer(...).Accept(...)
+    - pattern: rpc.NewServer(...).$M1(...).Accept(...)
+    - pattern: rpc.NewServer(...).$M1(...).$M2(...).Accept(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X := rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = rpc.DefaultServer
+            ...
+      - pattern: $X.Accept(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc-Server-HandleHTTP
+  message: 'entrypoint/rpc: net/rpc.Server.HandleHTTP'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.Server.HandleHTTP
+    pkg: net/rpc
+    symbol_kind: method
+    since: go1
+    note: exposes methods to remote callers
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rpc.Server).HandleHTTP(...)'
+    - pattern: '($X : rpc.Server).HandleHTTP(...)'
+    - pattern: rpc.DefaultServer.HandleHTTP(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            $X = rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            var $X = rpc.NewServer(...)
+            ...
+      - pattern: $X.HandleHTTP(...)
+    - pattern: rpc.NewServer(...).HandleHTTP(...)
+    - pattern: rpc.NewServer(...).$M1(...).HandleHTTP(...)
+    - pattern: rpc.NewServer(...).$M1(...).$M2(...).HandleHTTP(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X := rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = rpc.DefaultServer
+            ...
+      - pattern: $X.HandleHTTP(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc-Server-Register
+  message: 'entrypoint/rpc: net/rpc.Server.Register'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.Server.Register
+    pkg: net/rpc
+    symbol_kind: method
+    since: go1
+    note: exposes methods to remote callers
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rpc.Server).Register(...)'
+    - pattern: '($X : rpc.Server).Register(...)'
+    - pattern: rpc.DefaultServer.Register(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            $X = rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            var $X = rpc.NewServer(...)
+            ...
+      - pattern: $X.Register(...)
+    - pattern: rpc.NewServer(...).Register(...)
+    - pattern: rpc.NewServer(...).$M1(...).Register(...)
+    - pattern: rpc.NewServer(...).$M1(...).$M2(...).Register(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X := rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = rpc.DefaultServer
+            ...
+      - pattern: $X.Register(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc-Server-RegisterName
+  message: 'entrypoint/rpc: net/rpc.Server.RegisterName'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.Server.RegisterName
+    pkg: net/rpc
+    symbol_kind: method
+    since: go1
+    note: exposes methods to remote callers
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rpc.Server).RegisterName(...)'
+    - pattern: '($X : rpc.Server).RegisterName(...)'
+    - pattern: rpc.DefaultServer.RegisterName(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            $X = rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            var $X = rpc.NewServer(...)
+            ...
+      - pattern: $X.RegisterName(...)
+    - pattern: rpc.NewServer(...).RegisterName(...)
+    - pattern: rpc.NewServer(...).$M1(...).RegisterName(...)
+    - pattern: rpc.NewServer(...).$M1(...).$M2(...).RegisterName(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X := rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = rpc.DefaultServer
+            ...
+      - pattern: $X.RegisterName(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc-Server-ServeCodec
+  message: 'entrypoint/rpc: net/rpc.Server.ServeCodec'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.Server.ServeCodec
+    pkg: net/rpc
+    symbol_kind: method
+    since: go1
+    note: exposes methods to remote callers
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rpc.Server).ServeCodec(...)'
+    - pattern: '($X : rpc.Server).ServeCodec(...)'
+    - pattern: rpc.DefaultServer.ServeCodec(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            $X = rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            var $X = rpc.NewServer(...)
+            ...
+      - pattern: $X.ServeCodec(...)
+    - pattern: rpc.NewServer(...).ServeCodec(...)
+    - pattern: rpc.NewServer(...).$M1(...).ServeCodec(...)
+    - pattern: rpc.NewServer(...).$M1(...).$M2(...).ServeCodec(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X := rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = rpc.DefaultServer
+            ...
+      - pattern: $X.ServeCodec(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc-Server-ServeConn
+  message: 'entrypoint/rpc: net/rpc.Server.ServeConn'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.Server.ServeConn
+    pkg: net/rpc
+    symbol_kind: method
+    since: go1
+    note: exposes methods to remote callers
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rpc.Server).ServeConn(...)'
+    - pattern: '($X : rpc.Server).ServeConn(...)'
+    - pattern: rpc.DefaultServer.ServeConn(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            $X = rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            var $X = rpc.NewServer(...)
+            ...
+      - pattern: $X.ServeConn(...)
+    - pattern: rpc.NewServer(...).ServeConn(...)
+    - pattern: rpc.NewServer(...).$M1(...).ServeConn(...)
+    - pattern: rpc.NewServer(...).$M1(...).$M2(...).ServeConn(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X := rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = rpc.DefaultServer
+            ...
+      - pattern: $X.ServeConn(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc-Server-ServeHTTP
+  message: 'entrypoint/rpc: net/rpc.Server.ServeHTTP'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.Server.ServeHTTP
+    pkg: net/rpc
+    symbol_kind: method
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rpc.Server).ServeHTTP(...)'
+    - pattern: '($X : rpc.Server).ServeHTTP(...)'
+    - pattern: rpc.DefaultServer.ServeHTTP(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            $X = rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            var $X = rpc.NewServer(...)
+            ...
+      - pattern: $X.ServeHTTP(...)
+    - pattern: rpc.NewServer(...).ServeHTTP(...)
+    - pattern: rpc.NewServer(...).$M1(...).ServeHTTP(...)
+    - pattern: rpc.NewServer(...).$M1(...).$M2(...).ServeHTTP(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X := rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = rpc.DefaultServer
+            ...
+      - pattern: $X.ServeHTTP(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc-Server-ServeRequest
+  message: 'entrypoint/rpc: net/rpc.Server.ServeRequest'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc.Server.ServeRequest
+    pkg: net/rpc
+    symbol_kind: method
+    since: go1
+    note: exposes methods to remote callers
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rpc.Server).ServeRequest(...)'
+    - pattern: '($X : rpc.Server).ServeRequest(...)'
+    - pattern: rpc.DefaultServer.ServeRequest(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            $X = rpc.NewServer(...)
+            ...
+        - pattern-inside: |
+            var $X = rpc.NewServer(...)
+            ...
+      - pattern: $X.ServeRequest(...)
+    - pattern: rpc.NewServer(...).ServeRequest(...)
+    - pattern: rpc.NewServer(...).$M1(...).ServeRequest(...)
+    - pattern: rpc.NewServer(...).$M1(...).$M2(...).ServeRequest(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = *rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X := rpc.DefaultServer
+            ...
+        - pattern-inside: |
+            $X = rpc.DefaultServer
+            ...
+      - pattern: $X.ServeRequest(...)
+  - pattern-inside: |
+      import "net/rpc"
+      ...
+- id: poi-go-entrypoint-rpc--net_rpc_jsonrpc-ServeConn
+  message: 'entrypoint/rpc: net/rpc/jsonrpc.ServeConn'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: rpc
+    api: net/rpc/jsonrpc.ServeConn
+    pkg: net/rpc/jsonrpc
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: jsonrpc.ServeConn(...)
+  - pattern-inside: |
+      import "net/rpc/jsonrpc"
+      ...
+- id: poi-go-entrypoint-event--os_signal-Notify
+  message: 'entrypoint/event: os/signal.Notify'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: os/signal.Notify
+    pkg: os/signal
+    symbol_kind: func
+    since: go1
+    note: 'the channel receives OS signals: control arrives from outside'
+    map: maps/go.yaml
+  patterns:
+  - pattern: signal.Notify(...)
+  - pattern-inside: |
+      import "os/signal"
+      ...
+- id: poi-go-entrypoint-event--os_signal-NotifyContext
+  message: 'entrypoint/event: os/signal.NotifyContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: os/signal.NotifyContext
+    pkg: os/signal
+    symbol_kind: func
+    since: go1.16
+    map: maps/go.yaml
+  patterns:
+  - pattern: signal.NotifyContext(...)
+  - pattern-inside: |
+      import "os/signal"
+      ...
+- id: poi-go-entrypoint-event--syscall-Listen
+  message: 'entrypoint/event: syscall.Listen'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: event
+    api: syscall.Listen
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: a raw listening socket
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Listen(...)
+  - pattern-inside: |
+      import "syscall"
+      ...

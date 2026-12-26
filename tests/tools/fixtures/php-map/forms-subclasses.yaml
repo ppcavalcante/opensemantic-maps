@@ -1,0 +1,6 @@
+# php-map slice 2 (P33, P33b): subclass branches over the pinned surface
+lang: php
+surface: coverage/php-api-surface.txt
+entries:
+  - {api: SPL.SplFileObject.fread, role: source, facet: file-read}
+  - {api: SPL.SplFileObject.__construct, role: sink, facet: file-read}

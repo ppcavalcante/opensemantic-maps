@@ -1,0 +1,24 @@
+# GENERATED from maps/go-ext-chi.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-sink-redirect--github-com_go-chi_chi_v5_middleware-RedirectSlashes
+  message: 'sink/redirect: github.com/go-chi/chi/v5/middleware.RedirectSlashes'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: redirect
+    api: github.com/go-chi/chi/v5/middleware.RedirectSlashes
+    pkg: github.com/go-chi/chi/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    note: redirects to a request-derived path
+    map: maps/go-ext-chi.yaml
+  patterns:
+  - pattern: middleware.RedirectSlashes(...)
+  - pattern-inside: |
+      import "github.com/go-chi/chi/v5/middleware"
+      ...

@@ -1,0 +1,25 @@
+# A generator has no type for an untyped local; it can scope a `var` local to
+# the constructor that initialises it (§9's Go constructor-scope shape).
+rules:
+  - id: var-receiver-call
+    languages: [java]
+    severity: INFO
+    message: var-receiver-call
+    pattern-either:
+      - pattern: (java.lang.StringBuilder $X).append(...)
+      - pattern: (StringBuilder $X).append(...)
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  var $X = new java.lang.StringBuilder(...);
+                  ...
+              - pattern-inside: |
+                  var $X = new StringBuilder(...);
+                  ...
+          - pattern: $X.append(...)
+      - pattern: (java.util.Map.Entry $X).getKey(...)
+      - pattern: (java.util.Map.Entry<$A, $B> $X).getKey(...)
+      - pattern: (java.util.Map.Entry $X).getValue(...)
+      - pattern: (java.util.Map.Entry<$A, $B> $X).getValue(...)
+      - pattern: (java.lang.String $X).trim(...)
+      - pattern: (String $X).trim(...)

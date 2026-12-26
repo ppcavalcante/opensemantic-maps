@@ -1,0 +1,18 @@
+| dom | 588 | 41 | 547 | sink/file-read 16, sink/deserialize 13, propagator/format 9, sink/file-write 7, source/file-read 6, sink/reflection 2 |
+| xmlwriter | 88 | 5 | 83 | sink/file-write 3, propagator/format 2 |
+| tidy | 69 | 10 | 59 | sink/deserialize 5, sink/file-read 5, source/file-read 5, propagator/format 3 |
+| xmlreader | 43 | 8 | 35 | sink/deserialize 5, sink/file-read 5, source/file-read 2 |
+| SimpleXML | 41 | 6 | 35 | sink/deserialize 4, sink/file-read 3, source/file-read 3, propagator/format 2, sink/file-write 2 |
+| xml | 23 | 2 | 21 | sink/deserialize 2 |
+| standard | 19 | 7 | 12 | propagator/copy 3, sink/deserialize 2, propagator/format 1, sink/file-read 1, source/file-read 1 |
+| xsl | 18 | 7 | 11 | sink/file-read 4, sink/template-render 3, sink/file-write 2, config/permission 1, sink/code-eval 1, sink/reflection 1 |
+| json | 15 | 5 | 10 | sink/deserialize 3, propagator/format 1, sanitizer/allowlist 1, sink/file-read 1, source/file-read 1 |
+| libxml | 15 | 0 | 15 |  |
+| xmlrpc | 14 | 6 | 8 | entrypoint/rpc 2, propagator/format 2, sink/deserialize 2 |
+| tokenizer | 13 | 0 | 13 |  |
+| pcre | 11 | 1 | 10 | sanitizer/allowlist 1 |
+| mbstring | 1 | 0 | 1 |  |
+| total | 958 | 98 | 860 | |
+labels 138 {'sink/deserialize': 36, 'sink/file-read': 35, 'propagator/format': 20, 'source/file-read': 18, 'sink/file-write': 14, 'propagator/copy': 3, 'sink/reflection': 3, 'sink/template-render': 3, 'entrypoint/rpc': 2, 'sanitizer/allowlist': 2, 'config/permission': 1, 'sink/code-eval': 1}
+entries with two labels 26 ['SimpleXML.SimpleXMLElement', 'SimpleXML.SimpleXMLElement.asXML', 'SimpleXML.SimpleXMLElement.saveXML', 'SimpleXML.SimpleXMLIterator', 'SimpleXML.simplexml_load_file', 'dom.DOMDocument.load', 'dom.DOMDocument.loadHTMLFile', 'dom.DOMDocument.xinclude', 'dom.Dom\\Element.innerHTML', 'dom.Dom\\Element.outerHTML', 'dom.Dom\\HTMLDocument.createFromFile', 'dom.Dom\\XMLDocument.createFromFile', 'dom.Dom\\XMLDocument.xinclude', 'json.JsonIncrementalParser.parseFile', 'standard.parse_ini_file', 'tidy.tidy', 'tidy.tidy.parseFile', 'tidy.tidy.repairFile', 'tidy.tidy_parse_file', 'tidy.tidy_repair_file', 'xmlreader.XMLReader.fromUri', 'xmlreader.XMLReader.open', 'xsl.XSLTProcessor.importStylesheet', 'xsl.XSLTProcessor.transformToDoc', 'xsl.XSLTProcessor.transformToUri', 'xsl.XSLTProcessor.transformToXml']
+exclusion lines: exact 55 globs 12 ['SimpleXML.*', 'dom.*', 'json.*', 'libxml.*', 'pcre.*', 'tidy.*', 'tokenizer.*', 'xml.*', 'xmlreader.*', 'xmlrpc.*', 'xmlwriter.*', 'xsl.*']

@@ -1,0 +1,50 @@
+(1) mb_ereg_replace's e option: refused on 8.5.12 (removed in 8.0)
+    ValueError: Option "e" is not supported
+(1b) mb_eregi_replace's e option
+    ValueError: Option "e" is not supported
+(1c) mb_regex_set_options('e')
+    ValueError: Option "e" is not supported
+(2) mb_ereg, mb_eregi and mb_ereg_match test a pattern and return a bool (mb_ereg fills a third argument with the captures)
+    mb_ereg('^[0-9]+$', "12\n"): true
+    preg_match('/^[0-9]+$/', "12\n"): 1
+    mb_ereg('^[0-9]+$', "12\nabc"): false
+    preg_match('/^[0-9]+$/', "12\nabc"): 0
+    mb_ereg('\A[0-9]+\z', "12\nabc"): false
+    mb_ereg('^[0-9]+$', '12'): true
+    mb_eregi('^ABC$', 'abc'): true
+    mb_ereg_match('[0-9]+', '12abc') (anchored at the start only): true
+    mb_ereg_match('[0-9]+', 'abc12'): false
+    mb_ereg with a capture array: array (\n  0 => 'x',\n  1 => 'x',\n)
+(3) mb_ereg_search, mb_split and mb_ereg_replace_callback search, split and replace
+    mb_ereg_search_regs [0-9]: array (\n  0 => '1',\n)
+    mb_split(',', 'a,b'): array (\n  0 => 'a',\n  1 => 'b',\n)
+    mb_ereg_replace_callback: 'a#'
+(4) mb_decode_numericentity turns numeric entities back into characters, markup included; mb_encode_numericentity the reverse
+    mb_decode_numericentity: '<script>'
+    mb_encode_numericentity: '<&#233;>'
+(5) mb_decode_mimeheader and iconv_mime_decode decode an RFC 2047 encoded word; mb_encode_mimeheader and iconv_mime_encode the reverse
+    mb_decode_mimeheader: '<b>x</b>'
+    iconv_mime_decode: 'Subject: <b>x</b>'
+    iconv_mime_decode_headers: array (\n  'Subject' => '<b>x</b>',\n  'X' => 'y',\n)
+    mb_encode_mimeheader: '=?UTF-8?B?PMOpPg==?='
+(6) mb_convert_encoding, iconv and UConverter convert between charsets; the text's meaning is kept, nothing is escaped
+    mb_convert_encoding('<é>', 'ISO-8859-1', 'UTF-8'): '3ce93e'
+    iconv('UTF-8', 'ASCII//TRANSLIT', '<é>'): '<\'e>'
+    iconv('UTF-8', 'ASCII//IGNORE', '<é>'): '<>'
+    UConverter::transcode('<é>', 'ISO-8859-1', 'UTF-8'): '3ce93e'
+    mb_convert_encoding of fullwidth '＜' to ASCII: '?'
+    mb_convert_kana('＜', 'a'): '<'
+(7) mb_check_encoding, mb_detect_encoding and iconv_strlen return facts about the bytes; the string is unchanged
+    mb_check_encoding("\xff", 'UTF-8'): false
+    mb_check_encoding('<script>', 'UTF-8'): true
+    mb_detect_encoding('é', ['ASCII', 'UTF-8']): 'UTF-8'
+    mb_scrub("a\xffb"): 'a?b'
+(8) mb_strtolower and mb_strtoupper convert case by Unicode rules; strtolower by ASCII only
+    mb_strtoupper('été'): 'ÉTÉ'
+    strtoupper('été'): 'éTé'
+    mb_strtolower('İ'): '69cc87'
+(9) mb_http_input, mb_http_output, mb_internal_encoding and mb_substitute_character get or set encoding names, not data
+    mb_http_input(): false
+    mb_http_output(): 'UTF-8'
+    mb_internal_encoding(): 'UTF-8'
+    mb_substitute_character(): 63

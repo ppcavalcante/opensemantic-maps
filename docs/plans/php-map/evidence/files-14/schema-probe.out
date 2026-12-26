@@ -1,0 +1,52 @@
+(1) relaxNGValidateSource: a RELAX NG include the schema text names is loaded
+    [load asked: file://<tmp>/inc.rng]
+    warning: DOMDocument::relaxNGValidateSource(): Invalid RelaxNG
+    relaxNGValidateSource with a refused include: false
+    relaxNGValidateSource with the include read: true
+    Dom\XMLDocument relaxNgValidateSource: true
+    [libxml: Failed to load external entity because the resolver function returned null]
+    [libxml: xmlRelaxNG: could not load file://<tmp>/inc.rng]
+    [libxml: Failed to load include file://<tmp>/inc.rng]
+    [libxml: grammar has no children]
+    [libxml: Element <grammar> has no <start>]
+(2) validate() loads the external DTD the DOCTYPE names, though the load itself did not
+    [load asked: file://<tmp>/s.dtd]
+    DOMDocument::validate with the load refused: false
+    DOMDocument::validate: true
+    [load asked: file://<tmp>/s.dtd]
+    Dom\XMLDocument::validate with the load refused: false
+    warning: DOMDocument::validate(http://127.0.0.1:9/s.dtd): Failed to open stream: Connection refused
+    DOMDocument::validate with an http:// DTD (a closed port): false
+    validateOnParse then loadXML: true
+    [libxml: Failed to load external entity because the resolver function returned null]
+    [libxml: Could not load the external subset "file://<tmp>/s.dtd"]
+    [libxml: Failed to load external entity because the resolver function returned null]
+    [libxml: Could not load the external subset "file://<tmp>/s.dtd"]
+    [libxml: failed to load external entity "http://127.0.0.1:9/s.dtd"]
+    [libxml: Could not load the external subset "http://127.0.0.1:9/s.dtd"]
+(3) XMLReader's schema setters open the path given; setRelaxNGSchemaSource loads the includes the text names
+    [load asked: <tmp>/s.xsd]
+    warning: XMLReader::setSchema(): Schema contains errors
+    setSchema(path): false
+    [load asked: <tmp>/inc.rng]
+    warning: XMLReader::setRelaxNGSchema(): Schema contains errors
+    setRelaxNGSchema(path): false
+    [load asked: file://<tmp>/inc.rng]
+    warning: XMLReader::setRelaxNGSchemaSource(): Schema contains errors
+    setRelaxNGSchemaSource(text): false
+    [libxml: Failed to load external entity because the resolver function returned null]
+    [libxml: Failed to parse the XML resource '<tmp>/s.xsd'.]
+    [libxml: Failed to load external entity because the resolver function returned null]
+    [libxml: xmlRelaxNGParse: could not load <tmp>/inc.rng]
+    [libxml: Failed to load external entity because the resolver function returned null]
+    [libxml: xmlRelaxNG: could not load file://<tmp>/inc.rng]
+    [libxml: Failed to load include file://<tmp>/inc.rng]
+    [libxml: grammar has no children]
+    [libxml: Element <grammar> has no <start>]
+(4) XSLTProcessor::setProfiling(path): the transform writes its profiling report to the path given
+    setProfiling: true
+      file before transform: false
+      file after transform: true
+      first word of the report: 'number'
+(5) Dom\Element::outerHTML (8.4): setting it parses the markup given in place of the element
+    the parent after setting outerHTML: '<img src="x" onerror="alert(1)">'

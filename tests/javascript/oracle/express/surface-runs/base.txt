@@ -1,0 +1,6 @@
+# a canned base surface (express-map slice 2, E14-E15c)
+# node-runtime: v26.7.0
+# typings: 6.0.3/26.6.4
+# split: module
+# package http http
+http.IncomingMessage	class	node22	-	bases=stream.Readable

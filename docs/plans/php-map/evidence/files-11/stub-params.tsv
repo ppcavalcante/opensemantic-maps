@@ -1,0 +1,1083 @@
+curl	CURLStringFile.__construct	$data,$postname,$mime
+curl	CURLFile.__construct	$filename,$mime_type,$posted_filename
+curl	CURLFile.getFilename	
+curl	CURLFile.getMimeType	
+curl	CURLFile.getPostFilename	
+curl	CURLFile.setMimeType	$mime_type
+curl	CURLFile.setPostFilename	$posted_filename
+curl	CURLFile.__wakeup	
+curl	curl_init	$url
+curl	curl_copy_handle	$handle
+curl	curl_version	$age
+curl	curl_setopt	$handle,$option,$value
+curl	curl_setopt_array	$handle,$options
+curl	curl_share_close	$share_handle
+curl	curl_share_init	
+curl	curl_share_setopt	$share_handle,$option,$value
+curl	curl_strerror	$error_code
+curl	curl_unescape	$handle,$string
+curl	curl_exec	$handle
+curl	curl_getinfo	$handle,$option
+curl	curl_error	$handle
+curl	curl_errno	$handle
+curl	curl_escape	$handle,$string
+curl	curl_file_create	$filename,$mime_type,$posted_filename
+curl	curl_close	$handle
+curl	curl_multi_init	
+curl	curl_multi_add_handle	$multi_handle,$handle
+curl	curl_multi_remove_handle	$multi_handle,$handle
+curl	curl_multi_select	$multi_handle,$timeout
+curl	curl_multi_setopt	$multi_handle,$option,$value
+curl	curl_multi_strerror	$error_code
+curl	curl_pause	$handle,$flags
+curl	curl_reset	$handle
+curl	curl_multi_exec	$multi_handle,$still_running,$still_running
+curl	curl_multi_getcontent	$handle
+curl	curl_multi_info_read	$multi_handle,$queued_messages
+curl	curl_multi_close	$multi_handle
+curl	curl_multi_errno	$multi_handle
+curl	curl_share_errno	$share_handle
+curl	curl_share_strerror	$error_code
+curl	curl_upkeep	$handle
+curl	curl_multi_get_handles	$multi_handle
+curl	curl_share_init_persistent	$share_options
+curl	CurlHandle.__construct	
+curl	CurlMultiHandle.__construct	
+curl	CurlShareHandle.__construct	
+ftp	ftp_append	$ftp,$remote_filename,$local_filename,$mode,$mode
+ftp	ftp_mlsd	$ftp,$directory
+ftp	ftp_connect	$hostname,$port,$timeout
+ftp	ftp_ssl_connect	$hostname,$port,$timeout
+ftp	ftp_login	$ftp,$username,$password
+ftp	ftp_pwd	$ftp
+ftp	ftp_cdup	$ftp
+ftp	ftp_chdir	$ftp,$directory
+ftp	ftp_exec	$ftp,$command
+ftp	ftp_raw	$ftp,$command
+ftp	ftp_mkdir	$ftp,$directory
+ftp	ftp_rmdir	$ftp,$directory
+ftp	ftp_chmod	$ftp,$permissions,$filename
+ftp	ftp_alloc	$ftp,$size,$response
+ftp	ftp_nlist	$ftp,$directory
+ftp	ftp_rawlist	$ftp,$directory,$recursive
+ftp	ftp_systype	$ftp
+ftp	ftp_pasv	$ftp,$enable
+ftp	ftp_get	$ftp,$local_filename,$remote_filename,$mode,$mode,$offset
+ftp	ftp_fget	$ftp,$stream,$remote_filename,$mode,$mode,$offset
+ftp	ftp_put	$ftp,$remote_filename,$local_filename,$mode,$mode,$offset
+ftp	ftp_fput	$ftp,$remote_filename,$stream,$mode,$mode,$offset
+ftp	ftp_size	$ftp,$filename
+ftp	ftp_mdtm	$ftp,$filename
+ftp	ftp_rename	$ftp,$from,$to
+ftp	ftp_delete	$ftp,$filename
+ftp	ftp_site	$ftp,$command
+ftp	ftp_close	$ftp
+ftp	ftp_set_option	$ftp,$option,$value
+ftp	ftp_get_option	$ftp,$option
+ftp	ftp_nb_fget	$ftp,$stream,$remote_filename,$mode,$mode,$offset
+ftp	ftp_nb_get	$ftp,$local_filename,$remote_filename,$mode,$mode,$offset
+ftp	ftp_nb_continue	$ftp
+ftp	ftp_nb_put	$ftp,$remote_filename,$local_filename,$mode,$mode,$offset
+ftp	ftp_nb_fput	$ftp,$remote_filename,$stream,$mode,$mode,$offset
+ftp	ftp_quit	$ftp
+imap	imap_open	$mailbox,$user,$password,$flags,$retries,$options
+imap	imap_reopen	$imap,$mailbox,$flags,$retries
+imap	imap_close	$imap,$flags
+imap	imap_num_msg	$imap
+imap	imap_num_recent	$imap
+imap	imap_headers	$imap
+imap	imap_headerinfo	$imap,$message_num,$from_length,$subject_length,$default_host
+imap	imap_rfc822_parse_headers	$headers,$default_hostname
+imap	imap_rfc822_write_address	$mailbox,$hostname,$personal
+imap	imap_rfc822_parse_adrlist	$string,$default_hostname
+imap	imap_body	$imap,$message_num,$flags
+imap	imap_bodystruct	$imap,$message_num,$section
+imap	imap_fetchbody	$imap,$message_num,$section,$flags
+imap	imap_fetchmime	$imap,$message_num,$section,$flags
+imap	imap_savebody	$imap,$file,$message_num,$section,$flags
+imap	imap_fetchheader	$imap,$message_num,$flags
+imap	imap_fetchstructure	$imap,$message_num,$flags
+imap	imap_gc	$imap,$flags,$flags
+imap	imap_expunge	$imap
+imap	imap_delete	$imap,$message_nums,$flags
+imap	imap_undelete	$imap,$message_nums,$flags
+imap	imap_check	$imap
+imap	imap_listscan	$imap,$reference,$pattern,$content
+imap	imap_mail_copy	$imap,$message_nums,$mailbox,$flags
+imap	imap_mail_move	$imap,$message_nums,$mailbox,$flags
+imap	imap_mail_compose	$envelope,$bodies
+imap	imap_createmailbox	$imap,$mailbox
+imap	imap_renamemailbox	$imap,$from,$to
+imap	imap_deletemailbox	$imap,$mailbox
+imap	imap_subscribe	$imap,$mailbox
+imap	imap_unsubscribe	$imap,$mailbox
+imap	imap_append	$imap,$folder,$message,$options,$internal_date
+imap	imap_ping	$imap
+imap	imap_base64	$string
+imap	imap_qprint	$string
+imap	imap_8bit	$string
+imap	imap_binary	$string
+imap	imap_utf8	$mime_encoded_text
+imap	imap_status	$imap,$mailbox,$flags
+imap	imap_status_current	$stream_id,$options
+imap	imap_mailboxmsginfo	$imap
+imap	imap_setflag_full	$imap,$sequence,$flag,$options
+imap	imap_clearflag_full	$imap,$sequence,$flag,$options
+imap	imap_sort	$imap,$criteria,$reverse,$flags,$search_criteria,$charset
+imap	imap_uid	$imap,$message_num
+imap	imap_msgno	$imap,$message_uid
+imap	imap_list	$imap,$reference,$pattern
+imap	imap_lsub	$imap,$reference,$pattern
+imap	imap_fetch_overview	$imap,$sequence,$flags
+imap	imap_alerts	
+imap	imap_errors	
+imap	imap_last_error	
+imap	imap_search	$imap,$criteria,$flags,$charset
+imap	imap_utf7_decode	$string
+imap	imap_utf7_encode	$string
+imap	imap_mime_header_decode	$string
+imap	imap_thread	$imap,$flags
+imap	imap_timeout	$timeout_type,$timeout
+imap	imap_get_quota	$imap,$quota_root
+imap	imap_get_quotaroot	$imap,$mailbox
+imap	imap_set_quota	$imap,$quota_root,$mailbox_size
+imap	imap_setacl	$imap,$mailbox,$user_id,$rights
+imap	imap_getacl	$imap,$mailbox
+imap	imap_myrights	$stream_id,$mailbox
+imap	imap_setannotation	$stream_id,$mailbox,$entry,$attr,$value
+imap	imap_getannotation	$stream_id,$mailbox,$entry,$attr
+imap	imap_mail	$to,$subject,$message,$additional_headers,$cc,$bcc,$return_path
+imap	imap_header	$stream_id,$msg_no,$from_length,$subject_length,$default_host
+imap	imap_listmailbox	$imap,$reference,$pattern
+imap	imap_getmailboxes	$imap,$reference,$pattern
+imap	imap_scanmailbox	$imap,$reference,$pattern,$content
+imap	imap_listsubscribed	$imap,$reference,$pattern
+imap	imap_getsubscribed	$imap,$reference,$pattern
+imap	imap_fetchtext	$imap,$message_num,$flags
+imap	imap_scan	$imap,$reference,$pattern,$content
+imap	imap_create	$imap,$mailbox
+imap	imap_rename	$imap,$from,$to
+imap	imap_mutf7_to_utf8	$string
+imap	imap_utf8_to_mutf7	$string
+imap	imap_is_open	$imap
+soap	SoapClient.SoapClient	$wsdl,$options
+soap	SoapClient.__construct	$wsdl,$options
+soap	SoapClient.__call	$name,$args
+soap	SoapClient.__soapCall	$name,$args,$options,$inputHeaders,$outputHeaders
+soap	SoapClient.__getLastRequest	
+soap	SoapClient.__getLastResponse	
+soap	SoapClient.__getLastRequestHeaders	
+soap	SoapClient.__getLastResponseHeaders	
+soap	SoapClient.__getFunctions	
+soap	SoapClient.__getTypes	
+soap	SoapClient.__getCookies	
+soap	SoapClient.__doRequest	$request,$location,$action,$version,$oneWay,$uriParserClass
+soap	SoapClient.__setCookie	$name,$value
+soap	SoapClient.__setLocation	$location
+soap	SoapClient.__setSoapHeaders	$headers,$headers
+soap	SoapVar.__construct	$data,$encoding,$typeName,$typeNamespace,$nodeName,$nodeNamespace
+soap	SoapVar.SoapVar	$data,$encoding,$type_name,$type_namespace,$node_name,$node_namespace
+soap	SoapServer.__construct	$wsdl,$options
+soap	SoapServer.SoapServer	$wsdl,$options
+soap	SoapServer.setPersistence	$mode
+soap	SoapServer.setClass	$class,$args
+soap	SoapServer.setObject	$object
+soap	SoapServer.addFunction	$functions
+soap	SoapServer.getFunctions	
+soap	SoapServer.handle	$request
+soap	SoapServer.fault	$code,$string,$actor,$details,$name,$lang
+soap	SoapServer.addSoapHeader	$header
+soap	SoapServer.__getLastResponse	
+soap	SoapFault.__construct	$code,$string,$actor,$details,$name,$headerFault,$lang
+soap	SoapFault.SoapFault	$faultcode,$faultstring,$faultactor,$detail,$faultname,$headerfault
+soap	SoapFault.__toString	
+soap	SoapParam.__construct	$data,$name
+soap	SoapParam.SoapParam	$data,$name
+soap	SoapHeader.__construct	$namespace,$name,$data,$mustUnderstand,$actor
+soap	SoapHeader.SoapHeader	$namespace,$name,$data,$mustunderstand,$actor
+soap	use_soap_error_handler	$enable
+soap	is_soap_fault	$object
+snmp	SNMP.__construct	$version,$hostname,$community,$timeout,$retries
+snmp	SNMP.close	
+snmp	SNMP.setSecurity	$sec_level,$auth_protocol,$auth_passphrase,$priv_protocol,$priv_passphrase,$contextName,$contextEngineID
+snmp	SNMP.get	$object_id,$preserve_keys
+snmp	SNMP.getnext	$object_id
+snmp	SNMP.walk	$object_id,$suffix_as_keys,$max_repetitions,$non_repeaters
+snmp	SNMP.set	$object_id,$type,$value
+snmp	SNMP.setOidOutputFormat	$format
+snmp	SNMP.setStringOutputFormat	$format
+snmp	SNMP.getErrno	
+snmp	SNMP.getError	
+snmp	snmpget	$hostname,$community,$object_id,$timeout,$retries
+snmp	snmpgetnext	$hostname,$community,$object_id,$timeout,$retries
+snmp	snmpwalk	$hostname,$community,$object_id,$timeout,$retries
+snmp	snmprealwalk	$hostname,$community,$object_id,$timeout,$retries
+snmp	snmpwalkoid	$hostname,$community,$object_id,$timeout,$retries
+snmp	snmpset	$hostname,$community,$object_id,$type,$value,$timeout,$retries
+snmp	snmp_get_quick_print	
+snmp	snmp_set_quick_print	$quick_print
+snmp	snmp_set_enum_print	$enum_print
+snmp	snmp_set_oid_output_format	$format,$format
+snmp	snmp_set_oid_numeric_print	$format,$format
+snmp	snmp2_get	$hostname,$community,$object_id,$timeout,$retries
+snmp	snmp2_getnext	$hostname,$community,$object_id,$timeout,$retries
+snmp	snmp2_walk	$hostname,$community,$object_id,$timeout,$retries
+snmp	snmp2_real_walk	$hostname,$community,$object_id,$timeout,$retries
+snmp	snmp2_set	$hostname,$community,$object_id,$type,$value,$timeout,$retries
+snmp	snmp3_get	$hostname,$security_name,$security_level,$auth_protocol,$auth_passphrase,$privacy_protocol,$privacy_passphrase,$object_id,$timeout,$retries
+snmp	snmp3_getnext	$hostname,$security_name,$security_level,$auth_protocol,$auth_passphrase,$privacy_protocol,$privacy_passphrase,$object_id,$timeout,$retries
+snmp	snmp3_walk	$hostname,$security_name,$security_level,$auth_protocol,$auth_passphrase,$privacy_protocol,$privacy_passphrase,$object_id,$timeout,$retries
+snmp	snmp3_real_walk	$hostname,$security_name,$security_level,$auth_protocol,$auth_passphrase,$privacy_protocol,$privacy_passphrase,$object_id,$timeout,$retries
+snmp	snmp3_set	$hostname,$security_name,$security_level,$auth_protocol,$auth_passphrase,$privacy_protocol,$privacy_passphrase,$object_id,$type,$value,$timeout,$retries
+snmp	snmp_set_valueretrieval	$method
+snmp	snmp_get_valueretrieval	
+snmp	snmp_read_mib	$filename
+snmp	snmp_init_mib	$mibdirs
+snmp	snmp_set_mib_option	$option,$enable
+snmp	snmp_set_output_option	$option,$enable
+snmp	snmp_set_string_output_format	$format
+snmp	Mib.cases	
+snmp	OidOutput.cases	
+snmp	Output.cases	
+snmp	StringOutput.cases	
+sockets	socket_addrinfo_lookup	$host,$service,$hints,$error_code
+sockets	socket_addrinfo_connect	$address
+sockets	socket_addrinfo_bind	$address
+sockets	socket_addrinfo_explain	$address
+sockets	socket_select	$read,$write,$except,$seconds,$microseconds
+sockets	socket_create	$domain,$type,$protocol
+sockets	socket_export_stream	$socket
+sockets	socket_create_listen	$port,$backlog
+sockets	socket_create_pair	$domain,$type,$protocol,$pair
+sockets	socket_accept	$socket
+sockets	socket_set_nonblock	$socket
+sockets	socket_set_block	$socket
+sockets	socket_listen	$socket,$backlog
+sockets	socket_close	$socket
+sockets	socket_write	$socket,$data,$length
+sockets	socket_read	$socket,$length,$mode
+sockets	socket_getsockname	$socket,$address,$port
+sockets	socket_getpeername	$socket,$address,$port
+sockets	socket_connect	$socket,$address,$port
+sockets	socket_strerror	$error_code
+sockets	socket_bind	$socket,$address,$port
+sockets	socket_recv	$socket,$data,$length,$flags
+sockets	socket_send	$socket,$data,$length,$flags
+sockets	socket_sendmsg	$socket,$message,$flags,$flags
+sockets	socket_recvfrom	$socket,$data,$length,$flags,$address,$port
+sockets	socket_recvmsg	$socket,$message,$flags,$flags
+sockets	socket_sendto	$socket,$data,$length,$flags,$address,$port
+sockets	socket_get_option	$socket,$level,$option
+sockets	socket_set_option	$socket,$level,$option,$value
+sockets	socket_shutdown	$socket,$mode
+sockets	socket_last_error	$socket
+sockets	socket_clear_error	$socket
+sockets	socket_import_stream	$stream
+sockets	socket_cmsg_space	$level,$type,$num
+sockets	socket_getopt	$socket,$level,$option
+sockets	socket_setopt	$socket,$level,$option,$value
+sockets	socket_wsaprotocol_info_export	$socket,$target_pid
+sockets	socket_wsaprotocol_info_import	$info_id
+sockets	socket_wsaprotocol_info_release	$info_id
+sockets	socket_atmark	$socket
+sockets	Socket.__construct	
+sockets	AddressInfo.__construct	
+standard	PS_UNRESERVE_PREFIX___halt_compiler	
+standard	hex2bin	$string
+standard	http_response_code	$response_code
+standard	PS_UNRESERVE_PREFIX_array	$_
+standard	PS_UNRESERVE_PREFIX_list	$var1,$_
+standard	PS_UNRESERVE_PREFIX_die	$status
+standard	PS_UNRESERVE_PREFIX_exit	$status
+standard	PS_UNRESERVE_PREFIX_empty	$var
+standard	PS_UNRESERVE_PREFIX_isset	$var,$_
+standard	PS_UNRESERVE_PREFIX_unset	$var,$_
+standard	PS_UNRESERVE_PREFIX_eval	$code
+standard	Generator.rewind	
+standard	Generator.valid	
+standard	Generator.current	
+standard	Generator.key	
+standard	Generator.next	
+standard	Generator.send	$value
+standard	Generator.PS_UNRESERVE_PREFIX_throw	$exception
+standard	Generator.getReturn	
+standard	Generator.__wakeup	
+standard	Generator.__debugInfo	
+standard	object.__construct	
+standard	object.__destruct	
+standard	object.__call	$name,$arguments
+standard	object.__callStatic	$name,$arguments
+standard	object.__get	$name
+standard	object.__set	$name,$value
+standard	object.__isset	$name
+standard	object.__unset	$name
+standard	object.__sleep	
+standard	object.__wakeup	
+standard	object.__toString	
+standard	object.__invoke	
+standard	object.__debugInfo	
+standard	object.__set_state	$an_array
+standard	object.__clone	
+standard	object.__serialize	
+standard	object.__unserialize	$data
+standard	dl	$extension_filename
+standard	cli_set_process_title	$title
+standard	cli_get_process_title	
+standard	is_iterable	$value
+standard	utf8_encode	$string
+standard	utf8_decode	$string
+standard	error_clear_last	
+standard	sapi_windows_cp_get	$kind
+standard	sapi_windows_cp_set	$codepage
+standard	sapi_windows_cp_conv	$in_codepage,$out_codepage,$subject
+standard	sapi_windows_cp_is_utf8	
+standard	sapi_windows_vt100_support	$stream,$enable
+standard	sapi_windows_set_ctrl_handler	$handler,$add
+standard	sapi_windows_generate_ctrl_event	$event,$pid
+standard	password_get_info	$hash
+standard	password_hash	$password,$algo,$options
+standard	password_needs_rehash	$hash,$algo,$options
+standard	password_verify	$password,$hash
+standard	password_algos	
+standard	php_user_filter.filter	$in,$out,$consumed,$closing
+standard	php_user_filter.onCreate	
+standard	php_user_filter.onClose	
+standard	php_user_filter.seek	$offset,$whence,$chain
+standard	Directory.close	$dir_handle
+standard	Directory.rewind	$dir_handle
+standard	Directory.read	$dir_handle
+standard	constant	$name
+standard	bin2hex	$string
+standard	sleep	$seconds
+standard	usleep	$microseconds
+standard	time_nanosleep	$seconds,$nanoseconds
+standard	time_sleep_until	$timestamp
+standard	strptime	$timestamp,$format
+standard	flush	
+standard	wordwrap	$string,$width,$break,$cut_long_words
+standard	htmlspecialchars	$string,$flags,$encoding,$double_encode
+standard	htmlentities	$string,$flags,$encoding,$double_encode
+standard	html_entity_decode	$string,$flags,$encoding
+standard	htmlspecialchars_decode	$string,$flags
+standard	get_html_translation_table	$table,$flags,$encoding
+standard	sha1	$string,$binary
+standard	sha1_file	$filename,$binary
+standard	md5	$string,$binary
+standard	md5_file	$filename,$binary
+standard	crc32	$string
+standard	iptcparse	$iptc_block
+standard	iptcembed	$iptc_data,$filename,$spool
+standard	getimagesize	$filename,$image_info
+standard	image_type_to_mime_type	$image_type
+standard	image_type_to_extension	$image_type,$include_dot
+standard	phpinfo	$flags
+standard	phpversion	$extension
+standard	phpcredits	$flags
+standard	php_logo_guid	
+standard	php_real_logo_guid	
+standard	php_egg_logo_guid	
+standard	zend_logo_guid	
+standard	php_sapi_name	
+standard	php_uname	$mode
+standard	php_ini_scanned_files	
+standard	php_ini_loaded_file	
+standard	strnatcmp	$string1,$string2
+standard	strnatcasecmp	$string1,$string2
+standard	substr_count	$haystack,$needle,$offset,$length
+standard	strspn	$string,$characters,$offset,$length
+standard	strcspn	$string,$characters,$offset,$length
+standard	strtok	$string,$token,$token
+standard	strtoupper	$string
+standard	strtolower	$string
+standard	strpos	$haystack,$needle,$offset
+standard	stripos	$haystack,$needle,$offset
+standard	strrpos	$haystack,$needle,$offset
+standard	strripos	$haystack,$needle,$offset
+standard	strrev	$string
+standard	hebrev	$string,$max_chars_per_line
+standard	hebrevc	$hebrew_text,$max_chars_per_line
+standard	nl2br	$string,$use_xhtml
+standard	basename	$path,$suffix
+standard	dirname	$path,$levels
+standard	pathinfo	$path,$flags
+standard	stripslashes	$string
+standard	stripcslashes	$string
+standard	strstr	$haystack,$needle,$before_needle
+standard	stristr	$haystack,$needle,$before_needle
+standard	strrchr	$haystack,$needle,$before_needle
+standard	str_shuffle	$string
+standard	str_word_count	$string,$format,$characters
+standard	str_split	$string,$length
+standard	strpbrk	$string,$char_list,$characters
+standard	substr_compare	$haystack,$needle,$offset,$length,$case_insensitive
+standard	strcoll	$string1,$string2
+standard	money_format	$format,$number
+standard	substr	$string,$offset,$length
+standard	substr_replace	$string,$replace,$offset,$length
+standard	quotemeta	$string
+standard	ucfirst	$string
+standard	lcfirst	$string
+standard	ucwords	$string,$separators
+standard	strtr	$string,$from,$to
+standard	strtr	$str,$replace_pairs
+standard	addslashes	$string
+standard	addcslashes	$string,$characters
+standard	rtrim	$string,$characters,$characters
+standard	str_replace	$search,$replace,$subject,$count
+standard	str_ireplace	$search,$replace,$subject,$count
+standard	str_repeat	$string,$times
+standard	count_chars	$string,$mode
+standard	chunk_split	$string,$length,$separator
+standard	trim	$string,$characters,$characters
+standard	ltrim	$string,$characters,$characters
+standard	strip_tags	$string,$allowed_tags
+standard	similar_text	$string1,$string2,$percent
+standard	explode	$separator,$string,$limit
+standard	implode	$separator,$array
+standard	join	$separator,$array
+standard	setlocale	$category,$locales,$rest,$rest
+standard	localeconv	
+standard	array_find	$array,$callback
+standard	array_find_key	$array,$callback
+standard	array_any	$array,$callback
+standard	array_all	$array,$callback
+standard	http_get_last_response_headers	
+standard	http_clear_last_response_headers	
+standard	request_parse_body	$options
+standard	fpow	$num,$exponent
+standard	RoundingMode.cases	
+standard	nl_langinfo	$item
+standard	soundex	$string
+standard	levenshtein	$string1,$string2,$insertion_cost,$replacement_cost,$deletion_cost
+standard	chr	$codepoint
+standard	ord	$character
+standard	parse_str	$string,$result,$result
+standard	str_getcsv	$string,$separator,$enclosure,$escape
+standard	str_pad	$string,$length,$pad_string,$pad_type
+standard	chop	$string,$characters,$characters
+standard	strchr	$haystack,$needle,$before_needle
+standard	sprintf	$format,$values,$values
+standard	printf	$format,$values
+standard	vprintf	$format,$values
+standard	vsprintf	$format,$values
+standard	fprintf	$stream,$format,$values
+standard	vfprintf	$stream,$format,$values
+standard	sscanf	$string,$format,$vars
+standard	fscanf	$stream,$format,$vars
+standard	parse_url	$url,$component
+standard	urlencode	$string
+standard	urldecode	$string
+standard	rawurlencode	$string
+standard	rawurldecode	$string
+standard	http_build_query	$data,$numeric_prefix,$arg_separator,$encoding_type
+standard	readlink	$path
+standard	linkinfo	$path
+standard	symlink	$target,$link
+standard	link	$target,$link
+standard	unlink	$filename,$context
+standard	exec	$command,$output,$result_code
+standard	system	$command,$result_code
+standard	escapeshellcmd	$command
+standard	escapeshellarg	$arg
+standard	passthru	$command,$result_code
+standard	shell_exec	$command
+standard	proc_open	$command,$descriptor_spec,$pipes,$cwd,$env_vars,$options
+standard	proc_close	$process
+standard	proc_terminate	$process,$signal
+standard	proc_get_status	$process
+standard	proc_nice	$priority
+standard	getservbyname	$service,$protocol
+standard	getservbyport	$port,$protocol
+standard	getprotobyname	$protocol
+standard	getprotobynumber	$protocol
+standard	getmyuid	
+standard	getmygid	
+standard	getmypid	
+standard	getmyinode	
+standard	getlastmod	
+standard	base64_decode	$string,$strict
+standard	base64_encode	$string
+standard	convert_uuencode	$string
+standard	convert_uudecode	$string
+standard	abs	$num
+standard	ceil	$num
+standard	floor	$num
+standard	round	$num,$precision,$mode,$mode
+standard	sin	$num
+standard	cos	$num
+standard	tan	$num
+standard	asin	$num
+standard	acos	$num
+standard	atan	$num
+standard	atanh	$num
+standard	atan2	$y,$x
+standard	sinh	$num
+standard	cosh	$num
+standard	tanh	$num
+standard	asinh	$num
+standard	acosh	$num
+standard	expm1	$num
+standard	log1p	$num
+standard	pi	
+standard	is_finite	$num
+standard	is_nan	$num
+standard	intdiv	$num1,$num2
+standard	is_infinite	$num
+standard	pow	$num,$exponent
+standard	exp	$num
+standard	log	$num,$base
+standard	log10	$num
+standard	sqrt	$num
+standard	hypot	$x,$y
+standard	deg2rad	$num
+standard	rad2deg	$num
+standard	bindec	$binary_string
+standard	hexdec	$hex_string
+standard	octdec	$octal_string
+standard	decbin	$num
+standard	decoct	$num
+standard	dechex	$num
+standard	base_convert	$num,$from_base,$to_base
+standard	number_format	$num,$decimals,$decimal_separator,$thousands_separator
+standard	fmod	$num1,$num2
+standard	fdiv	$num1,$num2
+standard	inet_ntop	$ip
+standard	inet_pton	$ip
+standard	ip2long	$ip
+standard	long2ip	$ip
+standard	getenv	$varname,$name,$local_only
+standard	putenv	$assignment
+standard	getopt	$short_options,$long_options,$rest_index
+standard	sys_getloadavg	
+standard	microtime	$as_float
+standard	gettimeofday	$as_float
+standard	getrusage	$mode
+standard	uniqid	$prefix,$more_entropy
+standard	quoted_printable_decode	$string
+standard	quoted_printable_encode	$string
+standard	convert_cyr_string	$str,$from,$to
+standard	get_current_user	
+standard	set_time_limit	$seconds
+standard	get_cfg_var	$option
+standard	magic_quotes_runtime	$new_setting
+standard	set_magic_quotes_runtime	$new_setting
+standard	get_magic_quotes_gpc	
+standard	get_magic_quotes_runtime	
+standard	import_request_variables	$types,$prefix
+standard	error_log	$message,$message_type,$destination,$additional_headers
+standard	clamp	$value,$min,$max
+standard	error_get_last	
+standard	call_user_func	$callback,$args
+standard	call_user_func_array	$callback,$args
+standard	call_user_method	$method_name,$obj,$parameter
+standard	call_user_method_array	$method_name,$obj,$params
+standard	forward_static_call	$callback,$args
+standard	forward_static_call_array	$callback,$args
+standard	serialize	$value
+standard	unserialize	$data,$options
+standard	var_dump	$value,$values
+standard	var_dump	$vars
+standard	var_export	$value,$return
+standard	debug_zval_dump	$value,$values,$values
+standard	print_r	$value,$return
+standard	memory_get_usage	$real_usage
+standard	memory_get_peak_usage	$real_usage
+standard	memory_reset_peak_usage	
+standard	register_shutdown_function	$callback,$args
+standard	register_tick_function	$callback,$args
+standard	unregister_tick_function	$callback
+standard	highlight_file	$filename,$return
+standard	show_source	$filename,$return
+standard	highlight_string	$string,$return
+standard	hrtime	$as_number
+standard	php_strip_whitespace	$filename
+standard	ini_get	$option
+standard	ini_get_all	$extension,$details
+standard	ini_set	$option,$value
+standard	ini_alter	$option,$value
+standard	ini_restore	$option
+standard	ini_parse_quantity	$shorthand
+standard	get_include_path	
+standard	set_include_path	$include_path
+standard	restore_include_path	
+standard	setcookie	$name,$value,$expires_or_options,$path,$domain,$secure,$httponly
+standard	setcookie	$name,$value,$options
+standard	setrawcookie	$name,$value,$expires_or_options,$path,$domain,$secure,$httponly
+standard	setrawcookie	$name,$value,$options
+standard	header	$header,$replace,$response_code
+standard	header_remove	$name
+standard	headers_sent	$filename,$line
+standard	headers_list	
+standard	apache_request_headers	
+standard	getallheaders	
+standard	connection_aborted	
+standard	connection_status	
+standard	ignore_user_abort	$enable
+standard	parse_ini_file	$filename,$process_sections,$scanner_mode
+standard	parse_ini_string	$ini_string,$process_sections,$scanner_mode
+standard	is_uploaded_file	$filename
+standard	move_uploaded_file	$from,$to
+standard	net_get_interfaces	
+standard	gethostbyaddr	$ip
+standard	gethostbyname	$hostname
+standard	gethostbynamel	$hostname
+standard	gethostname	
+standard	dns_check_record	$hostname,$type
+standard	checkdnsrr	$hostname,$type
+standard	dns_get_mx	$hostname,$hosts,$weights
+standard	getmxrr	$hostname,$hosts,$weights
+standard	dns_get_record	$hostname,$type,$authoritative_name_servers,$additional_records,$raw
+standard	boolval	$value
+standard	intval	$value,$base
+standard	floatval	$value
+standard	doubleval	$value
+standard	strval	$value
+standard	gettype	$value
+standard	settype	$var,$type
+standard	is_null	$value
+standard	is_resource	$value
+standard	is_bool	$value
+standard	is_long	$value
+standard	is_float	$value
+standard	is_int	$value
+standard	is_integer	$value
+standard	is_double	$value
+standard	is_real	$var
+standard	is_numeric	$value
+standard	is_string	$value
+standard	is_array	$value
+standard	is_object	$value
+standard	is_scalar	$value
+standard	is_callable	$value,$syntax_only,$callable_name
+standard	is_countable	$value
+standard	pclose	$handle
+standard	popen	$command,$mode
+standard	readfile	$filename,$use_include_path,$context
+standard	rewind	$stream
+standard	rmdir	$directory,$context
+standard	umask	$mask
+standard	fclose	$stream
+standard	feof	$stream
+standard	fgetc	$stream
+standard	fgets	$stream,$length
+standard	fgetss	$handle,$length,$allowable_tags
+standard	fread	$stream,$length
+standard	fopen	$filename,$mode,$use_include_path,$context
+standard	fpassthru	$stream
+standard	ftruncate	$stream,$size
+standard	fstat	$stream
+standard	fseek	$stream,$offset,$whence
+standard	ftell	$stream
+standard	fflush	$stream
+standard	fsync	$stream
+standard	fdatasync	$stream
+standard	fwrite	$stream,$data,$length
+standard	fputs	$stream,$data,$length
+standard	mkdir	$directory,$permissions,$recursive,$context
+standard	rename	$from,$to,$context
+standard	copy	$from,$to,$context
+standard	tempnam	$directory,$prefix
+standard	tmpfile	
+standard	file	$filename,$flags,$context
+standard	file_get_contents	$filename,$use_include_path,$context,$offset,$length
+standard	file_put_contents	$filename,$data,$flags,$context
+standard	stream_select	$read,$write,$except,$seconds,$microseconds,$context
+standard	stream_context_create	$options,$params
+standard	stream_context_set_params	$context,$params
+standard	stream_context_get_params	$context
+standard	stream_context_set_option	$context,$wrapper_or_options,$option_name,$value
+standard	stream_context_set_option	$stream_or_context,$options
+standard	stream_context_set_options	$context,$options
+standard	stream_context_get_options	$stream_or_context
+standard	stream_context_get_default	$options
+standard	stream_context_set_default	$options
+standard	stream_filter_prepend	$stream,$filter_name,$mode,$params
+standard	stream_filter_append	$stream,$filter_name,$mode,$params
+standard	stream_filter_remove	$stream_filter
+standard	stream_socket_client	$address,$error_code,$error_message,$timeout,$flags,$context
+standard	stream_socket_server	$address,$error_code,$error_message,$flags,$context
+standard	stream_socket_accept	$socket,$timeout,$peer_name
+standard	stream_socket_get_name	$socket,$remote
+standard	stream_socket_recvfrom	$socket,$length,$flags,$address
+standard	stream_socket_sendto	$socket,$data,$flags,$address
+standard	stream_socket_enable_crypto	$stream,$enable,$crypto_method,$session_stream
+standard	stream_socket_shutdown	$stream,$mode
+standard	stream_socket_pair	$domain,$type,$protocol,$context
+standard	stream_copy_to_stream	$from,$to,$length,$offset,$context
+standard	stream_get_contents	$stream,$length,$offset
+standard	stream_supports_lock	$stream
+standard	fgetcsv	$stream,$length,$separator,$enclosure,$escape
+standard	fputcsv	$stream,$fields,$separator,$enclosure,$escape,$eol
+standard	flock	$stream,$operation,$would_block
+standard	get_meta_tags	$filename,$use_include_path
+standard	stream_set_write_buffer	$stream,$size
+standard	stream_set_read_buffer	$stream,$size
+standard	set_file_buffer	$stream,$size
+standard	set_socket_blocking	$socket,$mode
+standard	stream_set_blocking	$stream,$enable
+standard	socket_set_blocking	$stream,$enable
+standard	stream_get_meta_data	$stream
+standard	stream_get_line	$stream,$length,$ending
+standard	stream_wrapper_register	$protocol,$class,$flags
+standard	stream_register_wrapper	$protocol,$class,$flags
+standard	stream_resolve_include_path	$filename
+standard	stream_wrapper_unregister	$protocol
+standard	stream_wrapper_restore	$protocol
+standard	stream_get_wrappers	
+standard	stream_get_transports	
+standard	stream_is_local	$stream,$context
+standard	get_headers	$url,$associative,$context
+standard	stream_set_timeout	$stream,$seconds,$microseconds,$microseconds
+standard	socket_set_timeout	$stream,$seconds,$microseconds,$microseconds
+standard	socket_get_status	$stream
+standard	realpath	$path
+standard	fnmatch	$pattern,$filename,$flags
+standard	fsockopen	$hostname,$port,$port,$error_code,$error_message,$timeout
+standard	pfsockopen	$hostname,$port,$port,$error_code,$error_message,$timeout
+standard	pack	$format,$values,$values
+standard	unpack	$format,$string,$offset
+standard	get_browser	$user_agent,$return_array
+standard	crypt	$string,$salt
+standard	crypt	$string,$salt
+standard	opendir	$directory,$context
+standard	closedir	$dir_handle
+standard	chdir	$directory
+standard	chroot	$directory
+standard	getcwd	
+standard	rewinddir	$dir_handle
+standard	readdir	$dir_handle
+standard	dir	$directory,$context
+standard	getdir	$directory,$context
+standard	scandir	$directory,$sorting_order,$context
+standard	glob	$pattern,$flags
+standard	fileatime	$filename
+standard	filectime	$filename
+standard	filegroup	$filename
+standard	fileinode	$filename
+standard	filemtime	$filename
+standard	fileowner	$filename
+standard	fileperms	$filename
+standard	filesize	$filename
+standard	filetype	$filename
+standard	file_exists	$filename
+standard	is_writable	$filename
+standard	is_writeable	$filename
+standard	is_readable	$filename
+standard	is_executable	$filename
+standard	is_file	$filename
+standard	is_dir	$filename
+standard	is_link	$filename
+standard	stat	$filename
+standard	lstat	$filename
+standard	chown	$filename,$user
+standard	chgrp	$filename,$group
+standard	lchown	$filename,$user
+standard	lchgrp	$filename,$group
+standard	chmod	$filename,$permissions
+standard	touch	$filename,$mtime,$atime
+standard	clearstatcache	$clear_realpath_cache,$filename
+standard	disk_total_space	$directory
+standard	disk_free_space	$directory
+standard	diskfreespace	$directory
+standard	mail	$to,$subject,$message,$additional_headers,$additional_params
+standard	ezmlm_hash	$addr
+standard	openlog	$prefix,$flags,$facility
+standard	syslog	$priority,$message
+standard	closelog	
+standard	header_register_callback	$callback
+standard	getimagesizefromstring	$string,$image_info
+standard	stream_set_chunk_size	$stream,$size
+standard	define_syslog_variables	
+standard	metaphone	$string,$max_phonemes
+standard	ob_start	$callback,$chunk_size,$flags
+standard	ob_flush	
+standard	ob_clean	
+standard	ob_end_flush	
+standard	ob_end_clean	
+standard	ob_get_flush	
+standard	ob_get_clean	
+standard	ob_get_length	
+standard	ob_get_level	
+standard	ob_get_status	$full_status
+standard	ob_get_contents	
+standard	ob_implicit_flush	$enable
+standard	ob_list_handlers	
+standard	ksort	$array,$flags
+standard	krsort	$array,$flags
+standard	natsort	$array
+standard	natcasesort	$array
+standard	asort	$array,$flags
+standard	arsort	$array,$flags
+standard	sort	$array,$flags
+standard	rsort	$array,$flags
+standard	usort	$array,$callback
+standard	uasort	$array,$callback
+standard	uksort	$array,$callback
+standard	shuffle	$array
+standard	array_walk	$array,$callback,$arg
+standard	array_walk_recursive	$array,$callback,$arg
+standard	count	$value,$mode
+standard	end	$array
+standard	prev	$array
+standard	next	$array
+standard	reset	$array
+standard	current	$array
+standard	key	$array
+standard	min	$value,$values,$values
+standard	max	$value,$values,$values
+standard	in_array	$needle,$haystack,$strict
+standard	array_search	$needle,$haystack,$strict
+standard	extract	$array,$flags,$prefix
+standard	compact	$var_name,$var_names,$var_names
+standard	array_fill	$start_index,$count,$value
+standard	array_fill_keys	$keys,$value
+standard	range	$start,$end,$step
+standard	array_multisort	$array,$sort_order,$sort_flags,$rest
+standard	array_push	$array,$values,$values
+standard	array_pop	$array
+standard	array_shift	$array
+standard	array_unshift	$array,$values,$values
+standard	array_splice	$array,$offset,$length,$replacement
+standard	array_slice	$array,$offset,$length,$preserve_keys
+standard	array_merge	$array,$arrays,$arrays
+standard	array_first	$array
+standard	array_last	$array
+standard	array_merge_recursive	$arr1,$arrays,$arrays
+standard	array_replace	$array,$replacements,$replacements
+standard	array_replace_recursive	$array,$replacements,$replacements
+standard	array_keys	$array,$filter_value,$strict
+standard	array_values	$array
+standard	array_count_values	$array
+standard	array_column	$array,$column_key,$index_key
+standard	array_reverse	$array,$preserve_keys
+standard	array_reduce	$array,$callback,$initial
+standard	array_pad	$array,$length,$value
+standard	array_flip	$array
+standard	array_change_key_case	$array,$case
+standard	array_rand	$array,$num
+standard	array_unique	$array,$flags
+standard	array_intersect	$array,$arrays,$arrays
+standard	array_intersect_key	$array,$arrays,$arrays
+standard	array_intersect_ukey	$array,$array2,$key_compare_func,$rest
+standard	array_uintersect	$array,$array2,$data_compare_func,$rest
+standard	array_intersect_assoc	$array,$arrays,$arrays
+standard	array_uintersect_assoc	$array,$array2,$data_compare_func,$rest
+standard	array_intersect_uassoc	$array,$array2,$key_compare_func,$rest
+standard	array_uintersect_uassoc	$array,$array2,$data_compare_func,$key_compare_func,$rest
+standard	array_diff	$array,$arrays,$arrays
+standard	array_diff_key	$array,$arrays,$arrays
+standard	array_diff_ukey	$array,$array2,$key_compare_func,$rest
+standard	array_udiff	$array,$array2,$data_compare_func,$rest
+standard	array_diff_assoc	$array,$arrays,$arrays
+standard	array_udiff_assoc	$array,$array2,$data_compare_func,$rest
+standard	array_diff_uassoc	$array,$array2,$key_compare_func,$rest
+standard	array_udiff_uassoc	$array,$array2,$data_compare_func,$key_compare_func,$rest
+standard	array_sum	$array
+standard	array_product	$array
+standard	array_filter	$array,$callback,$mode
+standard	array_map	$callback,$array,$arrays,$arrays
+standard	array_chunk	$array,$length,$preserve_keys
+standard	array_combine	$keys,$values
+standard	array_combine	$keys,$values
+standard	array_key_exists	$key,$array
+standard	array_key_first	$array
+standard	array_key_last	$array
+standard	array_is_list	$array
+standard	pos	$array
+standard	sizeof	$value,$mode
+standard	key_exists	$key,$array
+standard	assert	$assertion,$description
+standard	assert_options	$option,$value
+standard	version_compare	$version1,$version2,$operator
+standard	version_compare	$version1,$version2,$operator
+standard	ftok	$filename,$project_id
+standard	str_rot13	$string
+standard	stream_get_filters	
+standard	stream_isatty	$stream
+standard	stream_filter_register	$filter_name,$class
+standard	stream_bucket_make_writeable	$brigade
+standard	stream_bucket_prepend	$brigade,$bucket
+standard	stream_bucket_append	$brigade,$bucket
+standard	stream_bucket_new	$stream,$buffer
+standard	output_add_rewrite_var	$name,$value
+standard	output_reset_rewrite_vars	
+standard	sys_get_temp_dir	
+standard	realpath_cache_get	
+standard	realpath_cache_size	
+standard	get_mangled_object_vars	$object
+standard	get_debug_type	$value
+standard	get_resource_id	$resource
+standard	StreamException.getErrors	
+standard	StreamPollHandle.__construct	$stream
+standard	StreamPollHandle.getStream	
+standard	StreamPollHandle.isValid	
+standard	stream_clear_errors	
+standard	stream_last_errors	
+standard	stream_socket_get_crypto_status	$stream
+uri	UriComparisonMode.cases	
+uri	Uri.parse	$uri,$baseUrl
+uri	Uri.__construct	$uri,$baseUrl
+uri	Uri.getScheme	
+uri	Uri.getRawScheme	
+uri	Uri.withScheme	$scheme
+uri	Uri.getUserInfo	
+uri	Uri.getRawUserInfo	
+uri	Uri.withUserInfo	$userinfo
+uri	Uri.getUsername	
+uri	Uri.getRawUsername	
+uri	Uri.getPassword	
+uri	Uri.getRawPassword	
+uri	Uri.getHost	
+uri	Uri.getRawHost	
+uri	Uri.withHost	$host
+uri	Uri.getPort	
+uri	Uri.withPort	$port
+uri	Uri.getPath	
+uri	Uri.getRawPath	
+uri	Uri.withPath	$path
+uri	Uri.getQuery	
+uri	Uri.getRawQuery	
+uri	Uri.withQuery	$query
+uri	Uri.getFragment	
+uri	Uri.getRawFragment	
+uri	Uri.withFragment	$fragment
+uri	Uri.equals	$uri,$comparisonMode
+uri	Uri.toString	
+uri	Uri.toRawString	
+uri	Uri.resolve	$uri
+uri	Uri.__serialize	
+uri	Uri.__unserialize	$data
+uri	Uri.__debugInfo	
+uri	Uri.getHostType	
+uri	Uri.getUriType	
+uri	UriBuilder.reset	
+uri	UriBuilder.setScheme	$scheme
+uri	UriBuilder.setUserInfo	$userInfo
+uri	UriBuilder.setHost	$host
+uri	UriBuilder.setPort	$port
+uri	UriBuilder.setPath	$path
+uri	UriBuilder.setQuery	$query
+uri	UriBuilder.setFragment	$fragment
+uri	UriBuilder.build	$baseUrl
+uri	InvalidUrlException.__construct	$message,$errors,$code,$previous
+uri	UrlValidationErrorType.cases	
+uri	UrlValidationError.__construct	$context,$type,$failure
+uri	Url.parse	$uri,$baseUrl,$errors
+uri	Url.__construct	$uri,$baseUrl,$softErrors
+uri	Url.getScheme	
+uri	Url.withScheme	$scheme
+uri	Url.getUsername	
+uri	Url.withUsername	$username
+uri	Url.getPassword	
+uri	Url.withPassword	$password
+uri	Url.getAsciiHost	
+uri	Url.getUnicodeHost	
+uri	Url.withHost	$host
+uri	Url.getPort	
+uri	Url.withPort	$port
+uri	Url.getPath	
+uri	Url.withPath	$path
+uri	Url.getQuery	
+uri	Url.withQuery	$query
+uri	Url.getFragment	
+uri	Url.withFragment	$fragment
+uri	Url.equals	$url,$comparisonMode
+uri	Url.toAsciiString	
+uri	Url.toUnicodeString	
+uri	Url.resolve	$uri,$softErrors
+uri	Url.__serialize	
+uri	Url.__unserialize	$data
+uri	Url.__debugInfo	
+uri	Url.getHostType	
+uri	Url.isSpecialScheme	
+uri	UrlBuilder.reset	
+uri	UrlBuilder.setScheme	$scheme
+uri	UrlBuilder.setUsername	$username
+uri	UrlBuilder.setPassword	$password
+uri	UrlBuilder.setHost	$host
+uri	UrlBuilder.setPort	$port
+uri	UrlBuilder.setPath	$path
+uri	UrlBuilder.setQuery	$query
+uri	UrlBuilder.setFragment	$fragment
+uri	UrlBuilder.build	$baseUrl,$softErrors
+uri	url_percent_encode	$input,$mode
+mbstring	mb_convert_case	$string,$mode,$encoding
+mbstring	mb_strtoupper	$string,$encoding
+mbstring	mb_strtolower	$string,$encoding
+mbstring	mb_language	$language
+mbstring	mb_internal_encoding	$encoding
+mbstring	mb_http_input	$type
+mbstring	mb_http_output	$encoding
+mbstring	mb_detect_order	$encoding
+mbstring	mb_substitute_character	$substitute_character
+mbstring	mb_parse_str	$string,$result
+mbstring	mb_parse_str	$string,$result
+mbstring	mb_output_handler	$string,$status
+mbstring	mb_preferred_mime_name	$encoding
+mbstring	mb_strlen	$string,$encoding
+mbstring	mb_strpos	$haystack,$needle,$offset,$encoding
+mbstring	mb_strrpos	$haystack,$needle,$offset,$encoding
+mbstring	mb_stripos	$haystack,$needle,$offset,$encoding
+mbstring	mb_strripos	$haystack,$needle,$offset,$encoding
+mbstring	mb_strstr	$haystack,$needle,$before_needle,$encoding
+mbstring	mb_strrchr	$haystack,$needle,$before_needle,$encoding
+mbstring	mb_stristr	$haystack,$needle,$before_needle,$encoding
+mbstring	mb_strrichr	$haystack,$needle,$before_needle,$encoding
+mbstring	mb_substr_count	$haystack,$needle,$encoding
+mbstring	mb_substr	$string,$start,$length,$encoding
+mbstring	mb_strcut	$string,$start,$length,$encoding
+mbstring	mb_strwidth	$string,$encoding
+mbstring	mb_strimwidth	$string,$start,$width,$trim_marker,$encoding
+mbstring	mb_convert_encoding	$string,$to_encoding,$from_encoding
+mbstring	mb_detect_encoding	$string,$encodings,$strict
+mbstring	mb_list_encodings	
+mbstring	mb_encoding_aliases	$encoding
+mbstring	mb_convert_kana	$string,$mode,$encoding
+mbstring	mb_encode_mimeheader	$string,$charset,$transfer_encoding,$newline,$indent
+mbstring	mb_decode_mimeheader	$string
+mbstring	mb_convert_variables	$to_encoding,$from_encoding,$vars,$var,$vars
+mbstring	mb_encode_numericentity	$string,$map,$encoding,$hex
+mbstring	mb_decode_numericentity	$string,$map,$encoding,$is_hex
+mbstring	mb_send_mail	$to,$subject,$message,$additional_headers,$additional_params
+mbstring	mb_get_info	$type
+mbstring	mb_check_encoding	$value,$encoding
+mbstring	mb_regex_encoding	$encoding
+mbstring	mb_regex_set_options	$options
+mbstring	mb_ereg	$pattern,$string,$matches
+mbstring	mb_eregi	$pattern,$string,$matches
+mbstring	mb_ereg_replace	$pattern,$replacement,$string,$options
+mbstring	mb_ereg_replace_callback	$pattern,$callback,$string,$options
+mbstring	mb_eregi_replace	$pattern,$replacement,$string,$options
+mbstring	mb_split	$pattern,$string,$limit
+mbstring	mb_ereg_match	$pattern,$string,$options
+mbstring	mb_ereg_search	$pattern,$options
+mbstring	mb_ereg_search_pos	$pattern,$options
+mbstring	mb_ereg_search_regs	$pattern,$options
+mbstring	mb_ereg_search_init	$string,$pattern,$options
+mbstring	mb_ereg_search_getregs	
+mbstring	mb_ereg_search_getpos	
+mbstring	mb_ereg_search_setpos	$offset
+mbstring	mbregex_encoding	$encoding
+mbstring	mbereg	$pattern,$string,$registers
+mbstring	mberegi	$pattern,$string,$registers
+mbstring	mbereg_replace	$pattern,$replacement,$string,$option
+mbstring	mberegi_replace	$pattern,$replacement,$string,$option
+mbstring	mbsplit	$pattern,$string,$limit
+mbstring	mbereg_match	$pattern,$string,$option
+mbstring	mbereg_search	$pattern,$option
+mbstring	mbereg_search_pos	$pattern,$option
+mbstring	mbereg_search_regs	$pattern,$option
+mbstring	mbereg_search_init	$string,$pattern,$option
+mbstring	mbereg_search_getregs	
+mbstring	mbereg_search_getpos	
+mbstring	mb_chr	$codepoint,$encoding
+mbstring	mb_ord	$string,$encoding
+mbstring	mb_scrub	$string,$encoding
+mbstring	mbereg_search_setpos	$position
+mbstring	mb_str_split	$string,$length,$encoding
+mbstring	mb_str_pad	$string,$length,$pad_string,$pad_type,$encoding
+mbstring	mb_ucfirst	$string,$encoding
+mbstring	mb_lcfirst	$string,$encoding
+mbstring	mb_trim	$string,$characters,$encoding
+mbstring	mb_ltrim	$string,$characters,$encoding
+mbstring	mb_rtrim	$string,$characters,$encoding

@@ -1,0 +1,198 @@
+# Semantic map for github.com/labstack/echo/v5 v5.3.1 — a Go framework map (design §6.4).
+# Surface pinned in coverage/go-ext.yaml. Policy as the stdlib map (DECISIONS.md D18).
+
+lang: go
+surface: coverage/go-ext-echo-api-surface.txt
+
+entries:
+  # ── github.com/labstack/echo/v5 ─────────────────────────────────
+  - {api: github.com/labstack/echo/v5.BindBody, role: source, facet: http-request, args: [1], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/labstack/echo/v5.BindHeaders, role: source, facet: http-request, args: [1], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/labstack/echo/v5.BindPathValues, role: source, facet: http-request, args: [1], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/labstack/echo/v5.BindQueryParams, role: source, facet: http-request, args: [1], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/labstack/echo/v5.Binder.Bind, role: source, facet: http-request, args: [1], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/labstack/echo/v5.Config.EnablePathUnescapingStaticFiles, role: config, facet: header, note: 'static paths are unescaped before the filesystem: %2e%2e'}
+  - {api: github.com/labstack/echo/v5.Config.Filesystem, role: sink, facet: file-read, note: the filesystem Static/File routes serve from}
+  - {api: github.com/labstack/echo/v5.Config.FormParseMaxMemory, role: config, facet: header, note: multipart memory limit}
+  - {api: github.com/labstack/echo/v5.Config.IPExtractor, role: config, facet: header, note: how RealIP derives the client address}
+  - {api: github.com/labstack/echo/v5.Context.Attachment, role: sink, facet: file-read, args: [0]}
+  - {api: github.com/labstack/echo/v5.Context.Bind, role: source, facet: http-request, args: [0], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/labstack/echo/v5.Context.Blob, role: sink, facet: html-render, args: [1, 2], note: raw bytes with a caller-chosen Content-Type}
+  - {api: github.com/labstack/echo/v5.Context.Cookie, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/labstack/echo/v5.Context.Cookies, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/labstack/echo/v5.Context.File, role: sink, facet: file-read, args: [0], note: serves a host path}
+  - {api: github.com/labstack/echo/v5.Context.FileFS, role: sink, facet: file-read, args: [0, 1]}
+  - {api: github.com/labstack/echo/v5.Context.FormFile, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/labstack/echo/v5.Context.FormValue, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/labstack/echo/v5.Context.FormValueOr, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/labstack/echo/v5.Context.FormValues, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/labstack/echo/v5.Context.HTML, role: sink, facet: html-render, args: [1]}
+  - {api: github.com/labstack/echo/v5.Context.HTMLBlob, role: sink, facet: html-render, args: [1]}
+  - {api: github.com/labstack/echo/v5.Context.Inline, role: sink, facet: file-read, args: [0]}
+  - {api: github.com/labstack/echo/v5.Context.JSONP, role: sink, facet: html-render, args: [1], note: 'the callback name is script: injection when it comes from the request'}
+  - {api: github.com/labstack/echo/v5.Context.JSONPBlob, role: sink, facet: html-render, args: [1, 2]}
+  - {api: github.com/labstack/echo/v5.Context.MultipartForm, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/labstack/echo/v5.Context.Param, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/labstack/echo/v5.Context.ParamOr, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/labstack/echo/v5.Context.PathValues, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/labstack/echo/v5.Context.QueryParam, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/labstack/echo/v5.Context.QueryParamOr, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/labstack/echo/v5.Context.QueryParams, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/labstack/echo/v5.Context.QueryString, role: source, facet: http-request, returns: [0]}
+  - {api: github.com/labstack/echo/v5.Context.RealIP, role: source, facet: http-request, returns: [0], note: 'from X-Forwarded-For / X-Real-IP unless an IPExtractor restricts it: client-controlled'}
+  - {api: github.com/labstack/echo/v5.Context.Redirect, role: sink, facet: redirect, args: [1]}
+  - {api: github.com/labstack/echo/v5.Context.Render, role: sink, facet: template-render, args: [1, 2]}
+  - {api: github.com/labstack/echo/v5.Context.Scheme, role: source, facet: http-request, returns: [0], note: from X-Forwarded-Proto and friends when not TLS}
+  - {api: github.com/labstack/echo/v5.Context.SetCookie, role: config, facet: cookie, args: [0]}
+  - {api: github.com/labstack/echo/v5.Context.Stream, role: sink, facet: html-render, args: [1, 2], note: raw bytes with a caller-chosen Content-Type}
+  - {api: github.com/labstack/echo/v5.Context.Validate, role: sanitizer, facet: allowlist, args: [0], note: runs the registered Validator over a bound value}
+  - {api: github.com/labstack/echo/v5.DefaultBinder.Bind, role: source, facet: http-request, args: [1], note: decodes the request INTO the argument (out-parameter)}
+  - {api: github.com/labstack/echo/v5.Echo.Add, role: entrypoint, facet: http-handler, args: [1, 2], note: route registration}
+  - {api: github.com/labstack/echo/v5.Echo.AddRoute, role: entrypoint, facet: http-handler, args: [0], note: route registration (a Route value), via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.Any, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.CONNECT, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.DELETE, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.File, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.FileFS, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1, 2]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.Filesystem, role: sink, facet: file-read, note: the filesystem Static/File routes serve from}
+  - {api: github.com/labstack/echo/v5.Echo.GET, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.HEAD, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.IPExtractor, role: config, facet: header, note: how RealIP derives the client address}
+  - {api: github.com/labstack/echo/v5.Echo.Match, role: entrypoint, facet: http-handler, args: [1, 2], note: route registration}
+  - {api: github.com/labstack/echo/v5.Echo.OPTIONS, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.PATCH, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.POST, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.PUT, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.QUERY, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.RouteNotFound, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.Start, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: github.com/labstack/echo/v5.Echo.Static, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.StaticFS, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Echo.TRACE, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.ExtractIPFromRealIPHeader, role: config, facet: header, note: RealIP trusts X-Real-IP}
+  - {api: github.com/labstack/echo/v5.ExtractIPFromXFFHeader, role: config, facet: header, note: RealIP trusts X-Forwarded-For (within the trust options)}
+  - {api: github.com/labstack/echo/v5.FormFieldBinder, role: source, facet: http-request, returns: [0], note: a ValueBinder over request values; its methods bind them into out-parameters}
+  - {api: github.com/labstack/echo/v5.FormValue, role: source, facet: http-request, returns: [0], note: typed (generic) request value}
+  - {api: github.com/labstack/echo/v5.FormValueOr, role: source, facet: http-request, returns: [0], note: typed (generic) request value}
+  - {api: github.com/labstack/echo/v5.FormValues, role: source, facet: http-request, returns: [0], note: typed (generic) request value}
+  - {api: github.com/labstack/echo/v5.FormValuesOr, role: source, facet: http-request, returns: [0], note: typed (generic) request value}
+  - {api: github.com/labstack/echo/v5.Group.Add, role: entrypoint, facet: http-handler, args: [1, 2], note: route registration}
+  - {api: github.com/labstack/echo/v5.Group.AddRoute, role: entrypoint, facet: http-handler, args: [0], note: route registration (a Route value), via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.Any, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.CONNECT, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.DELETE, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.File, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.FileFS, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1, 2]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.GET, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.HEAD, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.Match, role: entrypoint, facet: http-handler, args: [1, 2], note: route registration}
+  - {api: github.com/labstack/echo/v5.Group.OPTIONS, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.PATCH, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.POST, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.PUT, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.QUERY, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.RouteNotFound, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.Static, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.StaticFS, roles: [{role: entrypoint, facet: http-handler, args: [0]}, {role: sink, facet: file-read, args: [1]}], note: route serving host files, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.Group.TRACE, role: entrypoint, facet: http-handler, args: [0, 1], note: route registration, via: [typed, var, ctor, import]}
+  - {api: github.com/labstack/echo/v5.HandlerFunc, role: entrypoint, facet: http-handler, note: 'matched as a SIGNATURE: any func/method/literal taking (*echo.Context)'}
+  - {api: github.com/labstack/echo/v5.LegacyIPExtractor, role: config, facet: header, note: RealIP trusts X-Forwarded-For / X-Real-IP from anyone}
+  - {api: github.com/labstack/echo/v5.NewDefaultFS, role: sink, facet: file-read, args: [0], note: an os.DirFS rooted at a host path}
+  - {api: github.com/labstack/echo/v5.PathParam, role: source, facet: http-request, returns: [0], note: typed (generic) request value}
+  - {api: github.com/labstack/echo/v5.PathParamOr, role: source, facet: http-request, returns: [0], note: typed (generic) request value}
+  - {api: github.com/labstack/echo/v5.PathValues.Get, role: source, facet: http-request, returns: [0], note: URL path parameter}
+  - {api: github.com/labstack/echo/v5.PathValues.GetOr, role: source, facet: http-request, returns: [0], note: URL path parameter}
+  - {api: github.com/labstack/echo/v5.PathValuesBinder, role: source, facet: http-request, returns: [0], note: a ValueBinder over request values; its methods bind them into out-parameters}
+  - {api: github.com/labstack/echo/v5.QueryParam, role: source, facet: http-request, returns: [0], note: typed (generic) request value}
+  - {api: github.com/labstack/echo/v5.QueryParamOr, role: source, facet: http-request, returns: [0], note: typed (generic) request value}
+  - {api: github.com/labstack/echo/v5.QueryParams, role: source, facet: http-request, returns: [0], note: typed (generic) request value}
+  - {api: github.com/labstack/echo/v5.QueryParamsBinder, role: source, facet: http-request, returns: [0], note: a ValueBinder over request values; its methods bind them into out-parameters}
+  - {api: github.com/labstack/echo/v5.QueryParamsOr, role: source, facet: http-request, returns: [0], note: typed (generic) request value}
+  - {api: github.com/labstack/echo/v5.Renderer.Render, role: sink, facet: template-render, args: [2, 3]}
+  - {api: github.com/labstack/echo/v5.Response.Write, role: sink, facet: html-render, args: [0], note: raw bytes into the response body — as net/http.ResponseWriter.Write}
+  - {api: github.com/labstack/echo/v5.RouterConfig.UnescapePathParamValues, role: config, facet: header, note: path parameters are unescaped}
+  - {api: github.com/labstack/echo/v5.RouterConfig.UseEscapedPathForMatching, role: config, facet: header, note: routes on the ENCODED path}
+  - {api: github.com/labstack/echo/v5.StartConfig.Start, role: entrypoint, facet: http-handler, note: server start}
+  - {api: github.com/labstack/echo/v5.StartConfig.StartTLS, role: entrypoint, facet: http-handler, note: server start}
+  - {api: github.com/labstack/echo/v5.StartConfig.TLSConfig, role: config, facet: tls}
+  - {api: github.com/labstack/echo/v5.StaticDirectoryHandler, role: sink, facet: file-read, args: [0]}
+  - {api: github.com/labstack/echo/v5.StaticFileHandler, role: sink, facet: file-read, args: [0, 1]}
+  - {api: github.com/labstack/echo/v5.TemplateRenderer.Render, role: sink, facet: template-render, args: [2, 3]}
+  - {api: github.com/labstack/echo/v5.TrustIPRange, role: config, facet: header, note: a proxy range RealIP believes}
+  - {api: github.com/labstack/echo/v5.TrustLinkLocal, role: config, facet: header, note: trust link-local proxies}
+  - {api: github.com/labstack/echo/v5.TrustLoopback, role: config, facet: header, note: trust loopback proxies}
+  - {api: github.com/labstack/echo/v5.TrustPrivateNet, role: config, facet: header, note: trust private-network proxies}
+  - {api: github.com/labstack/echo/v5.Validator.Validate, role: sanitizer, facet: allowlist, args: [0]}
+  # ── github.com/labstack/echo/v5/middleware ──────────────────────
+  - {api: github.com/labstack/echo/v5/middleware.BasicAuth, role: guard, facet: authn, args: [0]}
+  - {api: github.com/labstack/echo/v5/middleware.BasicAuthConfig.Validator, role: guard, facet: authn, note: the credential check}
+  - {api: github.com/labstack/echo/v5/middleware.BasicAuthWithConfig, role: guard, facet: authn, args: [0]}
+  - {api: github.com/labstack/echo/v5/middleware.BodyLimit, role: config, facet: header, note: request body size limit}
+  - {api: github.com/labstack/echo/v5/middleware.BodyLimitConfig.LimitBytes, role: config, facet: header, note: request body size limit}
+  - {api: github.com/labstack/echo/v5/middleware.BodyLimitWithConfig, role: config, facet: header, note: request body size limit}
+  - {api: github.com/labstack/echo/v5/middleware.CORS, role: config, facet: cors, args: [0]}
+  - {api: github.com/labstack/echo/v5/middleware.CORSConfig.AllowCredentials, role: config, facet: cors}
+  - {api: github.com/labstack/echo/v5/middleware.CORSConfig.AllowHeaders, role: config, facet: cors}
+  - {api: github.com/labstack/echo/v5/middleware.CORSConfig.AllowMethods, role: config, facet: cors}
+  - {api: github.com/labstack/echo/v5/middleware.CORSConfig.AllowOrigins, role: config, facet: cors}
+  - {api: github.com/labstack/echo/v5/middleware.CORSConfig.ExposeHeaders, role: config, facet: cors}
+  - {api: github.com/labstack/echo/v5/middleware.CORSConfig.UnsafeAllowOriginFunc, role: config, facet: cors}
+  - {api: github.com/labstack/echo/v5/middleware.CORSWithConfig, role: config, facet: cors, args: [0]}
+  - {api: github.com/labstack/echo/v5/middleware.CSRF, role: guard, facet: csrf}
+  - {api: github.com/labstack/echo/v5/middleware.CSRFConfig.CookieHTTPOnly, role: config, facet: cookie}
+  - {api: github.com/labstack/echo/v5/middleware.CSRFConfig.CookieSameSite, role: config, facet: cookie}
+  - {api: github.com/labstack/echo/v5/middleware.CSRFConfig.CookieSecure, role: config, facet: cookie}
+  - {api: github.com/labstack/echo/v5/middleware.CSRFWithConfig, role: guard, facet: csrf}
+  - {api: github.com/labstack/echo/v5/middleware.DecompressConfig.MaxDecompressedSize, role: config, facet: header, note: decompression bomb limit}
+  - {api: github.com/labstack/echo/v5/middleware.HTTPSNonWWWRedirect, role: config, facet: tls, note: redirects plain HTTP to HTTPS}
+  - {api: github.com/labstack/echo/v5/middleware.HTTPSNonWWWRedirectWithConfig, role: config, facet: tls, note: redirects plain HTTP to HTTPS}
+  - {api: github.com/labstack/echo/v5/middleware.HTTPSRedirect, role: config, facet: tls, note: redirects plain HTTP to HTTPS}
+  - {api: github.com/labstack/echo/v5/middleware.HTTPSRedirectWithConfig, role: config, facet: tls, note: redirects plain HTTP to HTTPS}
+  - {api: github.com/labstack/echo/v5/middleware.HTTPSWWWRedirect, role: config, facet: tls, note: redirects plain HTTP to HTTPS}
+  - {api: github.com/labstack/echo/v5/middleware.HTTPSWWWRedirectWithConfig, role: config, facet: tls, note: redirects plain HTTP to HTTPS}
+  - {api: github.com/labstack/echo/v5/middleware.KeyAuth, role: guard, facet: authn, args: [0]}
+  - {api: github.com/labstack/echo/v5/middleware.KeyAuthConfig.Validator, role: guard, facet: authn, note: the key check}
+  - {api: github.com/labstack/echo/v5/middleware.KeyAuthWithConfig, role: guard, facet: authn, args: [0]}
+  - {api: github.com/labstack/echo/v5/middleware.MethodOverride, role: config, facet: header, note: 'the HTTP method becomes client-chosen (form/header/query): can bypass method-based CSRF checks'}
+  - {api: github.com/labstack/echo/v5/middleware.MethodOverrideWithConfig, role: config, facet: header, note: 'the HTTP method becomes client-chosen (form/header/query): can bypass method-based CSRF checks'}
+  - {api: github.com/labstack/echo/v5/middleware.Proxy, role: sink, facet: net-outbound, args: [0], note: 'reverse proxy: forwards the request to a target'}
+  - {api: github.com/labstack/echo/v5/middleware.ProxyTarget.URL, role: sink, facet: net-outbound, note: where the proxy forwards}
+  - {api: github.com/labstack/echo/v5/middleware.ProxyWithConfig, role: sink, facet: net-outbound, args: [0], note: 'reverse proxy: forwards the request to a target'}
+  - {api: github.com/labstack/echo/v5/middleware.RateLimiter, role: guard, facet: ratelimit, args: [0]}
+  - {api: github.com/labstack/echo/v5/middleware.RateLimiterWithConfig, role: guard, facet: ratelimit, args: [0]}
+  - {api: github.com/labstack/echo/v5/middleware.Secure, role: config, facet: header}
+  - {api: github.com/labstack/echo/v5/middleware.SecureConfig.CSPReportOnly, role: config, facet: header}
+  - {api: github.com/labstack/echo/v5/middleware.SecureConfig.ContentSecurityPolicy, role: config, facet: header}
+  - {api: github.com/labstack/echo/v5/middleware.SecureConfig.ContentTypeNosniff, role: config, facet: header}
+  - {api: github.com/labstack/echo/v5/middleware.SecureConfig.HSTSExcludeSubdomains, role: config, facet: header}
+  - {api: github.com/labstack/echo/v5/middleware.SecureConfig.HSTSMaxAge, role: config, facet: header}
+  - {api: github.com/labstack/echo/v5/middleware.SecureConfig.HSTSPreloadEnabled, role: config, facet: header}
+  - {api: github.com/labstack/echo/v5/middleware.SecureConfig.ReferrerPolicy, role: config, facet: header}
+  - {api: github.com/labstack/echo/v5/middleware.SecureConfig.XFrameOptions, role: config, facet: header}
+  - {api: github.com/labstack/echo/v5/middleware.SecureConfig.XSSProtection, role: config, facet: header}
+  - {api: github.com/labstack/echo/v5/middleware.SecureWithConfig, role: config, facet: header}
+  - {api: github.com/labstack/echo/v5/middleware.Static, role: sink, facet: file-read, args: [0], note: serves a host directory}
+  - {api: github.com/labstack/echo/v5/middleware.StaticConfig.EnablePathUnescaping, role: config, facet: header, note: request path is unescaped before the filesystem}
+  - {api: github.com/labstack/echo/v5/middleware.StaticConfig.Filesystem, role: sink, facet: file-read}
+  - {api: github.com/labstack/echo/v5/middleware.StaticConfig.Root, role: sink, facet: file-read, note: the directory served}
+  - {api: github.com/labstack/echo/v5/middleware.StaticWithConfig, role: sink, facet: file-read, args: [0], note: serves a host directory}
+
+exclusions:
+  # ── github.com/labstack/echo/v5 ─────────────────────────────────
+  - {match: github.com/labstack/echo/v5.Context.Get, as_of: v5.3.1, reason: 'values set by middleware in-process (c.Set), not request data'}
+  - {match: github.com/labstack/echo/v5.Context.Path, as_of: v5.3.1, reason: 'the matched route TEMPLATE, not the request path'}
+  - {match: github.com/labstack/echo/v5.Context.Request, as_of: v5.3.1, reason: the *http.Request it holds is mapped at net/http.Request; c.Request().X is reached via the per-project overlay (D21)}
+  - {match: github.com/labstack/echo/v5.Context.Response, as_of: v5.3.1, reason: the ResponseWriter; writes are mapped at net/http.ResponseWriter / Response.Write}
+  - {match: github.com/labstack/echo/v5.Context.String, as_of: v5.3.1, reason: 'text/plain response: not markup'}
+  - {match: github.com/labstack/echo/v5.Echo.Group, as_of: v5.3.1, reason: a route prefix; the routes on it are the entry points}
+  - {match: github.com/labstack/echo/v5.Echo.Pre, as_of: v5.3.1, reason: middleware registration}
+  - {match: github.com/labstack/echo/v5.Echo.ServeHTTP, as_of: v5.3.1, reason: the http.Handler implementation; entry is its route registrations}
+  - {match: github.com/labstack/echo/v5.Echo.Use, as_of: v5.3.1, reason: 'middleware registration: the middleware''s own role (guard, ...) is what matters'}
+  - {match: github.com/labstack/echo/v5.Group.Group, as_of: v5.3.1, reason: a route prefix}
+  - {match: github.com/labstack/echo/v5.Group.Use, as_of: v5.3.1, reason: middleware registration}
+  - {match: github.com/labstack/echo/v5.*, as_of: v5.3.1, reason: 'reviewed at v5.3.1: the rest — JSON/XML response writers (encoded, not markup), status/flow control, error types, router internals, route metadata, typed-value parsers over already-mapped input, context plumbing'}
+  - {match: github.com/labstack/echo/v5.ContextGet*, as_of: v5.3.1, reason: values set by middleware in-process}
+  - {match: github.com/labstack/echo/v5.ValueBinder.*, as_of: v5.3.1, reason: 'binds values already mapped at its constructors (QueryParamsBinder, PathValuesBinder, FormFieldBinder) into out-parameters'}
+  # ── github.com/labstack/echo/v5/middleware ──────────────────────
+  - {match: github.com/labstack/echo/v5/middleware.*, as_of: v5.3.1, reason: 'reviewed at v5.3.1: the rest — option structs'' plumbing (Skipper, ErrorHandler, ToMiddleware), logging, recovery, gzip, request ids, trailing-slash and www redirects, rewrite rules, timeouts, error values'}
+  - {match: github.com/labstack/echo/v5/middleware.RateLimiterMemoryStore*, as_of: v5.3.1, reason: the store behind RateLimiter (mapped); its methods are internal bookkeeping}

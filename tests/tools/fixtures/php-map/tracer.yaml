@@ -1,0 +1,5 @@
+# php-map slice 1 tracer map (C107, P5a): one function entry over the fixture surface
+lang: php
+surface: tests/tools/fixtures/php-map/surface.txt
+entries:
+  - {api: standard.exec, role: sink, facet: process-exec}

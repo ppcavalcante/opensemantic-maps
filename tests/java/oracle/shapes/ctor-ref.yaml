@@ -1,0 +1,11 @@
+# As method-ref: the reference expression's text.
+rules:
+  - id: ctor-ref
+    languages: [java]
+    severity: INFO
+    message: ctor-ref
+    patterns:
+      - pattern: $R
+      - metavariable-regex:
+          metavariable: $R
+          regex: ^((java\.util\.)?ArrayList|(java\.io\.)?File|(java\.lang\.)?StringBuilder)::new$

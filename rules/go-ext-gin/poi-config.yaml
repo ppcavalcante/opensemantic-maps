@@ -1,0 +1,1131 @@
+# GENERATED from maps/go-ext-gin.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-config-header--github-com_gin-gonic_gin-Context-Header
+  message: 'config/header: github.com/gin-gonic/gin.Context.Header'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gin-gonic/gin.Context.Header
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).Header(...)'
+    - pattern: '($X : gin.Context).Header(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.Header(...)
+    - pattern: '($Y : *gin.Context).Copy(...).Header(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).Header(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).Header(...)'
+    - pattern: gin.CreateTestContextOnly(...).Header(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).Header(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).Header(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-cookie--github-com_gin-gonic_gin-Context-SetCookie
+  message: 'config/cookie: github.com/gin-gonic/gin.Context.SetCookie'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: github.com/gin-gonic/gin.Context.SetCookie
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    - 5
+    - 6
+    note: value, Secure and HttpOnly are arguments
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).SetCookie(...)'
+    - pattern: '($X : gin.Context).SetCookie(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.SetCookie(...)
+    - pattern: '($Y : *gin.Context).Copy(...).SetCookie(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).SetCookie(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).SetCookie(...)'
+    - pattern: gin.CreateTestContextOnly(...).SetCookie(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).SetCookie(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).SetCookie(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-cookie--github-com_gin-gonic_gin-Context-SetCookieData
+  message: 'config/cookie: github.com/gin-gonic/gin.Context.SetCookieData'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: github.com/gin-gonic/gin.Context.SetCookieData
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).SetCookieData(...)'
+    - pattern: '($X : gin.Context).SetCookieData(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.SetCookieData(...)
+    - pattern: '($Y : *gin.Context).Copy(...).SetCookieData(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).SetCookieData(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).SetCookieData(...)'
+    - pattern: gin.CreateTestContextOnly(...).SetCookieData(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).SetCookieData(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).SetCookieData(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-cookie--github-com_gin-gonic_gin-Context-SetSameSite
+  message: 'config/cookie: github.com/gin-gonic/gin.Context.SetSameSite'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: github.com/gin-gonic/gin.Context.SetSameSite
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Context).SetSameSite(...)'
+    - pattern: '($X : gin.Context).SetSameSite(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Context).Copy(...)
+            ...
+        - pattern-inside: |
+            $X, $E := gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X, $E = gin.CreateTestContext(...)
+            ...
+        - pattern-inside: |
+            $X := gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            $X = gin.CreateTestContextOnly(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.CreateTestContextOnly(...)
+            ...
+      - pattern: $X.SetSameSite(...)
+    - pattern: '($Y : *gin.Context).Copy(...).SetSameSite(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).SetSameSite(...)'
+    - pattern: '($Y : *gin.Context).Copy(...).$M1(...).$M2(...).SetSameSite(...)'
+    - pattern: gin.CreateTestContextOnly(...).SetSameSite(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).SetSameSite(...)
+    - pattern: gin.CreateTestContextOnly(...).$M1(...).$M2(...).SetSameSite(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-header--github-com_gin-gonic_gin-Engine-AppEngine
+  message: 'config/header: github.com/gin-gonic/gin.Engine.AppEngine'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gin-gonic/gin.Engine.AppEngine
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: field
+    since: v1.12.0
+    note: trusts X-Appengine-Remote-Addr for ClientIP
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'gin.Engine{..., AppEngine: $V, ...}'
+    - pattern: '($X : *gin.Engine).AppEngine = $V'
+    - pattern: '($X : gin.Engine).AppEngine = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.AppEngine = $V
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-header--github-com_gin-gonic_gin-Engine-ForwardedByClientIP
+  message: 'config/header: github.com/gin-gonic/gin.Engine.ForwardedByClientIP'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gin-gonic/gin.Engine.ForwardedByClientIP
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: field
+    since: v1.12.0
+    note: ClientIP trusts X-Forwarded-For / X-Real-IP
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'gin.Engine{..., ForwardedByClientIP: $V, ...}'
+    - pattern: '($X : *gin.Engine).ForwardedByClientIP = $V'
+    - pattern: '($X : gin.Engine).ForwardedByClientIP = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.ForwardedByClientIP = $V
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-header--github-com_gin-gonic_gin-Engine-MaxMultipartMemory
+  message: 'config/header: github.com/gin-gonic/gin.Engine.MaxMultipartMemory'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gin-gonic/gin.Engine.MaxMultipartMemory
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: field
+    since: v1.12.0
+    note: multipart memory limit
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'gin.Engine{..., MaxMultipartMemory: $V, ...}'
+    - pattern: '($X : *gin.Engine).MaxMultipartMemory = $V'
+    - pattern: '($X : gin.Engine).MaxMultipartMemory = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.MaxMultipartMemory = $V
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-header--github-com_gin-gonic_gin-Engine-RedirectFixedPath
+  message: 'config/header: github.com/gin-gonic/gin.Engine.RedirectFixedPath'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gin-gonic/gin.Engine.RedirectFixedPath
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: field
+    since: v1.12.0
+    note: redirects to a cleaned path
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'gin.Engine{..., RedirectFixedPath: $V, ...}'
+    - pattern: '($X : *gin.Engine).RedirectFixedPath = $V'
+    - pattern: '($X : gin.Engine).RedirectFixedPath = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.RedirectFixedPath = $V
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-header--github-com_gin-gonic_gin-Engine-RemoteIPHeaders
+  message: 'config/header: github.com/gin-gonic/gin.Engine.RemoteIPHeaders'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gin-gonic/gin.Engine.RemoteIPHeaders
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: field
+    since: v1.12.0
+    note: headers ClientIP reads the client address from
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'gin.Engine{..., RemoteIPHeaders: $V, ...}'
+    - pattern: '($X : *gin.Engine).RemoteIPHeaders = $V'
+    - pattern: '($X : gin.Engine).RemoteIPHeaders = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.RemoteIPHeaders = $V
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-header--github-com_gin-gonic_gin-Engine-RemoveExtraSlash
+  message: 'config/header: github.com/gin-gonic/gin.Engine.RemoveExtraSlash'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gin-gonic/gin.Engine.RemoveExtraSlash
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: field
+    since: v1.12.0
+    note: path cleaning before routing
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'gin.Engine{..., RemoveExtraSlash: $V, ...}'
+    - pattern: '($X : *gin.Engine).RemoveExtraSlash = $V'
+    - pattern: '($X : gin.Engine).RemoveExtraSlash = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.RemoveExtraSlash = $V
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-header--github-com_gin-gonic_gin-Engine-SetTrustedProxies
+  message: 'config/header: github.com/gin-gonic/gin.Engine.SetTrustedProxies'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gin-gonic/gin.Engine.SetTrustedProxies
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: whose X-Forwarded-For ClientIP believes
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Engine).SetTrustedProxies(...)'
+    - pattern: '($X : gin.Engine).SetTrustedProxies(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.SetTrustedProxies(...)
+    - pattern: '($Y : *gin.Engine).Delims(...).SetTrustedProxies(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).SetTrustedProxies(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).$M2(...).SetTrustedProxies(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).SetTrustedProxies(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).SetTrustedProxies(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).$M2(...).SetTrustedProxies(...)'
+    - pattern: '($Y : *gin.Engine).With(...).SetTrustedProxies(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).SetTrustedProxies(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).$M2(...).SetTrustedProxies(...)'
+    - pattern: gin.Default(...).SetTrustedProxies(...)
+    - pattern: gin.Default(...).$M1(...).SetTrustedProxies(...)
+    - pattern: gin.Default(...).$M1(...).$M2(...).SetTrustedProxies(...)
+    - pattern: gin.New(...).SetTrustedProxies(...)
+    - pattern: gin.New(...).$M1(...).SetTrustedProxies(...)
+    - pattern: gin.New(...).$M1(...).$M2(...).SetTrustedProxies(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-header--github-com_gin-gonic_gin-Engine-TrustedPlatform
+  message: 'config/header: github.com/gin-gonic/gin.Engine.TrustedPlatform'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gin-gonic/gin.Engine.TrustedPlatform
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: field
+    since: v1.12.0
+    note: trusts a platform header (CF-Connecting-IP, ...) for ClientIP
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'gin.Engine{..., TrustedPlatform: $V, ...}'
+    - pattern: '($X : *gin.Engine).TrustedPlatform = $V'
+    - pattern: '($X : gin.Engine).TrustedPlatform = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.TrustedPlatform = $V
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-header--github-com_gin-gonic_gin-Engine-UnescapePathValues
+  message: 'config/header: github.com/gin-gonic/gin.Engine.UnescapePathValues'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gin-gonic/gin.Engine.UnescapePathValues
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: field
+    since: v1.12.0
+    note: path parameters are unescaped
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'gin.Engine{..., UnescapePathValues: $V, ...}'
+    - pattern: '($X : *gin.Engine).UnescapePathValues = $V'
+    - pattern: '($X : gin.Engine).UnescapePathValues = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.UnescapePathValues = $V
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-header--github-com_gin-gonic_gin-Engine-UseEscapedPath
+  message: 'config/header: github.com/gin-gonic/gin.Engine.UseEscapedPath'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gin-gonic/gin.Engine.UseEscapedPath
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: field
+    since: v1.12.0
+    note: routes on the ENCODED path
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'gin.Engine{..., UseEscapedPath: $V, ...}'
+    - pattern: '($X : *gin.Engine).UseEscapedPath = $V'
+    - pattern: '($X : gin.Engine).UseEscapedPath = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.UseEscapedPath = $V
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-tls--github-com_gin-gonic_gin-Engine-UseH2C
+  message: 'config/tls: github.com/gin-gonic/gin.Engine.UseH2C'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: github.com/gin-gonic/gin.Engine.UseH2C
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: field
+    since: v1.12.0
+    note: serves HTTP/2 over cleartext
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'gin.Engine{..., UseH2C: $V, ...}'
+    - pattern: '($X : *gin.Engine).UseH2C = $V'
+    - pattern: '($X : gin.Engine).UseH2C = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.UseH2C = $V
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-config-header--github-com_gin-gonic_gin-Engine-UseRawPath
+  message: 'config/header: github.com/gin-gonic/gin.Engine.UseRawPath'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: github.com/gin-gonic/gin.Engine.UseRawPath
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: field
+    since: v1.12.0
+    note: 'routes on the ENCODED path: %2F no longer separates segments'
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'gin.Engine{..., UseRawPath: $V, ...}'
+    - pattern: '($X : *gin.Engine).UseRawPath = $V'
+    - pattern: '($X : gin.Engine).UseRawPath = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.UseRawPath = $V
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...

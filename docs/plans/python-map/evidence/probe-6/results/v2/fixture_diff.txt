@@ -1,0 +1,11 @@
+== poi-propagator.py (errors 0)
+== poi-sink.prefix.py (errors 0)
+== poi-sink.py (errors 0)
+== poi-source.guard.py (errors 0)
+== poi-source.py (errors 0)
+  L52: return r.open(n).read()
+      missing    poi-python-source-file-read--io-FileIO-read
+      missing    poi-python-source-file-read--io-IOBase-read
+      missing    poi-python-source-file-read--io-RawIOBase-read
+      missing    poi-python-source-file-read--io-TextIOBase-read
+      missing    poi-python-source-file-read--typing-IO-read

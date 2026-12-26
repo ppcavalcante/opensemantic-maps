@@ -1,0 +1,3937 @@
+# GENERATED from maps/php.yaml by build/generate.py — do not edit
+rules:
+- id: poi-php-sanitizer-escape-sql--PDO-PDO-quote
+  message: 'sanitizer/escape-sql: PDO.PDO.quote'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: PDO.PDO.quote
+    pkg: PDO
+    symbol_kind: method
+    since: php7.4
+    args:
+    - 0
+    note: 'returns the string as a quoted SQL literal for the connection''s driver: sqlite gave ''it''''s''
+      (files-12/pdo-probe.out (3)) (java.sql.Connection.enquoteLiteral, java.yaml L890; judgement call
+      4)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->quote(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - PDO
+        - \PDO
+        - Pdo\Dblib
+        - \Pdo\Dblib
+        - Pdo\Firebird
+        - \Pdo\Firebird
+        - Pdo\Mysql
+        - \Pdo\Mysql
+        - Pdo\Odbc
+        - \Pdo\Odbc
+        - Pdo\Pgsql
+        - \Pdo\Pgsql
+        - Pdo\Sqlite
+        - \Pdo\Sqlite
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... PDO $P; ... }
+      - pattern-inside: trait $C { ... PDO $P; ... }
+      - pattern-inside: class $C { ... Pdo\Dblib $P; ... }
+      - pattern-inside: trait $C { ... Pdo\Dblib $P; ... }
+      - pattern-inside: class $C { ... Pdo\Firebird $P; ... }
+      - pattern-inside: trait $C { ... Pdo\Firebird $P; ... }
+      - pattern-inside: class $C { ... Pdo\Mysql $P; ... }
+      - pattern-inside: trait $C { ... Pdo\Mysql $P; ... }
+      - pattern-inside: class $C { ... Pdo\Odbc $P; ... }
+      - pattern-inside: trait $C { ... Pdo\Odbc $P; ... }
+      - pattern-inside: class $C { ... Pdo\Pgsql $P; ... }
+      - pattern-inside: trait $C { ... Pdo\Pgsql $P; ... }
+      - pattern-inside: class $C { ... Pdo\Sqlite $P; ... }
+      - pattern-inside: trait $C { ... Pdo\Sqlite $P; ... }
+    - pattern: $this->$Q->quote(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:PDO|Pdo\\Dblib|Pdo\\Firebird|Pdo\\Mysql|Pdo\\Odbc|Pdo\\Pgsql|Pdo\\Sqlite)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->quote(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static PDO $P; ... }
+      - pattern-inside: trait $C { ... static PDO $P; ... }
+      - pattern-inside: class $C { ... static Pdo\Dblib $P; ... }
+      - pattern-inside: trait $C { ... static Pdo\Dblib $P; ... }
+      - pattern-inside: class $C { ... static Pdo\Firebird $P; ... }
+      - pattern-inside: trait $C { ... static Pdo\Firebird $P; ... }
+      - pattern-inside: class $C { ... static Pdo\Mysql $P; ... }
+      - pattern-inside: trait $C { ... static Pdo\Mysql $P; ... }
+      - pattern-inside: class $C { ... static Pdo\Odbc $P; ... }
+      - pattern-inside: trait $C { ... static Pdo\Odbc $P; ... }
+      - pattern-inside: class $C { ... static Pdo\Pgsql $P; ... }
+      - pattern-inside: trait $C { ... static Pdo\Pgsql $P; ... }
+      - pattern-inside: class $C { ... static Pdo\Sqlite $P; ... }
+      - pattern-inside: trait $C { ... static Pdo\Sqlite $P; ... }
+    - pattern-either:
+      - pattern: self::$P->quote(...)
+      - pattern: static::$P->quote(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:PDO|Pdo\\Dblib|Pdo\\Firebird|Pdo\\Mysql|Pdo\\Odbc|Pdo\\Pgsql|Pdo\\Sqlite)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->quote(...)
+      - pattern: static::$P->quote(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->quote(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:PDO|Pdo\\Dblib|Pdo\\Firebird|Pdo\\Mysql|Pdo\\Odbc|Pdo\\Pgsql|Pdo\\Sqlite)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (PDO $E) { ... }
+      - pattern-inside: try { ... } catch (PDO $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (Pdo\Dblib $E) { ... }
+      - pattern-inside: try { ... } catch (Pdo\Dblib $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (Pdo\Firebird $E) { ... }
+      - pattern-inside: try { ... } catch (Pdo\Firebird $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (Pdo\Mysql $E) { ... }
+      - pattern-inside: try { ... } catch (Pdo\Mysql $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (Pdo\Odbc $E) { ... }
+      - pattern-inside: try { ... } catch (Pdo\Odbc $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (Pdo\Pgsql $E) { ... }
+      - pattern-inside: try { ... } catch (Pdo\Pgsql $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (Pdo\Sqlite $E) { ... }
+      - pattern-inside: try { ... } catch (Pdo\Sqlite $E) { ... } finally { ... }
+    - pattern: $E->quote(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:PDO|Pdo\\Dblib|Pdo\\Firebird|Pdo\\Mysql|Pdo\\Odbc|Pdo\\Pgsql|Pdo\\Sqlite)\s*(?:\|.*)?$
+    - pattern: $E->quote(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new PDO(...))->quote(...)
+      - pattern: (new Pdo\Dblib(...))->quote(...)
+      - pattern: (new Pdo\Firebird(...))->quote(...)
+      - pattern: (new Pdo\Mysql(...))->quote(...)
+      - pattern: (new Pdo\Odbc(...))->quote(...)
+      - pattern: (new Pdo\Pgsql(...))->quote(...)
+      - pattern: (new Pdo\Sqlite(...))->quote(...)
+  - patterns:
+    - pattern: (new $K(...))->quote(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:PDO|Pdo\\Dblib|Pdo\\Firebird|Pdo\\Mysql|Pdo\\Odbc|Pdo\\Pgsql|Pdo\\Sqlite)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new PDO(...);
+          ...
+      - pattern-inside: |-
+          $S = new Pdo\Dblib(...);
+          ...
+      - pattern-inside: |-
+          $S = new Pdo\Firebird(...);
+          ...
+      - pattern-inside: |-
+          $S = new Pdo\Mysql(...);
+          ...
+      - pattern-inside: |-
+          $S = new Pdo\Odbc(...);
+          ...
+      - pattern-inside: |-
+          $S = new Pdo\Pgsql(...);
+          ...
+      - pattern-inside: |-
+          $S = new Pdo\Sqlite(...);
+          ...
+    - pattern: $S->quote(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:PDO|Pdo\\Dblib|Pdo\\Firebird|Pdo\\Mysql|Pdo\\Odbc|Pdo\\Pgsql|Pdo\\Sqlite)$
+    - pattern: $S->quote(...)
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->quote(...)
+      - pattern: $D->$H(...)->quote(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - PDO
+        - \PDO
+        - Pdo\Dblib
+        - \Pdo\Dblib
+        - Pdo\Firebird
+        - \Pdo\Firebird
+        - Pdo\Mysql
+        - \Pdo\Mysql
+        - Pdo\Odbc
+        - \Pdo\Odbc
+        - Pdo\Pgsql
+        - \Pdo\Pgsql
+        - Pdo\Sqlite
+        - \Pdo\Sqlite
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:connect)$
+  - patterns:
+    - pattern-either:
+      - pattern: PDO::quote(...)
+      - pattern: Pdo\Dblib::quote(...)
+      - pattern: Pdo\Firebird::quote(...)
+      - pattern: Pdo\Mysql::quote(...)
+      - pattern: Pdo\Odbc::quote(...)
+      - pattern: Pdo\Pgsql::quote(...)
+      - pattern: Pdo\Sqlite::quote(...)
+  - patterns:
+    - pattern: $K::quote(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:PDO|Pdo\\Dblib|Pdo\\Firebird|Pdo\\Mysql|Pdo\\Odbc|Pdo\\Pgsql|Pdo\\Sqlite)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends PDO { ... }
+      - pattern-inside: class $K extends Pdo\Dblib { ... }
+      - pattern-inside: class $K extends Pdo\Firebird { ... }
+      - pattern-inside: class $K extends Pdo\Mysql { ... }
+      - pattern-inside: class $K extends Pdo\Odbc { ... }
+      - pattern-inside: class $K extends Pdo\Pgsql { ... }
+      - pattern-inside: class $K extends Pdo\Sqlite { ... }
+      - pattern-inside: |-
+          class $A extends PDO { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends Pdo\Dblib { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends Pdo\Firebird { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends Pdo\Mysql { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends Pdo\Odbc { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends Pdo\Pgsql { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends Pdo\Sqlite { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::quote(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:PDO|Pdo\\Dblib|Pdo\\Firebird|Pdo\\Mysql|Pdo\\Odbc|Pdo\\Pgsql|Pdo\\Sqlite)$
+    - pattern: parent::quote(...)
+- id: poi-php-sanitizer-escape-sql--PDO-Pdo_x5c_Pgsql-escapeIdentifier
+  message: 'sanitizer/escape-sql: PDO.Pdo\Pgsql.escapeIdentifier'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: PDO.Pdo\Pgsql.escapeIdentifier
+    pkg: PDO
+    symbol_kind: method
+    since: php8.4
+    args:
+    - 0
+    note: 'returns the string quoted as a PostgreSQL identifier (the stub''s documentation; unprobed:
+      needs a server) (java.sql.Connection.enquoteIdentifier, java.yaml L889; judgement call 4)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->escapeIdentifier(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - Pdo\Pgsql
+        - \Pdo\Pgsql
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... Pdo\Pgsql $P; ... }
+      - pattern-inside: trait $C { ... Pdo\Pgsql $P; ... }
+    - pattern: $this->$Q->escapeIdentifier(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:Pdo\\Pgsql)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->escapeIdentifier(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static Pdo\Pgsql $P; ... }
+      - pattern-inside: trait $C { ... static Pdo\Pgsql $P; ... }
+    - pattern-either:
+      - pattern: self::$P->escapeIdentifier(...)
+      - pattern: static::$P->escapeIdentifier(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:Pdo\\Pgsql)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->escapeIdentifier(...)
+      - pattern: static::$P->escapeIdentifier(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->escapeIdentifier(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:Pdo\\Pgsql)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (Pdo\Pgsql $E) { ... }
+      - pattern-inside: try { ... } catch (Pdo\Pgsql $E) { ... } finally { ... }
+    - pattern: $E->escapeIdentifier(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:Pdo\\Pgsql)\s*(?:\|.*)?$
+    - pattern: $E->escapeIdentifier(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new Pdo\Pgsql(...))->escapeIdentifier(...)
+  - patterns:
+    - pattern: (new $K(...))->escapeIdentifier(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:Pdo\\Pgsql)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new Pdo\Pgsql(...);
+          ...
+    - pattern: $S->escapeIdentifier(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:Pdo\\Pgsql)$
+    - pattern: $S->escapeIdentifier(...)
+  - patterns:
+    - pattern-either:
+      - pattern: Pdo\Pgsql::escapeIdentifier(...)
+  - patterns:
+    - pattern: $K::escapeIdentifier(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:Pdo\\Pgsql)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends Pdo\Pgsql { ... }
+      - pattern-inside: |-
+          class $A extends Pdo\Pgsql { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::escapeIdentifier(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:Pdo\\Pgsql)$
+    - pattern: parent::escapeIdentifier(...)
+- id: poi-php-sanitizer-path-normalize--SPL-SplFileInfo-getBasename
+  message: 'sanitizer/path-normalize: SPL.SplFileInfo.getBasename'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: SPL.SplFileInfo.getBasename
+    pkg: SPL
+    symbol_kind: method
+    since: php7.4
+    note: the last component of the path held, as basename (java.io.File.getName, java.yaml L236; judgement
+      call 9)
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->getBasename(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - SplFileInfo
+        - \SplFileInfo
+        - Phar
+        - \Phar
+        - PharData
+        - \PharData
+        - PharFileInfo
+        - \PharFileInfo
+        - DirectoryIterator
+        - \DirectoryIterator
+        - FilesystemIterator
+        - \FilesystemIterator
+        - GlobIterator
+        - \GlobIterator
+        - RecursiveDirectoryIterator
+        - \RecursiveDirectoryIterator
+        - SplFileObject
+        - \SplFileObject
+        - SplTempFileObject
+        - \SplTempFileObject
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... SplFileInfo $P; ... }
+      - pattern-inside: trait $C { ... SplFileInfo $P; ... }
+      - pattern-inside: class $C { ... Phar $P; ... }
+      - pattern-inside: trait $C { ... Phar $P; ... }
+      - pattern-inside: class $C { ... PharData $P; ... }
+      - pattern-inside: trait $C { ... PharData $P; ... }
+      - pattern-inside: class $C { ... PharFileInfo $P; ... }
+      - pattern-inside: trait $C { ... PharFileInfo $P; ... }
+      - pattern-inside: class $C { ... DirectoryIterator $P; ... }
+      - pattern-inside: trait $C { ... DirectoryIterator $P; ... }
+      - pattern-inside: class $C { ... FilesystemIterator $P; ... }
+      - pattern-inside: trait $C { ... FilesystemIterator $P; ... }
+      - pattern-inside: class $C { ... GlobIterator $P; ... }
+      - pattern-inside: trait $C { ... GlobIterator $P; ... }
+      - pattern-inside: class $C { ... RecursiveDirectoryIterator $P; ... }
+      - pattern-inside: trait $C { ... RecursiveDirectoryIterator $P; ... }
+      - pattern-inside: class $C { ... SplFileObject $P; ... }
+      - pattern-inside: trait $C { ... SplFileObject $P; ... }
+      - pattern-inside: class $C { ... SplTempFileObject $P; ... }
+      - pattern-inside: trait $C { ... SplTempFileObject $P; ... }
+    - pattern: $this->$Q->getBasename(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SplFileInfo|Phar|PharData|PharFileInfo|DirectoryIterator|FilesystemIterator|GlobIterator|RecursiveDirectoryIterator|SplFileObject|SplTempFileObject)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->getBasename(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static SplFileInfo $P; ... }
+      - pattern-inside: trait $C { ... static SplFileInfo $P; ... }
+      - pattern-inside: class $C { ... static Phar $P; ... }
+      - pattern-inside: trait $C { ... static Phar $P; ... }
+      - pattern-inside: class $C { ... static PharData $P; ... }
+      - pattern-inside: trait $C { ... static PharData $P; ... }
+      - pattern-inside: class $C { ... static PharFileInfo $P; ... }
+      - pattern-inside: trait $C { ... static PharFileInfo $P; ... }
+      - pattern-inside: class $C { ... static DirectoryIterator $P; ... }
+      - pattern-inside: trait $C { ... static DirectoryIterator $P; ... }
+      - pattern-inside: class $C { ... static FilesystemIterator $P; ... }
+      - pattern-inside: trait $C { ... static FilesystemIterator $P; ... }
+      - pattern-inside: class $C { ... static GlobIterator $P; ... }
+      - pattern-inside: trait $C { ... static GlobIterator $P; ... }
+      - pattern-inside: class $C { ... static RecursiveDirectoryIterator $P; ... }
+      - pattern-inside: trait $C { ... static RecursiveDirectoryIterator $P; ... }
+      - pattern-inside: class $C { ... static SplFileObject $P; ... }
+      - pattern-inside: trait $C { ... static SplFileObject $P; ... }
+      - pattern-inside: class $C { ... static SplTempFileObject $P; ... }
+      - pattern-inside: trait $C { ... static SplTempFileObject $P; ... }
+    - pattern-either:
+      - pattern: self::$P->getBasename(...)
+      - pattern: static::$P->getBasename(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SplFileInfo|Phar|PharData|PharFileInfo|DirectoryIterator|FilesystemIterator|GlobIterator|RecursiveDirectoryIterator|SplFileObject|SplTempFileObject)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->getBasename(...)
+      - pattern: static::$P->getBasename(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->getBasename(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (SplFileInfo $E) { ... }
+      - pattern-inside: try { ... } catch (SplFileInfo $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (Phar $E) { ... }
+      - pattern-inside: try { ... } catch (Phar $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (PharData $E) { ... }
+      - pattern-inside: try { ... } catch (PharData $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (PharFileInfo $E) { ... }
+      - pattern-inside: try { ... } catch (PharFileInfo $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (DirectoryIterator $E) { ... }
+      - pattern-inside: try { ... } catch (DirectoryIterator $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (FilesystemIterator $E) { ... }
+      - pattern-inside: try { ... } catch (FilesystemIterator $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (GlobIterator $E) { ... }
+      - pattern-inside: try { ... } catch (GlobIterator $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (RecursiveDirectoryIterator $E) { ... }
+      - pattern-inside: try { ... } catch (RecursiveDirectoryIterator $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (SplFileObject $E) { ... }
+      - pattern-inside: try { ... } catch (SplFileObject $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (SplTempFileObject $E) { ... }
+      - pattern-inside: try { ... } catch (SplTempFileObject $E) { ... } finally { ... }
+    - pattern: $E->getBasename(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)\s*(?:\|.*)?$
+    - pattern: $E->getBasename(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new SplFileInfo(...))->getBasename(...)
+      - pattern: (new Phar(...))->getBasename(...)
+      - pattern: (new PharData(...))->getBasename(...)
+      - pattern: (new PharFileInfo(...))->getBasename(...)
+      - pattern: (new DirectoryIterator(...))->getBasename(...)
+      - pattern: (new FilesystemIterator(...))->getBasename(...)
+      - pattern: (new GlobIterator(...))->getBasename(...)
+      - pattern: (new RecursiveDirectoryIterator(...))->getBasename(...)
+      - pattern: (new SplFileObject(...))->getBasename(...)
+      - pattern: (new SplTempFileObject(...))->getBasename(...)
+  - patterns:
+    - pattern: (new $K(...))->getBasename(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new SplFileInfo(...);
+          ...
+      - pattern-inside: |-
+          $S = new Phar(...);
+          ...
+      - pattern-inside: |-
+          $S = new PharData(...);
+          ...
+      - pattern-inside: |-
+          $S = new PharFileInfo(...);
+          ...
+      - pattern-inside: |-
+          $S = new DirectoryIterator(...);
+          ...
+      - pattern-inside: |-
+          $S = new FilesystemIterator(...);
+          ...
+      - pattern-inside: |-
+          $S = new GlobIterator(...);
+          ...
+      - pattern-inside: |-
+          $S = new RecursiveDirectoryIterator(...);
+          ...
+      - pattern-inside: |-
+          $S = new SplFileObject(...);
+          ...
+      - pattern-inside: |-
+          $S = new SplTempFileObject(...);
+          ...
+    - pattern: $S->getBasename(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)$
+    - pattern: $S->getBasename(...)
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getBasename(...)
+      - pattern: $D->$H(...)->getBasename(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - DirectoryIterator
+        - \DirectoryIterator
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:current)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getBasename(...)
+      - pattern: $D->$H(...)->getBasename(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - FilesystemIterator
+        - \FilesystemIterator
+        - GlobIterator
+        - \GlobIterator
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:current)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getBasename(...)
+      - pattern: $D->$H(...)->getBasename(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - Phar
+        - \Phar
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:compress|convertToData|convertToExecutable|current|decompress|getChildren|offsetGet)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getBasename(...)
+      - pattern: $D->$H(...)->getBasename(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - PharData
+        - \PharData
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:compress|convertToData|convertToExecutable|current|decompress|getChildren|offsetGet)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getBasename(...)
+      - pattern: $D->$H(...)->getBasename(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - RecursiveDirectoryIterator
+        - \RecursiveDirectoryIterator
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:current|getChildren)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getBasename(...)
+      - pattern: $D->$H(...)->getBasename(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - SplFileInfo
+        - \SplFileInfo
+        - Phar
+        - \Phar
+        - PharData
+        - \PharData
+        - PharFileInfo
+        - \PharFileInfo
+        - DirectoryIterator
+        - \DirectoryIterator
+        - FilesystemIterator
+        - \FilesystemIterator
+        - GlobIterator
+        - \GlobIterator
+        - RecursiveDirectoryIterator
+        - \RecursiveDirectoryIterator
+        - SplFileObject
+        - \SplFileObject
+        - SplTempFileObject
+        - \SplTempFileObject
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:getFileInfo|getPathInfo|openFile)$
+  - patterns:
+    - pattern-either:
+      - pattern: SplFileInfo::getBasename(...)
+      - pattern: Phar::getBasename(...)
+      - pattern: PharData::getBasename(...)
+      - pattern: PharFileInfo::getBasename(...)
+      - pattern: DirectoryIterator::getBasename(...)
+      - pattern: FilesystemIterator::getBasename(...)
+      - pattern: GlobIterator::getBasename(...)
+      - pattern: RecursiveDirectoryIterator::getBasename(...)
+      - pattern: SplFileObject::getBasename(...)
+      - pattern: SplTempFileObject::getBasename(...)
+  - patterns:
+    - pattern: $K::getBasename(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends SplFileInfo { ... }
+      - pattern-inside: class $K extends Phar { ... }
+      - pattern-inside: class $K extends PharData { ... }
+      - pattern-inside: class $K extends PharFileInfo { ... }
+      - pattern-inside: class $K extends DirectoryIterator { ... }
+      - pattern-inside: class $K extends FilesystemIterator { ... }
+      - pattern-inside: class $K extends GlobIterator { ... }
+      - pattern-inside: class $K extends RecursiveDirectoryIterator { ... }
+      - pattern-inside: class $K extends SplFileObject { ... }
+      - pattern-inside: class $K extends SplTempFileObject { ... }
+      - pattern-inside: |-
+          class $A extends SplFileInfo { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends Phar { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends PharData { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends PharFileInfo { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends DirectoryIterator { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends FilesystemIterator { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends GlobIterator { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends RecursiveDirectoryIterator { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends SplFileObject { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends SplTempFileObject { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::getBasename(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)$
+    - pattern: parent::getBasename(...)
+- id: poi-php-sanitizer-path-normalize--SPL-SplFileInfo-getFilename
+  message: 'sanitizer/path-normalize: SPL.SplFileInfo.getFilename'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: SPL.SplFileInfo.getFilename
+    pkg: SPL
+    symbol_kind: method
+    since: php7.4
+    note: the last component of the path held, as basename (java.io.File.getName, java.yaml L236; judgement
+      call 9)
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->getFilename(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - SplFileInfo
+        - \SplFileInfo
+        - Phar
+        - \Phar
+        - PharData
+        - \PharData
+        - PharFileInfo
+        - \PharFileInfo
+        - DirectoryIterator
+        - \DirectoryIterator
+        - FilesystemIterator
+        - \FilesystemIterator
+        - GlobIterator
+        - \GlobIterator
+        - RecursiveDirectoryIterator
+        - \RecursiveDirectoryIterator
+        - SplFileObject
+        - \SplFileObject
+        - SplTempFileObject
+        - \SplTempFileObject
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... SplFileInfo $P; ... }
+      - pattern-inside: trait $C { ... SplFileInfo $P; ... }
+      - pattern-inside: class $C { ... Phar $P; ... }
+      - pattern-inside: trait $C { ... Phar $P; ... }
+      - pattern-inside: class $C { ... PharData $P; ... }
+      - pattern-inside: trait $C { ... PharData $P; ... }
+      - pattern-inside: class $C { ... PharFileInfo $P; ... }
+      - pattern-inside: trait $C { ... PharFileInfo $P; ... }
+      - pattern-inside: class $C { ... DirectoryIterator $P; ... }
+      - pattern-inside: trait $C { ... DirectoryIterator $P; ... }
+      - pattern-inside: class $C { ... FilesystemIterator $P; ... }
+      - pattern-inside: trait $C { ... FilesystemIterator $P; ... }
+      - pattern-inside: class $C { ... GlobIterator $P; ... }
+      - pattern-inside: trait $C { ... GlobIterator $P; ... }
+      - pattern-inside: class $C { ... RecursiveDirectoryIterator $P; ... }
+      - pattern-inside: trait $C { ... RecursiveDirectoryIterator $P; ... }
+      - pattern-inside: class $C { ... SplFileObject $P; ... }
+      - pattern-inside: trait $C { ... SplFileObject $P; ... }
+      - pattern-inside: class $C { ... SplTempFileObject $P; ... }
+      - pattern-inside: trait $C { ... SplTempFileObject $P; ... }
+    - pattern: $this->$Q->getFilename(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SplFileInfo|Phar|PharData|PharFileInfo|DirectoryIterator|FilesystemIterator|GlobIterator|RecursiveDirectoryIterator|SplFileObject|SplTempFileObject)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->getFilename(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static SplFileInfo $P; ... }
+      - pattern-inside: trait $C { ... static SplFileInfo $P; ... }
+      - pattern-inside: class $C { ... static Phar $P; ... }
+      - pattern-inside: trait $C { ... static Phar $P; ... }
+      - pattern-inside: class $C { ... static PharData $P; ... }
+      - pattern-inside: trait $C { ... static PharData $P; ... }
+      - pattern-inside: class $C { ... static PharFileInfo $P; ... }
+      - pattern-inside: trait $C { ... static PharFileInfo $P; ... }
+      - pattern-inside: class $C { ... static DirectoryIterator $P; ... }
+      - pattern-inside: trait $C { ... static DirectoryIterator $P; ... }
+      - pattern-inside: class $C { ... static FilesystemIterator $P; ... }
+      - pattern-inside: trait $C { ... static FilesystemIterator $P; ... }
+      - pattern-inside: class $C { ... static GlobIterator $P; ... }
+      - pattern-inside: trait $C { ... static GlobIterator $P; ... }
+      - pattern-inside: class $C { ... static RecursiveDirectoryIterator $P; ... }
+      - pattern-inside: trait $C { ... static RecursiveDirectoryIterator $P; ... }
+      - pattern-inside: class $C { ... static SplFileObject $P; ... }
+      - pattern-inside: trait $C { ... static SplFileObject $P; ... }
+      - pattern-inside: class $C { ... static SplTempFileObject $P; ... }
+      - pattern-inside: trait $C { ... static SplTempFileObject $P; ... }
+    - pattern-either:
+      - pattern: self::$P->getFilename(...)
+      - pattern: static::$P->getFilename(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SplFileInfo|Phar|PharData|PharFileInfo|DirectoryIterator|FilesystemIterator|GlobIterator|RecursiveDirectoryIterator|SplFileObject|SplTempFileObject)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->getFilename(...)
+      - pattern: static::$P->getFilename(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->getFilename(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (SplFileInfo $E) { ... }
+      - pattern-inside: try { ... } catch (SplFileInfo $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (Phar $E) { ... }
+      - pattern-inside: try { ... } catch (Phar $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (PharData $E) { ... }
+      - pattern-inside: try { ... } catch (PharData $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (PharFileInfo $E) { ... }
+      - pattern-inside: try { ... } catch (PharFileInfo $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (DirectoryIterator $E) { ... }
+      - pattern-inside: try { ... } catch (DirectoryIterator $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (FilesystemIterator $E) { ... }
+      - pattern-inside: try { ... } catch (FilesystemIterator $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (GlobIterator $E) { ... }
+      - pattern-inside: try { ... } catch (GlobIterator $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (RecursiveDirectoryIterator $E) { ... }
+      - pattern-inside: try { ... } catch (RecursiveDirectoryIterator $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (SplFileObject $E) { ... }
+      - pattern-inside: try { ... } catch (SplFileObject $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (SplTempFileObject $E) { ... }
+      - pattern-inside: try { ... } catch (SplTempFileObject $E) { ... } finally { ... }
+    - pattern: $E->getFilename(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)\s*(?:\|.*)?$
+    - pattern: $E->getFilename(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new SplFileInfo(...))->getFilename(...)
+      - pattern: (new Phar(...))->getFilename(...)
+      - pattern: (new PharData(...))->getFilename(...)
+      - pattern: (new PharFileInfo(...))->getFilename(...)
+      - pattern: (new DirectoryIterator(...))->getFilename(...)
+      - pattern: (new FilesystemIterator(...))->getFilename(...)
+      - pattern: (new GlobIterator(...))->getFilename(...)
+      - pattern: (new RecursiveDirectoryIterator(...))->getFilename(...)
+      - pattern: (new SplFileObject(...))->getFilename(...)
+      - pattern: (new SplTempFileObject(...))->getFilename(...)
+  - patterns:
+    - pattern: (new $K(...))->getFilename(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new SplFileInfo(...);
+          ...
+      - pattern-inside: |-
+          $S = new Phar(...);
+          ...
+      - pattern-inside: |-
+          $S = new PharData(...);
+          ...
+      - pattern-inside: |-
+          $S = new PharFileInfo(...);
+          ...
+      - pattern-inside: |-
+          $S = new DirectoryIterator(...);
+          ...
+      - pattern-inside: |-
+          $S = new FilesystemIterator(...);
+          ...
+      - pattern-inside: |-
+          $S = new GlobIterator(...);
+          ...
+      - pattern-inside: |-
+          $S = new RecursiveDirectoryIterator(...);
+          ...
+      - pattern-inside: |-
+          $S = new SplFileObject(...);
+          ...
+      - pattern-inside: |-
+          $S = new SplTempFileObject(...);
+          ...
+    - pattern: $S->getFilename(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)$
+    - pattern: $S->getFilename(...)
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getFilename(...)
+      - pattern: $D->$H(...)->getFilename(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - DirectoryIterator
+        - \DirectoryIterator
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:current)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getFilename(...)
+      - pattern: $D->$H(...)->getFilename(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - FilesystemIterator
+        - \FilesystemIterator
+        - GlobIterator
+        - \GlobIterator
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:current)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getFilename(...)
+      - pattern: $D->$H(...)->getFilename(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - Phar
+        - \Phar
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:compress|convertToData|convertToExecutable|current|decompress|getChildren|offsetGet)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getFilename(...)
+      - pattern: $D->$H(...)->getFilename(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - PharData
+        - \PharData
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:compress|convertToData|convertToExecutable|current|decompress|getChildren|offsetGet)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getFilename(...)
+      - pattern: $D->$H(...)->getFilename(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - RecursiveDirectoryIterator
+        - \RecursiveDirectoryIterator
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:current|getChildren)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getFilename(...)
+      - pattern: $D->$H(...)->getFilename(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - SplFileInfo
+        - \SplFileInfo
+        - Phar
+        - \Phar
+        - PharData
+        - \PharData
+        - PharFileInfo
+        - \PharFileInfo
+        - DirectoryIterator
+        - \DirectoryIterator
+        - FilesystemIterator
+        - \FilesystemIterator
+        - GlobIterator
+        - \GlobIterator
+        - RecursiveDirectoryIterator
+        - \RecursiveDirectoryIterator
+        - SplFileObject
+        - \SplFileObject
+        - SplTempFileObject
+        - \SplTempFileObject
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:getFileInfo|getPathInfo|openFile)$
+  - patterns:
+    - pattern-either:
+      - pattern: SplFileInfo::getFilename(...)
+      - pattern: Phar::getFilename(...)
+      - pattern: PharData::getFilename(...)
+      - pattern: PharFileInfo::getFilename(...)
+      - pattern: DirectoryIterator::getFilename(...)
+      - pattern: FilesystemIterator::getFilename(...)
+      - pattern: GlobIterator::getFilename(...)
+      - pattern: RecursiveDirectoryIterator::getFilename(...)
+      - pattern: SplFileObject::getFilename(...)
+      - pattern: SplTempFileObject::getFilename(...)
+  - patterns:
+    - pattern: $K::getFilename(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends SplFileInfo { ... }
+      - pattern-inside: class $K extends Phar { ... }
+      - pattern-inside: class $K extends PharData { ... }
+      - pattern-inside: class $K extends PharFileInfo { ... }
+      - pattern-inside: class $K extends DirectoryIterator { ... }
+      - pattern-inside: class $K extends FilesystemIterator { ... }
+      - pattern-inside: class $K extends GlobIterator { ... }
+      - pattern-inside: class $K extends RecursiveDirectoryIterator { ... }
+      - pattern-inside: class $K extends SplFileObject { ... }
+      - pattern-inside: class $K extends SplTempFileObject { ... }
+      - pattern-inside: |-
+          class $A extends SplFileInfo { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends Phar { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends PharData { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends PharFileInfo { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends DirectoryIterator { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends FilesystemIterator { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends GlobIterator { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends RecursiveDirectoryIterator { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends SplFileObject { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends SplTempFileObject { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::getFilename(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)$
+    - pattern: parent::getFilename(...)
+- id: poi-php-sanitizer-path-normalize--SPL-SplFileInfo-getRealPath
+  message: 'sanitizer/path-normalize: SPL.SplFileInfo.getRealPath'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: SPL.SplFileInfo.getRealPath
+    pkg: SPL
+    symbol_kind: method
+    since: php7.4
+    note: 'realpath of the path held: resolves `..` and symlinks, does NOT confine (realpath, this map;
+      java.io.File.getCanonicalPath, java.yaml L235; judgement call 9)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->getRealPath(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - SplFileInfo
+        - \SplFileInfo
+        - Phar
+        - \Phar
+        - PharData
+        - \PharData
+        - PharFileInfo
+        - \PharFileInfo
+        - DirectoryIterator
+        - \DirectoryIterator
+        - FilesystemIterator
+        - \FilesystemIterator
+        - GlobIterator
+        - \GlobIterator
+        - RecursiveDirectoryIterator
+        - \RecursiveDirectoryIterator
+        - SplFileObject
+        - \SplFileObject
+        - SplTempFileObject
+        - \SplTempFileObject
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... SplFileInfo $P; ... }
+      - pattern-inside: trait $C { ... SplFileInfo $P; ... }
+      - pattern-inside: class $C { ... Phar $P; ... }
+      - pattern-inside: trait $C { ... Phar $P; ... }
+      - pattern-inside: class $C { ... PharData $P; ... }
+      - pattern-inside: trait $C { ... PharData $P; ... }
+      - pattern-inside: class $C { ... PharFileInfo $P; ... }
+      - pattern-inside: trait $C { ... PharFileInfo $P; ... }
+      - pattern-inside: class $C { ... DirectoryIterator $P; ... }
+      - pattern-inside: trait $C { ... DirectoryIterator $P; ... }
+      - pattern-inside: class $C { ... FilesystemIterator $P; ... }
+      - pattern-inside: trait $C { ... FilesystemIterator $P; ... }
+      - pattern-inside: class $C { ... GlobIterator $P; ... }
+      - pattern-inside: trait $C { ... GlobIterator $P; ... }
+      - pattern-inside: class $C { ... RecursiveDirectoryIterator $P; ... }
+      - pattern-inside: trait $C { ... RecursiveDirectoryIterator $P; ... }
+      - pattern-inside: class $C { ... SplFileObject $P; ... }
+      - pattern-inside: trait $C { ... SplFileObject $P; ... }
+      - pattern-inside: class $C { ... SplTempFileObject $P; ... }
+      - pattern-inside: trait $C { ... SplTempFileObject $P; ... }
+    - pattern: $this->$Q->getRealPath(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SplFileInfo|Phar|PharData|PharFileInfo|DirectoryIterator|FilesystemIterator|GlobIterator|RecursiveDirectoryIterator|SplFileObject|SplTempFileObject)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->getRealPath(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static SplFileInfo $P; ... }
+      - pattern-inside: trait $C { ... static SplFileInfo $P; ... }
+      - pattern-inside: class $C { ... static Phar $P; ... }
+      - pattern-inside: trait $C { ... static Phar $P; ... }
+      - pattern-inside: class $C { ... static PharData $P; ... }
+      - pattern-inside: trait $C { ... static PharData $P; ... }
+      - pattern-inside: class $C { ... static PharFileInfo $P; ... }
+      - pattern-inside: trait $C { ... static PharFileInfo $P; ... }
+      - pattern-inside: class $C { ... static DirectoryIterator $P; ... }
+      - pattern-inside: trait $C { ... static DirectoryIterator $P; ... }
+      - pattern-inside: class $C { ... static FilesystemIterator $P; ... }
+      - pattern-inside: trait $C { ... static FilesystemIterator $P; ... }
+      - pattern-inside: class $C { ... static GlobIterator $P; ... }
+      - pattern-inside: trait $C { ... static GlobIterator $P; ... }
+      - pattern-inside: class $C { ... static RecursiveDirectoryIterator $P; ... }
+      - pattern-inside: trait $C { ... static RecursiveDirectoryIterator $P; ... }
+      - pattern-inside: class $C { ... static SplFileObject $P; ... }
+      - pattern-inside: trait $C { ... static SplFileObject $P; ... }
+      - pattern-inside: class $C { ... static SplTempFileObject $P; ... }
+      - pattern-inside: trait $C { ... static SplTempFileObject $P; ... }
+    - pattern-either:
+      - pattern: self::$P->getRealPath(...)
+      - pattern: static::$P->getRealPath(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SplFileInfo|Phar|PharData|PharFileInfo|DirectoryIterator|FilesystemIterator|GlobIterator|RecursiveDirectoryIterator|SplFileObject|SplTempFileObject)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->getRealPath(...)
+      - pattern: static::$P->getRealPath(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->getRealPath(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (SplFileInfo $E) { ... }
+      - pattern-inside: try { ... } catch (SplFileInfo $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (Phar $E) { ... }
+      - pattern-inside: try { ... } catch (Phar $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (PharData $E) { ... }
+      - pattern-inside: try { ... } catch (PharData $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (PharFileInfo $E) { ... }
+      - pattern-inside: try { ... } catch (PharFileInfo $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (DirectoryIterator $E) { ... }
+      - pattern-inside: try { ... } catch (DirectoryIterator $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (FilesystemIterator $E) { ... }
+      - pattern-inside: try { ... } catch (FilesystemIterator $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (GlobIterator $E) { ... }
+      - pattern-inside: try { ... } catch (GlobIterator $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (RecursiveDirectoryIterator $E) { ... }
+      - pattern-inside: try { ... } catch (RecursiveDirectoryIterator $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (SplFileObject $E) { ... }
+      - pattern-inside: try { ... } catch (SplFileObject $E) { ... } finally { ... }
+      - pattern-inside: try { ... } catch (SplTempFileObject $E) { ... }
+      - pattern-inside: try { ... } catch (SplTempFileObject $E) { ... } finally { ... }
+    - pattern: $E->getRealPath(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)\s*(?:\|.*)?$
+    - pattern: $E->getRealPath(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new SplFileInfo(...))->getRealPath(...)
+      - pattern: (new Phar(...))->getRealPath(...)
+      - pattern: (new PharData(...))->getRealPath(...)
+      - pattern: (new PharFileInfo(...))->getRealPath(...)
+      - pattern: (new DirectoryIterator(...))->getRealPath(...)
+      - pattern: (new FilesystemIterator(...))->getRealPath(...)
+      - pattern: (new GlobIterator(...))->getRealPath(...)
+      - pattern: (new RecursiveDirectoryIterator(...))->getRealPath(...)
+      - pattern: (new SplFileObject(...))->getRealPath(...)
+      - pattern: (new SplTempFileObject(...))->getRealPath(...)
+  - patterns:
+    - pattern: (new $K(...))->getRealPath(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new SplFileInfo(...);
+          ...
+      - pattern-inside: |-
+          $S = new Phar(...);
+          ...
+      - pattern-inside: |-
+          $S = new PharData(...);
+          ...
+      - pattern-inside: |-
+          $S = new PharFileInfo(...);
+          ...
+      - pattern-inside: |-
+          $S = new DirectoryIterator(...);
+          ...
+      - pattern-inside: |-
+          $S = new FilesystemIterator(...);
+          ...
+      - pattern-inside: |-
+          $S = new GlobIterator(...);
+          ...
+      - pattern-inside: |-
+          $S = new RecursiveDirectoryIterator(...);
+          ...
+      - pattern-inside: |-
+          $S = new SplFileObject(...);
+          ...
+      - pattern-inside: |-
+          $S = new SplTempFileObject(...);
+          ...
+    - pattern: $S->getRealPath(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)$
+    - pattern: $S->getRealPath(...)
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getRealPath(...)
+      - pattern: $D->$H(...)->getRealPath(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - DirectoryIterator
+        - \DirectoryIterator
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:current)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getRealPath(...)
+      - pattern: $D->$H(...)->getRealPath(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - FilesystemIterator
+        - \FilesystemIterator
+        - GlobIterator
+        - \GlobIterator
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:current)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getRealPath(...)
+      - pattern: $D->$H(...)->getRealPath(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - Phar
+        - \Phar
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:compress|convertToData|convertToExecutable|current|decompress|getChildren|offsetGet)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getRealPath(...)
+      - pattern: $D->$H(...)->getRealPath(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - PharData
+        - \PharData
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:compress|convertToData|convertToExecutable|current|decompress|getChildren|offsetGet)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getRealPath(...)
+      - pattern: $D->$H(...)->getRealPath(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - RecursiveDirectoryIterator
+        - \RecursiveDirectoryIterator
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:current|getChildren)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->getRealPath(...)
+      - pattern: $D->$H(...)->getRealPath(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - SplFileInfo
+        - \SplFileInfo
+        - Phar
+        - \Phar
+        - PharData
+        - \PharData
+        - PharFileInfo
+        - \PharFileInfo
+        - DirectoryIterator
+        - \DirectoryIterator
+        - FilesystemIterator
+        - \FilesystemIterator
+        - GlobIterator
+        - \GlobIterator
+        - RecursiveDirectoryIterator
+        - \RecursiveDirectoryIterator
+        - SplFileObject
+        - \SplFileObject
+        - SplTempFileObject
+        - \SplTempFileObject
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:getFileInfo|getPathInfo|openFile)$
+  - patterns:
+    - pattern-either:
+      - pattern: SplFileInfo::getRealPath(...)
+      - pattern: Phar::getRealPath(...)
+      - pattern: PharData::getRealPath(...)
+      - pattern: PharFileInfo::getRealPath(...)
+      - pattern: DirectoryIterator::getRealPath(...)
+      - pattern: FilesystemIterator::getRealPath(...)
+      - pattern: GlobIterator::getRealPath(...)
+      - pattern: RecursiveDirectoryIterator::getRealPath(...)
+      - pattern: SplFileObject::getRealPath(...)
+      - pattern: SplTempFileObject::getRealPath(...)
+  - patterns:
+    - pattern: $K::getRealPath(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends SplFileInfo { ... }
+      - pattern-inside: class $K extends Phar { ... }
+      - pattern-inside: class $K extends PharData { ... }
+      - pattern-inside: class $K extends PharFileInfo { ... }
+      - pattern-inside: class $K extends DirectoryIterator { ... }
+      - pattern-inside: class $K extends FilesystemIterator { ... }
+      - pattern-inside: class $K extends GlobIterator { ... }
+      - pattern-inside: class $K extends RecursiveDirectoryIterator { ... }
+      - pattern-inside: class $K extends SplFileObject { ... }
+      - pattern-inside: class $K extends SplTempFileObject { ... }
+      - pattern-inside: |-
+          class $A extends SplFileInfo { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends Phar { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends PharData { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends PharFileInfo { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends DirectoryIterator { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends FilesystemIterator { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends GlobIterator { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends RecursiveDirectoryIterator { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends SplFileObject { ... }
+          ...
+          class $K extends $A { ... }
+      - pattern-inside: |-
+          class $A extends SplTempFileObject { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::getRealPath(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|PharFileInfo|RecursiveDirectoryIterator|SplFileInfo|SplFileObject|SplTempFileObject)$
+    - pattern: parent::getRealPath(...)
+- id: poi-php-sanitizer-type-coerce--bcmath-BcMath_x5c_Number
+  message: 'sanitizer/type-coerce: bcmath.BcMath\Number'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: bcmath.BcMath\Number
+    pkg: bcmath
+    symbol_kind: class
+    since: php8.4
+    args:
+    - 0
+    note: '`new BcMath\Number($num)` (8.4) reads a decimal string and refuses anything else: ''1.50''
+      was kept, ''1e3'' refused (files-15/intl-probe.out (11)) (decimal.Decimal, python.yaml L462; java.math.BigDecimal,
+      java.yaml L523; judgement call 23)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: new BcMath\Number(...)
+  - patterns:
+    - pattern: new class(...) extends BcMath\Number { ... }
+  - patterns:
+    - pattern: class $K extends $C { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^BcMath\\Number$
+  - patterns:
+    - pattern: new $K(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:BcMath\\Number)$
+  - patterns:
+    - pattern: new class(...) extends $C { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:BcMath\\Number)$
+  - patterns:
+    - pattern: class $K extends $C { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\BcMath\\Number$
+- id: poi-php-sanitizer-encode-url--curl-curl__escape
+  message: 'sanitizer/encode-url: curl.curl_escape'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: curl.curl_escape
+    pkg: curl
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    note: percent-encodes the string given for a URL (net/url.QueryEscape, go.yaml L903; urllib.parse.quote,
+      python.yaml L2288)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: curl_escape(...)
+  - pattern: \curl_escape(...)
+- id: poi-php-sanitizer-allowlist--filter-filter__var
+  message: 'sanitizer/allowlist: filter.filter_var'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: filter.filter_var
+    pkg: filter
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'validates or cleans the value with the filter given: FILTER_VALIDATE_* (int, float, bool, email,
+      URL, IP, regexp, domain) returns it only when it matches the grammar, FILTER_SANITIZE_* strips characters;
+      the facet follows the common validate use, the filter constant decides (judgement call 13)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: filter_var(...)
+  - pattern: \filter_var(...)
+- id: poi-php-sanitizer-allowlist--filter-filter__var__array
+  message: 'sanitizer/allowlist: filter.filter_var_array'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: filter.filter_var_array
+    pkg: filter
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: validates or cleans each value of the array with the filters given, as filter_var (judgement
+      call 13)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: filter_var_array(...)
+  - pattern: \filter_var_array(...)
+- id: poi-php-sanitizer-type-coerce--gmp-GMP
+  message: 'sanitizer/type-coerce: gmp.GMP'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: gmp.GMP
+    pkg: gmp
+    symbol_kind: class
+    since: php7.4
+    args:
+    - 0
+    note: '`new GMP($num, $base)` (8.2) reads an integer string as gmp_init does: ''0x1A'' with base 0
+      gave 26, ''4 2'' 42 (spaces skipped), and ''42abc'' was refused (files-15/intl-probe.out (12)) (gmp_init,
+      this map; java.math.BigInteger, java.yaml L524; judgement call 23)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: new GMP(...)
+  - patterns:
+    - pattern: new class(...) extends GMP { ... }
+  - patterns:
+    - pattern: class $K extends $C { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^GMP$
+  - patterns:
+    - pattern: new $K(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:GMP)$
+  - patterns:
+    - pattern: new class(...) extends $C { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:GMP)$
+  - patterns:
+    - pattern: class $K extends $C { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\GMP$
+- id: poi-php-sanitizer-type-coerce--gmp-gmp__init
+  message: 'sanitizer/type-coerce: gmp.gmp_init'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: gmp.gmp_init
+    pkg: gmp
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'reads an integer string in the base given, or by its prefix with base 0: ''0x1A'' gave 26 and
+      '' 42'' 42 (files-15/intl-probe.out (12)): the result is a number (java.math.BigInteger, java.yaml
+      L524; intval, this map; judgement call 23)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: gmp_init(...)
+  - pattern: \gmp_init(...)
+- id: poi-php-sanitizer-allowlist--imap-imap__rfc822__parse__adrlist
+  message: 'sanitizer/allowlist: imap.imap_rfc822_parse_adrlist'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: imap.imap_rfc822_parse_adrlist
+    pkg: imap
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'parses an address list by the RFC 822 grammar (net/mail.ParseAddressList, go.yaml L834; email.utils.getaddresses,
+      python.yaml L578). NOT probed (imap is not in 8.5.12): whether a malformed entry fails the call
+      or comes back as an entry is unmeasured, and getaddresses does not fail on one (D18.2), so a returned
+      list is no proof each address is well formed'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: imap_rfc822_parse_adrlist(...)
+  - pattern: \imap_rfc822_parse_adrlist(...)
+- id: poi-php-sanitizer-type-coerce--intl-NumberFormatter-parse
+  message: 'sanitizer/type-coerce: intl.NumberFormatter.parse'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: intl.NumberFormatter.parse
+    pkg: intl
+    symbol_kind: method
+    since: php7.4
+    args:
+    - 0
+    note: 'parses a number from the start of the string by the locale''s format: ''1,234abc'' gave 1234.0,
+      '' 42'' and ''abc'' false (files-15/intl-probe.out (6)); trailing text is dropped, not refused (java.text.NumberFormat.parse,
+      java.yaml L958; intval, this map; judgement call 16)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->parse(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - NumberFormatter
+        - \NumberFormatter
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... NumberFormatter $P; ... }
+      - pattern-inside: trait $C { ... NumberFormatter $P; ... }
+    - pattern: $this->$Q->parse(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:NumberFormatter)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->parse(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static NumberFormatter $P; ... }
+      - pattern-inside: trait $C { ... static NumberFormatter $P; ... }
+    - pattern-either:
+      - pattern: self::$P->parse(...)
+      - pattern: static::$P->parse(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:NumberFormatter)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->parse(...)
+      - pattern: static::$P->parse(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->parse(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:NumberFormatter)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (NumberFormatter $E) { ... }
+      - pattern-inside: try { ... } catch (NumberFormatter $E) { ... } finally { ... }
+    - pattern: $E->parse(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:NumberFormatter)\s*(?:\|.*)?$
+    - pattern: $E->parse(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new NumberFormatter(...))->parse(...)
+  - patterns:
+    - pattern: (new $K(...))->parse(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:NumberFormatter)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new NumberFormatter(...);
+          ...
+    - pattern: $S->parse(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:NumberFormatter)$
+    - pattern: $S->parse(...)
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $G(...);
+            ...
+        - pattern: $S->parse(...)
+      - pattern: $G(...)->parse(...)
+    - metavariable-regex:
+        metavariable: $G
+        regex: (?i)^\\?(?:numfmt_create)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->parse(...)
+      - pattern: $D->$H(...)->parse(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - NumberFormatter
+        - \NumberFormatter
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:create)$
+  - patterns:
+    - pattern-either:
+      - pattern: NumberFormatter::parse(...)
+  - patterns:
+    - pattern: $K::parse(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:NumberFormatter)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends NumberFormatter { ... }
+      - pattern-inside: |-
+          class $A extends NumberFormatter { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::parse(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:NumberFormatter)$
+    - pattern: parent::parse(...)
+- id: poi-php-sanitizer-type-coerce--intl-NumberFormatter-parseCurrency
+  message: 'sanitizer/type-coerce: intl.NumberFormatter.parseCurrency'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: intl.NumberFormatter.parseCurrency
+    pkg: intl
+    symbol_kind: method
+    since: php7.4
+    args:
+    - 0
+    note: 'parses a number from the start of the string by the locale''s format: ''1,234abc'' gave 1234.0,
+      '' 42'' and ''abc'' false (files-15/intl-probe.out (6)); trailing text is dropped, not refused (java.text.NumberFormat.parse,
+      java.yaml L958; intval, this map; judgement call 16)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->parseCurrency(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - NumberFormatter
+        - \NumberFormatter
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... NumberFormatter $P; ... }
+      - pattern-inside: trait $C { ... NumberFormatter $P; ... }
+    - pattern: $this->$Q->parseCurrency(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:NumberFormatter)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->parseCurrency(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static NumberFormatter $P; ... }
+      - pattern-inside: trait $C { ... static NumberFormatter $P; ... }
+    - pattern-either:
+      - pattern: self::$P->parseCurrency(...)
+      - pattern: static::$P->parseCurrency(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:NumberFormatter)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->parseCurrency(...)
+      - pattern: static::$P->parseCurrency(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->parseCurrency(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:NumberFormatter)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (NumberFormatter $E) { ... }
+      - pattern-inside: try { ... } catch (NumberFormatter $E) { ... } finally { ... }
+    - pattern: $E->parseCurrency(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:NumberFormatter)\s*(?:\|.*)?$
+    - pattern: $E->parseCurrency(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new NumberFormatter(...))->parseCurrency(...)
+  - patterns:
+    - pattern: (new $K(...))->parseCurrency(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:NumberFormatter)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new NumberFormatter(...);
+          ...
+    - pattern: $S->parseCurrency(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:NumberFormatter)$
+    - pattern: $S->parseCurrency(...)
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $G(...);
+            ...
+        - pattern: $S->parseCurrency(...)
+      - pattern: $G(...)->parseCurrency(...)
+    - metavariable-regex:
+        metavariable: $G
+        regex: (?i)^\\?(?:numfmt_create)$
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $D->$H(...);
+            ...
+        - pattern: $S->parseCurrency(...)
+      - pattern: $D->$H(...)->parseCurrency(...)
+    - metavariable-type:
+        metavariable: $D
+        types:
+        - NumberFormatter
+        - \NumberFormatter
+    - metavariable-regex:
+        metavariable: $H
+        regex: (?i)^(?:create)$
+  - patterns:
+    - pattern-either:
+      - pattern: NumberFormatter::parseCurrency(...)
+  - patterns:
+    - pattern: $K::parseCurrency(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:NumberFormatter)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends NumberFormatter { ... }
+      - pattern-inside: |-
+          class $A extends NumberFormatter { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::parseCurrency(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:NumberFormatter)$
+    - pattern: parent::parseCurrency(...)
+- id: poi-php-sanitizer-allowlist--intl-Spoofchecker-isSuspicious
+  message: 'sanitizer/allowlist: intl.Spoofchecker.isSuspicious'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: intl.Spoofchecker.isSuspicious
+    pkg: intl
+    symbol_kind: method
+    since: php7.4
+    args:
+    - 0
+    note: 'validation: whether the text mixes scripts or holds confusable characters: ''paypal'' with
+      a Cyrillic a was suspicious, ''paypal'' not (files-15/intl-probe.out (4)); a dedicated validator
+      (D18.6; judgement call 16)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->isSuspicious(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - Spoofchecker
+        - \Spoofchecker
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... Spoofchecker $P; ... }
+      - pattern-inside: trait $C { ... Spoofchecker $P; ... }
+    - pattern: $this->$Q->isSuspicious(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:Spoofchecker)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->isSuspicious(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static Spoofchecker $P; ... }
+      - pattern-inside: trait $C { ... static Spoofchecker $P; ... }
+    - pattern-either:
+      - pattern: self::$P->isSuspicious(...)
+      - pattern: static::$P->isSuspicious(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:Spoofchecker)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->isSuspicious(...)
+      - pattern: static::$P->isSuspicious(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->isSuspicious(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:Spoofchecker)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (Spoofchecker $E) { ... }
+      - pattern-inside: try { ... } catch (Spoofchecker $E) { ... } finally { ... }
+    - pattern: $E->isSuspicious(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:Spoofchecker)\s*(?:\|.*)?$
+    - pattern: $E->isSuspicious(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new Spoofchecker(...))->isSuspicious(...)
+  - patterns:
+    - pattern: (new $K(...))->isSuspicious(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:Spoofchecker)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new Spoofchecker(...);
+          ...
+    - pattern: $S->isSuspicious(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:Spoofchecker)$
+    - pattern: $S->isSuspicious(...)
+  - patterns:
+    - pattern-either:
+      - pattern: Spoofchecker::isSuspicious(...)
+  - patterns:
+    - pattern: $K::isSuspicious(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:Spoofchecker)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends Spoofchecker { ... }
+      - pattern-inside: |-
+          class $A extends Spoofchecker { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::isSuspicious(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:Spoofchecker)$
+    - pattern: parent::isSuspicious(...)
+- id: poi-php-sanitizer-type-coerce--intl-numfmt__parse
+  message: 'sanitizer/type-coerce: intl.numfmt_parse'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: intl.numfmt_parse
+    pkg: intl
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    note: 'parses a number from the start of the string by the locale''s format: ''1,234abc'' gave 1234.0,
+      '' 42'' and ''abc'' false (files-15/intl-probe.out (6)); trailing text is dropped, not refused (java.text.NumberFormat.parse,
+      java.yaml L958; intval, this map; judgement call 16)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: numfmt_parse(...)
+  - pattern: \numfmt_parse(...)
+- id: poi-php-sanitizer-type-coerce--intl-numfmt__parse__currency
+  message: 'sanitizer/type-coerce: intl.numfmt_parse_currency'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: intl.numfmt_parse_currency
+    pkg: intl
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    note: 'parses a number from the start of the string by the locale''s format: ''1,234abc'' gave 1234.0,
+      '' 42'' and ''abc'' false (files-15/intl-probe.out (6)); trailing text is dropped, not refused (java.text.NumberFormat.parse,
+      java.yaml L958; intval, this map; judgement call 16)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: numfmt_parse_currency(...)
+  - pattern: \numfmt_parse_currency(...)
+- id: poi-php-sanitizer-allowlist--json-json__validate
+  message: 'sanitizer/allowlist: json.json_validate'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: json.json_validate
+    pkg: json
+    symbol_kind: function
+    since: php8.3
+    args:
+    - 0
+    note: 'whether the text is well-formed JSON, whatever it holds: true for a string holding <script>
+      (files-14/serial-probe.out (12)); it checks syntax only (encoding/json.Valid, go.yaml L341; judgement
+      call 4)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: json_validate(...)
+  - pattern: \json_validate(...)
+- id: poi-php-sanitizer-allowlist--mbstring-mb__ereg
+  message: 'sanitizer/allowlist: mbstring.mb_ereg'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: mbstring.mb_ereg
+    pkg: mbstring
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    deprecated: php8.6
+    note: 'validation: whether the string matches the pattern anywhere. Unanchored it matches inside the
+      subject, and $ also matched before a final newline (files-15/mb-probe.out (2)); no generated form
+      reads the pattern (preg_match, this map, slice-14 judgement call 7; regexp.MatchString, go.yaml
+      L1034; judgement call 13)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: mb_ereg(...)
+  - pattern: \mb_ereg(...)
+- id: poi-php-sanitizer-allowlist--mbstring-mb__ereg__match
+  message: 'sanitizer/allowlist: mbstring.mb_ereg_match'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: mbstring.mb_ereg_match
+    pkg: mbstring
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    deprecated: php8.6
+    note: 'validation: whether the string matches the pattern from its start. Anchored at the start but
+      not the end: ''[0-9]+'' matched ''12abc'', not ''abc12'', and in mb_ereg''s pattern syntax $ also
+      matched before a final newline (files-15/mb-probe.out (2)); no generated form reads the pattern
+      (preg_match, this map, slice-14 judgement call 7; regexp.MatchString, go.yaml L1034; judgement call
+      13)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: mb_ereg_match(...)
+  - pattern: \mb_ereg_match(...)
+- id: poi-php-sanitizer-allowlist--mbstring-mb__eregi
+  message: 'sanitizer/allowlist: mbstring.mb_eregi'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: mbstring.mb_eregi
+    pkg: mbstring
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    deprecated: php8.6
+    note: 'validation: whether the string matches the pattern anywhere, ignoring case. Unanchored it matches
+      inside the subject, and $ also matched before a final newline (files-15/mb-probe.out (2)); no generated
+      form reads the pattern (preg_match, this map, slice-14 judgement call 7; regexp.MatchString, go.yaml
+      L1034; judgement call 13)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: mb_eregi(...)
+  - pattern: \mb_eregi(...)
+- id: poi-php-sanitizer-allowlist--mbstring-mbereg
+  message: 'sanitizer/allowlist: mbstring.mbereg'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: mbstring.mbereg
+    pkg: mbstring
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    deprecated: php7.4
+    note: 'validation: whether the string matches the pattern anywhere (an alias removed in 8.0, not defined
+      on 8.5.12: files-15/exists15.out). Unanchored it matches inside the subject, and $ also matched
+      before a final newline (files-15/mb-probe.out (2)); no generated form reads the pattern (preg_match,
+      this map, slice-14 judgement call 7; regexp.MatchString, go.yaml L1034; judgement call 13)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: mbereg(...)
+  - pattern: \mbereg(...)
+- id: poi-php-sanitizer-allowlist--mbstring-mbereg__match
+  message: 'sanitizer/allowlist: mbstring.mbereg_match'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: mbstring.mbereg_match
+    pkg: mbstring
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    deprecated: php7.4
+    note: 'validation: whether the string matches the pattern from its start (an alias removed in 8.0,
+      not defined on 8.5.12: files-15/exists15.out). Anchored at the start but not the end: ''[0-9]+''
+      matched ''12abc'', not ''abc12'', and in mb_ereg''s pattern syntax $ also matched before a final
+      newline (files-15/mb-probe.out (2)); no generated form reads the pattern (preg_match, this map,
+      slice-14 judgement call 7; regexp.MatchString, go.yaml L1034; judgement call 13)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: mbereg_match(...)
+  - pattern: \mbereg_match(...)
+- id: poi-php-sanitizer-allowlist--mbstring-mberegi
+  message: 'sanitizer/allowlist: mbstring.mberegi'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: mbstring.mberegi
+    pkg: mbstring
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    deprecated: php7.4
+    note: 'validation: whether the string matches the pattern anywhere, ignoring case (an alias removed
+      in 8.0, not defined on 8.5.12: files-15/exists15.out). Unanchored it matches inside the subject,
+      and $ also matched before a final newline (files-15/mb-probe.out (2)); no generated form reads the
+      pattern (preg_match, this map, slice-14 judgement call 7; regexp.MatchString, go.yaml L1034; judgement
+      call 13)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: mberegi(...)
+  - pattern: \mberegi(...)
+- id: poi-php-sanitizer-escape-sql--mysqli-mysqli-escape__string
+  message: 'sanitizer/escape-sql: mysqli.mysqli.escape_string'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: mysqli.mysqli.escape_string
+    pkg: mysqli
+    symbol_kind: method
+    since: php7.4
+    args:
+    - 0
+    note: 'escapes the string for a SQL string literal in the connection''s character set, adding no quotes
+      (the stub''s documentation; unprobed: needs a server) (java.sql.Connection.enquoteLiteral, java.yaml
+      L890; judgement call 4)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->escape_string(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - mysqli
+        - \mysqli
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... mysqli $P; ... }
+      - pattern-inside: trait $C { ... mysqli $P; ... }
+    - pattern: $this->$Q->escape_string(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:mysqli)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->escape_string(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static mysqli $P; ... }
+      - pattern-inside: trait $C { ... static mysqli $P; ... }
+    - pattern-either:
+      - pattern: self::$P->escape_string(...)
+      - pattern: static::$P->escape_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:mysqli)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->escape_string(...)
+      - pattern: static::$P->escape_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->escape_string(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:mysqli)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (mysqli $E) { ... }
+      - pattern-inside: try { ... } catch (mysqli $E) { ... } finally { ... }
+    - pattern: $E->escape_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:mysqli)\s*(?:\|.*)?$
+    - pattern: $E->escape_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new mysqli(...))->escape_string(...)
+  - patterns:
+    - pattern: (new $K(...))->escape_string(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:mysqli)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new mysqli(...);
+          ...
+    - pattern: $S->escape_string(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:mysqli)$
+    - pattern: $S->escape_string(...)
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $G(...);
+            ...
+        - pattern: $S->escape_string(...)
+      - pattern: $G(...)->escape_string(...)
+    - metavariable-regex:
+        metavariable: $G
+        regex: (?i)^\\?(?:mysqli_connect|mysqli_init)$
+  - patterns:
+    - pattern-either:
+      - pattern: mysqli::escape_string(...)
+  - patterns:
+    - pattern: $K::escape_string(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:mysqli)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends mysqli { ... }
+      - pattern-inside: |-
+          class $A extends mysqli { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::escape_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:mysqli)$
+    - pattern: parent::escape_string(...)
+- id: poi-php-sanitizer-escape-sql--mysqli-mysqli-quote__string
+  message: 'sanitizer/escape-sql: mysqli.mysqli.quote_string'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: mysqli.mysqli.quote_string
+    pkg: mysqli
+    symbol_kind: method
+    since: php8.6
+    args:
+    - 0
+    note: 'returns the string escaped and quoted as a SQL string literal (8.6; the stub''s documentation;
+      unprobed: needs a server) (java.sql.Connection.enquoteLiteral, java.yaml L890; judgement call 4)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->quote_string(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - mysqli
+        - \mysqli
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... mysqli $P; ... }
+      - pattern-inside: trait $C { ... mysqli $P; ... }
+    - pattern: $this->$Q->quote_string(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:mysqli)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->quote_string(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static mysqli $P; ... }
+      - pattern-inside: trait $C { ... static mysqli $P; ... }
+    - pattern-either:
+      - pattern: self::$P->quote_string(...)
+      - pattern: static::$P->quote_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:mysqli)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->quote_string(...)
+      - pattern: static::$P->quote_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->quote_string(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:mysqli)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (mysqli $E) { ... }
+      - pattern-inside: try { ... } catch (mysqli $E) { ... } finally { ... }
+    - pattern: $E->quote_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:mysqli)\s*(?:\|.*)?$
+    - pattern: $E->quote_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new mysqli(...))->quote_string(...)
+  - patterns:
+    - pattern: (new $K(...))->quote_string(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:mysqli)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new mysqli(...);
+          ...
+    - pattern: $S->quote_string(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:mysqli)$
+    - pattern: $S->quote_string(...)
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $G(...);
+            ...
+        - pattern: $S->quote_string(...)
+      - pattern: $G(...)->quote_string(...)
+    - metavariable-regex:
+        metavariable: $G
+        regex: (?i)^\\?(?:mysqli_connect|mysqli_init)$
+  - patterns:
+    - pattern-either:
+      - pattern: mysqli::quote_string(...)
+  - patterns:
+    - pattern: $K::quote_string(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:mysqli)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends mysqli { ... }
+      - pattern-inside: |-
+          class $A extends mysqli { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::quote_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:mysqli)$
+    - pattern: parent::quote_string(...)
+- id: poi-php-sanitizer-escape-sql--mysqli-mysqli-real__escape__string
+  message: 'sanitizer/escape-sql: mysqli.mysqli.real_escape_string'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: mysqli.mysqli.real_escape_string
+    pkg: mysqli
+    symbol_kind: method
+    since: php7.4
+    args:
+    - 0
+    note: 'escapes the string for a SQL string literal in the connection''s character set, adding no quotes
+      (the stub''s documentation; unprobed: needs a server) (java.sql.Connection.enquoteLiteral, java.yaml
+      L890; judgement call 4)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->real_escape_string(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - mysqli
+        - \mysqli
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... mysqli $P; ... }
+      - pattern-inside: trait $C { ... mysqli $P; ... }
+    - pattern: $this->$Q->real_escape_string(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:mysqli)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->real_escape_string(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static mysqli $P; ... }
+      - pattern-inside: trait $C { ... static mysqli $P; ... }
+    - pattern-either:
+      - pattern: self::$P->real_escape_string(...)
+      - pattern: static::$P->real_escape_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:mysqli)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->real_escape_string(...)
+      - pattern: static::$P->real_escape_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->real_escape_string(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:mysqli)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (mysqli $E) { ... }
+      - pattern-inside: try { ... } catch (mysqli $E) { ... } finally { ... }
+    - pattern: $E->real_escape_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:mysqli)\s*(?:\|.*)?$
+    - pattern: $E->real_escape_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new mysqli(...))->real_escape_string(...)
+  - patterns:
+    - pattern: (new $K(...))->real_escape_string(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:mysqli)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new mysqli(...);
+          ...
+    - pattern: $S->real_escape_string(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:mysqli)$
+    - pattern: $S->real_escape_string(...)
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $G(...);
+            ...
+        - pattern: $S->real_escape_string(...)
+      - pattern: $G(...)->real_escape_string(...)
+    - metavariable-regex:
+        metavariable: $G
+        regex: (?i)^\\?(?:mysqli_connect|mysqli_init)$
+  - patterns:
+    - pattern-either:
+      - pattern: mysqli::real_escape_string(...)
+  - patterns:
+    - pattern: $K::real_escape_string(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:mysqli)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends mysqli { ... }
+      - pattern-inside: |-
+          class $A extends mysqli { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::real_escape_string(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:mysqli)$
+    - pattern: parent::real_escape_string(...)
+- id: poi-php-sanitizer-escape-sql--mysqli-mysqli__escape__string
+  message: 'sanitizer/escape-sql: mysqli.mysqli_escape_string'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: mysqli.mysqli_escape_string
+    pkg: mysqli
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    note: 'escapes the string for a SQL string literal in the connection''s character set, adding no quotes
+      (the stub''s documentation; unprobed: needs a server) (java.sql.Connection.enquoteLiteral, java.yaml
+      L890; judgement call 4)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: mysqli_escape_string(...)
+  - pattern: \mysqli_escape_string(...)
+- id: poi-php-sanitizer-escape-sql--mysqli-mysqli__quote__string
+  message: 'sanitizer/escape-sql: mysqli.mysqli_quote_string'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: mysqli.mysqli_quote_string
+    pkg: mysqli
+    symbol_kind: function
+    since: php8.6
+    args:
+    - 1
+    note: 'returns the string escaped and quoted as a SQL string literal (8.6; the stub''s documentation;
+      unprobed: needs a server) (java.sql.Connection.enquoteLiteral, java.yaml L890; judgement call 4)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: mysqli_quote_string(...)
+  - pattern: \mysqli_quote_string(...)
+- id: poi-php-sanitizer-escape-sql--mysqli-mysqli__real__escape__string
+  message: 'sanitizer/escape-sql: mysqli.mysqli_real_escape_string'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: mysqli.mysqli_real_escape_string
+    pkg: mysqli
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    note: 'escapes the string for a SQL string literal in the connection''s character set, adding no quotes
+      (the stub''s documentation; unprobed: needs a server) (java.sql.Connection.enquoteLiteral, java.yaml
+      L890; judgement call 4)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: mysqli_real_escape_string(...)
+  - pattern: \mysqli_real_escape_string(...)
+- id: poi-php-sanitizer-allowlist--pcre-preg__match
+  message: 'sanitizer/allowlist: pcre.preg_match'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: pcre.preg_match
+    pkg: pcre
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    note: 'validation: whether the subject matches the pattern. Unanchored, it matches anywhere in the
+      subject, and $ also matches before a final newline; only ^…$ with D, or \A…\z, checks the whole
+      subject (files-14/pcre-probe.out (1)); a point cannot tell the pattern (regexp.MatchString, go.yaml
+      L1034; re.search, python.yaml L1798; java.util.regex.Matcher.matches, java.yaml L1178; globalThis.RegExp.test,
+      javascript.yaml L597; judgement call 7)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: preg_match(...)
+  - pattern: \preg_match(...)
+- id: poi-php-sanitizer-escape-sql--pgsql-pg__convert
+  message: 'sanitizer/escape-sql: pgsql.pg_convert'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: pgsql.pg_convert
+    pkg: pgsql
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 2
+    note: converts the array's values into forms suitable for a SQL statement on the table given, by its
+      column types (the stub's documentation; pgsql needs a server, unprobed) (java.sql.Connection.enquoteLiteral,
+      java.yaml L890; judgement call 14)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: pg_convert(...)
+  - pattern: \pg_convert(...)
+- id: poi-php-sanitizer-escape-sql--pgsql-pg__escape__bytea
+  message: 'sanitizer/escape-sql: pgsql.pg_escape_bytea'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: pgsql.pg_escape_bytea
+    pkg: pgsql
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    note: escapes binary data for a bytea literal (the stub's documentation; pgsql needs a server, unprobed);
+      the string is argument 1 with the connection, argument 0 without (java.sql.Connection.enquoteLiteral,
+      java.yaml L890; judgement call 4)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: pg_escape_bytea(...)
+  - pattern: \pg_escape_bytea(...)
+- id: poi-php-sanitizer-escape-sql--pgsql-pg__escape__identifier
+  message: 'sanitizer/escape-sql: pgsql.pg_escape_identifier'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: pgsql.pg_escape_identifier
+    pkg: pgsql
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    note: returns the string escaped and quoted as a SQL identifier (the stub's documentation; pgsql needs
+      a server, unprobed); the string is argument 1 with the connection, argument 0 without (java.sql.Connection.enquoteIdentifier,
+      java.yaml L889; judgement call 4)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: pg_escape_identifier(...)
+  - pattern: \pg_escape_identifier(...)
+- id: poi-php-sanitizer-escape-sql--pgsql-pg__escape__literal
+  message: 'sanitizer/escape-sql: pgsql.pg_escape_literal'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: pgsql.pg_escape_literal
+    pkg: pgsql
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    note: returns the string escaped and quoted as a SQL literal; with no connection open it refused (files-12/net-db-probe.out
+      (5)); the string is argument 1 with the connection, argument 0 without (java.sql.Connection.enquoteLiteral,
+      java.yaml L890; judgement call 4)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: pg_escape_literal(...)
+  - pattern: \pg_escape_literal(...)
+- id: poi-php-sanitizer-escape-sql--pgsql-pg__escape__string
+  message: 'sanitizer/escape-sql: pgsql.pg_escape_string'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: pgsql.pg_escape_string
+    pkg: pgsql
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    note: 'escapes the string for a SQL string literal, adding no quotes: it gave it''''s with no connection
+      open, which is deprecated (files-12/net-db-probe.out (5)); the string is argument 1 with the connection,
+      argument 0 without (java.sql.Connection.enquoteLiteral, java.yaml L890; judgement call 4)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: pg_escape_string(...)
+  - pattern: \pg_escape_string(...)
+- id: poi-php-sanitizer-escape-sql--sqlite3-SQLite3-escapeString
+  message: 'sanitizer/escape-sql: sqlite3.SQLite3.escapeString'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: sqlite3.SQLite3.escapeString
+    pkg: sqlite3
+    symbol_kind: method
+    since: php7.4
+    args:
+    - 0
+    note: 'doubles the single quotes of the string and adds none: it gave it''''s (files-12/sqlite-probe.out
+      (5)), so the caller writes the quotes (java.sql.Connection.enquoteLiteral, java.yaml L890; judgement
+      call 4)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->escapeString(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - SQLite3
+        - \SQLite3
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... SQLite3 $P; ... }
+      - pattern-inside: trait $C { ... SQLite3 $P; ... }
+    - pattern: $this->$Q->escapeString(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SQLite3)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->escapeString(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static SQLite3 $P; ... }
+      - pattern-inside: trait $C { ... static SQLite3 $P; ... }
+    - pattern-either:
+      - pattern: self::$P->escapeString(...)
+      - pattern: static::$P->escapeString(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:SQLite3)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->escapeString(...)
+      - pattern: static::$P->escapeString(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->escapeString(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:SQLite3)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (SQLite3 $E) { ... }
+      - pattern-inside: try { ... } catch (SQLite3 $E) { ... } finally { ... }
+    - pattern: $E->escapeString(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:SQLite3)\s*(?:\|.*)?$
+    - pattern: $E->escapeString(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new SQLite3(...))->escapeString(...)
+  - patterns:
+    - pattern: (new $K(...))->escapeString(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SQLite3)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new SQLite3(...);
+          ...
+    - pattern: $S->escapeString(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SQLite3)$
+    - pattern: $S->escapeString(...)
+  - patterns:
+    - pattern-either:
+      - pattern: SQLite3::escapeString(...)
+  - patterns:
+    - pattern: $K::escapeString(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:SQLite3)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends SQLite3 { ... }
+      - pattern-inside: |-
+          class $A extends SQLite3 { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::escapeString(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:SQLite3)$
+    - pattern: parent::escapeString(...)
+- id: poi-php-sanitizer-escape-sql--standard-addslashes
+  message: 'sanitizer/escape-sql: standard.addslashes'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-sql
+    api: standard.addslashes
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'puts a backslash before '', ", \ and NUL (files-15/standard-probe.out (10)): an escape for
+      a MySQL string literal in a single-byte charset, labelled for the use programs make of it, as strip_tags
+      (this map). It is NOT an escape where a backslash is a plain character: on SQLite `x'' OR 1=1 --
+      ` through it matched every row, through SQLite3::escapeString none ((10)); and in GBK 0xBF before
+      a quote becomes 0xBF 0x5C, one character, leaving the quote bare ((11)). mysqli_real_escape_string
+      (this map) follows the connection''s charset (unprobed: needs a server) (judgement call 4)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: addslashes(...)
+  - pattern: \addslashes(...)
+- id: poi-php-sanitizer-path-normalize--standard-basename
+  message: 'sanitizer/path-normalize: standard.basename'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: standard.basename
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'strips the directories and returns the last component, so `../../etc/passwd` gives `passwd`
+      (files-10/files-probe.out). Only `/` is a separator on Linux: `a\..\..\b.php` comes back whole (filepath.Base,
+      go.yaml L995; posixpath.basename, python.yaml L1654; path.basename, javascript.yaml L819; judgement
+      call 9)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: basename(...)
+  - pattern: \basename(...)
+- id: poi-php-sanitizer-type-coerce--standard-bindec
+  message: 'sanitizer/type-coerce: standard.bindec'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: standard.bindec
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'reads the binary digits of the string as a number, skipping every other character with a deprecation
+      warning: bindec(''1A; rm -rf /'') gave 1 (files-15/standard-probe.out (5b)): the result is a number
+      (strconv.ParseInt, go.yaml L1047; globalThis.parseInt, javascript.yaml L647; judgement call 5)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: bindec(...)
+  - pattern: \bindec(...)
+- id: poi-php-sanitizer-type-coerce--standard-doubleval
+  message: 'sanitizer/type-coerce: standard.doubleval'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: standard.doubleval
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    deprecated: php8.6
+    note: 'converts a value to a float (floatval''s alias): from a string the leading number, so '' 42'',
+      "42\n" and ''42abc'' gave 42, ''1e3'' 1000 and a string with no number 0 (files-15/standard-probe.out
+      (5)): the result carries no payload, though trailing text is dropped, not refused (strconv.Atoi,
+      go.yaml L1043; builtins.int, python.yaml L264; globalThis.parseInt, javascript.yaml L647; judgement
+      call 5)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: doubleval(...)
+  - pattern: \doubleval(...)
+- id: poi-php-sanitizer-type-coerce--standard-floatval
+  message: 'sanitizer/type-coerce: standard.floatval'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: standard.floatval
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'converts a value to a float: from a string the leading number, so '' 42'', "42\n" and ''42abc''
+      gave 42, ''1e3'' 1000 and a string with no number 0 (files-15/standard-probe.out (5)): the result
+      carries no payload, though trailing text is dropped, not refused (strconv.Atoi, go.yaml L1043; builtins.int,
+      python.yaml L264; globalThis.parseInt, javascript.yaml L647; judgement call 5)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: floatval(...)
+  - pattern: \floatval(...)
+- id: poi-php-sanitizer-type-coerce--standard-hexdec
+  message: 'sanitizer/type-coerce: standard.hexdec'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: standard.hexdec
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'reads the hexadecimal digits of the string as a number, skipping every other character with
+      a deprecation warning: hexdec(''1A; rm -rf /'') gave 431 (files-15/standard-probe.out (5b)): the
+      result is a number (strconv.ParseInt, go.yaml L1047; globalThis.parseInt, javascript.yaml L647;
+      judgement call 5)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: hexdec(...)
+  - pattern: \hexdec(...)
+- id: poi-php-sanitizer-escape-html--standard-htmlentities
+  message: 'sanitizer/escape-html: standard.htmlentities'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: standard.htmlentities
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: escapes every character that has a named HTML entity, & < > and quotes by the flags as htmlspecialchars
+      (docs/plans/php-map/evidence/output-9/probe.out) (html.EscapeString, go.yaml L429; html.escape,
+      python.yaml L859; judgement call 11)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: htmlentities(...)
+  - pattern: \htmlentities(...)
+- id: poi-php-sanitizer-escape-html--standard-htmlspecialchars
+  message: 'sanitizer/escape-html: standard.htmlspecialchars'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: standard.htmlspecialchars
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'escapes & < > and, by the flags, quotes: from 8.1 the default ENT_QUOTES | ENT_SUBSTITUTE |
+      ENT_HTML401 escapes both quotes; before 8.1 the default ENT_COMPAT left single quotes, unsafe in
+      a single-quoted attribute, and ENT_NOQUOTES leaves both (docs/plans/php-map/evidence/output-9/probe.out)
+      (html.EscapeString, go.yaml L429; html.escape, python.yaml L859; judgement call 11)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: htmlspecialchars(...)
+  - pattern: \htmlspecialchars(...)
+- id: poi-php-sanitizer-encode-url--standard-http__build__query
+  message: 'sanitizer/encode-url: standard.http_build_query'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: standard.http_build_query
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: builds a query string from the array or object given, its keys and values percent-encoded (net/url.Values.Encode,
+      go.yaml L908; urllib.parse.urlencode, python.yaml L2294)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: http_build_query(...)
+  - pattern: \http_build_query(...)
+- id: poi-php-sanitizer-type-coerce--standard-intval
+  message: 'sanitizer/type-coerce: standard.intval'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: standard.intval
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'converts a value to an integer: from a string the leading number, so '' 42'', "42\n" and ''42abc''
+      gave 42, ''1e3'' 1000 and a string with no number 0 (files-15/standard-probe.out (5)): the result
+      carries no payload, though trailing text is dropped, not refused (strconv.Atoi, go.yaml L1043; builtins.int,
+      python.yaml L264; globalThis.parseInt, javascript.yaml L647; judgement call 5)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: intval(...)
+  - pattern: \intval(...)
+- id: poi-php-sanitizer-type-coerce--standard-octdec
+  message: 'sanitizer/type-coerce: standard.octdec'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: standard.octdec
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'reads the octal digits of the string as a number, skipping every other character with a deprecation
+      warning: octdec(''1A; rm -rf /'') gave 1 (files-15/standard-probe.out (5b)): the result is a number
+      (strconv.ParseInt, go.yaml L1047; globalThis.parseInt, javascript.yaml L647; judgement call 5)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: octdec(...)
+  - pattern: \octdec(...)
+- id: poi-php-sanitizer-encode-url--standard-rawurlencode
+  message: 'sanitizer/encode-url: standard.rawurlencode'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: standard.rawurlencode
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: percent-encodes the string by RFC 3986 (net/url.PathEscape, go.yaml L901; urllib.parse.quote,
+      python.yaml L2288; encodeURIComponent, javascript.yaml L640)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: rawurlencode(...)
+  - pattern: \rawurlencode(...)
+- id: poi-php-sanitizer-path-normalize--standard-realpath
+  message: 'sanitizer/path-normalize: standard.realpath'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: standard.realpath
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'resolves `.`, `..` and symlinks to an absolute path, false for a missing one; it does NOT confine:
+      `base/../../` resolves outside the base (files-10/files-probe.out), so a prefix check must follow
+      (filepath.EvalSymlinks, go.yaml L997; posixpath.realpath, python.yaml L1659; fs.realpathSync, javascript.yaml
+      L419; judgement call 9)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: realpath(...)
+  - pattern: \realpath(...)
+- id: poi-php-sanitizer-type-coerce--standard-settype
+  message: 'sanitizer/type-coerce: standard.settype'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: standard.settype
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'converts the variable in place to the type its second argument names: ''integer'' turned ''42abc''
+      into 42, ''array'' wrapped the value (files-15/standard-probe.out (6)); no generated form reads
+      the type (a D18.8 match: entry on a literal type could), so settype($x, ''string'') is the same
+      sanitizer point (intval, this map; strconv.Atoi, go.yaml L1043; judgement call 5)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: settype(...)
+  - pattern: \settype(...)
+- id: poi-php-sanitizer-escape-html--standard-strip__tags
+  message: 'sanitizer/escape-html: standard.strip_tags'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: escape-html
+    api: standard.strip_tags
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'removes HTML and PHP tags: it neutralizes markup in element text, but leaves quotes, & and
+      > (docs/plans/php-map/evidence/output-9/probe.out), so it does not protect an attribute value, and
+      an allowed tag keeps its attributes, event handlers included. Labelled for the use programs make
+      of it, as html.escape (python.yaml L859) is mapped with its quote=False caveat (judgement call 8)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: strip_tags(...)
+  - pattern: \strip_tags(...)
+- id: poi-php-sanitizer-encode-url--standard-urlencode
+  message: 'sanitizer/encode-url: standard.urlencode'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: standard.urlencode
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: percent-encodes the string for a query component, a space as + (net/url.QueryEscape, go.yaml
+      L903; urllib.parse.quote_plus, python.yaml L2290)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: urlencode(...)
+  - pattern: \urlencode(...)
+- id: poi-php-sanitizer-encode-url--uri-Uri_x5c_WhatWg_x5c_url__percent__encode
+  message: 'sanitizer/encode-url: uri.Uri\WhatWg\url_percent_encode'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: uri.Uri\WhatWg\url_percent_encode
+    pkg: uri
+    symbol_kind: function
+    since: php8.6
+    args:
+    - 0
+    note: percent-encodes the string by the WHATWG percent-encode set given (8.6) (encodeURIComponent,
+      javascript.yaml L640; urllib.parse.quote, python.yaml L2288)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: Uri\WhatWg\url_percent_encode(...)
+  - pattern: \Uri\WhatWg\url_percent_encode(...)

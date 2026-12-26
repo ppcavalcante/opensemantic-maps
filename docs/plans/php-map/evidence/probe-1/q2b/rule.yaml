@@ -1,0 +1,43 @@
+rules:
+- id: globals-regex
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $V
+  - metavariable-regex:
+      metavariable: $V
+      regex: ^\$GLOBALS$
+- id: upper-var-regex
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $V->query(...)
+  - metavariable-regex:
+      metavariable: $V
+      regex: ^\$DB$
+- id: session-env
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern-either:
+  - pattern: $_SESSION
+  - pattern: $_ENV
+  - pattern: $_FILES
+  - pattern: $_REQUEST
+  - pattern: $_COOKIE
+- id: argc
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: $argc
+- id: hrpd
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $V
+  - metavariable-regex:
+      metavariable: $V
+      regex: ^\$HTTP_RAW_POST_DATA$

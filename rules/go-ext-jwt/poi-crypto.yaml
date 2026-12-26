@@ -1,0 +1,892 @@
+# GENERATED from maps/go-ext-jwt.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-crypto-signature--github-com_golang-jwt_jwt_v5-New
+  message: 'crypto/signature: github.com/golang-jwt/jwt/v5.New'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: github.com/golang-jwt/jwt/v5.New
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.New(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-signature--github-com_golang-jwt_jwt_v5-NewWithClaims
+  message: 'crypto/signature: github.com/golang-jwt/jwt/v5.NewWithClaims'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: github.com/golang-jwt/jwt/v5.NewWithClaims
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    - 1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.NewWithClaims(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-key-material--github-com_golang-jwt_jwt_v5-ParseECPrivateKeyFromPEM
+  message: 'crypto/key-material: github.com/golang-jwt/jwt/v5.ParseECPrivateKeyFromPEM'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: github.com/golang-jwt/jwt/v5.ParseECPrivateKeyFromPEM
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.ParseECPrivateKeyFromPEM(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-key-material--github-com_golang-jwt_jwt_v5-ParseECPublicKeyFromPEM
+  message: 'crypto/key-material: github.com/golang-jwt/jwt/v5.ParseECPublicKeyFromPEM'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: github.com/golang-jwt/jwt/v5.ParseECPublicKeyFromPEM
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.ParseECPublicKeyFromPEM(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-key-material--github-com_golang-jwt_jwt_v5-ParseEdPrivateKeyFromPEM
+  message: 'crypto/key-material: github.com/golang-jwt/jwt/v5.ParseEdPrivateKeyFromPEM'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: github.com/golang-jwt/jwt/v5.ParseEdPrivateKeyFromPEM
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.ParseEdPrivateKeyFromPEM(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-key-material--github-com_golang-jwt_jwt_v5-ParseEdPublicKeyFromPEM
+  message: 'crypto/key-material: github.com/golang-jwt/jwt/v5.ParseEdPublicKeyFromPEM'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: github.com/golang-jwt/jwt/v5.ParseEdPublicKeyFromPEM
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.ParseEdPublicKeyFromPEM(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-key-material--github-com_golang-jwt_jwt_v5-ParseRSAPrivateKeyFromPEM
+  message: 'crypto/key-material: github.com/golang-jwt/jwt/v5.ParseRSAPrivateKeyFromPEM'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: github.com/golang-jwt/jwt/v5.ParseRSAPrivateKeyFromPEM
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.ParseRSAPrivateKeyFromPEM(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-key-material--github-com_golang-jwt_jwt_v5-ParseRSAPrivateKeyFromPEMWithPassword
+  message: 'crypto/key-material: github.com/golang-jwt/jwt/v5.ParseRSAPrivateKeyFromPEMWithPassword'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: github.com/golang-jwt/jwt/v5.ParseRSAPrivateKeyFromPEMWithPassword
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    deprecated: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.ParseRSAPrivateKeyFromPEMWithPassword(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-key-material--github-com_golang-jwt_jwt_v5-ParseRSAPublicKeyFromPEM
+  message: 'crypto/key-material: github.com/golang-jwt/jwt/v5.ParseRSAPublicKeyFromPEM'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: github.com/golang-jwt/jwt/v5.ParseRSAPublicKeyFromPEM
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern: jwt.ParseRSAPublicKeyFromPEM(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-signature--github-com_golang-jwt_jwt_v5-SigningMethodECDSA-Sign
+  message: 'crypto/signature: github.com/golang-jwt/jwt/v5.SigningMethodECDSA.Sign'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: github.com/golang-jwt/jwt/v5.SigningMethodECDSA.Sign
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: method
+    since: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *jwt.SigningMethodECDSA).Sign(...)'
+    - pattern: '($X : jwt.SigningMethodECDSA).Sign(...)'
+    - pattern: jwt.SigningMethodES256.Sign(...)
+    - pattern: jwt.SigningMethodES384.Sign(...)
+    - pattern: jwt.SigningMethodES512.Sign(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *jwt.SigningMethodES256
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodES256
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodES256
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodES256
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodES384
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodES384
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodES384
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodES384
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodES512
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodES512
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodES512
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodES512
+            ...
+      - pattern: $X.Sign(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-signature--github-com_golang-jwt_jwt_v5-SigningMethodECDSA-Verify
+  message: 'crypto/signature: github.com/golang-jwt/jwt/v5.SigningMethodECDSA.Verify'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: github.com/golang-jwt/jwt/v5.SigningMethodECDSA.Verify
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: method
+    since: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *jwt.SigningMethodECDSA).Verify(...)'
+    - pattern: '($X : jwt.SigningMethodECDSA).Verify(...)'
+    - pattern: jwt.SigningMethodES256.Verify(...)
+    - pattern: jwt.SigningMethodES384.Verify(...)
+    - pattern: jwt.SigningMethodES512.Verify(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *jwt.SigningMethodES256
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodES256
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodES256
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodES256
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodES384
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodES384
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodES384
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodES384
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodES512
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodES512
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodES512
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodES512
+            ...
+      - pattern: $X.Verify(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-signature--github-com_golang-jwt_jwt_v5-SigningMethodEd25519-Sign
+  message: 'crypto/signature: github.com/golang-jwt/jwt/v5.SigningMethodEd25519.Sign'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: github.com/golang-jwt/jwt/v5.SigningMethodEd25519.Sign
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: method
+    since: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *jwt.SigningMethodEd25519).Sign(...)'
+    - pattern: '($X : jwt.SigningMethodEd25519).Sign(...)'
+    - pattern: jwt.SigningMethodEdDSA.Sign(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *jwt.SigningMethodEdDSA
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodEdDSA
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodEdDSA
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodEdDSA
+            ...
+      - pattern: $X.Sign(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-signature--github-com_golang-jwt_jwt_v5-SigningMethodEd25519-Verify
+  message: 'crypto/signature: github.com/golang-jwt/jwt/v5.SigningMethodEd25519.Verify'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: github.com/golang-jwt/jwt/v5.SigningMethodEd25519.Verify
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: method
+    since: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *jwt.SigningMethodEd25519).Verify(...)'
+    - pattern: '($X : jwt.SigningMethodEd25519).Verify(...)'
+    - pattern: jwt.SigningMethodEdDSA.Verify(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *jwt.SigningMethodEdDSA
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodEdDSA
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodEdDSA
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodEdDSA
+            ...
+      - pattern: $X.Verify(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-signature--github-com_golang-jwt_jwt_v5-SigningMethodHMAC-Sign
+  message: 'crypto/signature: github.com/golang-jwt/jwt/v5.SigningMethodHMAC.Sign'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: github.com/golang-jwt/jwt/v5.SigningMethodHMAC.Sign
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: method
+    since: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *jwt.SigningMethodHMAC).Sign(...)'
+    - pattern: '($X : jwt.SigningMethodHMAC).Sign(...)'
+    - pattern: jwt.SigningMethodHS256.Sign(...)
+    - pattern: jwt.SigningMethodHS384.Sign(...)
+    - pattern: jwt.SigningMethodHS512.Sign(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *jwt.SigningMethodHS256
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodHS256
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodHS256
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodHS256
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodHS384
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodHS384
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodHS384
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodHS384
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodHS512
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodHS512
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodHS512
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodHS512
+            ...
+      - pattern: $X.Sign(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-signature--github-com_golang-jwt_jwt_v5-SigningMethodHMAC-Verify
+  message: 'crypto/signature: github.com/golang-jwt/jwt/v5.SigningMethodHMAC.Verify'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: github.com/golang-jwt/jwt/v5.SigningMethodHMAC.Verify
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: method
+    since: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *jwt.SigningMethodHMAC).Verify(...)'
+    - pattern: '($X : jwt.SigningMethodHMAC).Verify(...)'
+    - pattern: jwt.SigningMethodHS256.Verify(...)
+    - pattern: jwt.SigningMethodHS384.Verify(...)
+    - pattern: jwt.SigningMethodHS512.Verify(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *jwt.SigningMethodHS256
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodHS256
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodHS256
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodHS256
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodHS384
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodHS384
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodHS384
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodHS384
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodHS512
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodHS512
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodHS512
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodHS512
+            ...
+      - pattern: $X.Verify(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-signature--github-com_golang-jwt_jwt_v5-SigningMethodRSA-Sign
+  message: 'crypto/signature: github.com/golang-jwt/jwt/v5.SigningMethodRSA.Sign'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: github.com/golang-jwt/jwt/v5.SigningMethodRSA.Sign
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: method
+    since: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *jwt.SigningMethodRSA).Sign(...)'
+    - pattern: '($X : jwt.SigningMethodRSA).Sign(...)'
+    - pattern: jwt.SigningMethodRS256.Sign(...)
+    - pattern: jwt.SigningMethodRS384.Sign(...)
+    - pattern: jwt.SigningMethodRS512.Sign(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *jwt.SigningMethodRS256
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodRS256
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodRS256
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodRS256
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodRS384
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodRS384
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodRS384
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodRS384
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodRS512
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodRS512
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodRS512
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodRS512
+            ...
+      - pattern: $X.Sign(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-signature--github-com_golang-jwt_jwt_v5-SigningMethodRSA-Verify
+  message: 'crypto/signature: github.com/golang-jwt/jwt/v5.SigningMethodRSA.Verify'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: github.com/golang-jwt/jwt/v5.SigningMethodRSA.Verify
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: method
+    since: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *jwt.SigningMethodRSA).Verify(...)'
+    - pattern: '($X : jwt.SigningMethodRSA).Verify(...)'
+    - pattern: jwt.SigningMethodRS256.Verify(...)
+    - pattern: jwt.SigningMethodRS384.Verify(...)
+    - pattern: jwt.SigningMethodRS512.Verify(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *jwt.SigningMethodRS256
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodRS256
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodRS256
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodRS256
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodRS384
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodRS384
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodRS384
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodRS384
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodRS512
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodRS512
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodRS512
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodRS512
+            ...
+      - pattern: $X.Verify(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-signature--github-com_golang-jwt_jwt_v5-SigningMethodRSAPSS-Sign
+  message: 'crypto/signature: github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS.Sign'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS.Sign
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: method
+    since: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *jwt.SigningMethodRSAPSS).Sign(...)'
+    - pattern: '($X : jwt.SigningMethodRSAPSS).Sign(...)'
+    - pattern: jwt.SigningMethodPS256.Sign(...)
+    - pattern: jwt.SigningMethodPS384.Sign(...)
+    - pattern: jwt.SigningMethodPS512.Sign(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *jwt.SigningMethodPS256
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodPS256
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodPS256
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodPS256
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodPS384
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodPS384
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodPS384
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodPS384
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodPS512
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodPS512
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodPS512
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodPS512
+            ...
+      - pattern: $X.Sign(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-signature--github-com_golang-jwt_jwt_v5-SigningMethodRSAPSS-Verify
+  message: 'crypto/signature: github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS.Verify'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: github.com/golang-jwt/jwt/v5.SigningMethodRSAPSS.Verify
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: method
+    since: v5.3.1
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *jwt.SigningMethodRSAPSS).Verify(...)'
+    - pattern: '($X : jwt.SigningMethodRSAPSS).Verify(...)'
+    - pattern: jwt.SigningMethodPS256.Verify(...)
+    - pattern: jwt.SigningMethodPS384.Verify(...)
+    - pattern: jwt.SigningMethodPS512.Verify(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *jwt.SigningMethodPS256
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodPS256
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodPS256
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodPS256
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodPS384
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodPS384
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodPS384
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodPS384
+            ...
+        - pattern-inside: |
+            $X := *jwt.SigningMethodPS512
+            ...
+        - pattern-inside: |
+            $X = *jwt.SigningMethodPS512
+            ...
+        - pattern-inside: |
+            $X := jwt.SigningMethodPS512
+            ...
+        - pattern-inside: |
+            $X = jwt.SigningMethodPS512
+            ...
+      - pattern: $X.Verify(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...
+- id: poi-go-crypto-signature--github-com_golang-jwt_jwt_v5-Token-SignedString
+  message: 'crypto/signature: github.com/golang-jwt/jwt/v5.Token.SignedString'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: github.com/golang-jwt/jwt/v5.Token.SignedString
+    pkg: github.com/golang-jwt/jwt/v5
+    symbol_kind: method
+    since: v5.3.1
+    args:
+    - 0
+    note: the signing key
+    map: maps/go-ext-jwt.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *jwt.Token).SignedString(...)'
+    - pattern: '($X : jwt.Token).SignedString(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *jwt.Parser).Parse(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *jwt.Parser).Parse(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := ($Y : *jwt.Parser).ParseUnverified(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = ($Y : *jwt.Parser).ParseUnverified(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *jwt.Parser).ParseWithClaims(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *jwt.Parser).ParseWithClaims(...)
+            ...
+        - pattern-inside: |
+            $X := jwt.New(...)
+            ...
+        - pattern-inside: |
+            $X = jwt.New(...)
+            ...
+        - pattern-inside: |
+            var $X = jwt.New(...)
+            ...
+        - pattern-inside: |
+            $X := jwt.NewWithClaims(...)
+            ...
+        - pattern-inside: |
+            $X = jwt.NewWithClaims(...)
+            ...
+        - pattern-inside: |
+            var $X = jwt.NewWithClaims(...)
+            ...
+        - pattern-inside: |
+            $X, $E := jwt.Parse(...)
+            ...
+        - pattern-inside: |
+            $X, $E = jwt.Parse(...)
+            ...
+        - pattern-inside: |
+            $X, $E := jwt.ParseWithClaims(...)
+            ...
+        - pattern-inside: |
+            $X, $E = jwt.ParseWithClaims(...)
+            ...
+      - pattern: $X.SignedString(...)
+    - pattern: jwt.New(...).SignedString(...)
+    - pattern: jwt.New(...).$M1(...).SignedString(...)
+    - pattern: jwt.New(...).$M1(...).$M2(...).SignedString(...)
+    - pattern: jwt.NewWithClaims(...).SignedString(...)
+    - pattern: jwt.NewWithClaims(...).$M1(...).SignedString(...)
+    - pattern: jwt.NewWithClaims(...).$M1(...).$M2(...).SignedString(...)
+  - pattern-inside: |
+      import "github.com/golang-jwt/jwt/v5"
+      ...

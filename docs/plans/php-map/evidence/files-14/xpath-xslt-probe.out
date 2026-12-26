@@ -1,0 +1,66 @@
+(1) DOMXPath::query and evaluate run the expression the program passes; built from input, it selects other nodes (XPath injection)
+    query(//u[@name='x' or '1'='1']) count: 2
+    evaluate(count(//u)): 2.0
+    evaluate(string(//u[2]/@pw)): 'b2'
+    DOMXPath::quote($name) (8.4): '"x\' or \'1\'=\'1"'
+    query with the quoted literal, count: 0
+(2) without registerPhpFunctions an expression cannot call PHP: php:function fails
+    Error: No callbacks were registered
+(3) registerPhpFunctions() with no argument: the expression can call ANY PHP function by name, file_get_contents included; with a list, only those
+    php:functionString('strtoupper', 'a'): 'A'
+    php:functionString('file_get_contents', path): 'SECRET-FILE'
+    [probe_called ran with alice]
+    php:functionString('probe_called', //u[1]/@name): the callback runs with document data: 'P:alice'
+    registerPhpFunctions([strtoupper]) then strtoupper: 'A'
+    Error: No callback handler "file_get_contents" registered
+(4) registerPhpFunctionNS (8.4): a callable under a namespaced name the expression calls
+    my:up('a'): 'A'
+(5) Dom\XPath (8.4) behaves as DOMXPath
+    evaluate(count(//u)): 2.0
+    registerPhpFunctions() then file_get_contents: 'SECRET-FILE'
+(6) a stylesheet is a program: importStylesheet compiles it, transformToXml runs it over the document and returns the result as a string
+    for-each over //u: 'alice,bob,'
+(7) without registerPHPFunctions a stylesheet cannot call PHP; with it (no list), php:function calls ANY PHP function the stylesheet names
+    not registered: Error: No callbacks were registered
+    registerPHPFunctions(): 'SECRET-FILE'
+    registerPHPFunctions([strtoupper]): Error: No callback handler "file_get_contents" registered
+    [probe_called ran with bob]
+    registerPHPFunctions(), a function of the program called with document data: 'P:bob'
+(8) under the default security preferences a stylesheet reads files: document() and xsl:include open the path it names
+    getSecurityPrefs() === XSL_SECPREF_DEFAULT: true
+    document(file://other.xml): 'OTHER-DOC'
+    xsl:include: 'INCLUDED-XSL'
+(9) exsl:document writes a file only when the preferences allow it: refused by default, written with XSL_SECPREF_NONE
+    warning: XSLTProcessor::transformToXml(): runtime error: file <dir>/ line 1 element document
+    warning: XSLTProcessor::transformToXml(): File write for <tmp>/written.txt refused
+    warning: XSLTProcessor::transformToXml(): runtime error: file <dir>/ line 1 element document
+    warning: XSLTProcessor::transformToXml(): xsltDocumentElem: write rights for file://<tmp>/written.txt denied
+    default: result: false
+      file exists: false
+    setSecurityPrefs(XSL_SECPREF_NONE) returns the old value: 44
+    XSL_SECPREF_NONE: result: NULL
+      file exists: true
+    warning: XSLTProcessor::transformToXml(): runtime error: file <dir>/ line 1 element value-of
+    warning: XSLTProcessor::transformToXml(): Local file read for file://<tmp>/other.xml refused
+    warning: XSLTProcessor::transformToXml(): runtime error: file <dir>/ line 1 element value-of
+    warning: XSLTProcessor::transformToXml(): xsltLoadDocument: read rights for file://<tmp>/other.xml denied
+    XSL_SECPREF_READ_FILE set: document() refused: false
+(10) transformToUri writes the result to the path given; transformToDoc returns a document
+    transformToUri bytes: 3
+      file content: 'out'
+    transformToUri(php://filter write URL): 3
+      file content: 'OUT'
+    transformToDoc: DOMDocument
+(11) setParameter: a value the stylesheet reads as a parameter; a string is a string, not an expression
+    count with an injected-looking parameter: '0'
+    getParameter: 'x\' or \'1\'=\'1'
+    hasExsltSupport: true
+(12) doXInclude (8.4, default false) makes libxslt apply XInclude to the documents the stylesheet's document() loads; the source document given to the transform is not XIncluded either way (fix round 1: a control prints the root's name, so an empty result is told from a failed transform)
+    control, the source root's name, doXInclude false: 'CTL[r]'
+    control, the source root's name, doXInclude true: 'CTL[r]'
+    the source document's //f, doXInclude false: 'S[]'
+    the source document's //f, doXInclude true: 'S[]'
+    document() of the same file, its //f, doXInclude false: 'D[]'
+    document() of the same file, its //f, doXInclude true: 'D[XINCLUDED]'
+    doXInclude default: false
+    maxTemplateDepth default: 3000

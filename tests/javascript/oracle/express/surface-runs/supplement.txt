@@ -1,0 +1,9 @@
+# Express names the typings lack (a canned supplement, express-map slice 2, E14-E15c; C28, C53, C88)
+# source express@4.22.3/lib/express.js sha256 2f25585c03c3050779c8f5f00597f8653f4fb8a97448ef8ef8cb21e65ba4d15d https://registry.npmjs.org/express/-/express-4.22.3.tgz
+# source express@4.22.3/lib/application.js sha256 5901b32f609ba349351bf7406dbdc0c4c57b77ce6f7215ea67ccca5ac2a28e88 https://registry.npmjs.org/express/-/express-4.22.3.tgz
+# source express@5.3.0/lib/express.js sha256 4f35e8273a5e78c35e778d14e4a8c80a81ca3e1fc8047dc87d2077b860404572 https://registry.npmjs.org/express/-/express-5.3.0.tgz
+# symbol	kind	sources
+express.Application.del	method	express@4.22.3/lib/application.js
+express.Route	class	express@4.22.3/lib/express.js,express@5.3.0/lib/express.js
+express.bodyParser	variable	express@4.22.3/lib/express.js
+express.logger	variable	express@4.22.3/lib/express.js

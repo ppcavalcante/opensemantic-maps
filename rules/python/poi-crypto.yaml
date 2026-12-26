@@ -1,0 +1,3157 @@
+# GENERATED from maps/python.yaml by build/generate.py — do not edit
+rules:
+- id: poi-python-crypto-cipher--asyncio-trsock-TransportSocket-sendmsg_afalg
+  message: 'crypto/cipher: asyncio.trsock.TransportSocket.sendmsg_afalg'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: asyncio.trsock.TransportSocket.sendmsg_afalg
+    pkg: asyncio.trsock
+    symbol_kind: method
+    since: mypy2.3.1
+    deprecated: 'yes'
+    note: 'submits data, operation (encrypt/decrypt) and IV to the Linux kernel crypto API over an AF_ALG
+      socket: the cipher call; no Go analogue (syscall AF_ALG plumbing is in the remainder, go.yaml L1561)
+      (removed in 3.11; until then TransportSocket delegated it to the transport''s socket with a DeprecationWarning)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.sendmsg_afalg(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.trsock.TransportSocket(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.trsock.TransportSocket(...) as $X:
+              ...
+  - pattern: asyncio.trsock.TransportSocket(...).sendmsg_afalg(...)
+  - patterns:
+    - pattern: $X.sendmsg_afalg(...)
+    - metavariable-type:
+        metavariable: $X
+        type: asyncio.trsock.TransportSocket
+  - pattern: asyncio.trsock.TransportSocket.sendmsg_afalg(...)
+- id: poi-python-crypto-kdf--crypt-crypt
+  message: 'crypto/kdf: crypt.crypt'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: kdf
+    api: crypt.crypt
+    pkg: crypt
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'crypt(3) password hashing: the method in the salt decides the strength — METHOD_CRYPT (DES,
+      2-char salt) and METHOD_MD5 are WEAK (crypto/pbkdf2.Key, go.yaml L126; hashlib.pbkdf2_hmac precedent)'
+    map: maps/python.yaml
+  pattern: crypt.crypt(...)
+- id: poi-python-crypto-rng--crypt-mksalt
+  message: 'crypto/rng: crypt.mksalt'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: crypt.mksalt
+    pkg: crypt
+    symbol_kind: function
+    since: mypy2.3.1
+    note: a salt from random.SystemRandom, the secure source (crypto/rand.Text, go.yaml L132)
+    map: maps/python.yaml
+  pattern: crypt.mksalt(...)
+- id: poi-python-crypto-hash--hashlib-blake2b
+  message: 'crypto/hash: hashlib.blake2b'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.blake2b
+    pkg: hashlib
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'the BLAKE2B constructor; with key= it is a MAC (Go stdlib has no BLAKE2, x/crypto does: crypto/sha512.New,
+      go.yaml L175; crypto/hmac.New L110 for the keyed form)'
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.blake2b(...)
+  - pattern: _blake2.blake2b(...)
+- id: poi-python-crypto-hash--hashlib-blake2s
+  message: 'crypto/hash: hashlib.blake2s'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.blake2s
+    pkg: hashlib
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'the BLAKE2S constructor; with key= it is a MAC (Go stdlib has no BLAKE2, x/crypto does: crypto/sha512.New,
+      go.yaml L175; crypto/hmac.New L110 for the keyed form)'
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.blake2s(...)
+  - pattern: _blake2.blake2s(...)
+- id: poi-python-crypto-hash--hashlib-file_digest
+  message: 'crypto/hash: hashlib.file_digest'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.file_digest
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: hashes a file objects content with the digest named or given (md5 by name is as weak as md5)
+      (crypto.Hash.New, go.yaml L45; hashlib.new precedent)
+    map: maps/python.yaml
+  pattern: hashlib.file_digest(...)
+- id: poi-python-crypto-hash--hashlib-md5
+  message: 'crypto/hash: hashlib.md5'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.md5
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'WEAK: broken for collision resistance — fine only for non-security checksums; usedforsecurity=False
+      marks that use (crypto/md5.New, go.yaml L112)'
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.md5(...)
+  - pattern: _hashlib.openssl_md5(...)
+- id: poi-python-crypto-hash--hashlib-new
+  message: 'crypto/hash: hashlib.new'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.new
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'hash chosen by name: hashlib.new("md5") is as weak as md5 (crypto.Hash.New, go.yaml L45)'
+    map: maps/python.yaml
+  pattern: hashlib.new(...)
+- id: poi-python-crypto-kdf--hashlib-pbkdf2_hmac
+  message: 'crypto/kdf: hashlib.pbkdf2_hmac'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: kdf
+    api: hashlib.pbkdf2_hmac
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: the iteration count and hash decide the strength (crypto/pbkdf2.Key, go.yaml L126)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.pbkdf2_hmac(...)
+  - pattern: _hashlib.pbkdf2_hmac(...)
+- id: poi-python-crypto-kdf--hashlib-scrypt
+  message: 'crypto/kdf: hashlib.scrypt'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: kdf
+    api: hashlib.scrypt
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'the scrypt password KDF: n, r, p and the salt decide the strength; in the stubs'' hashlib.__all__
+      only from 3.15, callable earlier (as hashlib.pbkdf2_hmac; crypto/pbkdf2.Key, go.yaml L126)'
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.scrypt(...)
+  - pattern: _hashlib.scrypt(...)
+- id: poi-python-crypto-hash--hashlib-sha1
+  message: 'crypto/hash: hashlib.sha1'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.sha1
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'WEAK: broken for collision resistance — fine only for non-security checksums; usedforsecurity=False
+      marks that use (crypto/sha1.New, go.yaml L152)'
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.sha1(...)
+  - pattern: _hashlib.openssl_sha1(...)
+- id: poi-python-crypto-hash--hashlib-sha224
+  message: 'crypto/hash: hashlib.sha224'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.sha224
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: crypto/sha256.New224, go.yaml L156
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.sha224(...)
+  - pattern: _hashlib.openssl_sha224(...)
+- id: poi-python-crypto-hash--hashlib-sha256
+  message: 'crypto/hash: hashlib.sha256'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.sha256
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: crypto/sha256.New, go.yaml L155
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.sha256(...)
+  - pattern: _hashlib.openssl_sha256(...)
+- id: poi-python-crypto-hash--hashlib-sha384
+  message: 'crypto/hash: hashlib.sha384'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.sha384
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: crypto/sha512.New384, go.yaml L176
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.sha384(...)
+  - pattern: _hashlib.openssl_sha384(...)
+- id: poi-python-crypto-hash--hashlib-sha3_224
+  message: 'crypto/hash: hashlib.sha3_224'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.sha3_224
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: crypto/sha3.New224, go.yaml L160
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.sha3_224(...)
+  - pattern: _hashlib.openssl_sha3_224(...)
+- id: poi-python-crypto-hash--hashlib-sha3_256
+  message: 'crypto/hash: hashlib.sha3_256'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.sha3_256
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: crypto/sha3.New256, go.yaml L161
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.sha3_256(...)
+  - pattern: _hashlib.openssl_sha3_256(...)
+- id: poi-python-crypto-hash--hashlib-sha3_384
+  message: 'crypto/hash: hashlib.sha3_384'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.sha3_384
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: crypto/sha3.New384, go.yaml L162
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.sha3_384(...)
+  - pattern: _hashlib.openssl_sha3_384(...)
+- id: poi-python-crypto-hash--hashlib-sha3_512
+  message: 'crypto/hash: hashlib.sha3_512'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.sha3_512
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: crypto/sha3.New512, go.yaml L163
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.sha3_512(...)
+  - pattern: _hashlib.openssl_sha3_512(...)
+- id: poi-python-crypto-hash--hashlib-sha512
+  message: 'crypto/hash: hashlib.sha512'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.sha512
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: crypto/sha512.New, go.yaml L175
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.sha512(...)
+  - pattern: _hashlib.openssl_sha512(...)
+- id: poi-python-crypto-hash--hashlib-shake_128
+  message: 'crypto/hash: hashlib.shake_128'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.shake_128
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'extendable-output function: the digest length is chosen at digest() (crypto/sha3.NewSHAKE128,
+      go.yaml L166)'
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.shake_128(...)
+  - pattern: _hashlib.openssl_shake_128(...)
+- id: poi-python-crypto-hash--hashlib-shake_256
+  message: 'crypto/hash: hashlib.shake_256'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hashlib.shake_256
+    pkg: hashlib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'extendable-output function: the digest length is chosen at digest() (crypto/sha3.NewSHAKE256,
+      go.yaml L167)'
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: hashlib.shake_256(...)
+  - pattern: _hashlib.openssl_shake_256(...)
+- id: poi-python-crypto-hash--hmac-HMAC
+  message: 'crypto/hash: hmac.HMAC'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hmac.HMAC
+    pkg: hmac
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'the MAC key: the class hmac.new returns, constructed directly (crypto/hmac.New, go.yaml L110;
+      hmac.new precedent)'
+    map: maps/python.yaml
+  pattern: hmac.HMAC(...)
+- id: poi-python-crypto-hash--hmac-digest
+  message: 'crypto/hash: hmac.digest'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hmac.digest
+    pkg: hmac
+    symbol_kind: function
+    since: mypy2.3.1
+    note: one-shot MAC of msg under key (crypto/hmac.New, go.yaml L110; hmac.new precedent)
+    map: maps/python.yaml
+  pattern: hmac.digest(...)
+- id: poi-python-crypto-hash--hmac-new
+  message: 'crypto/hash: hmac.new'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: hmac.new
+    pkg: hmac
+    symbol_kind: function
+    since: mypy2.3.1
+    note: the MAC key (crypto/hmac.New, go.yaml L110)
+    map: maps/python.yaml
+  pattern: hmac.new(...)
+- id: poi-python-crypto-rng--msilib-UuidCreate
+  message: 'crypto/rng: msilib.UuidCreate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: msilib.UuidCreate
+    pkg: msilib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: a random (version 4) UUID from the Windows RPC UuidCreate (crypto/rand.Text, go.yaml L132; uuid.uuid4
+      precedent)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: msilib.UuidCreate(...)
+  - pattern: _msi.UuidCreate(...)
+- id: poi-python-crypto-rng--msilib-gen_uuid
+  message: 'crypto/rng: msilib.gen_uuid'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: msilib.gen_uuid
+    pkg: msilib
+    symbol_kind: function
+    since: mypy2.3.1
+    note: a random (version 4) UUID from the Windows RPC UuidCreate, braced and upper-cased (crypto/rand.Text,
+      go.yaml L132; uuid.uuid4 precedent)
+    map: maps/python.yaml
+  pattern: msilib.gen_uuid(...)
+- id: poi-python-crypto-hash--multiprocessing-connection-answer_challenge
+  message: 'crypto/hash: multiprocessing.connection.answer_challenge'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: multiprocessing.connection.answer_challenge
+    pkg: multiprocessing.connection
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'computes the HMAC of the peer''s challenge with the authkey and sends it: proves this side
+      knows the key; the verdict is the peer''s deliver_challenge (crypto/hmac.New, go.yaml L110)'
+    map: maps/python.yaml
+  pattern: multiprocessing.connection.answer_challenge(...)
+- id: poi-python-crypto-rng--os-getrandom
+  message: 'crypto/rng: os.getrandom'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: os.getrandom
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: the kernel CSPRNG (crypto/rand.Read, go.yaml L130; os.urandom precedent)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.getrandom(...)
+  - pattern: posix.getrandom(...)
+- id: poi-python-crypto-rng--os-urandom
+  message: 'crypto/rng: os.urandom'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: os.urandom
+    pkg: os
+    symbol_kind: function
+    since: mypy2.3.1
+    note: the secure source (crypto/rand.Read, go.yaml L130)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: os.urandom(...)
+  - pattern: nt.urandom(...)
+  - pattern: posix.urandom(...)
+- id: poi-python-crypto-rng--random-Random
+  message: 'crypto/rng: random.Random'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random
+    pkg: random
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: a Mersenne Twister instance, seeded from its argument (math/rand.New,
+      go.yaml L557)'
+    map: maps/python.yaml
+  pattern: random.Random(...)
+- id: poi-python-crypto-rng--random-Random-betavariate
+  message: 'crypto/rng: random.Random.betavariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.betavariate
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Float64, go.yaml L562; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.betavariate(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).betavariate(...)
+  - pattern: random.SystemRandom(...).betavariate(...)
+  - pattern: secrets.SystemRandom(...).betavariate(...)
+  - patterns:
+    - pattern: $X.betavariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.betavariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.betavariate(...)
+- id: poi-python-crypto-rng--random-Random-binomialvariate
+  message: 'crypto/rng: random.Random.binomialvariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.binomialvariate
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Intn, go.yaml L568; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.binomialvariate(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).binomialvariate(...)
+  - pattern: random.SystemRandom(...).binomialvariate(...)
+  - pattern: secrets.SystemRandom(...).binomialvariate(...)
+  - patterns:
+    - pattern: $X.binomialvariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.binomialvariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.binomialvariate(...)
+- id: poi-python-crypto-rng--random-Random-choice
+  message: 'crypto/rng: random.Random.choice'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.choice
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Intn, go.yaml L568; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.choice(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).choice(...)
+  - pattern: random.SystemRandom(...).choice(...)
+  - pattern: secrets.SystemRandom(...).choice(...)
+  - patterns:
+    - pattern: $X.choice(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.choice(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.choice(...)
+- id: poi-python-crypto-rng--random-Random-choices
+  message: 'crypto/rng: random.Random.choices'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.choices
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Intn, go.yaml L568; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.choices(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).choices(...)
+  - pattern: random.SystemRandom(...).choices(...)
+  - pattern: secrets.SystemRandom(...).choices(...)
+  - patterns:
+    - pattern: $X.choices(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.choices(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.choices(...)
+- id: poi-python-crypto-rng--random-Random-expovariate
+  message: 'crypto/rng: random.Random.expovariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.expovariate
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Float64, go.yaml L562; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.expovariate(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).expovariate(...)
+  - pattern: random.SystemRandom(...).expovariate(...)
+  - pattern: secrets.SystemRandom(...).expovariate(...)
+  - patterns:
+    - pattern: $X.expovariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.expovariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.expovariate(...)
+- id: poi-python-crypto-rng--random-Random-gammavariate
+  message: 'crypto/rng: random.Random.gammavariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.gammavariate
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Float64, go.yaml L562; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.gammavariate(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).gammavariate(...)
+  - pattern: random.SystemRandom(...).gammavariate(...)
+  - pattern: secrets.SystemRandom(...).gammavariate(...)
+  - patterns:
+    - pattern: $X.gammavariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.gammavariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.gammavariate(...)
+- id: poi-python-crypto-rng--random-Random-gauss
+  message: 'crypto/rng: random.Random.gauss'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.gauss
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Float64, go.yaml L562; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.gauss(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).gauss(...)
+  - pattern: random.SystemRandom(...).gauss(...)
+  - pattern: secrets.SystemRandom(...).gauss(...)
+  - patterns:
+    - pattern: $X.gauss(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.gauss(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.gauss(...)
+- id: poi-python-crypto-rng--random-Random-getrandbits
+  message: 'crypto/rng: random.Random.getrandbits'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.getrandbits
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Int63, go.yaml L566; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.getrandbits(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+  - pattern: random.Random(...).getrandbits(...)
+  - patterns:
+    - pattern: $X.getrandbits(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - pattern: random.Random.getrandbits(...)
+- id: poi-python-crypto-rng--random-Random-lognormvariate
+  message: 'crypto/rng: random.Random.lognormvariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.lognormvariate
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Float64, go.yaml L562; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.lognormvariate(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).lognormvariate(...)
+  - pattern: random.SystemRandom(...).lognormvariate(...)
+  - pattern: secrets.SystemRandom(...).lognormvariate(...)
+  - patterns:
+    - pattern: $X.lognormvariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.lognormvariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.lognormvariate(...)
+- id: poi-python-crypto-rng--random-Random-normalvariate
+  message: 'crypto/rng: random.Random.normalvariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.normalvariate
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Float64, go.yaml L562; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.normalvariate(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).normalvariate(...)
+  - pattern: random.SystemRandom(...).normalvariate(...)
+  - pattern: secrets.SystemRandom(...).normalvariate(...)
+  - patterns:
+    - pattern: $X.normalvariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.normalvariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.normalvariate(...)
+- id: poi-python-crypto-rng--random-Random-paretovariate
+  message: 'crypto/rng: random.Random.paretovariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.paretovariate
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Float64, go.yaml L562; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.paretovariate(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).paretovariate(...)
+  - pattern: random.SystemRandom(...).paretovariate(...)
+  - pattern: secrets.SystemRandom(...).paretovariate(...)
+  - patterns:
+    - pattern: $X.paretovariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.paretovariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.paretovariate(...)
+- id: poi-python-crypto-rng--random-Random-randbytes
+  message: 'crypto/rng: random.Random.randbytes'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.randbytes
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Read, go.yaml L570; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.randbytes(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).randbytes(...)
+  - pattern: random.SystemRandom(...).randbytes(...)
+  - pattern: secrets.SystemRandom(...).randbytes(...)
+  - patterns:
+    - pattern: $X.randbytes(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.randbytes(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.randbytes(...)
+- id: poi-python-crypto-rng--random-Random-randint
+  message: 'crypto/rng: random.Random.randint'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.randint
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Intn, go.yaml L568; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.randint(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).randint(...)
+  - pattern: random.SystemRandom(...).randint(...)
+  - pattern: secrets.SystemRandom(...).randint(...)
+  - patterns:
+    - pattern: $X.randint(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.randint(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.randint(...)
+- id: poi-python-crypto-rng--random-Random-random
+  message: 'crypto/rng: random.Random.random'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.random
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Float64, go.yaml L562; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.random(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).random(...)
+  - pattern: random.SystemRandom(...).random(...)
+  - pattern: secrets.SystemRandom(...).random(...)
+  - patterns:
+    - pattern: $X.random(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.random(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.random(...)
+- id: poi-python-crypto-rng--random-Random-randrange
+  message: 'crypto/rng: random.Random.randrange'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.randrange
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Intn, go.yaml L568; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.randrange(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).randrange(...)
+  - pattern: random.SystemRandom(...).randrange(...)
+  - pattern: secrets.SystemRandom(...).randrange(...)
+  - patterns:
+    - pattern: $X.randrange(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.randrange(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.randrange(...)
+- id: poi-python-crypto-rng--random-Random-sample
+  message: 'crypto/rng: random.Random.sample'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.sample
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Perm, go.yaml L569; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.sample(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).sample(...)
+  - pattern: random.SystemRandom(...).sample(...)
+  - pattern: secrets.SystemRandom(...).sample(...)
+  - patterns:
+    - pattern: $X.sample(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.sample(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.sample(...)
+- id: poi-python-crypto-rng--random-Random-seed
+  message: 'crypto/rng: random.Random.seed'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.seed
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: a fixed seed makes the output reproducible (math/rand.Rand.Seed,
+      go.yaml L571; random.seed precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.seed(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).seed(...)
+  - pattern: random.SystemRandom(...).seed(...)
+  - pattern: secrets.SystemRandom(...).seed(...)
+  - patterns:
+    - pattern: $X.seed(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.seed(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.seed(...)
+- id: poi-python-crypto-rng--random-Random-setstate
+  message: 'crypto/rng: random.Random.setstate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.setstate
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: restoring a saved state makes the output reproducible (math/rand.Rand.Seed,
+      go.yaml L571; random.seed precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.setstate(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+  - pattern: random.Random(...).setstate(...)
+  - patterns:
+    - pattern: $X.setstate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - pattern: random.Random.setstate(...)
+- id: poi-python-crypto-rng--random-Random-shuffle
+  message: 'crypto/rng: random.Random.shuffle'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.shuffle
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Shuffle, go.yaml L572; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.shuffle(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).shuffle(...)
+  - pattern: random.SystemRandom(...).shuffle(...)
+  - pattern: secrets.SystemRandom(...).shuffle(...)
+  - patterns:
+    - pattern: $X.shuffle(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.shuffle(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.shuffle(...)
+- id: poi-python-crypto-rng--random-Random-triangular
+  message: 'crypto/rng: random.Random.triangular'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.triangular
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Float64, go.yaml L562; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.triangular(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).triangular(...)
+  - pattern: random.SystemRandom(...).triangular(...)
+  - pattern: secrets.SystemRandom(...).triangular(...)
+  - patterns:
+    - pattern: $X.triangular(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.triangular(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.triangular(...)
+- id: poi-python-crypto-rng--random-Random-uniform
+  message: 'crypto/rng: random.Random.uniform'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.uniform
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Float64, go.yaml L562; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.uniform(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).uniform(...)
+  - pattern: random.SystemRandom(...).uniform(...)
+  - pattern: secrets.SystemRandom(...).uniform(...)
+  - patterns:
+    - pattern: $X.uniform(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.uniform(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.uniform(...)
+- id: poi-python-crypto-rng--random-Random-vonmisesvariate
+  message: 'crypto/rng: random.Random.vonmisesvariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.vonmisesvariate
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Float64, go.yaml L562; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.vonmisesvariate(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).vonmisesvariate(...)
+  - pattern: random.SystemRandom(...).vonmisesvariate(...)
+  - pattern: secrets.SystemRandom(...).vonmisesvariate(...)
+  - patterns:
+    - pattern: $X.vonmisesvariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.vonmisesvariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.vonmisesvariate(...)
+- id: poi-python-crypto-rng--random-Random-weibullvariate
+  message: 'crypto/rng: random.Random.weibullvariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.Random.weibullvariate
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output; SystemRandom inherits it but draws from os.urandom
+      (math/rand.Rand.Float64, go.yaml L562; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.weibullvariate(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.Random(...)
+          ...
+      - pattern-inside: |-
+          with random.Random(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.Random(...).weibullvariate(...)
+  - pattern: random.SystemRandom(...).weibullvariate(...)
+  - pattern: secrets.SystemRandom(...).weibullvariate(...)
+  - patterns:
+    - pattern: $X.weibullvariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.Random
+  - patterns:
+    - pattern: $X.weibullvariate(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.Random.weibullvariate(...)
+- id: poi-python-crypto-rng--random-SystemRandom
+  message: 'crypto/rng: random.SystemRandom'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.SystemRandom
+    pkg: random
+    symbol_kind: class
+    since: mypy2.3.1
+    note: 'the secure source: every method draws from os.urandom, seed is ignored (crypto/rand.Reader,
+      go.yaml L131)'
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: random.SystemRandom(...)
+  - pattern: secrets.SystemRandom(...)
+- id: poi-python-crypto-rng--random-SystemRandom-getrandbits
+  message: 'crypto/rng: random.SystemRandom.getrandbits'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.SystemRandom.getrandbits
+    pkg: random
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'the override the secure methods build on: bits from os.urandom (crypto/rand.Int, go.yaml L128)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.getrandbits(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = random.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with random.SystemRandom(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = secrets.SystemRandom(...)
+          ...
+      - pattern-inside: |-
+          with secrets.SystemRandom(...) as $X:
+              ...
+  - pattern: random.SystemRandom(...).getrandbits(...)
+  - pattern: secrets.SystemRandom(...).getrandbits(...)
+  - patterns:
+    - pattern: $X.getrandbits(...)
+    - metavariable-type:
+        metavariable: $X
+        type: random.SystemRandom
+  - pattern: random.SystemRandom.getrandbits(...)
+  - pattern: secrets.SystemRandom.getrandbits(...)
+- id: poi-python-crypto-rng--random-betavariate
+  message: 'crypto/rng: random.betavariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.betavariate
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.NormFloat64, go.yaml L559; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.betavariate
+- id: poi-python-crypto-rng--random-binomialvariate
+  message: 'crypto/rng: random.binomialvariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.binomialvariate
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.Intn, go.yaml L556; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.binomialvariate
+- id: poi-python-crypto-rng--random-choice
+  message: 'crypto/rng: random.choice'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.choice
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.Intn, go.yaml L556)'
+    map: maps/python.yaml
+  pattern: random.choice
+- id: poi-python-crypto-rng--random-choices
+  message: 'crypto/rng: random.choices'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.choices
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.Intn, go.yaml L556; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.choices
+- id: poi-python-crypto-rng--random-expovariate
+  message: 'crypto/rng: random.expovariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.expovariate
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.ExpFloat64, go.yaml L548; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.expovariate
+- id: poi-python-crypto-rng--random-gammavariate
+  message: 'crypto/rng: random.gammavariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.gammavariate
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.NormFloat64, go.yaml L559; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.gammavariate
+- id: poi-python-crypto-rng--random-gauss
+  message: 'crypto/rng: random.gauss'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.gauss
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.NormFloat64, go.yaml L559; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.gauss
+- id: poi-python-crypto-rng--random-getrandbits
+  message: 'crypto/rng: random.getrandbits'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.getrandbits
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.Int63, go.yaml L554; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.getrandbits
+- id: poi-python-crypto-rng--random-lognormvariate
+  message: 'crypto/rng: random.lognormvariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.lognormvariate
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.NormFloat64, go.yaml L559; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.lognormvariate
+- id: poi-python-crypto-rng--random-normalvariate
+  message: 'crypto/rng: random.normalvariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.normalvariate
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.NormFloat64, go.yaml L559; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.normalvariate
+- id: poi-python-crypto-rng--random-paretovariate
+  message: 'crypto/rng: random.paretovariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.paretovariate
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.ExpFloat64, go.yaml L548; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.paretovariate
+- id: poi-python-crypto-rng--random-randbytes
+  message: 'crypto/rng: random.randbytes'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.randbytes
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.Read, go.yaml L575; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.randbytes
+- id: poi-python-crypto-rng--random-randint
+  message: 'crypto/rng: random.randint'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.randint
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.Intn, go.yaml L556)'
+    map: maps/python.yaml
+  pattern: random.randint
+- id: poi-python-crypto-rng--random-random
+  message: 'crypto/rng: random.random'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.random
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.Float64, go.yaml L550)'
+    map: maps/python.yaml
+  pattern: random.random
+- id: poi-python-crypto-rng--random-randrange
+  message: 'crypto/rng: random.randrange'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.randrange
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.Intn, go.yaml L556; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.randrange
+- id: poi-python-crypto-rng--random-sample
+  message: 'crypto/rng: random.sample'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.sample
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.Perm, go.yaml L560; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.sample
+- id: poi-python-crypto-rng--random-seed
+  message: 'crypto/rng: random.seed'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.seed
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: a fixed seed makes the output reproducible (math/rand.Seed, go.yaml
+      L576)'
+    map: maps/python.yaml
+  pattern: random.seed
+- id: poi-python-crypto-rng--random-setstate
+  message: 'crypto/rng: random.setstate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.setstate
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: restoring a saved state makes the output reproducible (math/rand.Seed,
+      go.yaml L576; random.seed precedent)'
+    map: maps/python.yaml
+  pattern: random.setstate
+- id: poi-python-crypto-rng--random-shuffle
+  message: 'crypto/rng: random.shuffle'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.shuffle
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.Shuffle, go.yaml L577; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.shuffle
+- id: poi-python-crypto-rng--random-triangular
+  message: 'crypto/rng: random.triangular'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.triangular
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.Float64, go.yaml L550; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.triangular
+- id: poi-python-crypto-rng--random-uniform
+  message: 'crypto/rng: random.uniform'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.uniform
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.Float64, go.yaml L550; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.uniform
+- id: poi-python-crypto-rng--random-vonmisesvariate
+  message: 'crypto/rng: random.vonmisesvariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.vonmisesvariate
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.NormFloat64, go.yaml L559; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.vonmisesvariate
+- id: poi-python-crypto-rng--random-weibullvariate
+  message: 'crypto/rng: random.weibullvariate'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: random.weibullvariate
+    pkg: random
+    symbol_kind: variable
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: predictable output (math/rand.ExpFloat64, go.yaml L548; random.random
+      precedent)'
+    map: maps/python.yaml
+  pattern: random.weibullvariate
+- id: poi-python-crypto-rng--secrets-choice
+  message: 'crypto/rng: secrets.choice'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: secrets.choice
+    pkg: secrets
+    symbol_kind: function
+    since: mypy2.3.1
+    note: a CSPRNG choice via SystemRandom (crypto/rand.Int, go.yaml L128)
+    map: maps/python.yaml
+  pattern: secrets.choice(...)
+- id: poi-python-crypto-rng--secrets-randbelow
+  message: 'crypto/rng: secrets.randbelow'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: secrets.randbelow
+    pkg: secrets
+    symbol_kind: function
+    since: mypy2.3.1
+    note: a CSPRNG int in [0, n) (crypto/rand.Int, go.yaml L128)
+    map: maps/python.yaml
+  pattern: secrets.randbelow(...)
+- id: poi-python-crypto-rng--secrets-randbits
+  message: 'crypto/rng: secrets.randbits'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: secrets.randbits
+    pkg: secrets
+    symbol_kind: function
+    since: mypy2.3.1
+    note: a CSPRNG int with k random bits (crypto/rand.Int, go.yaml L128)
+    map: maps/python.yaml
+  pattern: secrets.randbits(...)
+- id: poi-python-crypto-rng--secrets-token_bytes
+  message: 'crypto/rng: secrets.token_bytes'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: secrets.token_bytes
+    pkg: secrets
+    symbol_kind: function
+    since: mypy2.3.1
+    note: nbytes from os.urandom; the length decides the strength (crypto/rand.Read, go.yaml L130)
+    map: maps/python.yaml
+  pattern: secrets.token_bytes(...)
+- id: poi-python-crypto-rng--secrets-token_hex
+  message: 'crypto/rng: secrets.token_hex'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: secrets.token_hex
+    pkg: secrets
+    symbol_kind: function
+    since: mypy2.3.1
+    note: a hex token from os.urandom; the length decides the strength (crypto/rand.Text, go.yaml L132)
+    map: maps/python.yaml
+  pattern: secrets.token_hex(...)
+- id: poi-python-crypto-rng--secrets-token_urlsafe
+  message: 'crypto/rng: secrets.token_urlsafe'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: secrets.token_urlsafe
+    pkg: secrets
+    symbol_kind: function
+    since: mypy2.3.1
+    note: a URL-safe base64 token from os.urandom; the length decides the strength (crypto/rand.Text,
+      go.yaml L132)
+    map: maps/python.yaml
+  pattern: secrets.token_urlsafe(...)
+- id: poi-python-crypto-cipher--socket-SocketType-sendmsg_afalg
+  message: 'crypto/cipher: socket.SocketType.sendmsg_afalg'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: socket.SocketType.sendmsg_afalg
+    pkg: socket
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'submits data, operation (encrypt/decrypt) and IV to the Linux kernel crypto API over an AF_ALG
+      socket: the cipher call; no Go analogue (syscall AF_ALG plumbing is in the remainder, go.yaml L1561)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.sendmsg_afalg(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = socket.SocketType(...)
+          ...
+      - pattern-inside: |-
+          with socket.SocketType(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = _socket.socket(...)
+          ...
+      - pattern-inside: |-
+          with _socket.socket(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socket.create_connection(...)
+          ...
+      - pattern-inside: |-
+          with socket.create_connection(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socket.create_server(...)
+          ...
+      - pattern-inside: |-
+          with socket.create_server(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socket.fromfd(...)
+          ...
+      - pattern-inside: |-
+          with socket.fromfd(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socket.fromshare(...)
+          ...
+      - pattern-inside: |-
+          with socket.fromshare(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = socket.socket(...)
+          ...
+      - pattern-inside: |-
+          with socket.socket(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLSocket(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLSocket(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.wrap_socket(...)
+          ...
+      - pattern-inside: |-
+          with ssl.wrap_socket(...) as $X:
+              ...
+  - pattern: socket.SocketType(...).sendmsg_afalg(...)
+  - pattern: _socket.socket(...).sendmsg_afalg(...)
+  - pattern: socket.create_connection(...).sendmsg_afalg(...)
+  - pattern: socket.create_server(...).sendmsg_afalg(...)
+  - pattern: socket.fromfd(...).sendmsg_afalg(...)
+  - pattern: socket.fromshare(...).sendmsg_afalg(...)
+  - pattern: socket.socket(...).sendmsg_afalg(...)
+  - pattern: ssl.SSLSocket(...).sendmsg_afalg(...)
+  - pattern: ssl.wrap_socket(...).sendmsg_afalg(...)
+  - patterns:
+    - pattern: $X.sendmsg_afalg(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.dup(...)
+          ...
+      - pattern-inside: |-
+          with $R.dup(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.dup(...)
+    - pattern-inside: |-
+        import asyncio.trsock
+        ...
+  - patterns:
+    - pattern: $R.dup(...).sendmsg_afalg(...)
+    - pattern-inside: |-
+        import asyncio.trsock
+        ...
+  - patterns:
+    - pattern: $X.sendmsg_afalg(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.makeport(...)
+          ...
+      - pattern-inside: |-
+          with $R.makeport(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.transfercmd(...)
+          ...
+      - pattern-inside: |-
+          with $R.transfercmd(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.makeport(...)
+    - pattern-not-inside: $X = $R.transfercmd(...)
+    - pattern-inside: |-
+        import ftplib
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.makeport(...).sendmsg_afalg(...)
+      - pattern: $R.transfercmd(...).sendmsg_afalg(...)
+    - pattern-inside: |-
+        import ftplib
+        ...
+  - patterns:
+    - pattern: $X.sendmsg_afalg(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.socket(...)
+          ...
+      - pattern-inside: |-
+          with $R.socket(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.ssl(...)
+          ...
+      - pattern-inside: |-
+          with $R.ssl(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.socket(...)
+    - pattern-not-inside: $X = $R.ssl(...)
+    - pattern-inside: |-
+        import imaplib
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.socket(...).sendmsg_afalg(...)
+      - pattern: $R.ssl(...).sendmsg_afalg(...)
+    - pattern-inside: |-
+        import imaplib
+        ...
+  - patterns:
+    - pattern: $X.sendmsg_afalg(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.makeSocket(...)
+          ...
+      - pattern-inside: |-
+          with $R.makeSocket(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.makeSocket(...)
+    - pattern-inside: |-
+        import logging.handlers
+        ...
+  - patterns:
+    - pattern: $R.makeSocket(...).sendmsg_afalg(...)
+    - pattern-inside: |-
+        import logging.handlers
+        ...
+  - patterns:
+    - pattern: $X.sendmsg_afalg(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.detach(...)
+          ...
+      - pattern-inside: |-
+          with $R.detach(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.detach(...)
+    - pattern-inside: |-
+        import multiprocessing.resource_sharer
+        ...
+  - patterns:
+    - pattern: $R.detach(...).sendmsg_afalg(...)
+    - pattern-inside: |-
+        import multiprocessing.resource_sharer
+        ...
+  - patterns:
+    - pattern: $X.sendmsg_afalg(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.dup(...)
+          ...
+      - pattern-inside: |-
+          with $R.dup(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.dup(...)
+    - pattern-inside: |-
+        import socket
+        ...
+  - patterns:
+    - pattern: $R.dup(...).sendmsg_afalg(...)
+    - pattern-inside: |-
+        import socket
+        ...
+  - patterns:
+    - pattern: $X.sendmsg_afalg(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.unwrap(...)
+          ...
+      - pattern-inside: |-
+          with $R.unwrap(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = $R.wrap_socket(...)
+          ...
+      - pattern-inside: |-
+          with $R.wrap_socket(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.unwrap(...)
+    - pattern-not-inside: $X = $R.wrap_socket(...)
+    - pattern-inside: |-
+        import ssl
+        ...
+  - patterns:
+    - pattern-either:
+      - pattern: $R.unwrap(...).sendmsg_afalg(...)
+      - pattern: $R.wrap_socket(...).sendmsg_afalg(...)
+    - pattern-inside: |-
+        import ssl
+        ...
+  - patterns:
+    - pattern: $X.sendmsg_afalg(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.get_socket(...)
+          ...
+      - pattern-inside: |-
+          with $R.get_socket(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.get_socket(...)
+    - pattern-inside: |-
+        import telnetlib
+        ...
+  - patterns:
+    - pattern: $R.get_socket(...).sendmsg_afalg(...)
+    - pattern-inside: |-
+        import telnetlib
+        ...
+  - patterns:
+    - pattern: $X.sendmsg_afalg(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socket.SocketType
+  - patterns:
+    - pattern: $X.sendmsg_afalg(...)
+    - metavariable-type:
+        metavariable: $X
+        type: socket.socket
+  - patterns:
+    - pattern: $X.sendmsg_afalg(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLSocket
+  - pattern: asyncore.dispatcher.socket.sendmsg_afalg(...)
+  - pattern: ftplib.FTP.sock.sendmsg_afalg(...)
+  - pattern: http.client.HTTPConnection.sock.sendmsg_afalg(...)
+  - pattern: http.client.HTTPSConnection.sock.sendmsg_afalg(...)
+  - pattern: imaplib.IMAP4.sock.sendmsg_afalg(...)
+  - pattern: imaplib.IMAP4_SSL.sslobj.sendmsg_afalg(...)
+  - pattern: logging.handlers.SocketHandler.sock.sendmsg_afalg(...)
+  - pattern: nntplib.NNTP.sock.sendmsg_afalg(...)
+  - pattern: nntplib.NNTP_SSL.sock.sendmsg_afalg(...)
+  - pattern: poplib.POP3.sock.sendmsg_afalg(...)
+  - pattern: smtpd.SMTPChannel.conn.sendmsg_afalg(...)
+  - pattern: smtplib.SMTP.sock.sendmsg_afalg(...)
+  - pattern: socketserver.DatagramRequestHandler.socket.sendmsg_afalg(...)
+  - pattern: socketserver.TCPServer.socket.sendmsg_afalg(...)
+  - pattern: telnetlib.Telnet.sock.sendmsg_afalg(...)
+  - pattern: socket.SocketType.sendmsg_afalg(...)
+  - pattern: _socket.socket.sendmsg_afalg(...)
+- id: poi-python-crypto-key-material--spwd-getspall
+  message: 'crypto/key-material: spwd.getspall'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: spwd.getspall
+    pkg: spwd
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'reads every shadow entry, crypt(3) password hashes included (root only): secret verifier material
+      exported to the program (crypto/ecdh.PrivateKey.Bytes, go.yaml L79 exports the private key; pwd
+      lookups are excluded, os/user remainder L1517)'
+    map: maps/python.yaml
+  pattern: spwd.getspall(...)
+- id: poi-python-crypto-key-material--spwd-getspnam
+  message: 'crypto/key-material: spwd.getspnam'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: spwd.getspnam
+    pkg: spwd
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'reads the accounts shadow entry, its crypt(3) password hash included (root only): secret verifier
+      material exported to the program (crypto/ecdh.PrivateKey.Bytes, go.yaml L79 exports the private
+      key; pwd lookups are excluded, os/user remainder L1517)'
+    map: maps/python.yaml
+  pattern: spwd.getspnam(...)
+- id: poi-python-crypto-key-material--ssl-DER_cert_to_PEM_cert
+  message: 'crypto/key-material: ssl.DER_cert_to_PEM_cert'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: ssl.DER_cert_to_PEM_cert
+    pkg: ssl
+    symbol_kind: function
+    since: mypy2.3.1
+    note: PEM-encodes a certificate (encoding/pem.EncodeToMemory, go.yaml L345)
+    map: maps/python.yaml
+  pattern: ssl.DER_cert_to_PEM_cert(...)
+- id: poi-python-crypto-key-material--ssl-PEM_cert_to_DER_cert
+  message: 'crypto/key-material: ssl.PEM_cert_to_DER_cert'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: ssl.PEM_cert_to_DER_cert
+    pkg: ssl
+    symbol_kind: function
+    since: mypy2.3.1
+    note: decodes a PEM certificate (encoding/pem.Decode, go.yaml L343)
+    map: maps/python.yaml
+  pattern: ssl.PEM_cert_to_DER_cert(...)
+- id: poi-python-crypto-rng--ssl-RAND_add
+  message: 'crypto/rng: ssl.RAND_add'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: ssl.RAND_add
+    pkg: ssl
+    symbol_kind: function
+    since: mypy2.3.1
+    note: mixes caller bytes into the OpenSSL CSPRNG state (crypto/rand.Read, go.yaml L130; random.seed
+      is mapped the same way)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: ssl.RAND_add(...)
+  - pattern: _ssl.RAND_add(...)
+- id: poi-python-crypto-rng--ssl-RAND_bytes
+  message: 'crypto/rng: ssl.RAND_bytes'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: ssl.RAND_bytes
+    pkg: ssl
+    symbol_kind: function
+    since: mypy2.3.1
+    note: bytes from the OpenSSL CSPRNG (crypto/rand.Read, go.yaml L130)
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: ssl.RAND_bytes(...)
+  - pattern: _ssl.RAND_bytes(...)
+- id: poi-python-crypto-rng--ssl-RAND_pseudo_bytes
+  message: 'crypto/rng: ssl.RAND_pseudo_bytes'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: ssl.RAND_pseudo_bytes
+    pkg: ssl
+    symbol_kind: function
+    since: mypy2.3.1
+    deprecated: 'yes'
+    note: 'removed in 3.12: bytes from the OpenSSL CSPRNG and whether they are cryptographically strong
+      (as ssl.RAND_bytes; crypto/rand.Read, go.yaml L130)'
+    map: maps/python.yaml
+  pattern-either:
+  - pattern: ssl.RAND_pseudo_bytes(...)
+  - pattern: _ssl.RAND_pseudo_bytes(...)
+- id: poi-python-crypto-key-material--ssl-SSLContext-load_cert_chain
+  message: 'crypto/key-material: ssl.SSLContext.load_cert_chain'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: ssl.SSLContext.load_cert_chain
+    pkg: ssl
+    symbol_kind: method
+    since: mypy2.3.1
+    note: loads the private key; password decrypts it (crypto/tls.LoadX509KeyPair, go.yaml L220)
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.load_cert_chain(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = asyncio.sslproto._create_transport_context(...)
+          ...
+      - pattern-inside: |-
+          with asyncio.sslproto._create_transport_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.SSLContext(...)
+          ...
+      - pattern-inside: |-
+          with ssl.SSLContext(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl._create_unverified_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl._create_unverified_context(...) as $X:
+              ...
+      - pattern-inside: |-
+          $X = ssl.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with ssl.create_default_context(...) as $X:
+              ...
+  - pattern: asyncio.sslproto._create_transport_context(...).load_cert_chain(...)
+  - pattern: ssl.SSLContext(...).load_cert_chain(...)
+  - pattern: ssl._create_unverified_context(...).load_cert_chain(...)
+  - pattern: ssl.create_default_context(...).load_cert_chain(...)
+  - patterns:
+    - pattern: $X.load_cert_chain(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.create_default_context(...)
+          ...
+      - pattern-inside: |-
+          with $R.create_default_context(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.create_default_context(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $R.create_default_context(...).load_cert_chain(...)
+    - pattern-inside: |-
+        import http.server
+        ...
+  - patterns:
+    - pattern: $X.load_cert_chain(...)
+    - metavariable-type:
+        metavariable: $X
+        type: ssl.SSLContext
+  - pattern: ftplib.FTP_TLS.context.load_cert_chain(...)
+  - pattern: logging.handlers.HTTPHandler.context.load_cert_chain(...)
+  - pattern: nntplib.NNTP_SSL.ssl_context.load_cert_chain(...)
+  - pattern: smtplib.SMTP_SSL.context.load_cert_chain(...)
+  - pattern: ssl.SSLObject.context.load_cert_chain(...)
+  - pattern: ssl.SSLSocket.context.load_cert_chain(...)
+  - pattern: ssl.SSLContext.load_cert_chain(...)
+- id: poi-python-crypto-key-material--ssl-wrap_socket
+  message: 'crypto/key-material: ssl.wrap_socket'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: ssl.wrap_socket
+    pkg: ssl
+    symbol_kind: function
+    since: mypy2.3.1
+    deprecated: 'yes'
+    note: loads the private key from keyfile/certfile (as ssl.SSLContext.load_cert_chain; crypto/tls.LoadX509KeyPair,
+      go.yaml L220)
+    map: maps/python.yaml
+  pattern: ssl.wrap_socket(...)
+- id: poi-python-crypto-rng--statistics-NormalDist-samples
+  message: 'crypto/rng: statistics.NormalDist.samples'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: statistics.NormalDist.samples
+    pkg: statistics
+    symbol_kind: method
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: draws from random.random, or random.Random(seed) when seeded
+      (math/rand.Float64, go.yaml L550; random.random precedent)'
+    map: maps/python.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X.samples(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = statistics.NormalDist(...)
+          ...
+      - pattern-inside: |-
+          with statistics.NormalDist(...) as $X:
+              ...
+  - pattern: statistics.NormalDist(...).samples(...)
+  - patterns:
+    - pattern: $X.samples(...)
+    - pattern-either:
+      - pattern-inside: |-
+          $X = $R.from_samples(...)
+          ...
+      - pattern-inside: |-
+          with $R.from_samples(...) as $X:
+              ...
+    - pattern-not-inside: $X = $R.from_samples(...)
+    - pattern-inside: |-
+        import statistics
+        ...
+  - patterns:
+    - pattern: $R.from_samples(...).samples(...)
+    - pattern-inside: |-
+        import statistics
+        ...
+  - patterns:
+    - pattern: $X.samples(...)
+    - metavariable-type:
+        metavariable: $X
+        type: statistics.NormalDist
+  - pattern: statistics.NormalDist.samples(...)
+- id: poi-python-crypto-rng--statistics-kde_random
+  message: 'crypto/rng: statistics.kde_random'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: statistics.kde_random
+    pkg: statistics
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: returns a sampler over random.Random(seed) (math/rand.New, go.yaml
+      L557; random.Random precedent)'
+    map: maps/python.yaml
+  pattern: statistics.kde_random(...)
+- id: poi-python-crypto-rng--uuid-uuid1
+  message: 'crypto/rng: uuid.uuid1'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: uuid.uuid1
+    pkg: uuid
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'NOT random: 60-bit timestamp, the host MAC address (getnode) and a 14-bit clock sequence from
+      the non-cryptographic random module — predictable, and it leaks the MAC when used as a token (math/rand.Int63,
+      go.yaml L554; uuid.uuid4 precedent; Gos stdlib has no uuid)'
+    map: maps/python.yaml
+  pattern: uuid.uuid1(...)
+- id: poi-python-crypto-hash--uuid-uuid3
+  message: 'crypto/hash: uuid.uuid3'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: uuid.uuid3
+    pkg: uuid
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'deterministic: the MD5 of namespace + name — anyone who knows the name computes the same UUID,
+      never a secret (crypto/md5.Sum, go.yaml L113; Gos stdlib has no uuid)'
+    map: maps/python.yaml
+  pattern: uuid.uuid3(...)
+- id: poi-python-crypto-rng--uuid-uuid4
+  message: 'crypto/rng: uuid.uuid4'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: uuid.uuid4
+    pkg: uuid
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 122 random bits from os.urandom (crypto/rand.Text, go.yaml L132)
+    map: maps/python.yaml
+  pattern: uuid.uuid4(...)
+- id: poi-python-crypto-hash--uuid-uuid5
+  message: 'crypto/hash: uuid.uuid5'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: uuid.uuid5
+    pkg: uuid
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'deterministic: the SHA-1 of namespace + name — anyone who knows the name computes the same
+      UUID, never a secret (crypto/sha1.Sum, go.yaml L153; Gos stdlib has no uuid)'
+    map: maps/python.yaml
+  pattern: uuid.uuid5(...)
+- id: poi-python-crypto-rng--uuid-uuid6
+  message: 'crypto/rng: uuid.uuid6'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: uuid.uuid6
+    pkg: uuid
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'NOT random: uuid1s fields reordered — timestamp, the host MAC address and a 14-bit clock sequence
+      from the non-cryptographic random module (math/rand.Int63, go.yaml L554; uuid.uuid4 precedent; Gos
+      stdlib has no uuid)'
+    map: maps/python.yaml
+  pattern: uuid.uuid6(...)
+- id: poi-python-crypto-rng--uuid-uuid7
+  message: 'crypto/rng: uuid.uuid7'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: uuid.uuid7
+    pkg: uuid
+    symbol_kind: function
+    since: mypy2.3.1
+    note: a 48-bit millisecond timestamp and 74 bits from os.urandom, but within one millisecond the 42-bit
+      counter increments, so consecutive UUIDs are guessable from one another (crypto/rand.Read, go.yaml
+      L130; uuid.uuid4 precedent; Gos stdlib has no uuid)
+    map: maps/python.yaml
+  pattern: uuid.uuid7(...)
+- id: poi-python-crypto-rng--uuid-uuid8
+  message: 'crypto/rng: uuid.uuid8'
+  languages:
+  - python
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: uuid.uuid8
+    pkg: uuid
+    symbol_kind: function
+    since: mypy2.3.1
+    note: 'NOT cryptographically secure: omitted blocks come from random.getrandbits, the Mersenne Twister
+      (math/rand.Int63, go.yaml L554; uuid.uuid4 precedent; Gos stdlib has no uuid)'
+    map: maps/python.yaml
+  pattern: uuid.uuid8(...)

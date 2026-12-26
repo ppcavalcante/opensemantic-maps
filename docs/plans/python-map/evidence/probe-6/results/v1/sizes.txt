@@ -1,0 +1,1 @@
+== v1 rules bytes: 1790867 (poi-config=30448 poi-crypto=5456 poi-entrypoint=3371 poi-guard=663 poi-propagator=942186 poi-sanitizer=72776 poi-sink=399024 poi-source=336943 )

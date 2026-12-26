@@ -1,0 +1,6 @@
+# php-map slice 2 (P30, P78): a function and a class, over the pinned surface
+lang: php
+surface: coverage/php-api-surface.txt
+entries:
+  - {api: standard.exec, role: sink, facet: process-exec}
+  - {api: PDO.PDO, role: sink, facet: sql}

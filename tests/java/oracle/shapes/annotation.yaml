@@ -1,0 +1,22 @@
+# A generator emits `@A` and `@A(...)` with A's qualified name (and simple name
+# for java.lang).
+rules:
+  - id: annotation
+    languages: [java]
+    severity: INFO
+    message: annotation
+    pattern-either:
+      - pattern: "@java.lang.annotation.Retention"
+      - pattern: "@java.lang.annotation.Retention(...)"
+      - pattern: "@java.lang.annotation.Target"
+      - pattern: "@java.lang.annotation.Target(...)"
+      - pattern: "@java.lang.annotation.Documented"
+      - pattern: "@java.lang.annotation.Documented(...)"
+      - pattern: "@java.lang.Deprecated"
+      - pattern: "@java.lang.Deprecated(...)"
+      - pattern: "@Deprecated"
+      - pattern: "@Deprecated(...)"
+      - pattern: "@java.lang.Override"
+      - pattern: "@Override"
+      - pattern: "@java.lang.SuppressWarnings(...)"
+      - pattern: "@SuppressWarnings(...)"

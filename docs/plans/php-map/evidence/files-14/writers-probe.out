@@ -1,0 +1,71 @@
+(1) XMLWriter::openUri and xmlwriter_open_uri create the file at once; the content is written at flush; openMemory writes nothing and outputMemory returns the text
+    openUri: true
+      file after openUri: ''
+      file before flush: ''
+      file after flush: '<?xml version="1.0"?> <a>&lt;x&gt;&amp;</a>'
+    xmlwriter_open_uri then flush: '<b>c</b>'
+    openMemory + outputMemory: '<a>&lt;x&gt;</a>'
+    XMLWriter::toUri (8.4) then flush: '<t>u</t>'
+    XMLWriter::toStream on a stream the program opened: '<s>v</s>'
+    openUri(php://filter write URL): '<F>G</F>'
+(2) XMLWriter escapes text and attribute values; writeRaw and writeCdata do not escape markup
+    output: '<a h="&quot;&gt;&lt;script&gt;">&lt;b&gt;&amp;<raw onclick="x()"><![CDATA[<cdata>]]></a>'
+(3) DOMDocument::save and saveHTMLFile write the path given (through PHP's stream layer); saveXML and saveHTML return the text
+    save bytes: 38
+      file: '<?xml version="1.0"?> <r><x>1</x></r> '
+    saveHTMLFile bytes: 16
+      file: '<r><x>1</x></r> '
+    save(php://filter write URL): 38
+      file: '<?XML VERSION="1.0"?> <R><X>1</X></R> '
+    saveXML(): '<?xml version="1.0"?> <r><x>1</x></r> '
+    saveXML(node): '<x>1</x>'
+    saveHTML(): '<r><x>1</x></r> '
+    C14N(): '<r><x>1</x></r>'
+    C14NFile bytes: 15
+      file: '<r><x>1</x></r>'
+(4) the Dom\ documents (8.4): saveXmlFile and saveHtmlFile write the path; saveXml and saveHtml return the text
+    saveXmlFile bytes: 47
+      file: '<?xml version="1.0" encoding="UTF-8"?> <r>1</r>'
+    saveXml: '<?xml version="1.0" encoding="UTF-8"?> <r>1</r>'
+    saveHtmlFile bytes: 47
+      file: '<html><head></head><body><p>1</p></body></html>'
+    saveHtml: '<html><head></head><body><p>1</p></body></html>'
+    HTMLDocument::saveXmlFile bytes: 140
+(5) SimpleXMLElement::asXML() returns the text; asXML(path) and saveXML(path) write the path given and return true
+    asXML(): '<?xml version="1.0"?> <r><x>1</x></r> '
+    asXML(path): true
+      file: '<?xml version="1.0"?> <r><x>1</x></r> '
+    saveXML(path): true
+      file: '<?xml version="1.0"?> <r><x>1</x></r> '
+(6) the DOM builders: createElement's value becomes text, though an & in it starts an entity reference; createTextNode and setAttribute escape; appendXML parses the XML text given into the fragment
+    appendXML returns: true
+    saveXML: '<r><a>&lt;b&gt;</a><a2>x &amp; y</a2>&lt;c&gt;&amp;<e h="&quot;&gt;&lt;script&gt;"/><frag onclick="x()">F</frag></r>'
+(7) Dom\Element::innerHTML (8.4): setting it parses the markup given into children; reading it serializes them; insertAdjacentHTML (8.5) parses too
+    children after setting innerHTML: 2
+    innerHTML read: '<img src="x" onerror="alert(1)"><b>B</b>'
+    outerHTML read: '<div id="d"><img src="x" onerror="alert(1)"><b>B</b></div>'
+    after insertAdjacentHTML: '<img src="x" onerror="alert(1)"><b>B</b><i>I</i>'
+    XMLDocument innerHTML set: '<?xml version="1.0" encoding="UTF-8"?> <r><a>1</a></r>'
+(8) tidy reads the file given to tidy_parse_file, tidy_repair_file and tidy::parseFile through PHP's stream layer; a config argument that is a string is a path to a config file, read too
+    tidy_parse_file: '<html> <head> <title></title> </head> <body> <p>TIDY-FILE <script> s() </script></p> </body> </html>'
+    tidy_parse_file with the config path: '<p>TIDY-FILE <script> s() </script></p> '
+    tidy_parse_string with the config path: '<p>S</p> '
+    warning: tidy_parse_string(): Could not load the Tidy configuration file "<tmp>/none.cfg"
+    tidy_parse_string with a missing config path: '<html> <head> <title></title> </head> <body> <p>S</p> </body> </html>'
+    tidy_repair_file: '<p>TIDY-FILE <script> s() </script></p> '
+    tidy_repair_string keeps the script: '<p onclick="x()">R <script> s() </script></p> '
+    tidy::parseFile: true
+      tidy_get_output: '<html> <head> <title></title> </head> <body> <p>TIDY-FILE <script> s() </script></p> </body> </html>'
+    new tidy(path): '<p>TIDY-FILE <script> s() </script></p> '
+    tidy_parse_file(php://filter URL): '<p>TIDY-FILE <script> S() </script></p> '
+    tidy::repairString keeps the handler: '<a href="javascript:x()">j</a>'
+    tidy body node value: '<body> <p>N</p> </body> '
+    ob_tidyhandler on 8.5.12: false
+(9) fix round 1: the repair functions given a config argument that is a string read it as a config file path, as the parsers do, the string forms included; the markup they return is parsed and re-serialized
+    tidy_repair_string with no config: '<!DOCTYPE html> <html> <head> <title></title> </head> <body> <p>R</p> </body> </html>'
+    tidy_repair_string with the config path: '<p>R</p> '
+    warning: tidy_repair_string(): Could not load the Tidy configuration file "<tmp>/none.cfg"
+    tidy_repair_string with a missing config path: '<!DOCTYPE html> <html> <head> <title></title> </head> <body> <p>R</p> </body> </html>'
+    tidy::repairString with the config path: '<p>R</p> '
+    tidy_repair_file with the config path: '<p>F</p> '
+    tidy_repair_string of an unclosed nested table: '<table> <tr> <td><b>x</b></td> </tr> </table> '

@@ -1,0 +1,7 @@
+# PHP fixture surface (php-map slice 2, P7: a two-row bases= cycle), in build/surface_php.py's row format
+# split: module
+# package SPL SPL
+# package standard standard
+standard.exec	function	php7.4	-	-
+SPL.Cycle_a	class	php7.4	-	bases=SPL.Cycle_b
+SPL.Cycle_b	class	php7.4	-	bases=SPL.Cycle_a

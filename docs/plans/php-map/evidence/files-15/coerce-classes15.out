@@ -1,0 +1,4 @@
+freshrss: 2 functions: reaches 2, call-only 0, none 0
+freshrss: with a process-exec sink: reaches 0, call-only 0, none 0
+cacti: 59 functions: reaches 18, call-only 2, none 39
+cacti: with a process-exec sink: reaches 2, call-only 0, none 5

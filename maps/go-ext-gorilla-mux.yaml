@@ -1,0 +1,20 @@
+# Semantic map for github.com/gorilla/mux v1.8.1 — a Go framework map (design §6.4).
+# Surface pinned in coverage/go-ext.yaml. Policy as the stdlib map (DECISIONS.md D18).
+
+lang: go
+surface: coverage/go-ext-gorilla-mux-api-surface.txt
+
+entries:
+  # ── github.com/gorilla/mux ──────────────────────────────────────
+  - {api: github.com/gorilla/mux.CORSMethodMiddleware, role: config, facet: cors}
+  - {api: github.com/gorilla/mux.Route.Handler, role: entrypoint, facet: http-handler, args: [0], via: [typed, var, ctor, import]}
+  - {api: github.com/gorilla/mux.Route.HandlerFunc, role: entrypoint, facet: http-handler, args: [0], via: [typed, var, ctor, import]}
+  - {api: github.com/gorilla/mux.Router.Handle, role: entrypoint, facet: http-handler, args: [0, 1], via: [typed, var, ctor, import]}
+  - {api: github.com/gorilla/mux.Router.HandleFunc, role: entrypoint, facet: http-handler, args: [0, 1], via: [typed, var, ctor, import]}
+  - {api: github.com/gorilla/mux.Router.SkipClean, role: config, facet: header, args: [0], note: 'true disables path cleaning: ../ reaches handlers', via: [typed, var, ctor, import]}
+  - {api: github.com/gorilla/mux.Router.UseEncodedPath, role: config, facet: header, note: 'matches on the ENCODED path: %2F no longer separates segments', via: [typed, var, ctor, import]}
+  - {api: github.com/gorilla/mux.Vars, role: source, facet: http-request, returns: [0], note: route variables from the URL path}
+
+exclusions:
+  # ── github.com/gorilla/mux ──────────────────────────────────────
+  - {match: github.com/gorilla/mux.*, as_of: v1.8.1, reason: 'reviewed at v1.8.1: the rest of the package — routing plumbing, types, option structs, errors and helpers with no role'}

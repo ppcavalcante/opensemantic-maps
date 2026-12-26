@@ -1,0 +1,14 @@
+| standard | 161 | 49 | 112 | sink/file-write 17, source/file-read 14, sink/file-read 11, config/permission 7, sanitizer/path-normalize 2, sink/log-write 2, propagator/copy 1 |
+| Phar | 146 | 27 | 119 | sink/file-read 13, sink/deserialize 7, sink/file-write 6, source/file-read 3, crypto/signature 2 |
+| SPL | 99 | 24 | 75 | source/file-read 13, sink/file-write 6, sink/file-read 5, sanitizer/path-normalize 3, sink/html-render 1 |
+| zip | 73 | 18 | 55 | source/file-read 10, sink/file-read 5, sink/deserialize 3, sink/file-write 2 |
+| zlib | 35 | 15 | 20 | propagator/copy 5, source/file-read 5, sink/file-write 3, sink/file-read 2, sink/html-render 1 |
+| io | 34 | 0 | 34 |  |
+| stream | 15 | 4 | 11 | sink/log-write 2, sink/html-render 1, source/ipc 1 |
+| fileinfo | 12 | 0 | 12 |  |
+| bz2 | 10 | 4 | 6 | sink/file-write 2, propagator/copy 1, source/file-read 1 |
+| exif | 5 | 3 | 2 | sink/file-read 3, source/file-read 3 |
+| total | 590 | 144 | 446 | |
+labels 163 {'source/file-read': 49, 'sink/file-read': 39, 'sink/file-write': 36, 'sink/deserialize': 10, 'config/permission': 7, 'propagator/copy': 7, 'sanitizer/path-normalize': 5, 'sink/log-write': 4, 'sink/html-render': 3, 'crypto/signature': 2, 'source/ipc': 1}
+entries with two labels 19 ['Phar.Phar', 'Phar.Phar.loadPhar', 'Phar.PharData', 'Phar.PharData.loadPhar', 'SPL.DirectoryIterator', 'SPL.FilesystemIterator', 'SPL.GlobIterator', 'SPL.RecursiveDirectoryIterator', 'exif.exif_read_data', 'exif.exif_thumbnail', 'exif.read_exif_data', 'standard.copy', 'standard.file', 'standard.file_get_contents', 'standard.php_strip_whitespace', 'standard.scandir', 'zip.ZipArchive.open', 'zip.zip_open', 'zlib.gzfile']
+exclusion lines: exact 115 globs 19 ['Phar.Phar.*', 'Phar.PharData.*', 'Phar.PharFileInfo.*', 'SPL.DirectoryIterator.*', 'SPL.FilesystemIterator.*', 'SPL.GlobIterator.*', 'SPL.RecursiveDirectoryIterator.*', 'SPL.SplFileInfo.*', 'SPL.SplFileObject.*', 'bz2.*', 'fileinfo.*', 'io.*', 'standard.StreamBucket.*', 'standard.StreamError.*', 'standard.StreamException.*', 'standard.StreamPollHandle.*', 'standard.php_user_filter.*', 'zip.*', 'zlib.*']

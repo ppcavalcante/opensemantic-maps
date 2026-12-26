@@ -1,0 +1,11 @@
+rules:
+- id: typed-go
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: '($X : PDO)->query(...)'
+- id: typed-go-bs
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: '($X : \PDO)->query(...)'

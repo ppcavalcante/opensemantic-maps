@@ -1,0 +1,457 @@
+# GENERATED from maps/go-ext-grpc.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-source-network--google-golang-org_grpc-BidiStreamingClient-Recv
+  message: 'source/network: google.golang.org/grpc.BidiStreamingClient.Recv'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: network
+    api: google.golang.org/grpc.BidiStreamingClient.Recv
+    pkg: google.golang.org/grpc
+    symbol_kind: imethod
+    since: v1.83.1
+    returns:
+    - 0
+    note: a message from the server
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.BidiStreamingClient).Recv(...)'
+    - pattern: '($X : grpc.BidiStreamingClient).Recv(...)'
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-source-http-request--google-golang-org_grpc-BidiStreamingServer-Recv
+  message: 'source/http-request: google.golang.org/grpc.BidiStreamingServer.Recv'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: google.golang.org/grpc.BidiStreamingServer.Recv
+    pkg: google.golang.org/grpc
+    symbol_kind: imethod
+    since: v1.83.1
+    returns:
+    - 0
+    note: the next client message on a stream
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.BidiStreamingServer).Recv(...)'
+    - pattern: '($X : grpc.BidiStreamingServer).Recv(...)'
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-source-network--google-golang-org_grpc-ClientStream-Header
+  message: 'source/network: google.golang.org/grpc.ClientStream.Header'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: network
+    api: google.golang.org/grpc.ClientStream.Header
+    pkg: google.golang.org/grpc
+    symbol_kind: imethod
+    since: v1.83.1
+    returns:
+    - 0
+    note: response metadata
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.ClientStream).Header(...)'
+    - pattern: '($X : grpc.ClientStream).Header(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *grpc.ClientConn).NewStream(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *grpc.ClientConn).NewStream(...)
+            ...
+        - pattern-inside: |
+            $X, $E := grpc.NewClientStream(...)
+            ...
+        - pattern-inside: |
+            $X, $E = grpc.NewClientStream(...)
+            ...
+      - pattern: $X.Header(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-source-network--google-golang-org_grpc-ClientStream-RecvMsg
+  message: 'source/network: google.golang.org/grpc.ClientStream.RecvMsg'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: network
+    api: google.golang.org/grpc.ClientStream.RecvMsg
+    pkg: google.golang.org/grpc
+    symbol_kind: imethod
+    since: v1.83.1
+    args:
+    - 0
+    note: decodes the next server message INTO the argument
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.ClientStream).RecvMsg(...)'
+    - pattern: '($X : grpc.ClientStream).RecvMsg(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *grpc.ClientConn).NewStream(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *grpc.ClientConn).NewStream(...)
+            ...
+        - pattern-inside: |
+            $X, $E := grpc.NewClientStream(...)
+            ...
+        - pattern-inside: |
+            $X, $E = grpc.NewClientStream(...)
+            ...
+      - pattern: $X.RecvMsg(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-source-network--google-golang-org_grpc-ClientStream-Trailer
+  message: 'source/network: google.golang.org/grpc.ClientStream.Trailer'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: network
+    api: google.golang.org/grpc.ClientStream.Trailer
+    pkg: google.golang.org/grpc
+    symbol_kind: imethod
+    since: v1.83.1
+    returns:
+    - 0
+    note: response trailer metadata
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.ClientStream).Trailer(...)'
+    - pattern: '($X : grpc.ClientStream).Trailer(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *grpc.ClientConn).NewStream(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *grpc.ClientConn).NewStream(...)
+            ...
+        - pattern-inside: |
+            $X, $E := grpc.NewClientStream(...)
+            ...
+        - pattern-inside: |
+            $X, $E = grpc.NewClientStream(...)
+            ...
+      - pattern: $X.Trailer(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-source-network--google-golang-org_grpc-ClientStreamingClient-CloseAndRecv
+  message: 'source/network: google.golang.org/grpc.ClientStreamingClient.CloseAndRecv'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: network
+    api: google.golang.org/grpc.ClientStreamingClient.CloseAndRecv
+    pkg: google.golang.org/grpc
+    symbol_kind: imethod
+    since: v1.83.1
+    returns:
+    - 0
+    note: a message from the server
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.ClientStreamingClient).CloseAndRecv(...)'
+    - pattern: '($X : grpc.ClientStreamingClient).CloseAndRecv(...)'
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-source-http-request--google-golang-org_grpc-ClientStreamingServer-Recv
+  message: 'source/http-request: google.golang.org/grpc.ClientStreamingServer.Recv'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: google.golang.org/grpc.ClientStreamingServer.Recv
+    pkg: google.golang.org/grpc
+    symbol_kind: imethod
+    since: v1.83.1
+    returns:
+    - 0
+    note: the next client message on a stream
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.ClientStreamingServer).Recv(...)'
+    - pattern: '($X : grpc.ClientStreamingServer).Recv(...)'
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-source-network--google-golang-org_grpc-GenericClientStream-CloseAndRecv
+  message: 'source/network: google.golang.org/grpc.GenericClientStream.CloseAndRecv'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: network
+    api: google.golang.org/grpc.GenericClientStream.CloseAndRecv
+    pkg: google.golang.org/grpc
+    symbol_kind: method
+    since: v1.83.1
+    returns:
+    - 0
+    note: a message from the server
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.GenericClientStream).CloseAndRecv(...)'
+    - pattern: '($X : grpc.GenericClientStream).CloseAndRecv(...)'
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-source-network--google-golang-org_grpc-GenericClientStream-Recv
+  message: 'source/network: google.golang.org/grpc.GenericClientStream.Recv'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: network
+    api: google.golang.org/grpc.GenericClientStream.Recv
+    pkg: google.golang.org/grpc
+    symbol_kind: method
+    since: v1.83.1
+    returns:
+    - 0
+    note: a message from the server
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.GenericClientStream).Recv(...)'
+    - pattern: '($X : grpc.GenericClientStream).Recv(...)'
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-source-http-request--google-golang-org_grpc-GenericServerStream-Recv
+  message: 'source/http-request: google.golang.org/grpc.GenericServerStream.Recv'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: google.golang.org/grpc.GenericServerStream.Recv
+    pkg: google.golang.org/grpc
+    symbol_kind: method
+    since: v1.83.1
+    returns:
+    - 0
+    note: the next client message on a stream
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.GenericServerStream).Recv(...)'
+    - pattern: '($X : grpc.GenericServerStream).Recv(...)'
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-source-http-request--google-golang-org_grpc-ServerStream-RecvMsg
+  message: 'source/http-request: google.golang.org/grpc.ServerStream.RecvMsg'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: google.golang.org/grpc.ServerStream.RecvMsg
+    pkg: google.golang.org/grpc
+    symbol_kind: imethod
+    since: v1.83.1
+    args:
+    - 0
+    note: decodes the next client message INTO the argument
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.ServerStream).RecvMsg(...)'
+    - pattern: '($X : grpc.ServerStream).RecvMsg(...)'
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-source-network--google-golang-org_grpc-ServerStreamingClient-Recv
+  message: 'source/network: google.golang.org/grpc.ServerStreamingClient.Recv'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: network
+    api: google.golang.org/grpc.ServerStreamingClient.Recv
+    pkg: google.golang.org/grpc
+    symbol_kind: imethod
+    since: v1.83.1
+    returns:
+    - 0
+    note: a message from the server
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.ServerStreamingClient).Recv(...)'
+    - pattern: '($X : grpc.ServerStreamingClient).Recv(...)'
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-source-http-request--google-golang-org_grpc-Stream-RecvMsg
+  message: 'source/http-request: google.golang.org/grpc.Stream.RecvMsg'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: google.golang.org/grpc.Stream.RecvMsg
+    pkg: google.golang.org/grpc
+    symbol_kind: imethod
+    since: v1.83.1
+    args:
+    - 0
+    note: decodes the next client message INTO the argument
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *grpc.Stream).RecvMsg(...)'
+    - pattern: '($X : grpc.Stream).RecvMsg(...)'
+  - pattern-inside: |
+      import "google.golang.org/grpc"
+      ...
+- id: poi-go-source-http-request--google-golang-org_grpc_metadata-FromIncomingContext
+  message: 'source/http-request: google.golang.org/grpc/metadata.FromIncomingContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: google.golang.org/grpc/metadata.FromIncomingContext
+    pkg: google.golang.org/grpc/metadata
+    symbol_kind: func
+    since: v1.83.1
+    returns:
+    - 0
+    note: 'request metadata: the gRPC request headers'
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: metadata.FromIncomingContext(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc/metadata"
+      ...
+- id: poi-go-source-http-request--google-golang-org_grpc_metadata-ValueFromIncomingContext
+  message: 'source/http-request: google.golang.org/grpc/metadata.ValueFromIncomingContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: google.golang.org/grpc/metadata.ValueFromIncomingContext
+    pkg: google.golang.org/grpc/metadata
+    symbol_kind: func
+    since: v1.83.1
+    returns:
+    - 0
+    note: a request metadata value
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: metadata.ValueFromIncomingContext(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc/metadata"
+      ...
+- id: poi-go-source-http-request--google-golang-org_grpc_peer-FromContext
+  message: 'source/http-request: google.golang.org/grpc/peer.FromContext'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: google.golang.org/grpc/peer.FromContext
+    pkg: google.golang.org/grpc/peer
+    symbol_kind: func
+    since: v1.83.1
+    returns:
+    - 0
+    note: the peer address and auth info
+    map: maps/go-ext-grpc.yaml
+  patterns:
+  - pattern: peer.FromContext(...)
+  - pattern-inside: |
+      import "google.golang.org/grpc/peer"
+      ...

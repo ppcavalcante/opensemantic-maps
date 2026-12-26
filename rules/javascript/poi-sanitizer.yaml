@@ -1,0 +1,6403 @@
+# GENERATED from maps/javascript.yaml by build/generate.py — do not edit
+rules:
+- id: poi-javascript-sanitizer-allowlist--assert-match
+  message: 'sanitizer/allowlist: assert.match'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: assert.match
+    pkg: assert
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: 'throws unless the string matches the RegExp, so the code after it runs only for a matching
+      value: validation by a pattern, as globalThis.RegExp.test (slice 21); a pattern without ^…$ anchors
+      lets surrounding input through; also assert/strict.match, an alias spelling'
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: match(...)
+    - pattern-inside: |-
+        import { match } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:assert))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { match as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:assert))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { match: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { match: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { match: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).match;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).match;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).match;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:assert))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { match: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { match: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { match: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.match;
+          ...
+      - pattern-inside: |-
+          let $F = $M.match;
+          ...
+      - pattern-inside: |-
+          var $F = $M.match;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:assert))['"`]?$
+  - patterns:
+    - pattern: $M.match(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:assert))['"`]?$
+  - patterns:
+    - pattern: require($S).match(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:assert))['"`]?$
+  - patterns:
+    - pattern: match(...)
+    - pattern-inside: |-
+        import { match } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:assert/strict))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { match as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:assert/strict))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { match: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { match: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { match: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).match;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).match;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).match;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:assert/strict))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { match: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { match: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { match: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.match;
+          ...
+      - pattern-inside: |-
+          let $F = $M.match;
+          ...
+      - pattern-inside: |-
+          var $F = $M.match;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:assert/strict))['"`]?$
+  - patterns:
+    - pattern: $M.match(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:assert/strict))['"`]?$
+  - patterns:
+    - pattern: require($S).match(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:assert/strict))['"`]?$
+- id: poi-javascript-sanitizer-path-normalize--fs-realpath-____promisify____
+  message: 'sanitizer/path-normalize: fs.realpath.__promisify__'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: fs.realpath.__promisify__
+    pkg: fs
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: 'resolves `..` and symlinks — used before containment checks; does NOT confine (filepath.EvalSymlinks,
+      go.yaml L997; posixpath.realpath, python.yaml L1659); the call signature of util.promisify(fs.realpath):
+      the type checker names a call of the promisified function with this id (as child_process.exec.__promisify__);
+      its map form is never written, so only the overlay''s call facts reach it'
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: realpath.__promisify__(...)
+    - pattern-inside: |-
+        import { realpath } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $F.__promisify__(...)
+    - pattern-inside: |-
+        import { realpath as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $F.__promisify__(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { realpath: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { realpath: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { realpath: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).realpath;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).realpath;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).realpath;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $F.__promisify__(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { realpath: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { realpath: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { realpath: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.realpath;
+          ...
+      - pattern-inside: |-
+          let $F = $M.realpath;
+          ...
+      - pattern-inside: |-
+          var $F = $M.realpath;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $M.realpath.__promisify__(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: require($S).realpath.__promisify__(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+- id: poi-javascript-sanitizer-path-normalize--fs-realpathSync
+  message: 'sanitizer/path-normalize: fs.realpathSync'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: fs.realpathSync
+    pkg: fs
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: resolves `..` and symlinks — used before containment checks; does NOT confine (filepath.EvalSymlinks,
+      go.yaml L997; posixpath.realpath, python.yaml L1659)
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: realpathSync(...)
+    - pattern-inside: |-
+        import { realpathSync } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { realpathSync as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { realpathSync: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { realpathSync: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { realpathSync: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).realpathSync;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).realpathSync;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).realpathSync;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { realpathSync: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { realpathSync: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { realpathSync: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.realpathSync;
+          ...
+      - pattern-inside: |-
+          let $F = $M.realpathSync;
+          ...
+      - pattern-inside: |-
+          var $F = $M.realpathSync;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $M.realpathSync(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: require($S).realpathSync(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+- id: poi-javascript-sanitizer-path-normalize--fs-realpathSync-native
+  message: 'sanitizer/path-normalize: fs.realpathSync.native'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: fs.realpathSync.native
+    pkg: fs
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: resolves `..` and symlinks — used before containment checks; does NOT confine (filepath.EvalSymlinks,
+      go.yaml L997; posixpath.realpath, python.yaml L1659); the libc realpath(3) form
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: realpathSync.native(...)
+    - pattern-inside: |-
+        import { realpathSync } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $F.native(...)
+    - pattern-inside: |-
+        import { realpathSync as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $F.native(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { realpathSync: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { realpathSync: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { realpathSync: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).realpathSync;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).realpathSync;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).realpathSync;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $F.native(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { realpathSync: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { realpathSync: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { realpathSync: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.realpathSync;
+          ...
+      - pattern-inside: |-
+          let $F = $M.realpathSync;
+          ...
+      - pattern-inside: |-
+          var $F = $M.realpathSync;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $M.realpathSync.native(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: require($S).realpathSync.native(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+- id: poi-javascript-sanitizer-path-normalize--fs_spromises-realpath
+  message: 'sanitizer/path-normalize: fs/promises.realpath'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: fs/promises.realpath
+    pkg: fs/promises
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: resolves `..` and symlinks — used before containment checks; does NOT confine (filepath.EvalSymlinks,
+      go.yaml L997; posixpath.realpath, python.yaml L1659); also fs.promises.realpath
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: realpath(...)
+    - pattern-inside: |-
+        import { realpath } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs/promises))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { realpath as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs/promises))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { realpath: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { realpath: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { realpath: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).realpath;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).realpath;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).realpath;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs/promises))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { realpath: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { realpath: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { realpath: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.realpath;
+          ...
+      - pattern-inside: |-
+          let $F = $M.realpath;
+          ...
+      - pattern-inside: |-
+          var $F = $M.realpath;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs/promises))['"`]?$
+  - patterns:
+    - pattern: $M.realpath(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs/promises))['"`]?$
+  - patterns:
+    - pattern: require($S).realpath(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs/promises))['"`]?$
+  - patterns:
+    - pattern: promises.realpath(...)
+    - pattern-inside: |-
+        import { promises } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $F.realpath(...)
+    - pattern-inside: |-
+        import { promises as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $F.realpath(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { promises: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { promises: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { promises: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).promises;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).promises;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).promises;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $F.realpath(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { promises: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { promises: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { promises: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.promises;
+          ...
+      - pattern-inside: |-
+          let $F = $M.promises;
+          ...
+      - pattern-inside: |-
+          var $F = $M.promises;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: $M.promises.realpath(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+  - patterns:
+    - pattern: require($S).promises.realpath(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:fs))['"`]?$
+- id: poi-javascript-sanitizer-type-coerce--globalThis-BigInt
+  message: 'sanitizer/type-coerce: globalThis.BigInt'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: globalThis.BigInt
+    pkg: globalThis
+    symbol_kind: variable
+    since: node22
+    args:
+    - 0
+    note: 'BigInt(x) converts a string or number to an arbitrary-precision integer, throwing when it does
+      not parse: the result carries no payload (strconv.ParseInt, go.yaml L1047; builtins.int, python.yaml
+      L264)'
+    map: maps/javascript.yaml
+  pattern-either:
+  - pattern: BigInt(...)
+  - pattern: globalThis.BigInt(...)
+- id: poi-javascript-sanitizer-type-coerce--globalThis-Number
+  message: 'sanitizer/type-coerce: globalThis.Number'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: globalThis.Number
+    pkg: globalThis
+    symbol_kind: variable
+    since: node22
+    args:
+    - 0
+    note: 'Number(x) and new Number(x) convert a value to a number (a string by the numeric-literal grammar,
+      NaN when it does not parse): the result carries no payload (strconv.ParseFloat, go.yaml L1046; builtins.float,
+      python.yaml L258; Double.valueOf, java.yaml L336)'
+    map: maps/javascript.yaml
+  pattern-either:
+  - pattern: Number(...)
+  - pattern: new Number(...)
+  - pattern: globalThis.Number(...)
+  - pattern: new globalThis.Number(...)
+- id: poi-javascript-sanitizer-type-coerce--globalThis-Number-parseFloat
+  message: 'sanitizer/type-coerce: globalThis.Number.parseFloat'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: globalThis.Number.parseFloat
+    pkg: globalThis
+    symbol_kind: method
+    since: node22
+    args:
+    - 0
+    note: the same function as the global parseFloat (strconv.ParseFloat, go.yaml L1046; Double.parseDouble,
+      java.yaml L335)
+    map: maps/javascript.yaml
+  pattern-either:
+  - pattern: Number.parseFloat(...)
+  - pattern: globalThis.Number.parseFloat(...)
+  - pattern: '($X: Number).parseFloat(...)'
+  - patterns:
+    - pattern: $V.parseFloat(...)
+    - pattern-inside: |-
+        $V = new $PN(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = new $PN(...);
+                ...
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:Number)$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:Number)$
+  - patterns:
+    - pattern: new $PN(...).parseFloat(...)
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:Number)$
+- id: poi-javascript-sanitizer-type-coerce--globalThis-Number-parseInt
+  message: 'sanitizer/type-coerce: globalThis.Number.parseInt'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: globalThis.Number.parseInt
+    pkg: globalThis
+    symbol_kind: method
+    since: node22
+    args:
+    - 0
+    note: the same function as the global parseInt (strconv.ParseInt, go.yaml L1047; Integer.parseInt,
+      java.yaml L344)
+    map: maps/javascript.yaml
+  pattern-either:
+  - pattern: Number.parseInt(...)
+  - pattern: globalThis.Number.parseInt(...)
+  - pattern: '($X: Number).parseInt(...)'
+  - patterns:
+    - pattern: $V.parseInt(...)
+    - pattern-inside: |-
+        $V = new $PN(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = new $PN(...);
+                ...
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:Number)$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:Number)$
+  - patterns:
+    - pattern: new $PN(...).parseInt(...)
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:Number)$
+- id: poi-javascript-sanitizer-allowlist--globalThis-RegExp-test
+  message: 'sanitizer/allowlist: globalThis.RegExp.test'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: globalThis.RegExp.test
+    pkg: globalThis
+    symbol_kind: method
+    since: node22
+    args:
+    - 0
+    note: 'validation: whether the string matches the pattern; a pattern without ^…$ anchors lets surrounding
+      input through, and a sanitizer only where the result gates control flow (regexp.Regexp.MatchString,
+      go.yaml L1037; re.Pattern.search, python.yaml L1794); its receivers are made by new RegExp(…) or
+      typed RegExp, so a regular-expression literal''s /…/.test(s) gets no point (judgement call 4)'
+    map: maps/javascript.yaml
+  pattern-either:
+  - pattern: RegExp.test(...)
+  - pattern: globalThis.RegExp.test(...)
+  - pattern: '($X: RegExp).test(...)'
+  - patterns:
+    - pattern: $V.test(...)
+    - pattern-inside: |-
+        $V = new $PN(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = new $PN(...);
+                ...
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:RegExp)$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:RegExp)$
+  - patterns:
+    - pattern: new $PN(...).test(...)
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:RegExp)$
+- id: poi-javascript-sanitizer-encode-url--globalThis-encodeURI
+  message: 'sanitizer/encode-url: globalThis.encodeURI'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: globalThis.encodeURI
+    pkg: globalThis
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: 'percent-encodes a whole URI: the reserved characters ; , / ? : @ & = + $ # are left as they
+      are, so it is not a component escaper (net/url.PathEscape, go.yaml L901; urllib.parse.quote, python.yaml
+      L2288, whose default safe="/" leaves slashes)'
+    map: maps/javascript.yaml
+  pattern-either:
+  - pattern: encodeURI(...)
+  - pattern: globalThis.encodeURI(...)
+- id: poi-javascript-sanitizer-encode-url--globalThis-encodeURIComponent
+  message: 'sanitizer/encode-url: globalThis.encodeURIComponent'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: globalThis.encodeURIComponent
+    pkg: globalThis
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: 'percent-encodes one URI component: every character but A-Z a-z 0-9 - _ . ! ~ * '' ( ) is escaped,
+      / ? # & = included (net/url.QueryEscape, go.yaml L903; querystring.escape, slice 18)'
+    map: maps/javascript.yaml
+  pattern-either:
+  - pattern: encodeURIComponent(...)
+  - pattern: globalThis.encodeURIComponent(...)
+- id: poi-javascript-sanitizer-encode-url--globalThis-escape
+  message: 'sanitizer/encode-url: globalThis.escape'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: globalThis.escape
+    pkg: globalThis
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    deprecated: node22
+    note: 'the deprecated Annex B escape: percent-encodes all but A-Z a-z 0-9 @ * _ + - . /, non-Latin-1
+      characters as %uXXXX, which URI decoders reject; + and / pass unescaped (net/url.QueryEscape, go.yaml
+      L903, as encodeURIComponent)'
+    map: maps/javascript.yaml
+  pattern-either:
+  - pattern: escape(...)
+  - pattern: globalThis.escape(...)
+- id: poi-javascript-sanitizer-type-coerce--globalThis-parseFloat
+  message: 'sanitizer/type-coerce: globalThis.parseFloat'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: globalThis.parseFloat
+    pkg: globalThis
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: 'parses a string to a number: the result carries no payload, though trailing text is dropped,
+      not refused (strconv.ParseFloat, go.yaml L1046; builtins.float, python.yaml L258; Double.parseDouble,
+      java.yaml L335)'
+    map: maps/javascript.yaml
+  pattern-either:
+  - pattern: parseFloat(...)
+  - pattern: globalThis.parseFloat(...)
+- id: poi-javascript-sanitizer-type-coerce--globalThis-parseInt
+  message: 'sanitizer/type-coerce: globalThis.parseInt'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: type-coerce
+    api: globalThis.parseInt
+    pkg: globalThis
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: 'parses a string to an integer in the radix given: the result is a number and carries no payload,
+      though trailing text is dropped, not refused (parseInt(''1;rm'') is 1) (strconv.ParseInt, go.yaml
+      L1047; builtins.int, python.yaml L264; Integer.parseInt, java.yaml L344)'
+    map: maps/javascript.yaml
+  pattern-either:
+  - pattern: parseInt(...)
+  - pattern: globalThis.parseInt(...)
+- id: poi-javascript-sanitizer-allowlist--http-validateHeaderName
+  message: 'sanitizer/allowlist: http.validateHeaderName'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: http.validateHeaderName
+    pkg: http
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: 'throws unless the name is an HTTP token (a strict grammar): the check that stops header injection
+      (classification: allowlist; net/http.CrossOriginProtection.Check, go.yaml L716, for a check that
+      throws or rejects)'
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: validateHeaderName(...)
+    - pattern-inside: |-
+        import { validateHeaderName } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:http))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { validateHeaderName as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:http))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { validateHeaderName: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { validateHeaderName: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { validateHeaderName: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).validateHeaderName;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).validateHeaderName;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).validateHeaderName;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:http))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { validateHeaderName: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { validateHeaderName: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { validateHeaderName: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.validateHeaderName;
+          ...
+      - pattern-inside: |-
+          let $F = $M.validateHeaderName;
+          ...
+      - pattern-inside: |-
+          var $F = $M.validateHeaderName;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:http))['"`]?$
+  - patterns:
+    - pattern: $M.validateHeaderName(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:http))['"`]?$
+  - patterns:
+    - pattern: require($S).validateHeaderName(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:http))['"`]?$
+- id: poi-javascript-sanitizer-allowlist--http-validateHeaderValue
+  message: 'sanitizer/allowlist: http.validateHeaderValue'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: http.validateHeaderValue
+    pkg: http
+    symbol_kind: function
+    since: node22
+    args:
+    - 1
+    note: 'throws on a CR, LF or other invalid character in the value (a strict grammar): the check that
+      stops response splitting (classification: allowlist)'
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: validateHeaderValue(...)
+    - pattern-inside: |-
+        import { validateHeaderValue } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:http))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { validateHeaderValue as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:http))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { validateHeaderValue: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { validateHeaderValue: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { validateHeaderValue: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).validateHeaderValue;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).validateHeaderValue;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).validateHeaderValue;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:http))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { validateHeaderValue: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { validateHeaderValue: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { validateHeaderValue: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.validateHeaderValue;
+          ...
+      - pattern-inside: |-
+          let $F = $M.validateHeaderValue;
+          ...
+      - pattern-inside: |-
+          var $F = $M.validateHeaderValue;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:http))['"`]?$
+  - patterns:
+    - pattern: $M.validateHeaderValue(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:http))['"`]?$
+  - patterns:
+    - pattern: require($S).validateHeaderValue(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:http))['"`]?$
+- id: poi-javascript-sanitizer-allowlist--net-BlockList-check
+  message: 'sanitizer/allowlist: net.BlockList.check'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net.BlockList.check
+    pkg: net
+    symbol_kind: method
+    since: node22
+    args:
+    - 0
+    - 1
+    note: 'whether an address is in the list''s rules: the address-range check of SSRF and access defences
+      (net.IPNet.Contains, go.yaml L655; ipaddress.IPv4Network.overlaps, python.yaml L1098); via ctor
+      and typed only: `.check(` is a generic name'
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: BlockList.check(...)
+    - pattern-inside: |-
+        import { BlockList } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $F.check(...)
+    - pattern-inside: |-
+        import { BlockList as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $F.check(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { BlockList: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { BlockList: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { BlockList: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).BlockList;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).BlockList;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).BlockList;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $F.check(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { BlockList: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { BlockList: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { BlockList: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.BlockList;
+          ...
+      - pattern-inside: |-
+          let $F = $M.BlockList;
+          ...
+      - pattern-inside: |-
+          var $F = $M.BlockList;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $M.BlockList.check(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: require($S).BlockList.check(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: '($X: $TQ.BlockList).check(...)'
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $TQ from $S;
+          ...
+      - pattern-inside: |-
+          import $TQ from $S;
+          ...
+      - pattern-inside: |-
+          $TQ = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: '($X: BlockList).check(...)'
+    - pattern-inside: |-
+        import { BlockList } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: '($X: $TY).check(...)'
+    - pattern-inside: |-
+        import { BlockList as $TY } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $V.check(...)
+    - pattern-inside: |-
+        $V = new $M.$PN(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = new $M.$PN(...);
+                ...
+            - pattern-either:
+              - pattern-inside: |-
+                  import * as $M from $S;
+                  ...
+              - pattern-inside: |-
+                  import $M from $S;
+                  ...
+              - pattern-inside: |-
+                  $M = require($S);
+                  ...
+            - metavariable-regex:
+                metavariable: $S
+                regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:BlockList)$
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:BlockList)$
+  - patterns:
+    - pattern: new $M.$PN(...).check(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:BlockList)$
+  - patterns:
+    - pattern: $V.check(...)
+    - pattern-inside: |-
+        $V = new $PN(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = new $PN(...);
+                ...
+            - pattern-inside: |-
+                import { $PN } from $S;
+                ...
+            - metavariable-regex:
+                metavariable: $S
+                regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:BlockList)$
+    - pattern-inside: |-
+        import { $PN } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:BlockList)$
+  - patterns:
+    - pattern: new $PN(...).check(...)
+    - pattern-inside: |-
+        import { $PN } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:BlockList)$
+  - patterns:
+    - pattern: $V.check(...)
+    - pattern-inside: |-
+        $V = new $PA(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = new $PA(...);
+                ...
+            - pattern-either:
+              - pattern-inside: |-
+                  import { $PN as $PA } from $S;
+                  ...
+              - pattern-inside: |-
+                  const { $PN: $PA } = require($S);
+                  ...
+              - pattern-inside: |-
+                  let { $PN: $PA } = require($S);
+                  ...
+              - pattern-inside: |-
+                  var { $PN: $PA } = require($S);
+                  ...
+              - pattern-inside: |-
+                  const $PA = require($S).$PN;
+                  ...
+              - pattern-inside: |-
+                  let $PA = require($S).$PN;
+                  ...
+              - pattern-inside: |-
+                  var $PA = require($S).$PN;
+                  ...
+              - patterns:
+                - pattern-inside: |-
+                    const { $PN: $PA } = $M;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    let { $PN: $PA } = $M;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    var { $PN: $PA } = $M;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    const $PA = $M.$PN;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    let $PA = $M.$PN;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    var $PA = $M.$PN;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+            - metavariable-regex:
+                metavariable: $S
+                regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:BlockList)$
+    - pattern-either:
+      - pattern-inside: |-
+          import { $PN as $PA } from $S;
+          ...
+      - pattern-inside: |-
+          const { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          let { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          var { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          const $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          let $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          var $PA = require($S).$PN;
+          ...
+      - patterns:
+        - pattern-inside: |-
+            const { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            const $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:BlockList)$
+  - patterns:
+    - pattern: new $PA(...).check(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import { $PN as $PA } from $S;
+          ...
+      - pattern-inside: |-
+          const { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          let { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          var { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          const $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          let $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          var $PA = require($S).$PN;
+          ...
+      - patterns:
+        - pattern-inside: |-
+            const { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            const $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:BlockList)$
+- id: poi-javascript-sanitizer-allowlist--net-isIP
+  message: 'sanitizer/allowlist: net.isIP'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net.isIP
+    pkg: net
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: 'a strict-grammar check of an address string: 0 unless it is an IPv4 or IPv6 address (classification:
+      allowlist, "a strict grammar"); unlike net.ParseIP (go.yaml L1441, excluded as a parser) it returns
+      no parsed value'
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: isIP(...)
+    - pattern-inside: |-
+        import { isIP } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { isIP as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { isIP: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { isIP: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { isIP: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).isIP;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).isIP;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).isIP;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { isIP: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { isIP: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { isIP: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.isIP;
+          ...
+      - pattern-inside: |-
+          let $F = $M.isIP;
+          ...
+      - pattern-inside: |-
+          var $F = $M.isIP;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $M.isIP(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: require($S).isIP(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+- id: poi-javascript-sanitizer-allowlist--net-isIPv4
+  message: 'sanitizer/allowlist: net.isIPv4'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net.isIPv4
+    pkg: net
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: 'a strict-grammar check of an address string: 0 unless it is an IPv4 or IPv6 address (classification:
+      allowlist, "a strict grammar"); unlike net.ParseIP (go.yaml L1441, excluded as a parser) it returns
+      no parsed value'
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: isIPv4(...)
+    - pattern-inside: |-
+        import { isIPv4 } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { isIPv4 as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { isIPv4: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { isIPv4: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { isIPv4: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).isIPv4;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).isIPv4;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).isIPv4;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { isIPv4: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { isIPv4: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { isIPv4: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.isIPv4;
+          ...
+      - pattern-inside: |-
+          let $F = $M.isIPv4;
+          ...
+      - pattern-inside: |-
+          var $F = $M.isIPv4;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $M.isIPv4(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: require($S).isIPv4(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+- id: poi-javascript-sanitizer-allowlist--net-isIPv6
+  message: 'sanitizer/allowlist: net.isIPv6'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: allowlist
+    api: net.isIPv6
+    pkg: net
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: 'a strict-grammar check of an address string: 0 unless it is an IPv4 or IPv6 address (classification:
+      allowlist, "a strict grammar"); unlike net.ParseIP (go.yaml L1441, excluded as a parser) it returns
+      no parsed value'
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: isIPv6(...)
+    - pattern-inside: |-
+        import { isIPv6 } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { isIPv6 as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { isIPv6: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { isIPv6: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { isIPv6: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).isIPv6;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).isIPv6;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).isIPv6;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { isIPv6: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { isIPv6: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { isIPv6: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.isIPv6;
+          ...
+      - pattern-inside: |-
+          let $F = $M.isIPv6;
+          ...
+      - pattern-inside: |-
+          var $F = $M.isIPv6;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: $M.isIPv6(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+  - patterns:
+    - pattern: require($S).isIPv6(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:net))['"`]?$
+- id: poi-javascript-sanitizer-path-normalize--path-basename
+  message: 'sanitizer/path-normalize: path.basename'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: path.basename
+    pkg: path
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: 'the final component: strips directories — a common traversal mitigation (filepath.Base, go.yaml
+      L995; posixpath.basename, python.yaml L1654)'
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: basename(...)
+    - pattern-inside: |-
+        import { basename } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { basename as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { basename: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { basename: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { basename: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).basename;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).basename;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).basename;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { basename: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { basename: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { basename: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.basename;
+          ...
+      - pattern-inside: |-
+          let $F = $M.basename;
+          ...
+      - pattern-inside: |-
+          var $F = $M.basename;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $M.basename(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: require($S).basename(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: posix.basename(...)
+    - pattern-inside: |-
+        import { posix } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.basename(...)
+    - pattern-inside: |-
+        import { posix as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.basename(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { posix: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { posix: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { posix: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).posix;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).posix;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).posix;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.basename(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { posix: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { posix: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { posix: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.posix;
+          ...
+      - pattern-inside: |-
+          let $F = $M.posix;
+          ...
+      - pattern-inside: |-
+          var $F = $M.posix;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $M.posix.basename(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: require($S).posix.basename(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: win32.basename(...)
+    - pattern-inside: |-
+        import { win32 } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.basename(...)
+    - pattern-inside: |-
+        import { win32 as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.basename(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { win32: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { win32: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { win32: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).win32;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).win32;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).win32;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.basename(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { win32: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { win32: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { win32: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.win32;
+          ...
+      - pattern-inside: |-
+          let $F = $M.win32;
+          ...
+      - pattern-inside: |-
+          var $F = $M.win32;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $M.win32.basename(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: require($S).win32.basename(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: basename(...)
+    - pattern-inside: |-
+        import { basename } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { basename as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { basename: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { basename: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { basename: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).basename;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).basename;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).basename;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { basename: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { basename: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { basename: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.basename;
+          ...
+      - pattern-inside: |-
+          let $F = $M.basename;
+          ...
+      - pattern-inside: |-
+          var $F = $M.basename;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $M.basename(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: require($S).basename(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: basename(...)
+    - pattern-inside: |-
+        import { basename } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { basename as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { basename: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { basename: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { basename: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).basename;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).basename;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).basename;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { basename: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { basename: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { basename: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.basename;
+          ...
+      - pattern-inside: |-
+          let $F = $M.basename;
+          ...
+      - pattern-inside: |-
+          var $F = $M.basename;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $M.basename(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: require($S).basename(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+- id: poi-javascript-sanitizer-path-normalize--path-normalize
+  message: 'sanitizer/path-normalize: path.normalize'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: path.normalize
+    pkg: path
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: removes `.` and `name/..` lexically; does NOT confine — `..` survives at the front of a relative
+      path (filepath.Clean, go.yaml L996; posixpath.normpath, python.yaml L1658)
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: normalize(...)
+    - pattern-inside: |-
+        import { normalize } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { normalize as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { normalize: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { normalize: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { normalize: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).normalize;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).normalize;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).normalize;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { normalize: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { normalize: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { normalize: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.normalize;
+          ...
+      - pattern-inside: |-
+          let $F = $M.normalize;
+          ...
+      - pattern-inside: |-
+          var $F = $M.normalize;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $M.normalize(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: require($S).normalize(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: posix.normalize(...)
+    - pattern-inside: |-
+        import { posix } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.normalize(...)
+    - pattern-inside: |-
+        import { posix as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.normalize(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { posix: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { posix: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { posix: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).posix;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).posix;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).posix;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.normalize(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { posix: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { posix: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { posix: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.posix;
+          ...
+      - pattern-inside: |-
+          let $F = $M.posix;
+          ...
+      - pattern-inside: |-
+          var $F = $M.posix;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $M.posix.normalize(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: require($S).posix.normalize(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: win32.normalize(...)
+    - pattern-inside: |-
+        import { win32 } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.normalize(...)
+    - pattern-inside: |-
+        import { win32 as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.normalize(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { win32: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { win32: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { win32: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).win32;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).win32;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).win32;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.normalize(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { win32: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { win32: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { win32: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.win32;
+          ...
+      - pattern-inside: |-
+          let $F = $M.win32;
+          ...
+      - pattern-inside: |-
+          var $F = $M.win32;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $M.win32.normalize(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: require($S).win32.normalize(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: normalize(...)
+    - pattern-inside: |-
+        import { normalize } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { normalize as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { normalize: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { normalize: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { normalize: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).normalize;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).normalize;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).normalize;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { normalize: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { normalize: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { normalize: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.normalize;
+          ...
+      - pattern-inside: |-
+          let $F = $M.normalize;
+          ...
+      - pattern-inside: |-
+          var $F = $M.normalize;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $M.normalize(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: require($S).normalize(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: normalize(...)
+    - pattern-inside: |-
+        import { normalize } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { normalize as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { normalize: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { normalize: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { normalize: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).normalize;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).normalize;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).normalize;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { normalize: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { normalize: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { normalize: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.normalize;
+          ...
+      - pattern-inside: |-
+          let $F = $M.normalize;
+          ...
+      - pattern-inside: |-
+          var $F = $M.normalize;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $M.normalize(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: require($S).normalize(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+- id: poi-javascript-sanitizer-path-normalize--path-relative
+  message: 'sanitizer/path-normalize: path.relative'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: path.relative
+    pkg: path
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    - 1
+    note: 'containment check idiom: relative(base, p) then reject a `..` prefix or an absolute result
+      (filepath.Rel, go.yaml L1003; posixpath.relpath, python.yaml L1660)'
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: relative(...)
+    - pattern-inside: |-
+        import { relative } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { relative as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { relative: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { relative: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { relative: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).relative;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).relative;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).relative;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { relative: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { relative: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { relative: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.relative;
+          ...
+      - pattern-inside: |-
+          let $F = $M.relative;
+          ...
+      - pattern-inside: |-
+          var $F = $M.relative;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $M.relative(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: require($S).relative(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: posix.relative(...)
+    - pattern-inside: |-
+        import { posix } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.relative(...)
+    - pattern-inside: |-
+        import { posix as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.relative(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { posix: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { posix: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { posix: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).posix;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).posix;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).posix;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.relative(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { posix: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { posix: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { posix: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.posix;
+          ...
+      - pattern-inside: |-
+          let $F = $M.posix;
+          ...
+      - pattern-inside: |-
+          var $F = $M.posix;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $M.posix.relative(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: require($S).posix.relative(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: win32.relative(...)
+    - pattern-inside: |-
+        import { win32 } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.relative(...)
+    - pattern-inside: |-
+        import { win32 as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.relative(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { win32: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { win32: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { win32: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).win32;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).win32;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).win32;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.relative(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { win32: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { win32: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { win32: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.win32;
+          ...
+      - pattern-inside: |-
+          let $F = $M.win32;
+          ...
+      - pattern-inside: |-
+          var $F = $M.win32;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $M.win32.relative(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: require($S).win32.relative(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: relative(...)
+    - pattern-inside: |-
+        import { relative } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { relative as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { relative: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { relative: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { relative: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).relative;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).relative;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).relative;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { relative: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { relative: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { relative: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.relative;
+          ...
+      - pattern-inside: |-
+          let $F = $M.relative;
+          ...
+      - pattern-inside: |-
+          var $F = $M.relative;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $M.relative(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: require($S).relative(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: relative(...)
+    - pattern-inside: |-
+        import { relative } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { relative as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { relative: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { relative: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { relative: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).relative;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).relative;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).relative;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { relative: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { relative: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { relative: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.relative;
+          ...
+      - pattern-inside: |-
+          let $F = $M.relative;
+          ...
+      - pattern-inside: |-
+          var $F = $M.relative;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $M.relative(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: require($S).relative(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+- id: poi-javascript-sanitizer-path-normalize--path-resolve
+  message: 'sanitizer/path-normalize: path.resolve'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: path-normalize
+    api: path.resolve
+    pkg: path
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: 'the result is absolute and normalized: the first step of the containment check resolve-then-startsWith;
+      does NOT confine (filepath.Abs, go.yaml L994; posixpath.abspath, python.yaml L1653)'
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: resolve(...)
+    - pattern-inside: |-
+        import { resolve } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { resolve as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { resolve: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { resolve: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { resolve: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).resolve;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).resolve;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).resolve;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { resolve: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { resolve: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { resolve: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.resolve;
+          ...
+      - pattern-inside: |-
+          let $F = $M.resolve;
+          ...
+      - pattern-inside: |-
+          var $F = $M.resolve;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $M.resolve(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: require($S).resolve(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: posix.resolve(...)
+    - pattern-inside: |-
+        import { posix } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.resolve(...)
+    - pattern-inside: |-
+        import { posix as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.resolve(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { posix: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { posix: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { posix: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).posix;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).posix;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).posix;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.resolve(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { posix: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { posix: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { posix: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.posix;
+          ...
+      - pattern-inside: |-
+          let $F = $M.posix;
+          ...
+      - pattern-inside: |-
+          var $F = $M.posix;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $M.posix.resolve(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: require($S).posix.resolve(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: win32.resolve(...)
+    - pattern-inside: |-
+        import { win32 } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.resolve(...)
+    - pattern-inside: |-
+        import { win32 as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.resolve(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { win32: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { win32: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { win32: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).win32;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).win32;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).win32;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $F.resolve(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { win32: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { win32: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { win32: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.win32;
+          ...
+      - pattern-inside: |-
+          let $F = $M.win32;
+          ...
+      - pattern-inside: |-
+          var $F = $M.win32;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: $M.win32.resolve(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: require($S).win32.resolve(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path))['"`]?$
+  - patterns:
+    - pattern: resolve(...)
+    - pattern-inside: |-
+        import { resolve } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { resolve as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { resolve: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { resolve: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { resolve: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).resolve;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).resolve;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).resolve;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { resolve: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { resolve: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { resolve: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.resolve;
+          ...
+      - pattern-inside: |-
+          let $F = $M.resolve;
+          ...
+      - pattern-inside: |-
+          var $F = $M.resolve;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: $M.resolve(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: require($S).resolve(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/posix))['"`]?$
+  - patterns:
+    - pattern: resolve(...)
+    - pattern-inside: |-
+        import { resolve } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { resolve as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { resolve: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { resolve: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { resolve: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).resolve;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).resolve;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).resolve;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { resolve: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { resolve: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { resolve: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.resolve;
+          ...
+      - pattern-inside: |-
+          let $F = $M.resolve;
+          ...
+      - pattern-inside: |-
+          var $F = $M.resolve;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: $M.resolve(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+  - patterns:
+    - pattern: require($S).resolve(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:path/win32))['"`]?$
+- id: poi-javascript-sanitizer-encode-url--querystring-encode
+  message: 'sanitizer/encode-url: querystring.encode'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: querystring.encode
+    pkg: querystring
+    symbol_kind: variable
+    since: node22
+    args:
+    - 0
+    note: the alias of stringify (net/url.Values.Encode, go.yaml L908; urllib.parse.urlencode, python.yaml
+      L2294)
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: encode(...)
+    - pattern-inside: |-
+        import { encode } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { encode as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { encode: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { encode: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { encode: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).encode;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).encode;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).encode;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { encode: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { encode: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { encode: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.encode;
+          ...
+      - pattern-inside: |-
+          let $F = $M.encode;
+          ...
+      - pattern-inside: |-
+          var $F = $M.encode;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: $M.encode(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: require($S).encode(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+- id: poi-javascript-sanitizer-encode-url--querystring-escape
+  message: 'sanitizer/encode-url: querystring.escape'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: querystring.escape
+    pkg: querystring
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: percent-encodes one query component (net/url.QueryEscape, go.yaml L903; urllib.parse.quote_plus,
+      python.yaml L2290)
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: escape(...)
+    - pattern-inside: |-
+        import { escape } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { escape as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { escape: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { escape: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { escape: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).escape;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).escape;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).escape;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { escape: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { escape: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { escape: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.escape;
+          ...
+      - pattern-inside: |-
+          let $F = $M.escape;
+          ...
+      - pattern-inside: |-
+          var $F = $M.escape;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: $M.escape(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: require($S).escape(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+- id: poi-javascript-sanitizer-encode-url--querystring-stringify
+  message: 'sanitizer/encode-url: querystring.stringify'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: querystring.stringify
+    pkg: querystring
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: encodes an object as a query string, each key and value escaped (net/url.Values.Encode, go.yaml
+      L908; urllib.parse.urlencode, python.yaml L2294); also querystring.encode
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: stringify(...)
+    - pattern-inside: |-
+        import { stringify } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { stringify as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { stringify: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { stringify: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { stringify: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).stringify;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).stringify;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).stringify;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { stringify: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { stringify: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { stringify: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.stringify;
+          ...
+      - pattern-inside: |-
+          let $F = $M.stringify;
+          ...
+      - pattern-inside: |-
+          var $F = $M.stringify;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: $M.stringify(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+  - patterns:
+    - pattern: require($S).stringify(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:querystring))['"`]?$
+- id: poi-javascript-sanitizer-encode-url--url-URLSearchParams-toString
+  message: 'sanitizer/encode-url: url.URLSearchParams.toString'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: url.URLSearchParams.toString
+    pkg: url
+    symbol_kind: method
+    since: node22
+    note: 'serializes the parameters as an application/x-www-form-urlencoded query string, each name and
+      value escaped (net/url.Values.Encode, go.yaml L908; urllib.parse.urlencode, python.yaml L2294);
+      via ctor and typed only: `.toString(` is a generic name'
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: URLSearchParams.toString(...)
+    - pattern-inside: |-
+        import { URLSearchParams } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+  - patterns:
+    - pattern: $F.toString(...)
+    - pattern-inside: |-
+        import { URLSearchParams as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+  - patterns:
+    - pattern: $F.toString(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { URLSearchParams: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { URLSearchParams: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { URLSearchParams: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).URLSearchParams;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).URLSearchParams;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).URLSearchParams;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+  - patterns:
+    - pattern: $F.toString(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { URLSearchParams: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { URLSearchParams: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { URLSearchParams: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.URLSearchParams;
+          ...
+      - pattern-inside: |-
+          let $F = $M.URLSearchParams;
+          ...
+      - pattern-inside: |-
+          var $F = $M.URLSearchParams;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+  - patterns:
+    - pattern: $M.URLSearchParams.toString(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+  - patterns:
+    - pattern: require($S).URLSearchParams.toString(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+  - pattern: URLSearchParams.toString(...)
+  - pattern: globalThis.URLSearchParams.toString(...)
+  - pattern: '($X: URLSearchParams).toString(...)'
+  - patterns:
+    - pattern: '($X: $TQ.URLSearchParams).toString(...)'
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $TQ from $S;
+          ...
+      - pattern-inside: |-
+          import $TQ from $S;
+          ...
+      - pattern-inside: |-
+          $TQ = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+  - patterns:
+    - pattern: '($X: URLSearchParams).toString(...)'
+    - pattern-inside: |-
+        import { URLSearchParams } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+  - patterns:
+    - pattern: '($X: $TY).toString(...)'
+    - pattern-inside: |-
+        import { URLSearchParams as $TY } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+  - patterns:
+    - pattern: $V.toString(...)
+    - pattern-inside: |-
+        $V = new $M.$PN(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = new $M.$PN(...);
+                ...
+            - pattern-either:
+              - pattern-inside: |-
+                  import * as $M from $S;
+                  ...
+              - pattern-inside: |-
+                  import $M from $S;
+                  ...
+              - pattern-inside: |-
+                  $M = require($S);
+                  ...
+            - metavariable-regex:
+                metavariable: $S
+                regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:URLSearchParams)$
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URLSearchParams)$
+  - patterns:
+    - pattern: new $M.$PN(...).toString(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URLSearchParams)$
+  - patterns:
+    - pattern: $V.toString(...)
+    - pattern-inside: |-
+        $V = new $PN(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = new $PN(...);
+                ...
+            - pattern-inside: |-
+                import { $PN } from $S;
+                ...
+            - metavariable-regex:
+                metavariable: $S
+                regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:URLSearchParams)$
+    - pattern-inside: |-
+        import { $PN } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URLSearchParams)$
+  - patterns:
+    - pattern: new $PN(...).toString(...)
+    - pattern-inside: |-
+        import { $PN } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URLSearchParams)$
+  - patterns:
+    - pattern: $V.toString(...)
+    - pattern-inside: |-
+        $V = new $PA(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = new $PA(...);
+                ...
+            - pattern-either:
+              - pattern-inside: |-
+                  import { $PN as $PA } from $S;
+                  ...
+              - pattern-inside: |-
+                  const { $PN: $PA } = require($S);
+                  ...
+              - pattern-inside: |-
+                  let { $PN: $PA } = require($S);
+                  ...
+              - pattern-inside: |-
+                  var { $PN: $PA } = require($S);
+                  ...
+              - pattern-inside: |-
+                  const $PA = require($S).$PN;
+                  ...
+              - pattern-inside: |-
+                  let $PA = require($S).$PN;
+                  ...
+              - pattern-inside: |-
+                  var $PA = require($S).$PN;
+                  ...
+              - patterns:
+                - pattern-inside: |-
+                    const { $PN: $PA } = $M;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    let { $PN: $PA } = $M;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    var { $PN: $PA } = $M;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    const $PA = $M.$PN;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    let $PA = $M.$PN;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    var $PA = $M.$PN;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+            - metavariable-regex:
+                metavariable: $S
+                regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:URLSearchParams)$
+    - pattern-either:
+      - pattern-inside: |-
+          import { $PN as $PA } from $S;
+          ...
+      - pattern-inside: |-
+          const { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          let { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          var { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          const $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          let $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          var $PA = require($S).$PN;
+          ...
+      - patterns:
+        - pattern-inside: |-
+            const { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            const $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URLSearchParams)$
+  - patterns:
+    - pattern: new $PA(...).toString(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import { $PN as $PA } from $S;
+          ...
+      - pattern-inside: |-
+          const { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          let { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          var { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          const $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          let $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          var $PA = require($S).$PN;
+          ...
+      - patterns:
+        - pattern-inside: |-
+            const { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            const $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URLSearchParams)$
+  - patterns:
+    - pattern: $V.toString(...)
+    - pattern-inside: |-
+        $V = new $PN(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = new $PN(...);
+                ...
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:URLSearchParams)$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URLSearchParams)$
+  - patterns:
+    - pattern: new $PN(...).toString(...)
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URLSearchParams)$
+  - patterns:
+    - pattern: $V.$HP.toString(...)
+    - pattern-inside: |-
+        $V = new $M.$PN(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = new $M.$PN(...);
+                ...
+            - pattern-either:
+              - pattern-inside: |-
+                  import * as $M from $S;
+                  ...
+              - pattern-inside: |-
+                  import $M from $S;
+                  ...
+              - pattern-inside: |-
+                  $M = require($S);
+                  ...
+            - metavariable-regex:
+                metavariable: $S
+                regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:URL|URLSearchParams)$
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URL|URLSearchParams)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: new $M.$PN(...).$HP.toString(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URL|URLSearchParams)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: $V.$HP.toString(...)
+    - pattern-inside: |-
+        $V = new $PN(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = new $PN(...);
+                ...
+            - pattern-inside: |-
+                import { $PN } from $S;
+                ...
+            - metavariable-regex:
+                metavariable: $S
+                regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:URL|URLSearchParams)$
+    - pattern-inside: |-
+        import { $PN } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URL|URLSearchParams)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: new $PN(...).$HP.toString(...)
+    - pattern-inside: |-
+        import { $PN } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URL|URLSearchParams)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: $V.$HP.toString(...)
+    - pattern-inside: |-
+        $V = new $PA(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = new $PA(...);
+                ...
+            - pattern-either:
+              - pattern-inside: |-
+                  import { $PN as $PA } from $S;
+                  ...
+              - pattern-inside: |-
+                  const { $PN: $PA } = require($S);
+                  ...
+              - pattern-inside: |-
+                  let { $PN: $PA } = require($S);
+                  ...
+              - pattern-inside: |-
+                  var { $PN: $PA } = require($S);
+                  ...
+              - pattern-inside: |-
+                  const $PA = require($S).$PN;
+                  ...
+              - pattern-inside: |-
+                  let $PA = require($S).$PN;
+                  ...
+              - pattern-inside: |-
+                  var $PA = require($S).$PN;
+                  ...
+              - patterns:
+                - pattern-inside: |-
+                    const { $PN: $PA } = $M;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    let { $PN: $PA } = $M;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    var { $PN: $PA } = $M;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    const $PA = $M.$PN;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    let $PA = $M.$PN;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    var $PA = $M.$PN;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+            - metavariable-regex:
+                metavariable: $S
+                regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:URL|URLSearchParams)$
+    - pattern-either:
+      - pattern-inside: |-
+          import { $PN as $PA } from $S;
+          ...
+      - pattern-inside: |-
+          const { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          let { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          var { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          const $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          let $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          var $PA = require($S).$PN;
+          ...
+      - patterns:
+        - pattern-inside: |-
+            const { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            const $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URL|URLSearchParams)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: new $PA(...).$HP.toString(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import { $PN as $PA } from $S;
+          ...
+      - pattern-inside: |-
+          const { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          let { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          var { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          const $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          let $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          var $PA = require($S).$PN;
+          ...
+      - patterns:
+        - pattern-inside: |-
+            const { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            const $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URL|URLSearchParams)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: $V.$HP.toString(...)
+    - pattern-inside: |-
+        $V = $M.$PN(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = $M.$PN(...);
+                ...
+            - pattern-either:
+              - pattern-inside: |-
+                  import * as $M from $S;
+                  ...
+              - pattern-inside: |-
+                  import $M from $S;
+                  ...
+              - pattern-inside: |-
+                  $M = require($S);
+                  ...
+            - metavariable-regex:
+                metavariable: $S
+                regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:pathToFileURL)$
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:pathToFileURL)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: $M.$PN(...).$HP.toString(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:pathToFileURL)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: $V.$HP.toString(...)
+    - pattern-inside: |-
+        $V = $PN(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = $PN(...);
+                ...
+            - pattern-inside: |-
+                import { $PN } from $S;
+                ...
+            - metavariable-regex:
+                metavariable: $S
+                regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:pathToFileURL)$
+    - pattern-inside: |-
+        import { $PN } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:pathToFileURL)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: $PN(...).$HP.toString(...)
+    - pattern-inside: |-
+        import { $PN } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:pathToFileURL)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: $V.$HP.toString(...)
+    - pattern-inside: |-
+        $V = $PA(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = $PA(...);
+                ...
+            - pattern-either:
+              - pattern-inside: |-
+                  import { $PN as $PA } from $S;
+                  ...
+              - pattern-inside: |-
+                  const { $PN: $PA } = require($S);
+                  ...
+              - pattern-inside: |-
+                  let { $PN: $PA } = require($S);
+                  ...
+              - pattern-inside: |-
+                  var { $PN: $PA } = require($S);
+                  ...
+              - pattern-inside: |-
+                  const $PA = require($S).$PN;
+                  ...
+              - pattern-inside: |-
+                  let $PA = require($S).$PN;
+                  ...
+              - pattern-inside: |-
+                  var $PA = require($S).$PN;
+                  ...
+              - patterns:
+                - pattern-inside: |-
+                    const { $PN: $PA } = $M;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    let { $PN: $PA } = $M;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    var { $PN: $PA } = $M;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    const $PA = $M.$PN;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    let $PA = $M.$PN;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+              - patterns:
+                - pattern-inside: |-
+                    var $PA = $M.$PN;
+                    ...
+                - pattern-either:
+                  - pattern-inside: |-
+                      import * as $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      import $M from $S;
+                      ...
+                  - pattern-inside: |-
+                      $M = require($S);
+                      ...
+            - metavariable-regex:
+                metavariable: $S
+                regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:pathToFileURL)$
+    - pattern-either:
+      - pattern-inside: |-
+          import { $PN as $PA } from $S;
+          ...
+      - pattern-inside: |-
+          const { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          let { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          var { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          const $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          let $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          var $PA = require($S).$PN;
+          ...
+      - patterns:
+        - pattern-inside: |-
+            const { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            const $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:pathToFileURL)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: $PA(...).$HP.toString(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import { $PN as $PA } from $S;
+          ...
+      - pattern-inside: |-
+          const { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          let { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          var { $PN: $PA } = require($S);
+          ...
+      - pattern-inside: |-
+          const $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          let $PA = require($S).$PN;
+          ...
+      - pattern-inside: |-
+          var $PA = require($S).$PN;
+          ...
+      - patterns:
+        - pattern-inside: |-
+            const { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var { $PN: $PA } = $M;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            const $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            let $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+      - patterns:
+        - pattern-inside: |-
+            var $PA = $M.$PN;
+            ...
+        - pattern-either:
+          - pattern-inside: |-
+              import * as $M from $S;
+              ...
+          - pattern-inside: |-
+              import $M from $S;
+              ...
+          - pattern-inside: |-
+              $M = require($S);
+              ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:pathToFileURL)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: $V.$HP.toString(...)
+    - pattern-inside: |-
+        $V = require($S).$PN(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = require($S).$PN(...);
+                ...
+            - metavariable-regex:
+                metavariable: $S
+                regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:pathToFileURL)$
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:pathToFileURL)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: require($S).$PN(...).$HP.toString(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:pathToFileURL)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: $V.$HP.toString(...)
+    - pattern-inside: |-
+        $V = new $PN(...);
+        ...
+    - pattern-not-inside:
+        patterns:
+        - pattern: |-
+            $V = $VY;
+            ...
+        - pattern-not:
+            patterns:
+            - pattern: |-
+                $V = new $PN(...);
+                ...
+            - metavariable-regex:
+                metavariable: $PN
+                regex: ^(?:URL|URLSearchParams)$
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URL|URLSearchParams)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+  - patterns:
+    - pattern: new $PN(...).$HP.toString(...)
+    - metavariable-regex:
+        metavariable: $PN
+        regex: ^(?:URL|URLSearchParams)$
+    - metavariable-regex:
+        metavariable: $HP
+        regex: ^(?:URLSearchParams|prototype|searchParams)$
+- id: poi-javascript-sanitizer-encode-url--url-pathToFileURL
+  message: 'sanitizer/encode-url: url.pathToFileURL'
+  languages:
+  - typescript
+  - javascript
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sanitizer
+    facet: encode-url
+    api: url.pathToFileURL
+    pkg: url
+    symbol_kind: function
+    since: node22
+    args:
+    - 0
+    note: 'percent-encodes a filesystem path into a file: URL (urllib.request.pathname2url, python.yaml
+      L2320; net/url.PathEscape, go.yaml L901)'
+    map: maps/javascript.yaml
+  pattern-either:
+  - patterns:
+    - pattern: pathToFileURL(...)
+    - pattern-inside: |-
+        import { pathToFileURL } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-inside: |-
+        import { pathToFileURL as $F } from $S;
+        ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          const { pathToFileURL: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          let { pathToFileURL: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          var { pathToFileURL: $F } = require($S);
+          ...
+      - pattern-inside: |-
+          const $F = require($S).pathToFileURL;
+          ...
+      - pattern-inside: |-
+          let $F = require($S).pathToFileURL;
+          ...
+      - pattern-inside: |-
+          var $F = require($S).pathToFileURL;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+  - patterns:
+    - pattern: $F(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - pattern-either:
+      - pattern-inside: |-
+          const { pathToFileURL: $F } = $M;
+          ...
+      - pattern-inside: |-
+          let { pathToFileURL: $F } = $M;
+          ...
+      - pattern-inside: |-
+          var { pathToFileURL: $F } = $M;
+          ...
+      - pattern-inside: |-
+          const $F = $M.pathToFileURL;
+          ...
+      - pattern-inside: |-
+          let $F = $M.pathToFileURL;
+          ...
+      - pattern-inside: |-
+          var $F = $M.pathToFileURL;
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+  - patterns:
+    - pattern: $M.pathToFileURL(...)
+    - pattern-either:
+      - pattern-inside: |-
+          import * as $M from $S;
+          ...
+      - pattern-inside: |-
+          import $M from $S;
+          ...
+      - pattern-inside: |-
+          $M = require($S);
+          ...
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$
+  - patterns:
+    - pattern: require($S).pathToFileURL(...)
+    - metavariable-regex:
+        metavariable: $S
+        regex: ^['"`]?(?:(?:node:)?(?:url))['"`]?$

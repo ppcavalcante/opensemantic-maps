@@ -1,0 +1,24 @@
+generate rc=0
+check rc=2
+Ran 174 tests in 21.790s
+OK (skipped=90)
+  FAIL python/poi-source  poi-source.py
+--- passed=69 failed=1 no-fixture=0 ---
+regress rc=0
+== pip
+    1344 findings, 0 errors
+    map      TOTAL oracle sites 1339, found 1236 -> recall 92.3%; points 1364, over-match 99 -> precision 92.7%; function values (invisible to patterns) 16; counted any=740 unchecked=0 not-in-surface=0 shadowed=0 removed-module=17 dunder=64 private-name=12 ambiguous=0 refused-path=0
+19 functions (source-sink; 531 functions with points)
+== borg
+    1461 findings, 0 errors
+    map      TOTAL oracle sites 1358, found 1273 -> recall 93.7%; points 1467, over-match 165 -> precision 88.8%; function values (invisible to patterns) 6; counted any=2743 unchecked=0 not-in-surface=0 shadowed=0 removed-module=0 dunder=37 private-name=2 ambiguous=0 refused-path=0
+34 functions (source-sink; 498 functions with points)
+pip compose: 19 functions (source-sink; 531 functions with points)
+pip engine errors: 0
+borg compose: 34 functions (source-sink; 498 functions with points)
+borg engine errors: 0
+pip wheel.py:274 pathlib.Path.copy points:
+["poi-python-sink-file-read--pathlib-Path-copy","pathlib.Path.copy","console = console.copy()"]
+["poi-python-sink-file-write--pathlib-Path-copy","pathlib.Path.copy","console = console.copy()"]
+pip timed scan:     1344 findings, 0 errors real 57.25 
+borg timed scan:     1461 findings, 0 errors real 80.47 

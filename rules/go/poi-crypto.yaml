@@ -1,0 +1,6882 @@
+# GENERATED from maps/go.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-crypto-cipher--crypto-Decrypter-Decrypt
+  message: 'crypto/cipher: crypto.Decrypter.Decrypt'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto.Decrypter.Decrypt
+    pkg: crypto
+    symbol_kind: imethod
+    since: go1.5
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *crypto.Decrypter).Decrypt(...)'
+    - pattern: '($X : crypto.Decrypter).Decrypt(...)'
+  - pattern-inside: |
+      import "crypto"
+      ...
+- id: poi-go-crypto-hash--crypto-Hash-New
+  message: 'crypto/hash: crypto.Hash.New'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto.Hash.New
+    pkg: crypto
+    symbol_kind: method
+    since: go1
+    note: 'hash chosen by value: crypto.MD5.New() is as weak as md5.New()'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *crypto.Hash).New(...)'
+    - pattern: '($X : crypto.Hash).New(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *crypto.Hash).HashFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *crypto.Hash).HashFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *crypto.Hash).HashFunc(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *ed25519.Options).HashFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *ed25519.Options).HashFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *ed25519.Options).HashFunc(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *rsa.PSSOptions).HashFunc(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *rsa.PSSOptions).HashFunc(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *rsa.PSSOptions).HashFunc(...)
+            ...
+      - pattern: $X.New(...)
+    - pattern: '($Y : *crypto.Hash).HashFunc(...).New(...)'
+    - pattern: '($Y : *crypto.Hash).HashFunc(...).$M1(...).New(...)'
+    - pattern: '($Y : *crypto.Hash).HashFunc(...).$M1(...).$M2(...).New(...)'
+    - pattern: '($Y : *ed25519.Options).HashFunc(...).New(...)'
+    - pattern: '($Y : *ed25519.Options).HashFunc(...).$M1(...).New(...)'
+    - pattern: '($Y : *ed25519.Options).HashFunc(...).$M1(...).$M2(...).New(...)'
+    - pattern: '($Y : *rsa.PSSOptions).HashFunc(...).New(...)'
+    - pattern: '($Y : *rsa.PSSOptions).HashFunc(...).$M1(...).New(...)'
+    - pattern: '($Y : *rsa.PSSOptions).HashFunc(...).$M1(...).$M2(...).New(...)'
+  - pattern-inside: |
+      import "crypto"
+      ...
+- id: poi-go-crypto-signature--crypto-MessageSigner-SignMessage
+  message: 'crypto/signature: crypto.MessageSigner.SignMessage'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto.MessageSigner.SignMessage
+    pkg: crypto
+    symbol_kind: imethod
+    since: go1.25
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *crypto.MessageSigner).SignMessage(...)'
+    - pattern: '($X : crypto.MessageSigner).SignMessage(...)'
+  - pattern-inside: |
+      import "crypto"
+      ...
+- id: poi-go-crypto-signature--crypto-SignMessage
+  message: 'crypto/signature: crypto.SignMessage'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto.SignMessage
+    pkg: crypto
+    symbol_kind: func
+    since: go1.25
+    args:
+    - 2
+    map: maps/go.yaml
+  patterns:
+  - pattern: crypto.SignMessage(...)
+  - pattern-inside: |
+      import "crypto"
+      ...
+- id: poi-go-crypto-signature--crypto-Signer-Sign
+  message: 'crypto/signature: crypto.Signer.Sign'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto.Signer.Sign
+    pkg: crypto
+    symbol_kind: imethod
+    since: go1.4
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *crypto.Signer).Sign(...)'
+    - pattern: '($X : crypto.Signer).Sign(...)'
+  - pattern-inside: |
+      import "crypto"
+      ...
+- id: poi-go-crypto-cipher--crypto_aes-NewCipher
+  message: 'crypto/cipher: crypto/aes.NewCipher'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/aes.NewCipher
+    pkg: crypto/aes
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: the key; a raw Block used directly is ECB
+    map: maps/go.yaml
+  patterns:
+  - pattern: aes.NewCipher(...)
+  - pattern-inside: |
+      import "crypto/aes"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-AEAD-Open
+  message: 'crypto/cipher: crypto/cipher.AEAD.Open'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.AEAD.Open
+    pkg: crypto/cipher
+    symbol_kind: imethod
+    since: go1.2
+    args:
+    - 1
+    - 2
+    - 3
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *cipher.AEAD).Open(...)'
+    - pattern: '($X : cipher.AEAD).Open(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := cipher.NewGCM(...)
+            ...
+        - pattern-inside: |
+            $X, $E = cipher.NewGCM(...)
+            ...
+        - pattern-inside: |
+            $X, $E := cipher.NewGCMWithNonceSize(...)
+            ...
+        - pattern-inside: |
+            $X, $E = cipher.NewGCMWithNonceSize(...)
+            ...
+        - pattern-inside: |
+            $X, $E := cipher.NewGCMWithRandomNonce(...)
+            ...
+        - pattern-inside: |
+            $X, $E = cipher.NewGCMWithRandomNonce(...)
+            ...
+        - pattern-inside: |
+            $X, $E := cipher.NewGCMWithTagSize(...)
+            ...
+        - pattern-inside: |
+            $X, $E = cipher.NewGCMWithTagSize(...)
+            ...
+      - pattern: $X.Open(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-AEAD-Seal
+  message: 'crypto/cipher: crypto/cipher.AEAD.Seal'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.AEAD.Seal
+    pkg: crypto/cipher
+    symbol_kind: imethod
+    since: go1.2
+    args:
+    - 1
+    - 2
+    - 3
+    note: nonce reuse under one key breaks GCM
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *cipher.AEAD).Seal(...)'
+    - pattern: '($X : cipher.AEAD).Seal(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := cipher.NewGCM(...)
+            ...
+        - pattern-inside: |
+            $X, $E = cipher.NewGCM(...)
+            ...
+        - pattern-inside: |
+            $X, $E := cipher.NewGCMWithNonceSize(...)
+            ...
+        - pattern-inside: |
+            $X, $E = cipher.NewGCMWithNonceSize(...)
+            ...
+        - pattern-inside: |
+            $X, $E := cipher.NewGCMWithRandomNonce(...)
+            ...
+        - pattern-inside: |
+            $X, $E = cipher.NewGCMWithRandomNonce(...)
+            ...
+        - pattern-inside: |
+            $X, $E := cipher.NewGCMWithTagSize(...)
+            ...
+        - pattern-inside: |
+            $X, $E = cipher.NewGCMWithTagSize(...)
+            ...
+      - pattern: $X.Seal(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-Block-Decrypt
+  message: 'crypto/cipher: crypto/cipher.Block.Decrypt'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.Block.Decrypt
+    pkg: crypto/cipher
+    symbol_kind: imethod
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'a raw block operation: ECB if used on data directly'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *cipher.Block).Decrypt(...)'
+    - pattern: '($X : cipher.Block).Decrypt(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := aes.NewCipher(...)
+            ...
+        - pattern-inside: |
+            $X, $E = aes.NewCipher(...)
+            ...
+        - pattern-inside: |
+            $X, $E := des.NewCipher(...)
+            ...
+        - pattern-inside: |
+            $X, $E = des.NewCipher(...)
+            ...
+        - pattern-inside: |
+            $X, $E := des.NewTripleDESCipher(...)
+            ...
+        - pattern-inside: |
+            $X, $E = des.NewTripleDESCipher(...)
+            ...
+      - pattern: $X.Decrypt(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-Block-Encrypt
+  message: 'crypto/cipher: crypto/cipher.Block.Encrypt'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.Block.Encrypt
+    pkg: crypto/cipher
+    symbol_kind: imethod
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'a raw block operation: ECB if used on data directly'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *cipher.Block).Encrypt(...)'
+    - pattern: '($X : cipher.Block).Encrypt(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := aes.NewCipher(...)
+            ...
+        - pattern-inside: |
+            $X, $E = aes.NewCipher(...)
+            ...
+        - pattern-inside: |
+            $X, $E := des.NewCipher(...)
+            ...
+        - pattern-inside: |
+            $X, $E = des.NewCipher(...)
+            ...
+        - pattern-inside: |
+            $X, $E := des.NewTripleDESCipher(...)
+            ...
+        - pattern-inside: |
+            $X, $E = des.NewTripleDESCipher(...)
+            ...
+      - pattern: $X.Encrypt(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-BlockMode-CryptBlocks
+  message: 'crypto/cipher: crypto/cipher.BlockMode.CryptBlocks'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.BlockMode.CryptBlocks
+    pkg: crypto/cipher
+    symbol_kind: imethod
+    since: go1
+    args:
+    - 0
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *cipher.BlockMode).CryptBlocks(...)'
+    - pattern: '($X : cipher.BlockMode).CryptBlocks(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := cipher.NewCBCDecrypter(...)
+            ...
+        - pattern-inside: |
+            $X = cipher.NewCBCDecrypter(...)
+            ...
+        - pattern-inside: |
+            var $X = cipher.NewCBCDecrypter(...)
+            ...
+        - pattern-inside: |
+            $X := cipher.NewCBCEncrypter(...)
+            ...
+        - pattern-inside: |
+            $X = cipher.NewCBCEncrypter(...)
+            ...
+        - pattern-inside: |
+            var $X = cipher.NewCBCEncrypter(...)
+            ...
+      - pattern: $X.CryptBlocks(...)
+    - pattern: cipher.NewCBCDecrypter(...).CryptBlocks(...)
+    - pattern: cipher.NewCBCDecrypter(...).$M1(...).CryptBlocks(...)
+    - pattern: cipher.NewCBCDecrypter(...).$M1(...).$M2(...).CryptBlocks(...)
+    - pattern: cipher.NewCBCEncrypter(...).CryptBlocks(...)
+    - pattern: cipher.NewCBCEncrypter(...).$M1(...).CryptBlocks(...)
+    - pattern: cipher.NewCBCEncrypter(...).$M1(...).$M2(...).CryptBlocks(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-NewCBCDecrypter
+  message: 'crypto/cipher: crypto/cipher.NewCBCDecrypter'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.NewCBCDecrypter
+    pkg: crypto/cipher
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'unauthenticated: padding-oracle risk without a MAC'
+    map: maps/go.yaml
+  patterns:
+  - pattern: cipher.NewCBCDecrypter(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-NewCBCEncrypter
+  message: 'crypto/cipher: crypto/cipher.NewCBCEncrypter'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.NewCBCEncrypter
+    pkg: crypto/cipher
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: 'unauthenticated: padding-oracle risk without a MAC'
+    map: maps/go.yaml
+  patterns:
+  - pattern: cipher.NewCBCEncrypter(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-NewCFBDecrypter
+  message: 'crypto/cipher: crypto/cipher.NewCFBDecrypter'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.NewCFBDecrypter
+    pkg: crypto/cipher
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: deprecated, unauthenticated
+    map: maps/go.yaml
+  patterns:
+  - pattern: cipher.NewCFBDecrypter(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-NewCFBEncrypter
+  message: 'crypto/cipher: crypto/cipher.NewCFBEncrypter'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.NewCFBEncrypter
+    pkg: crypto/cipher
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: deprecated, unauthenticated
+    map: maps/go.yaml
+  patterns:
+  - pattern: cipher.NewCFBEncrypter(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-NewCTR
+  message: 'crypto/cipher: crypto/cipher.NewCTR'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.NewCTR
+    pkg: crypto/cipher
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: unauthenticated
+    map: maps/go.yaml
+  patterns:
+  - pattern: cipher.NewCTR(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-NewGCM
+  message: 'crypto/cipher: crypto/cipher.NewGCM'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.NewGCM
+    pkg: crypto/cipher
+    symbol_kind: func
+    since: go1.2
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: cipher.NewGCM(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-NewGCMWithNonceSize
+  message: 'crypto/cipher: crypto/cipher.NewGCMWithNonceSize'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.NewGCMWithNonceSize
+    pkg: crypto/cipher
+    symbol_kind: func
+    since: go1.5
+    args:
+    - 0
+    note: non-standard nonce size
+    map: maps/go.yaml
+  patterns:
+  - pattern: cipher.NewGCMWithNonceSize(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-NewGCMWithRandomNonce
+  message: 'crypto/cipher: crypto/cipher.NewGCMWithRandomNonce'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.NewGCMWithRandomNonce
+    pkg: crypto/cipher
+    symbol_kind: func
+    since: go1.24
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: cipher.NewGCMWithRandomNonce(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-NewGCMWithTagSize
+  message: 'crypto/cipher: crypto/cipher.NewGCMWithTagSize'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.NewGCMWithTagSize
+    pkg: crypto/cipher
+    symbol_kind: func
+    since: go1.11
+    args:
+    - 0
+    note: short tags weaken authentication
+    map: maps/go.yaml
+  patterns:
+  - pattern: cipher.NewGCMWithTagSize(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-NewOFB
+  message: 'crypto/cipher: crypto/cipher.NewOFB'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.NewOFB
+    pkg: crypto/cipher
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    note: deprecated, unauthenticated
+    map: maps/go.yaml
+  patterns:
+  - pattern: cipher.NewOFB(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_cipher-Stream-XORKeyStream
+  message: 'crypto/cipher: crypto/cipher.Stream.XORKeyStream'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/cipher.Stream.XORKeyStream
+    pkg: crypto/cipher
+    symbol_kind: imethod
+    since: go1
+    args:
+    - 0
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *cipher.Stream).XORKeyStream(...)'
+    - pattern: '($X : cipher.Stream).XORKeyStream(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := cipher.NewCFBDecrypter(...)
+            ...
+        - pattern-inside: |
+            $X = cipher.NewCFBDecrypter(...)
+            ...
+        - pattern-inside: |
+            var $X = cipher.NewCFBDecrypter(...)
+            ...
+        - pattern-inside: |
+            $X := cipher.NewCFBEncrypter(...)
+            ...
+        - pattern-inside: |
+            $X = cipher.NewCFBEncrypter(...)
+            ...
+        - pattern-inside: |
+            var $X = cipher.NewCFBEncrypter(...)
+            ...
+        - pattern-inside: |
+            $X := cipher.NewCTR(...)
+            ...
+        - pattern-inside: |
+            $X = cipher.NewCTR(...)
+            ...
+        - pattern-inside: |
+            var $X = cipher.NewCTR(...)
+            ...
+        - pattern-inside: |
+            $X := cipher.NewOFB(...)
+            ...
+        - pattern-inside: |
+            $X = cipher.NewOFB(...)
+            ...
+        - pattern-inside: |
+            var $X = cipher.NewOFB(...)
+            ...
+      - pattern: $X.XORKeyStream(...)
+    - pattern: cipher.NewCFBDecrypter(...).XORKeyStream(...)
+    - pattern: cipher.NewCFBDecrypter(...).$M1(...).XORKeyStream(...)
+    - pattern: cipher.NewCFBDecrypter(...).$M1(...).$M2(...).XORKeyStream(...)
+    - pattern: cipher.NewCFBEncrypter(...).XORKeyStream(...)
+    - pattern: cipher.NewCFBEncrypter(...).$M1(...).XORKeyStream(...)
+    - pattern: cipher.NewCFBEncrypter(...).$M1(...).$M2(...).XORKeyStream(...)
+    - pattern: cipher.NewCTR(...).XORKeyStream(...)
+    - pattern: cipher.NewCTR(...).$M1(...).XORKeyStream(...)
+    - pattern: cipher.NewCTR(...).$M1(...).$M2(...).XORKeyStream(...)
+    - pattern: cipher.NewOFB(...).XORKeyStream(...)
+    - pattern: cipher.NewOFB(...).$M1(...).XORKeyStream(...)
+    - pattern: cipher.NewOFB(...).$M1(...).$M2(...).XORKeyStream(...)
+  - pattern-inside: |
+      import "crypto/cipher"
+      ...
+- id: poi-go-crypto-cipher--crypto_des-NewCipher
+  message: 'crypto/cipher: crypto/des.NewCipher'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/des.NewCipher
+    pkg: crypto/des
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: 'WEAK: 56-bit key'
+    map: maps/go.yaml
+  patterns:
+  - pattern: des.NewCipher(...)
+  - pattern-inside: |
+      import "crypto/des"
+      ...
+- id: poi-go-crypto-cipher--crypto_des-NewTripleDESCipher
+  message: 'crypto/cipher: crypto/des.NewTripleDESCipher'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/des.NewTripleDESCipher
+    pkg: crypto/des
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: 'WEAK: 64-bit block (Sweet32)'
+    map: maps/go.yaml
+  patterns:
+  - pattern: des.NewTripleDESCipher(...)
+  - pattern-inside: |
+      import "crypto/des"
+      ...
+- id: poi-go-crypto-key-material--crypto_dsa-GenerateKey
+  message: 'crypto/key-material: crypto/dsa.GenerateKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/dsa.GenerateKey
+    pkg: crypto/dsa
+    symbol_kind: func
+    since: go1
+    note: 'deprecated: DSA'
+    map: maps/go.yaml
+  patterns:
+  - pattern: dsa.GenerateKey(...)
+  - pattern-inside: |
+      import "crypto/dsa"
+      ...
+- id: poi-go-crypto-key-material--crypto_dsa-GenerateParameters
+  message: 'crypto/key-material: crypto/dsa.GenerateParameters'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/dsa.GenerateParameters
+    pkg: crypto/dsa
+    symbol_kind: func
+    since: go1
+    note: 'deprecated: DSA'
+    map: maps/go.yaml
+  patterns:
+  - pattern: dsa.GenerateParameters(...)
+  - pattern-inside: |
+      import "crypto/dsa"
+      ...
+- id: poi-go-crypto-signature--crypto_dsa-Sign
+  message: 'crypto/signature: crypto/dsa.Sign'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/dsa.Sign
+    pkg: crypto/dsa
+    symbol_kind: func
+    since: go1
+    note: 'deprecated: DSA'
+    map: maps/go.yaml
+  patterns:
+  - pattern: dsa.Sign(...)
+  - pattern-inside: |
+      import "crypto/dsa"
+      ...
+- id: poi-go-crypto-signature--crypto_dsa-Verify
+  message: 'crypto/signature: crypto/dsa.Verify'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/dsa.Verify
+    pkg: crypto/dsa
+    symbol_kind: func
+    since: go1
+    note: 'deprecated: DSA'
+    map: maps/go.yaml
+  patterns:
+  - pattern: dsa.Verify(...)
+  - pattern-inside: |
+      import "crypto/dsa"
+      ...
+- id: poi-go-crypto-key-material--crypto_ecdh-Curve-GenerateKey
+  message: 'crypto/key-material: crypto/ecdh.Curve.GenerateKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/ecdh.Curve.GenerateKey
+    pkg: crypto/ecdh
+    symbol_kind: imethod
+    since: go1.20
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *ecdh.Curve).GenerateKey(...)'
+    - pattern: '($X : ecdh.Curve).GenerateKey(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *ecdh.PrivateKey).Curve(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *ecdh.PrivateKey).Curve(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *ecdh.PrivateKey).Curve(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *ecdh.PublicKey).Curve(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *ecdh.PublicKey).Curve(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *ecdh.PublicKey).Curve(...)
+            ...
+        - pattern-inside: |
+            $X := ecdh.P256(...)
+            ...
+        - pattern-inside: |
+            $X = ecdh.P256(...)
+            ...
+        - pattern-inside: |
+            var $X = ecdh.P256(...)
+            ...
+        - pattern-inside: |
+            $X := ecdh.P384(...)
+            ...
+        - pattern-inside: |
+            $X = ecdh.P384(...)
+            ...
+        - pattern-inside: |
+            var $X = ecdh.P384(...)
+            ...
+        - pattern-inside: |
+            $X := ecdh.P521(...)
+            ...
+        - pattern-inside: |
+            $X = ecdh.P521(...)
+            ...
+        - pattern-inside: |
+            var $X = ecdh.P521(...)
+            ...
+        - pattern-inside: |
+            $X := ecdh.X25519(...)
+            ...
+        - pattern-inside: |
+            $X = ecdh.X25519(...)
+            ...
+        - pattern-inside: |
+            var $X = ecdh.X25519(...)
+            ...
+      - pattern: $X.GenerateKey(...)
+    - pattern: '($Y : *ecdh.PrivateKey).Curve(...).GenerateKey(...)'
+    - pattern: '($Y : *ecdh.PrivateKey).Curve(...).$M1(...).GenerateKey(...)'
+    - pattern: '($Y : *ecdh.PrivateKey).Curve(...).$M1(...).$M2(...).GenerateKey(...)'
+    - pattern: '($Y : *ecdh.PublicKey).Curve(...).GenerateKey(...)'
+    - pattern: '($Y : *ecdh.PublicKey).Curve(...).$M1(...).GenerateKey(...)'
+    - pattern: '($Y : *ecdh.PublicKey).Curve(...).$M1(...).$M2(...).GenerateKey(...)'
+    - pattern: ecdh.P256(...).GenerateKey(...)
+    - pattern: ecdh.P256(...).$M1(...).GenerateKey(...)
+    - pattern: ecdh.P256(...).$M1(...).$M2(...).GenerateKey(...)
+    - pattern: ecdh.P384(...).GenerateKey(...)
+    - pattern: ecdh.P384(...).$M1(...).GenerateKey(...)
+    - pattern: ecdh.P384(...).$M1(...).$M2(...).GenerateKey(...)
+    - pattern: ecdh.P521(...).GenerateKey(...)
+    - pattern: ecdh.P521(...).$M1(...).GenerateKey(...)
+    - pattern: ecdh.P521(...).$M1(...).$M2(...).GenerateKey(...)
+    - pattern: ecdh.X25519(...).GenerateKey(...)
+    - pattern: ecdh.X25519(...).$M1(...).GenerateKey(...)
+    - pattern: ecdh.X25519(...).$M1(...).$M2(...).GenerateKey(...)
+  - pattern-inside: |
+      import "crypto/ecdh"
+      ...
+- id: poi-go-crypto-key-material--crypto_ecdh-Curve-NewPrivateKey
+  message: 'crypto/key-material: crypto/ecdh.Curve.NewPrivateKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/ecdh.Curve.NewPrivateKey
+    pkg: crypto/ecdh
+    symbol_kind: imethod
+    since: go1.20
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *ecdh.Curve).NewPrivateKey(...)'
+    - pattern: '($X : ecdh.Curve).NewPrivateKey(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *ecdh.PrivateKey).Curve(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *ecdh.PrivateKey).Curve(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *ecdh.PrivateKey).Curve(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *ecdh.PublicKey).Curve(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *ecdh.PublicKey).Curve(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *ecdh.PublicKey).Curve(...)
+            ...
+        - pattern-inside: |
+            $X := ecdh.P256(...)
+            ...
+        - pattern-inside: |
+            $X = ecdh.P256(...)
+            ...
+        - pattern-inside: |
+            var $X = ecdh.P256(...)
+            ...
+        - pattern-inside: |
+            $X := ecdh.P384(...)
+            ...
+        - pattern-inside: |
+            $X = ecdh.P384(...)
+            ...
+        - pattern-inside: |
+            var $X = ecdh.P384(...)
+            ...
+        - pattern-inside: |
+            $X := ecdh.P521(...)
+            ...
+        - pattern-inside: |
+            $X = ecdh.P521(...)
+            ...
+        - pattern-inside: |
+            var $X = ecdh.P521(...)
+            ...
+        - pattern-inside: |
+            $X := ecdh.X25519(...)
+            ...
+        - pattern-inside: |
+            $X = ecdh.X25519(...)
+            ...
+        - pattern-inside: |
+            var $X = ecdh.X25519(...)
+            ...
+      - pattern: $X.NewPrivateKey(...)
+    - pattern: '($Y : *ecdh.PrivateKey).Curve(...).NewPrivateKey(...)'
+    - pattern: '($Y : *ecdh.PrivateKey).Curve(...).$M1(...).NewPrivateKey(...)'
+    - pattern: '($Y : *ecdh.PrivateKey).Curve(...).$M1(...).$M2(...).NewPrivateKey(...)'
+    - pattern: '($Y : *ecdh.PublicKey).Curve(...).NewPrivateKey(...)'
+    - pattern: '($Y : *ecdh.PublicKey).Curve(...).$M1(...).NewPrivateKey(...)'
+    - pattern: '($Y : *ecdh.PublicKey).Curve(...).$M1(...).$M2(...).NewPrivateKey(...)'
+    - pattern: ecdh.P256(...).NewPrivateKey(...)
+    - pattern: ecdh.P256(...).$M1(...).NewPrivateKey(...)
+    - pattern: ecdh.P256(...).$M1(...).$M2(...).NewPrivateKey(...)
+    - pattern: ecdh.P384(...).NewPrivateKey(...)
+    - pattern: ecdh.P384(...).$M1(...).NewPrivateKey(...)
+    - pattern: ecdh.P384(...).$M1(...).$M2(...).NewPrivateKey(...)
+    - pattern: ecdh.P521(...).NewPrivateKey(...)
+    - pattern: ecdh.P521(...).$M1(...).NewPrivateKey(...)
+    - pattern: ecdh.P521(...).$M1(...).$M2(...).NewPrivateKey(...)
+    - pattern: ecdh.X25519(...).NewPrivateKey(...)
+    - pattern: ecdh.X25519(...).$M1(...).NewPrivateKey(...)
+    - pattern: ecdh.X25519(...).$M1(...).$M2(...).NewPrivateKey(...)
+  - pattern-inside: |
+      import "crypto/ecdh"
+      ...
+- id: poi-go-crypto-key-material--crypto_ecdh-PrivateKey-Bytes
+  message: 'crypto/key-material: crypto/ecdh.PrivateKey.Bytes'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/ecdh.PrivateKey.Bytes
+    pkg: crypto/ecdh
+    symbol_kind: method
+    since: go1.20
+    note: exports the private key
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *ecdh.PrivateKey).Bytes(...)'
+    - pattern: '($X : ecdh.PrivateKey).Bytes(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *ecdsa.PrivateKey).ECDH(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *ecdsa.PrivateKey).ECDH(...)
+            ...
+      - pattern: $X.Bytes(...)
+  - pattern-inside: |
+      import "crypto/ecdh"
+      ...
+- id: poi-go-crypto-key-material--crypto_ecdh-PrivateKey-ECDH
+  message: 'crypto/key-material: crypto/ecdh.PrivateKey.ECDH'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/ecdh.PrivateKey.ECDH
+    pkg: crypto/ecdh
+    symbol_kind: method
+    since: go1.20
+    note: the shared secret
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *ecdh.PrivateKey).ECDH(...)'
+    - pattern: '($X : ecdh.PrivateKey).ECDH(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *ecdsa.PrivateKey).ECDH(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *ecdsa.PrivateKey).ECDH(...)
+            ...
+      - pattern: $X.ECDH(...)
+  - pattern-inside: |
+      import "crypto/ecdh"
+      ...
+- id: poi-go-crypto-key-material--crypto_ecdsa-GenerateKey
+  message: 'crypto/key-material: crypto/ecdsa.GenerateKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/ecdsa.GenerateKey
+    pkg: crypto/ecdsa
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: ecdsa.GenerateKey(...)
+  - pattern-inside: |
+      import "crypto/ecdsa"
+      ...
+- id: poi-go-crypto-key-material--crypto_ecdsa-ParseRawPrivateKey
+  message: 'crypto/key-material: crypto/ecdsa.ParseRawPrivateKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/ecdsa.ParseRawPrivateKey
+    pkg: crypto/ecdsa
+    symbol_kind: func
+    since: go1.25
+    map: maps/go.yaml
+  patterns:
+  - pattern: ecdsa.ParseRawPrivateKey(...)
+  - pattern-inside: |
+      import "crypto/ecdsa"
+      ...
+- id: poi-go-crypto-key-material--crypto_ecdsa-ParseUncompressedPublicKey
+  message: 'crypto/key-material: crypto/ecdsa.ParseUncompressedPublicKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/ecdsa.ParseUncompressedPublicKey
+    pkg: crypto/ecdsa
+    symbol_kind: func
+    since: go1.25
+    map: maps/go.yaml
+  patterns:
+  - pattern: ecdsa.ParseUncompressedPublicKey(...)
+  - pattern-inside: |
+      import "crypto/ecdsa"
+      ...
+- id: poi-go-crypto-key-material--crypto_ecdsa-PrivateKey-Bytes
+  message: 'crypto/key-material: crypto/ecdsa.PrivateKey.Bytes'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/ecdsa.PrivateKey.Bytes
+    pkg: crypto/ecdsa
+    symbol_kind: method
+    since: go1.25
+    note: exports the private key
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *ecdsa.PrivateKey).Bytes(...)'
+    - pattern: '($X : ecdsa.PrivateKey).Bytes(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ecdsa.GenerateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ecdsa.GenerateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ecdsa.ParseRawPrivateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ecdsa.ParseRawPrivateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E := x509.ParseECPrivateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseECPrivateKey(...)
+            ...
+      - pattern: $X.Bytes(...)
+  - pattern-inside: |
+      import "crypto/ecdsa"
+      ...
+- id: poi-go-crypto-key-material--crypto_ecdsa-PrivateKey-ECDH
+  message: 'crypto/key-material: crypto/ecdsa.PrivateKey.ECDH'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/ecdsa.PrivateKey.ECDH
+    pkg: crypto/ecdsa
+    symbol_kind: method
+    since: go1.20
+    note: the shared secret
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *ecdsa.PrivateKey).ECDH(...)'
+    - pattern: '($X : ecdsa.PrivateKey).ECDH(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ecdsa.GenerateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ecdsa.GenerateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ecdsa.ParseRawPrivateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ecdsa.ParseRawPrivateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E := x509.ParseECPrivateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseECPrivateKey(...)
+            ...
+      - pattern: $X.ECDH(...)
+  - pattern-inside: |
+      import "crypto/ecdsa"
+      ...
+- id: poi-go-crypto-signature--crypto_ecdsa-PrivateKey-Sign
+  message: 'crypto/signature: crypto/ecdsa.PrivateKey.Sign'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/ecdsa.PrivateKey.Sign
+    pkg: crypto/ecdsa
+    symbol_kind: method
+    since: go1.4
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *ecdsa.PrivateKey).Sign(...)'
+    - pattern: '($X : ecdsa.PrivateKey).Sign(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ecdsa.GenerateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ecdsa.GenerateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ecdsa.ParseRawPrivateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ecdsa.ParseRawPrivateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E := x509.ParseECPrivateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseECPrivateKey(...)
+            ...
+      - pattern: $X.Sign(...)
+  - pattern-inside: |
+      import "crypto/ecdsa"
+      ...
+- id: poi-go-crypto-signature--crypto_ecdsa-Sign
+  message: 'crypto/signature: crypto/ecdsa.Sign'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/ecdsa.Sign
+    pkg: crypto/ecdsa
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: ecdsa.Sign(...)
+  - pattern-inside: |
+      import "crypto/ecdsa"
+      ...
+- id: poi-go-crypto-signature--crypto_ecdsa-SignASN1
+  message: 'crypto/signature: crypto/ecdsa.SignASN1'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/ecdsa.SignASN1
+    pkg: crypto/ecdsa
+    symbol_kind: func
+    since: go1.15
+    map: maps/go.yaml
+  patterns:
+  - pattern: ecdsa.SignASN1(...)
+  - pattern-inside: |
+      import "crypto/ecdsa"
+      ...
+- id: poi-go-crypto-signature--crypto_ecdsa-Verify
+  message: 'crypto/signature: crypto/ecdsa.Verify'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/ecdsa.Verify
+    pkg: crypto/ecdsa
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: ecdsa.Verify(...)
+  - pattern-inside: |
+      import "crypto/ecdsa"
+      ...
+- id: poi-go-crypto-signature--crypto_ecdsa-VerifyASN1
+  message: 'crypto/signature: crypto/ecdsa.VerifyASN1'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/ecdsa.VerifyASN1
+    pkg: crypto/ecdsa
+    symbol_kind: func
+    since: go1.15
+    map: maps/go.yaml
+  patterns:
+  - pattern: ecdsa.VerifyASN1(...)
+  - pattern-inside: |
+      import "crypto/ecdsa"
+      ...
+- id: poi-go-crypto-key-material--crypto_ed25519-GenerateKey
+  message: 'crypto/key-material: crypto/ed25519.GenerateKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/ed25519.GenerateKey
+    pkg: crypto/ed25519
+    symbol_kind: func
+    since: go1.13
+    map: maps/go.yaml
+  patterns:
+  - pattern: ed25519.GenerateKey(...)
+  - pattern-inside: |
+      import "crypto/ed25519"
+      ...
+- id: poi-go-crypto-key-material--crypto_ed25519-NewKeyFromSeed
+  message: 'crypto/key-material: crypto/ed25519.NewKeyFromSeed'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/ed25519.NewKeyFromSeed
+    pkg: crypto/ed25519
+    symbol_kind: func
+    since: go1.13
+    note: the seed IS the private key
+    map: maps/go.yaml
+  patterns:
+  - pattern: ed25519.NewKeyFromSeed(...)
+  - pattern-inside: |
+      import "crypto/ed25519"
+      ...
+- id: poi-go-crypto-key-material--crypto_ed25519-PrivateKey-Seed
+  message: 'crypto/key-material: crypto/ed25519.PrivateKey.Seed'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/ed25519.PrivateKey.Seed
+    pkg: crypto/ed25519
+    symbol_kind: method
+    since: go1.13
+    note: exports the private key
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *ed25519.PrivateKey).Seed(...)'
+    - pattern: '($X : ed25519.PrivateKey).Seed(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ed25519.NewKeyFromSeed(...)
+            ...
+        - pattern-inside: |
+            $X = ed25519.NewKeyFromSeed(...)
+            ...
+        - pattern-inside: |
+            var $X = ed25519.NewKeyFromSeed(...)
+            ...
+      - pattern: $X.Seed(...)
+    - pattern: ed25519.NewKeyFromSeed(...).Seed(...)
+    - pattern: ed25519.NewKeyFromSeed(...).$M1(...).Seed(...)
+    - pattern: ed25519.NewKeyFromSeed(...).$M1(...).$M2(...).Seed(...)
+  - pattern-inside: |
+      import "crypto/ed25519"
+      ...
+- id: poi-go-crypto-signature--crypto_ed25519-PrivateKey-Sign
+  message: 'crypto/signature: crypto/ed25519.PrivateKey.Sign'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/ed25519.PrivateKey.Sign
+    pkg: crypto/ed25519
+    symbol_kind: method
+    since: go1.13
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *ed25519.PrivateKey).Sign(...)'
+    - pattern: '($X : ed25519.PrivateKey).Sign(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ed25519.NewKeyFromSeed(...)
+            ...
+        - pattern-inside: |
+            $X = ed25519.NewKeyFromSeed(...)
+            ...
+        - pattern-inside: |
+            var $X = ed25519.NewKeyFromSeed(...)
+            ...
+      - pattern: $X.Sign(...)
+    - pattern: ed25519.NewKeyFromSeed(...).Sign(...)
+    - pattern: ed25519.NewKeyFromSeed(...).$M1(...).Sign(...)
+    - pattern: ed25519.NewKeyFromSeed(...).$M1(...).$M2(...).Sign(...)
+  - pattern-inside: |
+      import "crypto/ed25519"
+      ...
+- id: poi-go-crypto-signature--crypto_ed25519-Sign
+  message: 'crypto/signature: crypto/ed25519.Sign'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/ed25519.Sign
+    pkg: crypto/ed25519
+    symbol_kind: func
+    since: go1.13
+    map: maps/go.yaml
+  patterns:
+  - pattern: ed25519.Sign(...)
+  - pattern-inside: |
+      import "crypto/ed25519"
+      ...
+- id: poi-go-crypto-signature--crypto_ed25519-Verify
+  message: 'crypto/signature: crypto/ed25519.Verify'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/ed25519.Verify
+    pkg: crypto/ed25519
+    symbol_kind: func
+    since: go1.13
+    map: maps/go.yaml
+  patterns:
+  - pattern: ed25519.Verify(...)
+  - pattern-inside: |
+      import "crypto/ed25519"
+      ...
+- id: poi-go-crypto-signature--crypto_ed25519-VerifyWithOptions
+  message: 'crypto/signature: crypto/ed25519.VerifyWithOptions'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/ed25519.VerifyWithOptions
+    pkg: crypto/ed25519
+    symbol_kind: func
+    since: go1.20
+    map: maps/go.yaml
+  patterns:
+  - pattern: ed25519.VerifyWithOptions(...)
+  - pattern-inside: |
+      import "crypto/ed25519"
+      ...
+- id: poi-go-crypto-key-material--crypto_elliptic-GenerateKey
+  message: 'crypto/key-material: crypto/elliptic.GenerateKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/elliptic.GenerateKey
+    pkg: crypto/elliptic
+    symbol_kind: func
+    since: go1
+    note: deprecated low-level API
+    map: maps/go.yaml
+  patterns:
+  - pattern: elliptic.GenerateKey(...)
+  - pattern-inside: |
+      import "crypto/elliptic"
+      ...
+- id: poi-go-crypto-key-material--crypto_elliptic-Unmarshal
+  message: 'crypto/key-material: crypto/elliptic.Unmarshal'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/elliptic.Unmarshal
+    pkg: crypto/elliptic
+    symbol_kind: func
+    since: go1
+    note: 'deprecated: points from untrusted bytes'
+    map: maps/go.yaml
+  patterns:
+  - pattern: elliptic.Unmarshal(...)
+  - pattern-inside: |
+      import "crypto/elliptic"
+      ...
+- id: poi-go-crypto-key-material--crypto_elliptic-UnmarshalCompressed
+  message: 'crypto/key-material: crypto/elliptic.UnmarshalCompressed'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/elliptic.UnmarshalCompressed
+    pkg: crypto/elliptic
+    symbol_kind: func
+    since: go1.15
+    map: maps/go.yaml
+  patterns:
+  - pattern: elliptic.UnmarshalCompressed(...)
+  - pattern-inside: |
+      import "crypto/elliptic"
+      ...
+- id: poi-go-crypto-kdf--crypto_hkdf-Expand
+  message: 'crypto/kdf: crypto/hkdf.Expand'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: kdf
+    api: crypto/hkdf.Expand
+    pkg: crypto/hkdf
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: hkdf.Expand(...)
+  - pattern-inside: |
+      import "crypto/hkdf"
+      ...
+- id: poi-go-crypto-kdf--crypto_hkdf-Extract
+  message: 'crypto/kdf: crypto/hkdf.Extract'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: kdf
+    api: crypto/hkdf.Extract
+    pkg: crypto/hkdf
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: hkdf.Extract(...)
+  - pattern-inside: |
+      import "crypto/hkdf"
+      ...
+- id: poi-go-crypto-kdf--crypto_hkdf-Key
+  message: 'crypto/kdf: crypto/hkdf.Key'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: kdf
+    api: crypto/hkdf.Key
+    pkg: crypto/hkdf
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: hkdf.Key(...)
+  - pattern-inside: |
+      import "crypto/hkdf"
+      ...
+- id: poi-go-crypto-hash--crypto_hmac-New
+  message: 'crypto/hash: crypto/hmac.New'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/hmac.New
+    pkg: crypto/hmac
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    note: the MAC key
+    map: maps/go.yaml
+  patterns:
+  - pattern: hmac.New(...)
+  - pattern-inside: |
+      import "crypto/hmac"
+      ...
+- id: poi-go-crypto-hash--crypto_md5-New
+  message: 'crypto/hash: crypto/md5.New'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/md5.New
+    pkg: crypto/md5
+    symbol_kind: func
+    since: go1
+    note: 'WEAK: broken for collision resistance — fine only for non-security checksums'
+    map: maps/go.yaml
+  patterns:
+  - pattern: md5.New(...)
+  - pattern-inside: |
+      import "crypto/md5"
+      ...
+- id: poi-go-crypto-hash--crypto_md5-Sum
+  message: 'crypto/hash: crypto/md5.Sum'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/md5.Sum
+    pkg: crypto/md5
+    symbol_kind: func
+    since: go1.2
+    note: 'WEAK: broken for collision resistance — fine only for non-security checksums'
+    map: maps/go.yaml
+  patterns:
+  - pattern: md5.Sum(...)
+  - pattern-inside: |
+      import "crypto/md5"
+      ...
+- id: poi-go-crypto-key-material--crypto_mlkem-DecapsulationKey1024-Bytes
+  message: 'crypto/key-material: crypto/mlkem.DecapsulationKey1024.Bytes'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/mlkem.DecapsulationKey1024.Bytes
+    pkg: crypto/mlkem
+    symbol_kind: method
+    since: go1.24
+    note: exports the private key
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *mlkem.DecapsulationKey1024).Bytes(...)'
+    - pattern: '($X : mlkem.DecapsulationKey1024).Bytes(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := mlkem.GenerateKey1024(...)
+            ...
+        - pattern-inside: |
+            $X, $E = mlkem.GenerateKey1024(...)
+            ...
+        - pattern-inside: |
+            $X, $E := mlkem.NewDecapsulationKey1024(...)
+            ...
+        - pattern-inside: |
+            $X, $E = mlkem.NewDecapsulationKey1024(...)
+            ...
+      - pattern: $X.Bytes(...)
+  - pattern-inside: |
+      import "crypto/mlkem"
+      ...
+- id: poi-go-crypto-key-material--crypto_mlkem-DecapsulationKey1024-Decapsulate
+  message: 'crypto/key-material: crypto/mlkem.DecapsulationKey1024.Decapsulate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/mlkem.DecapsulationKey1024.Decapsulate
+    pkg: crypto/mlkem
+    symbol_kind: method
+    since: go1.24
+    note: the shared secret
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *mlkem.DecapsulationKey1024).Decapsulate(...)'
+    - pattern: '($X : mlkem.DecapsulationKey1024).Decapsulate(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := mlkem.GenerateKey1024(...)
+            ...
+        - pattern-inside: |
+            $X, $E = mlkem.GenerateKey1024(...)
+            ...
+        - pattern-inside: |
+            $X, $E := mlkem.NewDecapsulationKey1024(...)
+            ...
+        - pattern-inside: |
+            $X, $E = mlkem.NewDecapsulationKey1024(...)
+            ...
+      - pattern: $X.Decapsulate(...)
+  - pattern-inside: |
+      import "crypto/mlkem"
+      ...
+- id: poi-go-crypto-key-material--crypto_mlkem-DecapsulationKey768-Bytes
+  message: 'crypto/key-material: crypto/mlkem.DecapsulationKey768.Bytes'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/mlkem.DecapsulationKey768.Bytes
+    pkg: crypto/mlkem
+    symbol_kind: method
+    since: go1.24
+    note: exports the private key
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *mlkem.DecapsulationKey768).Bytes(...)'
+    - pattern: '($X : mlkem.DecapsulationKey768).Bytes(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := mlkem.GenerateKey768(...)
+            ...
+        - pattern-inside: |
+            $X, $E = mlkem.GenerateKey768(...)
+            ...
+        - pattern-inside: |
+            $X, $E := mlkem.NewDecapsulationKey768(...)
+            ...
+        - pattern-inside: |
+            $X, $E = mlkem.NewDecapsulationKey768(...)
+            ...
+      - pattern: $X.Bytes(...)
+  - pattern-inside: |
+      import "crypto/mlkem"
+      ...
+- id: poi-go-crypto-key-material--crypto_mlkem-DecapsulationKey768-Decapsulate
+  message: 'crypto/key-material: crypto/mlkem.DecapsulationKey768.Decapsulate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/mlkem.DecapsulationKey768.Decapsulate
+    pkg: crypto/mlkem
+    symbol_kind: method
+    since: go1.24
+    note: the shared secret
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *mlkem.DecapsulationKey768).Decapsulate(...)'
+    - pattern: '($X : mlkem.DecapsulationKey768).Decapsulate(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := mlkem.GenerateKey768(...)
+            ...
+        - pattern-inside: |
+            $X, $E = mlkem.GenerateKey768(...)
+            ...
+        - pattern-inside: |
+            $X, $E := mlkem.NewDecapsulationKey768(...)
+            ...
+        - pattern-inside: |
+            $X, $E = mlkem.NewDecapsulationKey768(...)
+            ...
+      - pattern: $X.Decapsulate(...)
+  - pattern-inside: |
+      import "crypto/mlkem"
+      ...
+- id: poi-go-crypto-key-material--crypto_mlkem-EncapsulationKey1024-Encapsulate
+  message: 'crypto/key-material: crypto/mlkem.EncapsulationKey1024.Encapsulate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/mlkem.EncapsulationKey1024.Encapsulate
+    pkg: crypto/mlkem
+    symbol_kind: method
+    since: go1.24
+    note: the shared secret
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *mlkem.EncapsulationKey1024).Encapsulate(...)'
+    - pattern: '($X : mlkem.EncapsulationKey1024).Encapsulate(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *mlkem.DecapsulationKey1024).EncapsulationKey(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mlkem.DecapsulationKey1024).EncapsulationKey(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mlkem.DecapsulationKey1024).EncapsulationKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E := mlkem.NewEncapsulationKey1024(...)
+            ...
+        - pattern-inside: |
+            $X, $E = mlkem.NewEncapsulationKey1024(...)
+            ...
+      - pattern: $X.Encapsulate(...)
+    - pattern: '($Y : *mlkem.DecapsulationKey1024).EncapsulationKey(...).Encapsulate(...)'
+    - pattern: '($Y : *mlkem.DecapsulationKey1024).EncapsulationKey(...).$M1(...).Encapsulate(...)'
+    - pattern: '($Y : *mlkem.DecapsulationKey1024).EncapsulationKey(...).$M1(...).$M2(...).Encapsulate(...)'
+  - pattern-inside: |
+      import "crypto/mlkem"
+      ...
+- id: poi-go-crypto-key-material--crypto_mlkem-EncapsulationKey768-Encapsulate
+  message: 'crypto/key-material: crypto/mlkem.EncapsulationKey768.Encapsulate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/mlkem.EncapsulationKey768.Encapsulate
+    pkg: crypto/mlkem
+    symbol_kind: method
+    since: go1.24
+    note: the shared secret
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *mlkem.EncapsulationKey768).Encapsulate(...)'
+    - pattern: '($X : mlkem.EncapsulationKey768).Encapsulate(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *mlkem.DecapsulationKey768).EncapsulationKey(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *mlkem.DecapsulationKey768).EncapsulationKey(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *mlkem.DecapsulationKey768).EncapsulationKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E := mlkem.NewEncapsulationKey768(...)
+            ...
+        - pattern-inside: |
+            $X, $E = mlkem.NewEncapsulationKey768(...)
+            ...
+      - pattern: $X.Encapsulate(...)
+    - pattern: '($Y : *mlkem.DecapsulationKey768).EncapsulationKey(...).Encapsulate(...)'
+    - pattern: '($Y : *mlkem.DecapsulationKey768).EncapsulationKey(...).$M1(...).Encapsulate(...)'
+    - pattern: '($Y : *mlkem.DecapsulationKey768).EncapsulationKey(...).$M1(...).$M2(...).Encapsulate(...)'
+  - pattern-inside: |
+      import "crypto/mlkem"
+      ...
+- id: poi-go-crypto-key-material--crypto_mlkem-GenerateKey1024
+  message: 'crypto/key-material: crypto/mlkem.GenerateKey1024'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/mlkem.GenerateKey1024
+    pkg: crypto/mlkem
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: mlkem.GenerateKey1024(...)
+  - pattern-inside: |
+      import "crypto/mlkem"
+      ...
+- id: poi-go-crypto-key-material--crypto_mlkem-GenerateKey768
+  message: 'crypto/key-material: crypto/mlkem.GenerateKey768'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/mlkem.GenerateKey768
+    pkg: crypto/mlkem
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: mlkem.GenerateKey768(...)
+  - pattern-inside: |
+      import "crypto/mlkem"
+      ...
+- id: poi-go-crypto-key-material--crypto_mlkem-NewDecapsulationKey1024
+  message: 'crypto/key-material: crypto/mlkem.NewDecapsulationKey1024'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/mlkem.NewDecapsulationKey1024
+    pkg: crypto/mlkem
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: mlkem.NewDecapsulationKey1024(...)
+  - pattern-inside: |
+      import "crypto/mlkem"
+      ...
+- id: poi-go-crypto-key-material--crypto_mlkem-NewDecapsulationKey768
+  message: 'crypto/key-material: crypto/mlkem.NewDecapsulationKey768'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/mlkem.NewDecapsulationKey768
+    pkg: crypto/mlkem
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: mlkem.NewDecapsulationKey768(...)
+  - pattern-inside: |
+      import "crypto/mlkem"
+      ...
+- id: poi-go-crypto-kdf--crypto_pbkdf2-Key
+  message: 'crypto/kdf: crypto/pbkdf2.Key'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: kdf
+    api: crypto/pbkdf2.Key
+    pkg: crypto/pbkdf2
+    symbol_kind: func
+    since: go1.24
+    note: the iteration count and hash decide the strength
+    map: maps/go.yaml
+  patterns:
+  - pattern: pbkdf2.Key(...)
+  - pattern-inside: |
+      import "crypto/pbkdf2"
+      ...
+- id: poi-go-crypto-rng--crypto_rand-Int
+  message: 'crypto/rng: crypto/rand.Int'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: crypto/rand.Int
+    pkg: crypto/rand
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Int(...)
+  - pattern-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--crypto_rand-Prime
+  message: 'crypto/rng: crypto/rand.Prime'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: crypto/rand.Prime
+    pkg: crypto/rand
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Prime(...)
+  - pattern-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--crypto_rand-Read
+  message: 'crypto/rng: crypto/rand.Read'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: crypto/rand.Read
+    pkg: crypto/rand
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Read(...)
+  - pattern-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--crypto_rand-Reader
+  message: 'crypto/rng: crypto/rand.Reader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: crypto/rand.Reader
+    pkg: crypto/rand
+    symbol_kind: var
+    since: go1
+    note: the secure source, typically passed to key generation
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Reader
+  - pattern-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--crypto_rand-Text
+  message: 'crypto/rng: crypto/rand.Text'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: crypto/rand.Text
+    pkg: crypto/rand
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Text(...)
+  - pattern-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-cipher--crypto_rc4-Cipher-XORKeyStream
+  message: 'crypto/cipher: crypto/rc4.Cipher.XORKeyStream'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/rc4.Cipher.XORKeyStream
+    pkg: crypto/rc4
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    - 1
+    note: BROKEN stream cipher
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rc4.Cipher).XORKeyStream(...)'
+    - pattern: '($X : rc4.Cipher).XORKeyStream(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := rc4.NewCipher(...)
+            ...
+        - pattern-inside: |
+            $X, $E = rc4.NewCipher(...)
+            ...
+      - pattern: $X.XORKeyStream(...)
+  - pattern-inside: |
+      import "crypto/rc4"
+      ...
+- id: poi-go-crypto-cipher--crypto_rc4-NewCipher
+  message: 'crypto/cipher: crypto/rc4.NewCipher'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/rc4.NewCipher
+    pkg: crypto/rc4
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    note: BROKEN stream cipher
+    map: maps/go.yaml
+  patterns:
+  - pattern: rc4.NewCipher(...)
+  - pattern-inside: |
+      import "crypto/rc4"
+      ...
+- id: poi-go-crypto-cipher--crypto_rsa-DecryptOAEP
+  message: 'crypto/cipher: crypto/rsa.DecryptOAEP'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/rsa.DecryptOAEP
+    pkg: crypto/rsa
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: rsa.DecryptOAEP(...)
+  - pattern-inside: |
+      import "crypto/rsa"
+      ...
+- id: poi-go-crypto-cipher--crypto_rsa-DecryptPKCS1v15
+  message: 'crypto/cipher: crypto/rsa.DecryptPKCS1v15'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/rsa.DecryptPKCS1v15
+    pkg: crypto/rsa
+    symbol_kind: func
+    since: go1
+    note: 'PKCS#1 v1.5 decryption: Bleichenbacher oracles'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rsa.DecryptPKCS1v15(...)
+  - pattern-inside: |
+      import "crypto/rsa"
+      ...
+- id: poi-go-crypto-cipher--crypto_rsa-DecryptPKCS1v15SessionKey
+  message: 'crypto/cipher: crypto/rsa.DecryptPKCS1v15SessionKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/rsa.DecryptPKCS1v15SessionKey
+    pkg: crypto/rsa
+    symbol_kind: func
+    since: go1
+    note: PKCS#1 v1.5 decryption
+    map: maps/go.yaml
+  patterns:
+  - pattern: rsa.DecryptPKCS1v15SessionKey(...)
+  - pattern-inside: |
+      import "crypto/rsa"
+      ...
+- id: poi-go-crypto-cipher--crypto_rsa-EncryptOAEP
+  message: 'crypto/cipher: crypto/rsa.EncryptOAEP'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/rsa.EncryptOAEP
+    pkg: crypto/rsa
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: rsa.EncryptOAEP(...)
+  - pattern-inside: |
+      import "crypto/rsa"
+      ...
+- id: poi-go-crypto-cipher--crypto_rsa-EncryptPKCS1v15
+  message: 'crypto/cipher: crypto/rsa.EncryptPKCS1v15'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/rsa.EncryptPKCS1v15
+    pkg: crypto/rsa
+    symbol_kind: func
+    since: go1
+    note: 'PKCS#1 v1.5 encryption: Bleichenbacher oracles'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rsa.EncryptPKCS1v15(...)
+  - pattern-inside: |
+      import "crypto/rsa"
+      ...
+- id: poi-go-crypto-key-material--crypto_rsa-GenerateKey
+  message: 'crypto/key-material: crypto/rsa.GenerateKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/rsa.GenerateKey
+    pkg: crypto/rsa
+    symbol_kind: func
+    since: go1
+    note: 'the bit size: < 2048 is weak'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rsa.GenerateKey(...)
+  - pattern-inside: |
+      import "crypto/rsa"
+      ...
+- id: poi-go-crypto-key-material--crypto_rsa-GenerateMultiPrimeKey
+  message: 'crypto/key-material: crypto/rsa.GenerateMultiPrimeKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/rsa.GenerateMultiPrimeKey
+    pkg: crypto/rsa
+    symbol_kind: func
+    since: go1
+    note: deprecated
+    map: maps/go.yaml
+  patterns:
+  - pattern: rsa.GenerateMultiPrimeKey(...)
+  - pattern-inside: |
+      import "crypto/rsa"
+      ...
+- id: poi-go-crypto-cipher--crypto_rsa-PrivateKey-Decrypt
+  message: 'crypto/cipher: crypto/rsa.PrivateKey.Decrypt'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: cipher
+    api: crypto/rsa.PrivateKey.Decrypt
+    pkg: crypto/rsa
+    symbol_kind: method
+    since: go1.5
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rsa.PrivateKey).Decrypt(...)'
+    - pattern: '($X : rsa.PrivateKey).Decrypt(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := rsa.GenerateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = rsa.GenerateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E := rsa.GenerateMultiPrimeKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = rsa.GenerateMultiPrimeKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E := x509.ParsePKCS1PrivateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParsePKCS1PrivateKey(...)
+            ...
+      - pattern: $X.Decrypt(...)
+  - pattern-inside: |
+      import "crypto/rsa"
+      ...
+- id: poi-go-crypto-signature--crypto_rsa-PrivateKey-Sign
+  message: 'crypto/signature: crypto/rsa.PrivateKey.Sign'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/rsa.PrivateKey.Sign
+    pkg: crypto/rsa
+    symbol_kind: method
+    since: go1.4
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rsa.PrivateKey).Sign(...)'
+    - pattern: '($X : rsa.PrivateKey).Sign(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := rsa.GenerateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = rsa.GenerateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E := rsa.GenerateMultiPrimeKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = rsa.GenerateMultiPrimeKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E := x509.ParsePKCS1PrivateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParsePKCS1PrivateKey(...)
+            ...
+      - pattern: $X.Sign(...)
+  - pattern-inside: |
+      import "crypto/rsa"
+      ...
+- id: poi-go-crypto-key-material--crypto_rsa-PrivateKey-Validate
+  message: 'crypto/key-material: crypto/rsa.PrivateKey.Validate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/rsa.PrivateKey.Validate
+    pkg: crypto/rsa
+    symbol_kind: method
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rsa.PrivateKey).Validate(...)'
+    - pattern: '($X : rsa.PrivateKey).Validate(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := rsa.GenerateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = rsa.GenerateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E := rsa.GenerateMultiPrimeKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = rsa.GenerateMultiPrimeKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E := x509.ParsePKCS1PrivateKey(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParsePKCS1PrivateKey(...)
+            ...
+      - pattern: $X.Validate(...)
+  - pattern-inside: |
+      import "crypto/rsa"
+      ...
+- id: poi-go-crypto-signature--crypto_rsa-SignPKCS1v15
+  message: 'crypto/signature: crypto/rsa.SignPKCS1v15'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/rsa.SignPKCS1v15
+    pkg: crypto/rsa
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: rsa.SignPKCS1v15(...)
+  - pattern-inside: |
+      import "crypto/rsa"
+      ...
+- id: poi-go-crypto-signature--crypto_rsa-SignPSS
+  message: 'crypto/signature: crypto/rsa.SignPSS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/rsa.SignPSS
+    pkg: crypto/rsa
+    symbol_kind: func
+    since: go1.2
+    map: maps/go.yaml
+  patterns:
+  - pattern: rsa.SignPSS(...)
+  - pattern-inside: |
+      import "crypto/rsa"
+      ...
+- id: poi-go-crypto-signature--crypto_rsa-VerifyPKCS1v15
+  message: 'crypto/signature: crypto/rsa.VerifyPKCS1v15'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/rsa.VerifyPKCS1v15
+    pkg: crypto/rsa
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: rsa.VerifyPKCS1v15(...)
+  - pattern-inside: |
+      import "crypto/rsa"
+      ...
+- id: poi-go-crypto-signature--crypto_rsa-VerifyPSS
+  message: 'crypto/signature: crypto/rsa.VerifyPSS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/rsa.VerifyPSS
+    pkg: crypto/rsa
+    symbol_kind: func
+    since: go1.2
+    map: maps/go.yaml
+  patterns:
+  - pattern: rsa.VerifyPSS(...)
+  - pattern-inside: |
+      import "crypto/rsa"
+      ...
+- id: poi-go-crypto-hash--crypto_sha1-New
+  message: 'crypto/hash: crypto/sha1.New'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha1.New
+    pkg: crypto/sha1
+    symbol_kind: func
+    since: go1
+    note: 'WEAK: broken for collision resistance — fine only for non-security checksums'
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha1.New(...)
+  - pattern-inside: |
+      import "crypto/sha1"
+      ...
+- id: poi-go-crypto-hash--crypto_sha1-Sum
+  message: 'crypto/hash: crypto/sha1.Sum'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha1.Sum
+    pkg: crypto/sha1
+    symbol_kind: func
+    since: go1.2
+    note: 'WEAK: broken for collision resistance — fine only for non-security checksums'
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha1.Sum(...)
+  - pattern-inside: |
+      import "crypto/sha1"
+      ...
+- id: poi-go-crypto-hash--crypto_sha256-New
+  message: 'crypto/hash: crypto/sha256.New'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha256.New
+    pkg: crypto/sha256
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha256.New(...)
+  - pattern-inside: |
+      import "crypto/sha256"
+      ...
+- id: poi-go-crypto-hash--crypto_sha256-New224
+  message: 'crypto/hash: crypto/sha256.New224'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha256.New224
+    pkg: crypto/sha256
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha256.New224(...)
+  - pattern-inside: |
+      import "crypto/sha256"
+      ...
+- id: poi-go-crypto-hash--crypto_sha256-Sum224
+  message: 'crypto/hash: crypto/sha256.Sum224'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha256.Sum224
+    pkg: crypto/sha256
+    symbol_kind: func
+    since: go1.2
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha256.Sum224(...)
+  - pattern-inside: |
+      import "crypto/sha256"
+      ...
+- id: poi-go-crypto-hash--crypto_sha256-Sum256
+  message: 'crypto/hash: crypto/sha256.Sum256'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha256.Sum256
+    pkg: crypto/sha256
+    symbol_kind: func
+    since: go1.2
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha256.Sum256(...)
+  - pattern-inside: |
+      import "crypto/sha256"
+      ...
+- id: poi-go-crypto-hash--crypto_sha3-New224
+  message: 'crypto/hash: crypto/sha3.New224'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha3.New224
+    pkg: crypto/sha3
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha3.New224(...)
+  - pattern-inside: |
+      import "crypto/sha3"
+      ...
+- id: poi-go-crypto-hash--crypto_sha3-New256
+  message: 'crypto/hash: crypto/sha3.New256'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha3.New256
+    pkg: crypto/sha3
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha3.New256(...)
+  - pattern-inside: |
+      import "crypto/sha3"
+      ...
+- id: poi-go-crypto-hash--crypto_sha3-New384
+  message: 'crypto/hash: crypto/sha3.New384'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha3.New384
+    pkg: crypto/sha3
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha3.New384(...)
+  - pattern-inside: |
+      import "crypto/sha3"
+      ...
+- id: poi-go-crypto-hash--crypto_sha3-New512
+  message: 'crypto/hash: crypto/sha3.New512'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha3.New512
+    pkg: crypto/sha3
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha3.New512(...)
+  - pattern-inside: |
+      import "crypto/sha3"
+      ...
+- id: poi-go-crypto-hash--crypto_sha3-NewCSHAKE128
+  message: 'crypto/hash: crypto/sha3.NewCSHAKE128'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha3.NewCSHAKE128
+    pkg: crypto/sha3
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha3.NewCSHAKE128(...)
+  - pattern-inside: |
+      import "crypto/sha3"
+      ...
+- id: poi-go-crypto-hash--crypto_sha3-NewCSHAKE256
+  message: 'crypto/hash: crypto/sha3.NewCSHAKE256'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha3.NewCSHAKE256
+    pkg: crypto/sha3
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha3.NewCSHAKE256(...)
+  - pattern-inside: |
+      import "crypto/sha3"
+      ...
+- id: poi-go-crypto-hash--crypto_sha3-NewSHAKE128
+  message: 'crypto/hash: crypto/sha3.NewSHAKE128'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha3.NewSHAKE128
+    pkg: crypto/sha3
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha3.NewSHAKE128(...)
+  - pattern-inside: |
+      import "crypto/sha3"
+      ...
+- id: poi-go-crypto-hash--crypto_sha3-NewSHAKE256
+  message: 'crypto/hash: crypto/sha3.NewSHAKE256'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha3.NewSHAKE256
+    pkg: crypto/sha3
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha3.NewSHAKE256(...)
+  - pattern-inside: |
+      import "crypto/sha3"
+      ...
+- id: poi-go-crypto-hash--crypto_sha3-Sum224
+  message: 'crypto/hash: crypto/sha3.Sum224'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha3.Sum224
+    pkg: crypto/sha3
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha3.Sum224(...)
+  - pattern-inside: |
+      import "crypto/sha3"
+      ...
+- id: poi-go-crypto-hash--crypto_sha3-Sum256
+  message: 'crypto/hash: crypto/sha3.Sum256'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha3.Sum256
+    pkg: crypto/sha3
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha3.Sum256(...)
+  - pattern-inside: |
+      import "crypto/sha3"
+      ...
+- id: poi-go-crypto-hash--crypto_sha3-Sum384
+  message: 'crypto/hash: crypto/sha3.Sum384'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha3.Sum384
+    pkg: crypto/sha3
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha3.Sum384(...)
+  - pattern-inside: |
+      import "crypto/sha3"
+      ...
+- id: poi-go-crypto-hash--crypto_sha3-Sum512
+  message: 'crypto/hash: crypto/sha3.Sum512'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha3.Sum512
+    pkg: crypto/sha3
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha3.Sum512(...)
+  - pattern-inside: |
+      import "crypto/sha3"
+      ...
+- id: poi-go-crypto-hash--crypto_sha3-SumSHAKE128
+  message: 'crypto/hash: crypto/sha3.SumSHAKE128'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha3.SumSHAKE128
+    pkg: crypto/sha3
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha3.SumSHAKE128(...)
+  - pattern-inside: |
+      import "crypto/sha3"
+      ...
+- id: poi-go-crypto-hash--crypto_sha3-SumSHAKE256
+  message: 'crypto/hash: crypto/sha3.SumSHAKE256'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha3.SumSHAKE256
+    pkg: crypto/sha3
+    symbol_kind: func
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha3.SumSHAKE256(...)
+  - pattern-inside: |
+      import "crypto/sha3"
+      ...
+- id: poi-go-crypto-hash--crypto_sha512-New
+  message: 'crypto/hash: crypto/sha512.New'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha512.New
+    pkg: crypto/sha512
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha512.New(...)
+  - pattern-inside: |
+      import "crypto/sha512"
+      ...
+- id: poi-go-crypto-hash--crypto_sha512-New384
+  message: 'crypto/hash: crypto/sha512.New384'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha512.New384
+    pkg: crypto/sha512
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha512.New384(...)
+  - pattern-inside: |
+      import "crypto/sha512"
+      ...
+- id: poi-go-crypto-hash--crypto_sha512-New512_224
+  message: 'crypto/hash: crypto/sha512.New512_224'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha512.New512_224
+    pkg: crypto/sha512
+    symbol_kind: func
+    since: go1.5
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha512.New512_224(...)
+  - pattern-inside: |
+      import "crypto/sha512"
+      ...
+- id: poi-go-crypto-hash--crypto_sha512-New512_256
+  message: 'crypto/hash: crypto/sha512.New512_256'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha512.New512_256
+    pkg: crypto/sha512
+    symbol_kind: func
+    since: go1.5
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha512.New512_256(...)
+  - pattern-inside: |
+      import "crypto/sha512"
+      ...
+- id: poi-go-crypto-hash--crypto_sha512-Sum384
+  message: 'crypto/hash: crypto/sha512.Sum384'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha512.Sum384
+    pkg: crypto/sha512
+    symbol_kind: func
+    since: go1.2
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha512.Sum384(...)
+  - pattern-inside: |
+      import "crypto/sha512"
+      ...
+- id: poi-go-crypto-hash--crypto_sha512-Sum512
+  message: 'crypto/hash: crypto/sha512.Sum512'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha512.Sum512
+    pkg: crypto/sha512
+    symbol_kind: func
+    since: go1.2
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha512.Sum512(...)
+  - pattern-inside: |
+      import "crypto/sha512"
+      ...
+- id: poi-go-crypto-hash--crypto_sha512-Sum512_224
+  message: 'crypto/hash: crypto/sha512.Sum512_224'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha512.Sum512_224
+    pkg: crypto/sha512
+    symbol_kind: func
+    since: go1.5
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha512.Sum512_224(...)
+  - pattern-inside: |
+      import "crypto/sha512"
+      ...
+- id: poi-go-crypto-hash--crypto_sha512-Sum512_256
+  message: 'crypto/hash: crypto/sha512.Sum512_256'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: hash
+    api: crypto/sha512.Sum512_256
+    pkg: crypto/sha512
+    symbol_kind: func
+    since: go1.5
+    map: maps/go.yaml
+  patterns:
+  - pattern: sha512.Sum512_256(...)
+  - pattern-inside: |
+      import "crypto/sha512"
+      ...
+- id: poi-go-crypto-key-material--crypto_tls-LoadX509KeyPair
+  message: 'crypto/key-material: crypto/tls.LoadX509KeyPair'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/tls.LoadX509KeyPair
+    pkg: crypto/tls
+    symbol_kind: func
+    since: go1
+    note: loads the private key
+    map: maps/go.yaml
+  patterns:
+  - pattern: tls.LoadX509KeyPair(...)
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-crypto-key-material--crypto_tls-X509KeyPair
+  message: 'crypto/key-material: crypto/tls.X509KeyPair'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/tls.X509KeyPair
+    pkg: crypto/tls
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: tls.X509KeyPair(...)
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-crypto-signature--crypto_x509-Certificate-CheckCRLSignature
+  message: 'crypto/signature: crypto/x509.Certificate.CheckCRLSignature'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/x509.Certificate.CheckCRLSignature
+    pkg: crypto/x509
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *x509.Certificate).CheckCRLSignature(...)'
+    - pattern: '($X : x509.Certificate).CheckCRLSignature(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+      - pattern: $X.CheckCRLSignature(...)
+    - pattern: '($Y : *httptest.Server).Certificate(...).CheckCRLSignature(...)'
+    - pattern: '($Y : *httptest.Server).Certificate(...).$M1(...).CheckCRLSignature(...)'
+    - pattern: '($Y : *httptest.Server).Certificate(...).$M1(...).$M2(...).CheckCRLSignature(...)'
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-signature--crypto_x509-Certificate-CheckSignature
+  message: 'crypto/signature: crypto/x509.Certificate.CheckSignature'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/x509.Certificate.CheckSignature
+    pkg: crypto/x509
+    symbol_kind: method
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *x509.Certificate).CheckSignature(...)'
+    - pattern: '($X : x509.Certificate).CheckSignature(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+      - pattern: $X.CheckSignature(...)
+    - pattern: '($Y : *httptest.Server).Certificate(...).CheckSignature(...)'
+    - pattern: '($Y : *httptest.Server).Certificate(...).$M1(...).CheckSignature(...)'
+    - pattern: '($Y : *httptest.Server).Certificate(...).$M1(...).$M2(...).CheckSignature(...)'
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-signature--crypto_x509-Certificate-CheckSignatureFrom
+  message: 'crypto/signature: crypto/x509.Certificate.CheckSignatureFrom'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/x509.Certificate.CheckSignatureFrom
+    pkg: crypto/x509
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *x509.Certificate).CheckSignatureFrom(...)'
+    - pattern: '($X : x509.Certificate).CheckSignatureFrom(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+      - pattern: $X.CheckSignatureFrom(...)
+    - pattern: '($Y : *httptest.Server).Certificate(...).CheckSignatureFrom(...)'
+    - pattern: '($Y : *httptest.Server).Certificate(...).$M1(...).CheckSignatureFrom(...)'
+    - pattern: '($Y : *httptest.Server).Certificate(...).$M1(...).$M2(...).CheckSignatureFrom(...)'
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-signature--crypto_x509-CertificateRequest-CheckSignature
+  message: 'crypto/signature: crypto/x509.CertificateRequest.CheckSignature'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/x509.CertificateRequest.CheckSignature
+    pkg: crypto/x509
+    symbol_kind: method
+    since: go1.5
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *x509.CertificateRequest).CheckSignature(...)'
+    - pattern: '($X : x509.CertificateRequest).CheckSignature(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseCertificateRequest(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseCertificateRequest(...)
+            ...
+      - pattern: $X.CheckSignature(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-signature--crypto_x509-CreateCertificate
+  message: 'crypto/signature: crypto/x509.CreateCertificate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/x509.CreateCertificate
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    - 2
+    - 3
+    - 4
+    note: 'issues a certificate: template, parent, public key, signer'
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.CreateCertificate(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-signature--crypto_x509-CreateCertificateRequest
+  message: 'crypto/signature: crypto/x509.CreateCertificateRequest'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/x509.CreateCertificateRequest
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1.3
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.CreateCertificateRequest(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-signature--crypto_x509-CreateRevocationList
+  message: 'crypto/signature: crypto/x509.CreateRevocationList'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/x509.CreateRevocationList
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1.15
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.CreateRevocationList(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-DecryptPEMBlock
+  message: 'crypto/key-material: crypto/x509.DecryptPEMBlock'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.DecryptPEMBlock
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1.1
+    args:
+    - 0
+    - 1
+    deprecated: go1.16
+    note: 'deprecated: legacy PEM encryption is insecure by design'
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.DecryptPEMBlock(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-EncryptPEMBlock
+  message: 'crypto/key-material: crypto/x509.EncryptPEMBlock'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.EncryptPEMBlock
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1.1
+    deprecated: go1.16
+    note: 'deprecated: legacy PEM encryption is insecure by design'
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.EncryptPEMBlock(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-MarshalECPrivateKey
+  message: 'crypto/key-material: crypto/x509.MarshalECPrivateKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.MarshalECPrivateKey
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1.2
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.MarshalECPrivateKey(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-MarshalPKCS1PrivateKey
+  message: 'crypto/key-material: crypto/x509.MarshalPKCS1PrivateKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.MarshalPKCS1PrivateKey
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.MarshalPKCS1PrivateKey(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-MarshalPKCS1PublicKey
+  message: 'crypto/key-material: crypto/x509.MarshalPKCS1PublicKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.MarshalPKCS1PublicKey
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1.10
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.MarshalPKCS1PublicKey(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-MarshalPKCS8PrivateKey
+  message: 'crypto/key-material: crypto/x509.MarshalPKCS8PrivateKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.MarshalPKCS8PrivateKey
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1.10
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.MarshalPKCS8PrivateKey(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-MarshalPKIXPublicKey
+  message: 'crypto/key-material: crypto/x509.MarshalPKIXPublicKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.MarshalPKIXPublicKey
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.MarshalPKIXPublicKey(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-ParseCRL
+  message: 'crypto/key-material: crypto/x509.ParseCRL'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.ParseCRL
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.ParseCRL(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-ParseCertificate
+  message: 'crypto/key-material: crypto/x509.ParseCertificate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.ParseCertificate
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.ParseCertificate(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-ParseCertificateRequest
+  message: 'crypto/key-material: crypto/x509.ParseCertificateRequest'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.ParseCertificateRequest
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1.3
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.ParseCertificateRequest(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-ParseCertificates
+  message: 'crypto/key-material: crypto/x509.ParseCertificates'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.ParseCertificates
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.ParseCertificates(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-ParseDERCRL
+  message: 'crypto/key-material: crypto/x509.ParseDERCRL'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.ParseDERCRL
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.ParseDERCRL(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-ParseECPrivateKey
+  message: 'crypto/key-material: crypto/x509.ParseECPrivateKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.ParseECPrivateKey
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1.1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.ParseECPrivateKey(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-ParsePKCS1PrivateKey
+  message: 'crypto/key-material: crypto/x509.ParsePKCS1PrivateKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.ParsePKCS1PrivateKey
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.ParsePKCS1PrivateKey(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-ParsePKCS1PublicKey
+  message: 'crypto/key-material: crypto/x509.ParsePKCS1PublicKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.ParsePKCS1PublicKey
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1.10
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.ParsePKCS1PublicKey(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-ParsePKCS8PrivateKey
+  message: 'crypto/key-material: crypto/x509.ParsePKCS8PrivateKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.ParsePKCS8PrivateKey
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.ParsePKCS8PrivateKey(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-ParsePKIXPublicKey
+  message: 'crypto/key-material: crypto/x509.ParsePKIXPublicKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.ParsePKIXPublicKey
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.ParsePKIXPublicKey(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--crypto_x509-ParseRevocationList
+  message: 'crypto/key-material: crypto/x509.ParseRevocationList'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: crypto/x509.ParseRevocationList
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1.19
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.ParseRevocationList(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-signature--crypto_x509-RevocationList-CheckSignatureFrom
+  message: 'crypto/signature: crypto/x509.RevocationList.CheckSignatureFrom'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: signature
+    api: crypto/x509.RevocationList.CheckSignatureFrom
+    pkg: crypto/x509
+    symbol_kind: method
+    since: go1.19
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *x509.RevocationList).CheckSignatureFrom(...)'
+    - pattern: '($X : x509.RevocationList).CheckSignatureFrom(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseRevocationList(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseRevocationList(...)
+            ...
+      - pattern: $X.CheckSignatureFrom(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-crypto-key-material--encoding_pem-Decode
+  message: 'crypto/key-material: encoding/pem.Decode'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: encoding/pem.Decode
+    pkg: encoding/pem
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    returns:
+    - 0
+    note: usually a key or certificate
+    map: maps/go.yaml
+  patterns:
+  - pattern: pem.Decode(...)
+  - pattern-inside: |
+      import "encoding/pem"
+      ...
+- id: poi-go-crypto-key-material--encoding_pem-Encode
+  message: 'crypto/key-material: encoding/pem.Encode'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: encoding/pem.Encode
+    pkg: encoding/pem
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    note: exports key material
+    map: maps/go.yaml
+  patterns:
+  - pattern: pem.Encode(...)
+  - pattern-inside: |
+      import "encoding/pem"
+      ...
+- id: poi-go-crypto-key-material--encoding_pem-EncodeToMemory
+  message: 'crypto/key-material: encoding/pem.EncodeToMemory'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: key-material
+    api: encoding/pem.EncodeToMemory
+    pkg: encoding/pem
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: pem.EncodeToMemory(...)
+  - pattern-inside: |
+      import "encoding/pem"
+      ...
+- id: poi-go-crypto-rng--math_rand-ExpFloat64
+  message: 'crypto/rng: math/rand.ExpFloat64'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.ExpFloat64
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.ExpFloat64(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Float32
+  message: 'crypto/rng: math/rand.Float32'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Float32
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Float32(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Float64
+  message: 'crypto/rng: math/rand.Float64'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Float64
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Float64(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Int
+  message: 'crypto/rng: math/rand.Int'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Int
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Int(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Int31
+  message: 'crypto/rng: math/rand.Int31'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Int31
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Int31(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Int31n
+  message: 'crypto/rng: math/rand.Int31n'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Int31n
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Int31n(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Int63
+  message: 'crypto/rng: math/rand.Int63'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Int63
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Int63(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Int63n
+  message: 'crypto/rng: math/rand.Int63n'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Int63n
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Int63n(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Intn
+  message: 'crypto/rng: math/rand.Intn'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Intn
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: NOT cryptographically secure
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Intn(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-New
+  message: 'crypto/rng: math/rand.New'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.New
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.New(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-NewSource
+  message: 'crypto/rng: math/rand.NewSource'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.NewSource
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.NewSource(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-NormFloat64
+  message: 'crypto/rng: math/rand.NormFloat64'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.NormFloat64
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.NormFloat64(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Perm
+  message: 'crypto/rng: math/rand.Perm'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Perm
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Perm(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Rand-Float32
+  message: 'crypto/rng: math/rand.Rand.Float32'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Rand.Float32
+    pkg: math/rand
+    symbol_kind: method
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Float32(...)'
+    - pattern: '($X : rand.Rand).Float32(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Float32(...)
+    - pattern: rand.New(...).Float32(...)
+    - pattern: rand.New(...).$M1(...).Float32(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Float32(...)
+    - pattern: rand.New(...).Float32(...)
+    - pattern: rand.New(...).$M1(...).Float32(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Float32(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Rand-Float64
+  message: 'crypto/rng: math/rand.Rand.Float64'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Rand.Float64
+    pkg: math/rand
+    symbol_kind: method
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Float64(...)'
+    - pattern: '($X : rand.Rand).Float64(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Float64(...)
+    - pattern: rand.New(...).Float64(...)
+    - pattern: rand.New(...).$M1(...).Float64(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Float64(...)
+    - pattern: rand.New(...).Float64(...)
+    - pattern: rand.New(...).$M1(...).Float64(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Float64(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Rand-Int
+  message: 'crypto/rng: math/rand.Rand.Int'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Rand.Int
+    pkg: math/rand
+    symbol_kind: method
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Int(...)'
+    - pattern: '($X : rand.Rand).Int(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Int(...)
+    - pattern: rand.New(...).Int(...)
+    - pattern: rand.New(...).$M1(...).Int(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int(...)
+    - pattern: rand.New(...).Int(...)
+    - pattern: rand.New(...).$M1(...).Int(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Rand-Int31
+  message: 'crypto/rng: math/rand.Rand.Int31'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Rand.Int31
+    pkg: math/rand
+    symbol_kind: method
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Int31(...)'
+    - pattern: '($X : rand.Rand).Int31(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Int31(...)
+    - pattern: rand.New(...).Int31(...)
+    - pattern: rand.New(...).$M1(...).Int31(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int31(...)
+    - pattern: rand.New(...).Int31(...)
+    - pattern: rand.New(...).$M1(...).Int31(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int31(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Rand-Int31n
+  message: 'crypto/rng: math/rand.Rand.Int31n'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Rand.Int31n
+    pkg: math/rand
+    symbol_kind: method
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Int31n(...)'
+    - pattern: '($X : rand.Rand).Int31n(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Int31n(...)
+    - pattern: rand.New(...).Int31n(...)
+    - pattern: rand.New(...).$M1(...).Int31n(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int31n(...)
+    - pattern: rand.New(...).Int31n(...)
+    - pattern: rand.New(...).$M1(...).Int31n(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int31n(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Rand-Int63
+  message: 'crypto/rng: math/rand.Rand.Int63'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Rand.Int63
+    pkg: math/rand
+    symbol_kind: method
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Int63(...)'
+    - pattern: '($X : rand.Rand).Int63(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Int63(...)
+    - pattern: rand.New(...).Int63(...)
+    - pattern: rand.New(...).$M1(...).Int63(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int63(...)
+    - pattern: rand.New(...).Int63(...)
+    - pattern: rand.New(...).$M1(...).Int63(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int63(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Rand-Int63n
+  message: 'crypto/rng: math/rand.Rand.Int63n'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Rand.Int63n
+    pkg: math/rand
+    symbol_kind: method
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Int63n(...)'
+    - pattern: '($X : rand.Rand).Int63n(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Int63n(...)
+    - pattern: rand.New(...).Int63n(...)
+    - pattern: rand.New(...).$M1(...).Int63n(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int63n(...)
+    - pattern: rand.New(...).Int63n(...)
+    - pattern: rand.New(...).$M1(...).Int63n(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int63n(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Rand-Intn
+  message: 'crypto/rng: math/rand.Rand.Intn'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Rand.Intn
+    pkg: math/rand
+    symbol_kind: method
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Intn(...)'
+    - pattern: '($X : rand.Rand).Intn(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Intn(...)
+    - pattern: rand.New(...).Intn(...)
+    - pattern: rand.New(...).$M1(...).Intn(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Intn(...)
+    - pattern: rand.New(...).Intn(...)
+    - pattern: rand.New(...).$M1(...).Intn(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Intn(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Rand-Perm
+  message: 'crypto/rng: math/rand.Rand.Perm'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Rand.Perm
+    pkg: math/rand
+    symbol_kind: method
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Perm(...)'
+    - pattern: '($X : rand.Rand).Perm(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Perm(...)
+    - pattern: rand.New(...).Perm(...)
+    - pattern: rand.New(...).$M1(...).Perm(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Perm(...)
+    - pattern: rand.New(...).Perm(...)
+    - pattern: rand.New(...).$M1(...).Perm(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Perm(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Rand-Read
+  message: 'crypto/rng: math/rand.Rand.Read'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Rand.Read
+    pkg: math/rand
+    symbol_kind: method
+    since: go1.6
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Read(...)'
+    - pattern: '($X : rand.Rand).Read(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Read(...)
+    - pattern: rand.New(...).Read(...)
+    - pattern: rand.New(...).$M1(...).Read(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Read(...)
+    - pattern: rand.New(...).Read(...)
+    - pattern: rand.New(...).$M1(...).Read(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Read(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Rand-Seed
+  message: 'crypto/rng: math/rand.Rand.Seed'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Rand.Seed
+    pkg: math/rand
+    symbol_kind: method
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Seed(...)'
+    - pattern: '($X : rand.Rand).Seed(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Seed(...)
+    - pattern: rand.New(...).Seed(...)
+    - pattern: rand.New(...).$M1(...).Seed(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Seed(...)
+    - pattern: rand.New(...).Seed(...)
+    - pattern: rand.New(...).$M1(...).Seed(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Seed(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Rand-Shuffle
+  message: 'crypto/rng: math/rand.Rand.Shuffle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Rand.Shuffle
+    pkg: math/rand
+    symbol_kind: method
+    since: go1.10
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Shuffle(...)'
+    - pattern: '($X : rand.Rand).Shuffle(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Shuffle(...)
+    - pattern: rand.New(...).Shuffle(...)
+    - pattern: rand.New(...).$M1(...).Shuffle(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Shuffle(...)
+    - pattern: rand.New(...).Shuffle(...)
+    - pattern: rand.New(...).$M1(...).Shuffle(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Shuffle(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Rand-Uint32
+  message: 'crypto/rng: math/rand.Rand.Uint32'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Rand.Uint32
+    pkg: math/rand
+    symbol_kind: method
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Uint32(...)'
+    - pattern: '($X : rand.Rand).Uint32(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Uint32(...)
+    - pattern: rand.New(...).Uint32(...)
+    - pattern: rand.New(...).$M1(...).Uint32(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Uint32(...)
+    - pattern: rand.New(...).Uint32(...)
+    - pattern: rand.New(...).$M1(...).Uint32(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Uint32(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Rand-Uint64
+  message: 'crypto/rng: math/rand.Rand.Uint64'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Rand.Uint64
+    pkg: math/rand
+    symbol_kind: method
+    since: go1.8
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Uint64(...)'
+    - pattern: '($X : rand.Rand).Uint64(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Uint64(...)
+    - pattern: rand.New(...).Uint64(...)
+    - pattern: rand.New(...).$M1(...).Uint64(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Uint64(...)
+    - pattern: rand.New(...).Uint64(...)
+    - pattern: rand.New(...).$M1(...).Uint64(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Uint64(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Read
+  message: 'crypto/rng: math/rand.Read'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Read
+    pkg: math/rand
+    symbol_kind: func
+    since: go1.6
+    args:
+    - 0
+    note: NOT cryptographically secure; distinguished from crypto/rand.Read by import
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Read(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Seed
+  message: 'crypto/rng: math/rand.Seed'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Seed
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Seed(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Shuffle
+  message: 'crypto/rng: math/rand.Shuffle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Shuffle
+    pkg: math/rand
+    symbol_kind: func
+    since: go1.10
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Shuffle(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Uint32
+  message: 'crypto/rng: math/rand.Uint32'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Uint32
+    pkg: math/rand
+    symbol_kind: func
+    since: go1
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Uint32(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand-Uint64
+  message: 'crypto/rng: math/rand.Uint64'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand.Uint64
+    pkg: math/rand
+    symbol_kind: func
+    since: go1.8
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Uint64(...)
+  - pattern-inside: |
+      import "math/rand"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+  - pattern-not-inside: |
+      import "math/rand/v2"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-ExpFloat64
+  message: 'crypto/rng: math/rand/v2.ExpFloat64'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.ExpFloat64
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.ExpFloat64(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Float32
+  message: 'crypto/rng: math/rand/v2.Float32'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Float32
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Float32(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Float64
+  message: 'crypto/rng: math/rand/v2.Float64'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Float64
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Float64(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Int
+  message: 'crypto/rng: math/rand/v2.Int'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Int
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Int(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Int32
+  message: 'crypto/rng: math/rand/v2.Int32'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Int32
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Int32(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Int32N
+  message: 'crypto/rng: math/rand/v2.Int32N'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Int32N
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Int32N(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Int64
+  message: 'crypto/rng: math/rand/v2.Int64'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Int64
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Int64(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Int64N
+  message: 'crypto/rng: math/rand/v2.Int64N'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Int64N
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Int64N(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-IntN
+  message: 'crypto/rng: math/rand/v2.IntN'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.IntN
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: NOT cryptographically secure; commonly imported as weakrand
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.IntN(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-N
+  message: 'crypto/rng: math/rand/v2.N'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.N
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: NOT cryptographically secure; generic
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.N(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-New
+  message: 'crypto/rng: math/rand/v2.New'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.New
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.New(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-NewChaCha8
+  message: 'crypto/rng: math/rand/v2.NewChaCha8'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.NewChaCha8
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    args:
+    - 0
+    note: 'ChaCha8 is a strong generator, but seeded explicitly: the seed decides the output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.NewChaCha8(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-NewPCG
+  message: 'crypto/rng: math/rand/v2.NewPCG'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.NewPCG
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.NewPCG(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-NormFloat64
+  message: 'crypto/rng: math/rand/v2.NormFloat64'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.NormFloat64
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.NormFloat64(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Perm
+  message: 'crypto/rng: math/rand/v2.Perm'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Perm
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Perm(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-Float32
+  message: 'crypto/rng: math/rand/v2.Rand.Float32'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.Float32
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Float32(...)'
+    - pattern: '($X : rand.Rand).Float32(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Float32(...)
+    - pattern: rand.New(...).Float32(...)
+    - pattern: rand.New(...).$M1(...).Float32(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Float32(...)
+    - pattern: rand.New(...).Float32(...)
+    - pattern: rand.New(...).$M1(...).Float32(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Float32(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-Float64
+  message: 'crypto/rng: math/rand/v2.Rand.Float64'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.Float64
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Float64(...)'
+    - pattern: '($X : rand.Rand).Float64(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Float64(...)
+    - pattern: rand.New(...).Float64(...)
+    - pattern: rand.New(...).$M1(...).Float64(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Float64(...)
+    - pattern: rand.New(...).Float64(...)
+    - pattern: rand.New(...).$M1(...).Float64(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Float64(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-Int
+  message: 'crypto/rng: math/rand/v2.Rand.Int'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.Int
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Int(...)'
+    - pattern: '($X : rand.Rand).Int(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Int(...)
+    - pattern: rand.New(...).Int(...)
+    - pattern: rand.New(...).$M1(...).Int(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int(...)
+    - pattern: rand.New(...).Int(...)
+    - pattern: rand.New(...).$M1(...).Int(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-Int32
+  message: 'crypto/rng: math/rand/v2.Rand.Int32'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.Int32
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Int32(...)'
+    - pattern: '($X : rand.Rand).Int32(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Int32(...)
+    - pattern: rand.New(...).Int32(...)
+    - pattern: rand.New(...).$M1(...).Int32(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int32(...)
+    - pattern: rand.New(...).Int32(...)
+    - pattern: rand.New(...).$M1(...).Int32(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int32(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-Int32N
+  message: 'crypto/rng: math/rand/v2.Rand.Int32N'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.Int32N
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Int32N(...)'
+    - pattern: '($X : rand.Rand).Int32N(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Int32N(...)
+    - pattern: rand.New(...).Int32N(...)
+    - pattern: rand.New(...).$M1(...).Int32N(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int32N(...)
+    - pattern: rand.New(...).Int32N(...)
+    - pattern: rand.New(...).$M1(...).Int32N(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int32N(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-Int64
+  message: 'crypto/rng: math/rand/v2.Rand.Int64'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.Int64
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Int64(...)'
+    - pattern: '($X : rand.Rand).Int64(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Int64(...)
+    - pattern: rand.New(...).Int64(...)
+    - pattern: rand.New(...).$M1(...).Int64(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int64(...)
+    - pattern: rand.New(...).Int64(...)
+    - pattern: rand.New(...).$M1(...).Int64(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int64(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-Int64N
+  message: 'crypto/rng: math/rand/v2.Rand.Int64N'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.Int64N
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Int64N(...)'
+    - pattern: '($X : rand.Rand).Int64N(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Int64N(...)
+    - pattern: rand.New(...).Int64N(...)
+    - pattern: rand.New(...).$M1(...).Int64N(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int64N(...)
+    - pattern: rand.New(...).Int64N(...)
+    - pattern: rand.New(...).$M1(...).Int64N(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Int64N(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-IntN
+  message: 'crypto/rng: math/rand/v2.Rand.IntN'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.IntN
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).IntN(...)'
+    - pattern: '($X : rand.Rand).IntN(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.IntN(...)
+    - pattern: rand.New(...).IntN(...)
+    - pattern: rand.New(...).$M1(...).IntN(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).IntN(...)
+    - pattern: rand.New(...).IntN(...)
+    - pattern: rand.New(...).$M1(...).IntN(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).IntN(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-Perm
+  message: 'crypto/rng: math/rand/v2.Rand.Perm'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.Perm
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Perm(...)'
+    - pattern: '($X : rand.Rand).Perm(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Perm(...)
+    - pattern: rand.New(...).Perm(...)
+    - pattern: rand.New(...).$M1(...).Perm(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Perm(...)
+    - pattern: rand.New(...).Perm(...)
+    - pattern: rand.New(...).$M1(...).Perm(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Perm(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-Shuffle
+  message: 'crypto/rng: math/rand/v2.Rand.Shuffle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.Shuffle
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Shuffle(...)'
+    - pattern: '($X : rand.Rand).Shuffle(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Shuffle(...)
+    - pattern: rand.New(...).Shuffle(...)
+    - pattern: rand.New(...).$M1(...).Shuffle(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Shuffle(...)
+    - pattern: rand.New(...).Shuffle(...)
+    - pattern: rand.New(...).$M1(...).Shuffle(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Shuffle(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-Uint
+  message: 'crypto/rng: math/rand/v2.Rand.Uint'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.Uint
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.23
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Uint(...)'
+    - pattern: '($X : rand.Rand).Uint(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Uint(...)
+    - pattern: rand.New(...).Uint(...)
+    - pattern: rand.New(...).$M1(...).Uint(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Uint(...)
+    - pattern: rand.New(...).Uint(...)
+    - pattern: rand.New(...).$M1(...).Uint(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Uint(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-Uint32
+  message: 'crypto/rng: math/rand/v2.Rand.Uint32'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.Uint32
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Uint32(...)'
+    - pattern: '($X : rand.Rand).Uint32(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Uint32(...)
+    - pattern: rand.New(...).Uint32(...)
+    - pattern: rand.New(...).$M1(...).Uint32(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Uint32(...)
+    - pattern: rand.New(...).Uint32(...)
+    - pattern: rand.New(...).$M1(...).Uint32(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Uint32(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-Uint32N
+  message: 'crypto/rng: math/rand/v2.Rand.Uint32N'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.Uint32N
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Uint32N(...)'
+    - pattern: '($X : rand.Rand).Uint32N(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Uint32N(...)
+    - pattern: rand.New(...).Uint32N(...)
+    - pattern: rand.New(...).$M1(...).Uint32N(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Uint32N(...)
+    - pattern: rand.New(...).Uint32N(...)
+    - pattern: rand.New(...).$M1(...).Uint32N(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Uint32N(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-Uint64
+  message: 'crypto/rng: math/rand/v2.Rand.Uint64'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.Uint64
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Uint64(...)'
+    - pattern: '($X : rand.Rand).Uint64(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Uint64(...)
+    - pattern: rand.New(...).Uint64(...)
+    - pattern: rand.New(...).$M1(...).Uint64(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Uint64(...)
+    - pattern: rand.New(...).Uint64(...)
+    - pattern: rand.New(...).$M1(...).Uint64(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Uint64(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-Uint64N
+  message: 'crypto/rng: math/rand/v2.Rand.Uint64N'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.Uint64N
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).Uint64N(...)'
+    - pattern: '($X : rand.Rand).Uint64N(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.Uint64N(...)
+    - pattern: rand.New(...).Uint64N(...)
+    - pattern: rand.New(...).$M1(...).Uint64N(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Uint64N(...)
+    - pattern: rand.New(...).Uint64N(...)
+    - pattern: rand.New(...).$M1(...).Uint64N(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).Uint64N(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Rand-UintN
+  message: 'crypto/rng: math/rand/v2.Rand.UintN'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Rand.UintN
+    pkg: math/rand/v2
+    symbol_kind: method
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *rand.Rand).UintN(...)'
+    - pattern: '($X : rand.Rand).UintN(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            $X := rand.New(...)
+            ...
+        - pattern-inside: |
+            $X = rand.New(...)
+            ...
+        - pattern-inside: |
+            var $X = rand.New(...)
+            ...
+      - pattern: $X.UintN(...)
+    - pattern: rand.New(...).UintN(...)
+    - pattern: rand.New(...).$M1(...).UintN(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).UintN(...)
+    - pattern: rand.New(...).UintN(...)
+    - pattern: rand.New(...).$M1(...).UintN(...)
+    - pattern: rand.New(...).$M1(...).$M2(...).UintN(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Shuffle
+  message: 'crypto/rng: math/rand/v2.Shuffle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Shuffle
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Shuffle(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Uint
+  message: 'crypto/rng: math/rand/v2.Uint'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Uint
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.23
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Uint(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Uint32
+  message: 'crypto/rng: math/rand/v2.Uint32'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Uint32
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Uint32(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Uint32N
+  message: 'crypto/rng: math/rand/v2.Uint32N'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Uint32N
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Uint32N(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Uint64
+  message: 'crypto/rng: math/rand/v2.Uint64'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Uint64
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Uint64(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-Uint64N
+  message: 'crypto/rng: math/rand/v2.Uint64N'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.Uint64N
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.Uint64N(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--math_rand_v2-UintN
+  message: 'crypto/rng: math/rand/v2.UintN'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: math/rand/v2.UintN
+    pkg: math/rand/v2
+    symbol_kind: func
+    since: go1.22
+    note: 'NOT cryptographically secure: predictable output'
+    map: maps/go.yaml
+  patterns:
+  - pattern: rand.UintN(...)
+  - pattern-inside: |
+      import "math/rand/v2"
+      ...
+  - pattern-not-inside: |
+      import "crypto/rand"
+      ...
+- id: poi-go-crypto-rng--syscall-CryptGenRandom
+  message: 'crypto/rng: syscall.CryptGenRandom'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: crypto
+    facet: rng
+    api: syscall.CryptGenRandom
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.CryptGenRandom(...)
+  - pattern-inside: |
+      import "syscall"
+      ...

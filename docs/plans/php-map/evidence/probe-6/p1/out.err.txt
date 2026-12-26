@@ -1,0 +1,16 @@
+
+
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 11 files tracked by git with 8 Code rules:
+  Scanning 11 files with 8 php rules.
+
+
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+Some files were skipped or only partially analyzed.
+  Scan was limited to files tracked by git.
+
+Ran 8 rules on 11 files: 36 findings.

@@ -1,0 +1,7 @@
+{
+  "@growthbook/growthbook": "packages/sdk-js/src/index.ts",
+  "back-end/*": "packages/back-end/*",
+  "shared": "packages/shared/src/index.ts",
+  "shared/*": "packages/shared/*",
+  "stats-ts": "packages/stats-ts/src/index.ts"
+}

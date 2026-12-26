@@ -1,0 +1,49 @@
+# GENERATED from maps/go-ext-httprouter.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-sink-file-read--github-com_julienschmidt_httprouter-Router-ServeFiles
+  message: 'sink/file-read: github.com/julienschmidt/httprouter.Router.ServeFiles'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: github.com/julienschmidt/httprouter.Router.ServeFiles
+    pkg: github.com/julienschmidt/httprouter
+    symbol_kind: method
+    since: v1.3.0
+    args:
+    - 1
+    note: route serving host files
+    map: maps/go-ext-httprouter.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *httprouter.Router).ServeFiles(...)'
+    - pattern: '($X : httprouter.Router).ServeFiles(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/julienschmidt/httprouter"
+          ...
+      - pattern: $X.ServeFiles(...)
+      - pattern-not: httprouter.ServeFiles(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := httprouter.New(...)
+            ...
+        - pattern-inside: |
+            $X = httprouter.New(...)
+            ...
+        - pattern-inside: |
+            var $X = httprouter.New(...)
+            ...
+      - pattern: $X.ServeFiles(...)
+    - pattern: httprouter.New(...).ServeFiles(...)
+    - pattern: httprouter.New(...).$M1(...).ServeFiles(...)
+    - pattern: httprouter.New(...).$M1(...).$M2(...).ServeFiles(...)
+  - pattern-inside: |
+      import "github.com/julienschmidt/httprouter"
+      ...

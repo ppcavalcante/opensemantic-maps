@@ -1,0 +1,12 @@
+| mysqli | 241 | 41 | 200 | source/database 15, sink/sql 13, sanitizer/escape-sql 6, sink/net-outbound 5, config/tls 2, sink/file-read 2 |
+| oci8 | 168 | 37 | 131 | source/database 19, sink/net-outbound 6, sink/file-read 5, sink/file-write 5, sink/sql 2 |
+| pgsql | 126 | 39 | 87 | source/database 15, sink/sql 13, sanitizer/escape-sql 5, sink/file-write 3, sink/file-read 2, sink/net-outbound 2, propagator/copy 1 |
+| PDO | 88 | 34 | 54 | source/database 12, sink/sql 11, sink/net-outbound 7, sink/file-write 3, sanitizer/escape-sql 2, sink/file-read 2, guard/authz 1, sink/code-eval 1, sink/html-render 1 |
+| ldap | 64 | 37 | 27 | sink/net-outbound 27, source/network 11, guard/authn 3, config/tls 1 |
+| odbc | 50 | 10 | 40 | source/database 5, sink/sql 3, sink/net-outbound 2, sink/html-render 1 |
+| sqlite3 | 49 | 12 | 37 | sink/sql 4, source/database 4, sink/file-write 2, guard/authz 1, sanitizer/escape-sql 1, sink/code-eval 1 |
+| dba | 16 | 8 | 8 | sink/file-write 5, source/file-read 3 |
+| total | 802 | 218 | 584 | |
+labels 235 {'source/database': 70, 'sink/net-outbound': 49, 'sink/sql': 46, 'sink/file-write': 18, 'sanitizer/escape-sql': 14, 'sink/file-read': 11, 'source/network': 11, 'config/tls': 3, 'guard/authn': 3, 'source/file-read': 3, 'guard/authz': 2, 'sink/code-eval': 2, 'sink/html-render': 2, 'propagator/copy': 1}
+entries with two labels 17 ['PDO.PDO.pgsqlCopyFromFile', 'PDO.PDO.pgsqlCopyToArray', 'PDO.PDO.pgsqlCopyToFile', 'PDO.Pdo\\Pgsql.copyFromFile', 'PDO.Pdo\\Pgsql.copyToArray', 'PDO.Pdo\\Pgsql.copyToFile', 'ldap.ldap_bind', 'ldap.ldap_bind_ext', 'ldap.ldap_exop_passwd', 'ldap.ldap_exop_whoami', 'ldap.ldap_sasl_bind', 'mysqli.mysqli.ssl_set', 'mysqli.mysqli_ssl_set', 'odbc.odbc_result_all', 'pgsql.pg_copy_to', 'pgsql.pg_select', 'sqlite3.SQLite3.querySingle']
+exclusion lines: exact 91 globs 8 ['PDO.*', 'dba.*', 'ldap.*', 'mysqli.*', 'oci8.*', 'odbc.*', 'pgsql.*', 'sqlite3.*']

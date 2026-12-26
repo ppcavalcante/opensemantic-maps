@@ -1,0 +1,42 @@
+rules:
+- id: mvtype-PDO
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $X->query(...)
+  - metavariable-type:
+      metavariable: $X
+      type: PDO
+- id: mvtype-bsPDO
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $X->query(...)
+  - metavariable-type:
+      metavariable: $X
+      type: \PDO
+- id: ctor-scope
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      $X = new PDO(...);
+      ...
+  - pattern: $X->query(...)
+- id: ctor-scope-bs
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern-inside: |
+      $X = new \PDO(...);
+      ...
+  - pattern: $X->query(...)
+- id: new-chain
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: (new PDO(...))->query(...)

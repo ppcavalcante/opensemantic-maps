@@ -1,0 +1,8 @@
+args4j	args4j	2.37	-	https://repo1.maven.org/maven2/	5a13b0f7ff519183e55b8f453b8faaa23b92ccf0443f1fac515fedf2246bdc18
+com.github.spotbugs	spotbugs-annotations	4.9.8	-	https://repo1.maven.org/maven2/	6f69d6fe9c55a54dcb30e87d8fa2d5f52246af50d7a3445246d9539ef221be1c
+jakarta.websocket	jakarta.websocket-client-api	2.2.0	-	https://repo1.maven.org/maven2/	aa6fa9331a3f470daee0dbfcf084abfbd7a49507297575d5bb8bfbf3d62fe8c0
+net.jcip	jcip-annotations	1.0	-	https://repo1.maven.org/maven2/	be5805392060c71474bf6c9a67a099471274d30b83eef84bfc4e0889a4f1dcc0
+org.glassfish.tyrus.bundles	tyrus-standalone-client-jdk	2.2.2	-	https://repo1.maven.org/maven2/	1f96430b8c97cf85c431d5e698fa89a86bd374608d073fc6e89debe4d414dc17
+org.jenkins-ci	annotation-indexer	1.18	-	https://repo.jenkins-ci.org/public/	a7ca857553bf2649a7d50dcfdd4681064f0452af57eaa0391853bfc2927b75a1
+org.jenkins-ci	constant-pool-scanner	1.2	-	https://repo1.maven.org/maven2/	375c4c5e95e91efc61233696ab4803454b01833665d1ab6f72c2f2c646fb1511
+org.kohsuke	access-modifier-annotation	1.35	-	https://repo.jenkins-ci.org/public/	abb2ed3f74be3fca01a9796d2b4ef79a93da4ec52b6cb72ee893bfd00b96e281

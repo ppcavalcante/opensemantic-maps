@@ -1,0 +1,24 @@
+# A generator emits `(T $X).f` for a typed receiver, and, inside a class whose
+# written supertype declares f, `this.f`, `super.f` and a bare `f` that no
+# parameter or local of the same name shadows.
+rules:
+  - id: instance-field-ref
+    languages: [java]
+    severity: INFO
+    message: instance-field-ref
+    pattern-either:
+      - pattern: (java.awt.Point $X).x
+      - pattern: (java.awt.Point $X).y
+      - patterns:
+          - pattern-inside: |
+              class $C extends java.io.FilterOutputStream { ... }
+          - pattern-either:
+              - pattern: this.out
+              - pattern: super.out
+              - patterns:
+                  - pattern: out
+                  - pattern-not-inside: |
+                      $R $M(..., $T out, ...) { ... }
+                  - pattern-not-inside: |
+                      $T out = $V;
+                      ...

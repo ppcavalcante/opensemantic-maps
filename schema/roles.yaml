@@ -1,0 +1,162 @@
+# The closed point-of-interest vocabulary. build/validate.py enforces it: a
+# role or facet not listed here fails the build.
+#
+# `role` is what the construct IS. `facet` is its DOMAIN. Both are closed
+# because the product is composition (source ∩ sink, sink − sanitizer, …), and
+# labels drawn from an open set do not intersect. See DECISIONS.md D3.
+#
+# Extension rules:
+#   - The facet table below is the SEED, taken from the design (§4.1) and
+#     exempt from the two-language rule. Every facet added AFTER the first
+#     language map needs at least two languages exhibiting it; otherwise it is
+#     a `note` on the entry, not a category.
+#   - `role` stays at eight. New domains are absorbed as facets. Something that
+#     cannot be a facet of an existing role is a design discussion.
+#   - Changing this file revalidates every map (make check).
+
+version: 1
+
+roles:
+  source:
+    meaning: untrusted data enters the program
+    position: the RETURN value (or an out-parameter / field it populates)
+    facets:
+      http-request: data from an inbound HTTP request — query, form, header, cookie, body, path
+      cli-arg:      command-line arguments
+      env:          environment variables
+      file-read:    bytes read from a file (content, not the path)
+      network:      bytes read from a socket or an OUTBOUND request's response
+      ipc:          pipes, signals, shared memory, child-process output
+      database:     rows read back from a database
+      deserialized: a value produced by decoding external bytes
+
+  sink:
+    meaning: a consequential operation — the effect happens HERE
+    position: the ARGUMENTS that steer the effect (`args`)
+    facets:
+      process-exec:    starts a process or replaces the current image
+      sql:             executes a SQL statement
+      file-write:      creates, writes, renames, removes or re-permissions a file
+      file-read:       opens a file by path (the PATH is the concern — traversal)
+      net-outbound:    performs an outbound network connection or request
+      deserialize:     decodes attacker-shaped bytes into typed values
+      template-render: executes a template (text or HTML)
+      html-render:     writes markup to a response without the template engine
+      log-write:       writes to a log (injection, secrets in logs)
+      redirect:        sends an HTTP redirect
+      reflection:      dynamic dispatch or unsafe memory access by computed name/value
+      code-eval:       loads or evaluates code at runtime (plugins, eval)
+
+  sanitizer:
+    meaning: neutralizes or validates a value
+    position: the RETURN value is the cleaned value (`args` = what is cleaned)
+    facets:
+      escape-html:    escapes for an HTML/JS/CSS context
+      escape-sql:     escapes or parameterizes for SQL
+      path-normalize: cleans, resolves or confines a filesystem path
+      allowlist:      checks membership in a fixed set or a strict grammar
+      type-coerce:    converts to a type that cannot carry the payload (string -> int)
+      encode-url:     escapes for a URL component
+
+  propagator:
+    meaning: carries a value through without neutralizing it
+    position: from `args` to the RETURN value
+    facets:
+      copy:       copies bytes or values
+      concat:     joins strings or slices
+      format:     formats values into a string
+      collection: stores into or reads from a container
+
+  entrypoint:
+    meaning: external control begins here
+    position: the declaration (a function whose signature makes it reachable)
+    facets:
+      http-handler: handles an inbound HTTP request
+      cli-main:     program entry from the command line
+      rpc:          handles an RPC call
+      event:        runs in response to a callback or event
+      scheduled:    runs on a timer
+
+  guard:
+    meaning: an access decision
+    position: the call whose result gates control flow
+    facets:
+      authn:     checks identity or a secret
+      authz:     checks a permission
+      csrf:      checks request origin / anti-forgery token
+      ratelimit: limits request rate
+
+  crypto:
+    meaning: an OPERATION on key material or randomness
+    position: the call performing the operation
+    facets:
+      rng:          produces random bytes or numbers
+      hash:         computes a digest or MAC
+      cipher:       encrypts or decrypts
+      kdf:          derives a key from a password or secret
+      signature:    signs or verifies
+      key-material: generates, parses or exports a key
+
+  config:
+    meaning: a SETTING that changes the security model
+    position: the field assignment or literal that sets it
+    facets:
+      tls:        TLS settings (versions, verification, cipher suites)
+      cors:       cross-origin policy
+      cookie:     cookie attributes (Secure, HttpOnly, SameSite)
+      header:     security-relevant response headers and server limits
+      permission: file modes, umask, process credentials
+
+# Rules for classifying an API. They exist because the caddy proof of concept
+# was undone by exactly these mistakes (BASELINES.md, "Composition result").
+classification:
+  - id: effect-not-constructor
+    rule: >-
+      Label the call that PERFORMS the effect as the sink: (*http.Client).Do
+      sends a request, (*exec.Cmd).Run starts a process. A constructor that
+      receives the steering arguments is ALSO a sink only when the value it
+      builds has one realistic fate — exec.Command's *Cmd is run, so
+      exec.Command is sink/process-exec. When the built value has several fates
+      it is not a sink: http.NewRequest's *Request may be sent, served
+      in-process (caddy's funcHTTPInclude), or used in a test, so NewRequest is
+      not net-outbound.
+  - id: position-matters
+    rule: >-
+      A role is about a POSITION. os.ReadFile is a sink for its path argument
+      and a source for its returned bytes — two roles on one entry, each with
+      its own `args`/`returns`. Do not collapse them into one label.
+  - id: response-is-network
+    rule: >-
+      Data read from the response of a request this program sent is
+      source/network, not source/http-request. http-request means an INBOUND
+      request this program is serving.
+  - id: crypto-vs-config
+    rule: >-
+      crypto is an operation on key material or randomness. config is a
+      setting object. tls.Config{...} is config/tls; tls.Dial is
+      sink/net-outbound; x509.ParseCertificate is crypto/key-material.
+  - id: interface-at-interface
+    rule: >-
+      Map an interface method at the interface (io.Writer.Write), and map
+      concrete implementations separately only when they have an effect the
+      interface does not imply (*os.File.Write is file-write; io.Writer.Write
+      is not). ALSO map a concrete implementation that has the interface's
+      role (net.TCPConn.Read next to net.Conn.Read): typed matching sees no
+      interface satisfaction, so a *TCPConn variable never matches the
+      interface entry (ENGINE-NOTES §9).
+  - id: exclude-with-reason
+    rule: >-
+      A symbol with no role is EXCLUDED with a reason, never left silent.
+      "Reviewed, no role" and "never opened" are different states (D8).
+  - id: parsers
+    rule: >-
+      sink/deserialize is for general decoders that build arbitrary typed values
+      from attacker bytes (json.Unmarshal, gob, xml). Small-grammar parsers over
+      a value already mapped as input (cookies, times, versions, media types) are
+      excluded — the input point is the source that matters.
+  - id: remainder-exclusion
+    rule: >-
+      A `<pkg>.*` exclusion listed last in a package means every symbol in it
+      was read at `as_of`; its reason summarizes what the rest is. Symbols worth
+      a sentence get their own exclusion above it. A Go bump surfaces anything
+      newer as unreviewed.

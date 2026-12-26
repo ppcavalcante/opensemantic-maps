@@ -1,0 +1,1595 @@
+# Semantic map for the Go standard library — THE ARTIFACT.
+# rules/go/ is generated from this file by build/generate.py; never edit rules/.
+#
+# Every surface symbol ends up in exactly one state (coverage/go-coverage.json):
+#   mapped      an entry below
+#   excluded    an exclusion below, with a reason
+#   unreviewed  neither — nobody has looked yet
+#
+# Vocabulary and classification rules: schema/roles.yaml.
+# Seed map (Phase 2): the exploration-phase rules (seed/go-poi-inventory.yaml)
+# re-expressed as data, mislabels corrected, plus one entry per pattern shape.
+
+lang: go
+surface: coverage/go-api-surface.txt
+
+entries:
+  # ── archive/tar ─────────────────────────────────────────────────
+  - {api: archive/tar.ErrInsecurePath, role: sanitizer, facet: path-normalize}
+  - {api: archive/tar.Header.Linkname, role: source, facet: file-read, note: 'symlink/hardlink target: escapes the extraction directory'}
+  - {api: archive/tar.Header.Mode, role: source, facet: file-read, note: setuid/setgid bits carried by the archive}
+  - {api: archive/tar.Header.Name, role: source, facet: file-read, note: 'the entry NAME: tar-slip'}
+  - {api: archive/tar.NewReader, role: sink, facet: deserialize, args: [0]}
+  - {api: archive/tar.Reader.Next, role: source, facet: file-read, returns: [0]}
+  - {api: archive/tar.Reader.Read, role: source, facet: file-read, args: [0]}
+  # ── archive/zip ─────────────────────────────────────────────────
+  - {api: archive/zip.ErrInsecurePath, role: sanitizer, facet: path-normalize, note: comparing against it is the Go 1.20+ traversal check for entry names}
+  - {api: archive/zip.File.Open, role: source, facet: file-read, returns: [0]}
+  - {api: archive/zip.FileHeader.Name, role: source, facet: file-read, note: 'the entry NAME: zip-slip via ../ or an absolute path'}
+  - {api: archive/zip.NewReader, role: sink, facet: deserialize, args: [0], note: parses an attacker-supplied archive}
+  - {api: archive/zip.OpenReader, role: sink, facet: file-read, args: [0]}
+  # ── compress/bzip2 ──────────────────────────────────────────────
+  - {api: compress/bzip2.NewReader, role: propagator, facet: copy, args: [0], note: 'decompression bomb: bound the output (io.LimitReader)'}
+  # ── compress/flate ──────────────────────────────────────────────
+  - {api: compress/flate.NewReader, role: propagator, facet: copy, args: [0], note: 'decompression bomb: bound the output (io.LimitReader)'}
+  # ── compress/gzip ───────────────────────────────────────────────
+  - {api: compress/gzip.NewReader, role: propagator, facet: copy, args: [0], note: 'decompression bomb: bound the output (io.LimitReader)'}
+  # ── compress/lzw ────────────────────────────────────────────────
+  - {api: compress/lzw.NewReader, role: propagator, facet: copy, args: [0], note: 'decompression bomb: bound the output (io.LimitReader)'}
+  # ── compress/zlib ───────────────────────────────────────────────
+  - {api: compress/zlib.NewReader, role: propagator, facet: copy, args: [0], note: 'decompression bomb: bound the output (io.LimitReader)'}
+  # ── context ─────────────────────────────────────────────────────
+  - {api: context.WithValue, role: propagator, facet: collection, args: [2], note: request-scoped values — identity and auth decisions often travel here}
+  # ── crypto ──────────────────────────────────────────────────────
+  - {api: crypto.Decrypter.Decrypt, role: crypto, facet: cipher, args: [1]}
+  - {api: crypto.Hash.New, role: crypto, facet: hash, note: 'hash chosen by value: crypto.MD5.New() is as weak as md5.New()'}
+  - {api: crypto.MessageSigner.SignMessage, role: crypto, facet: signature, args: [1]}
+  - {api: crypto.SignMessage, role: crypto, facet: signature, args: [2]}
+  - {api: crypto.Signer.Sign, role: crypto, facet: signature, args: [1]}
+  # ── crypto/aes ──────────────────────────────────────────────────
+  - {api: crypto/aes.NewCipher, role: crypto, facet: cipher, args: [0], note: the key; a raw Block used directly is ECB}
+  # ── crypto/cipher ───────────────────────────────────────────────
+  - {api: crypto/cipher.AEAD.Open, role: crypto, facet: cipher, args: [1, 2, 3]}
+  - {api: crypto/cipher.AEAD.Seal, role: crypto, facet: cipher, args: [1, 2, 3], note: nonce reuse under one key breaks GCM}
+  - {api: crypto/cipher.Block.Decrypt, role: crypto, facet: cipher, args: [0, 1], note: 'a raw block operation: ECB if used on data directly'}
+  - {api: crypto/cipher.Block.Encrypt, role: crypto, facet: cipher, args: [0, 1], note: 'a raw block operation: ECB if used on data directly'}
+  - {api: crypto/cipher.BlockMode.CryptBlocks, role: crypto, facet: cipher, args: [0, 1]}
+  - {api: crypto/cipher.NewCBCDecrypter, role: crypto, facet: cipher, args: [0, 1], note: 'unauthenticated: padding-oracle risk without a MAC'}
+  - {api: crypto/cipher.NewCBCEncrypter, role: crypto, facet: cipher, args: [0, 1], note: 'unauthenticated: padding-oracle risk without a MAC'}
+  - {api: crypto/cipher.NewCFBDecrypter, role: crypto, facet: cipher, args: [0, 1], note: 'deprecated, unauthenticated'}
+  - {api: crypto/cipher.NewCFBEncrypter, role: crypto, facet: cipher, args: [0, 1], note: 'deprecated, unauthenticated'}
+  - {api: crypto/cipher.NewCTR, role: crypto, facet: cipher, args: [0, 1], note: unauthenticated}
+  - {api: crypto/cipher.NewGCM, role: crypto, facet: cipher, args: [0]}
+  - {api: crypto/cipher.NewGCMWithNonceSize, role: crypto, facet: cipher, args: [0], note: non-standard nonce size}
+  - {api: crypto/cipher.NewGCMWithRandomNonce, role: crypto, facet: cipher, args: [0]}
+  - {api: crypto/cipher.NewGCMWithTagSize, role: crypto, facet: cipher, args: [0], note: short tags weaken authentication}
+  - {api: crypto/cipher.NewOFB, role: crypto, facet: cipher, args: [0, 1], note: 'deprecated, unauthenticated'}
+  - {api: crypto/cipher.Stream.XORKeyStream, role: crypto, facet: cipher, args: [0, 1]}
+  # ── crypto/des ──────────────────────────────────────────────────
+  - {api: crypto/des.NewCipher, role: crypto, facet: cipher, args: [0], note: 'WEAK: 56-bit key'}
+  - {api: crypto/des.NewTripleDESCipher, role: crypto, facet: cipher, args: [0], note: 'WEAK: 64-bit block (Sweet32)'}
+  # ── crypto/dsa ──────────────────────────────────────────────────
+  - {api: crypto/dsa.GenerateKey, role: crypto, facet: key-material, note: 'deprecated: DSA'}
+  - {api: crypto/dsa.GenerateParameters, role: crypto, facet: key-material, note: 'deprecated: DSA'}
+  - {api: crypto/dsa.Sign, role: crypto, facet: signature, note: 'deprecated: DSA'}
+  - {api: crypto/dsa.Verify, role: crypto, facet: signature, note: 'deprecated: DSA'}
+  # ── crypto/ecdh ─────────────────────────────────────────────────
+  - {api: crypto/ecdh.Curve.GenerateKey, role: crypto, facet: key-material}
+  - {api: crypto/ecdh.Curve.NewPrivateKey, role: crypto, facet: key-material}
+  - {api: crypto/ecdh.PrivateKey.Bytes, role: crypto, facet: key-material, note: exports the private key}
+  - {api: crypto/ecdh.PrivateKey.ECDH, role: crypto, facet: key-material, note: the shared secret}
+  # ── crypto/ecdsa ────────────────────────────────────────────────
+  - {api: crypto/ecdsa.GenerateKey, role: crypto, facet: key-material}
+  - {api: crypto/ecdsa.ParseRawPrivateKey, role: crypto, facet: key-material}
+  - {api: crypto/ecdsa.ParseUncompressedPublicKey, role: crypto, facet: key-material}
+  - {api: crypto/ecdsa.PrivateKey.Bytes, role: crypto, facet: key-material, note: exports the private key}
+  - {api: crypto/ecdsa.PrivateKey.ECDH, role: crypto, facet: key-material, note: the shared secret}
+  - {api: crypto/ecdsa.PrivateKey.Sign, role: crypto, facet: signature}
+  - {api: crypto/ecdsa.Sign, role: crypto, facet: signature}
+  - {api: crypto/ecdsa.SignASN1, role: crypto, facet: signature}
+  - {api: crypto/ecdsa.Verify, role: crypto, facet: signature}
+  - {api: crypto/ecdsa.VerifyASN1, role: crypto, facet: signature}
+  # ── crypto/ed25519 ──────────────────────────────────────────────
+  - {api: crypto/ed25519.GenerateKey, role: crypto, facet: key-material}
+  - {api: crypto/ed25519.NewKeyFromSeed, role: crypto, facet: key-material, note: the seed IS the private key}
+  - {api: crypto/ed25519.PrivateKey.Seed, role: crypto, facet: key-material, note: exports the private key}
+  - {api: crypto/ed25519.PrivateKey.Sign, role: crypto, facet: signature}
+  - {api: crypto/ed25519.Sign, role: crypto, facet: signature}
+  - {api: crypto/ed25519.Verify, role: crypto, facet: signature}
+  - {api: crypto/ed25519.VerifyWithOptions, role: crypto, facet: signature}
+  # ── crypto/elliptic ─────────────────────────────────────────────
+  - {api: crypto/elliptic.GenerateKey, role: crypto, facet: key-material, note: deprecated low-level API}
+  - {api: crypto/elliptic.Unmarshal, role: crypto, facet: key-material, note: 'deprecated: points from untrusted bytes'}
+  - {api: crypto/elliptic.UnmarshalCompressed, role: crypto, facet: key-material}
+  # ── crypto/hkdf ─────────────────────────────────────────────────
+  - {api: crypto/hkdf.Expand, role: crypto, facet: kdf}
+  - {api: crypto/hkdf.Extract, role: crypto, facet: kdf}
+  - {api: crypto/hkdf.Key, role: crypto, facet: kdf}
+  # ── crypto/hmac ─────────────────────────────────────────────────
+  - {api: crypto/hmac.Equal, role: guard, facet: authn, args: [0, 1], note: constant-time MAC comparison — absence where MACs are compared with == is the concern}
+  - {api: crypto/hmac.New, role: crypto, facet: hash, args: [1], note: the MAC key}
+  # ── crypto/md5 ──────────────────────────────────────────────────
+  - {api: crypto/md5.New, role: crypto, facet: hash, note: 'WEAK: broken for collision resistance — fine only for non-security checksums'}
+  - {api: crypto/md5.Sum, role: crypto, facet: hash, note: 'WEAK: broken for collision resistance — fine only for non-security checksums'}
+  # ── crypto/mlkem ────────────────────────────────────────────────
+  - {api: crypto/mlkem.DecapsulationKey1024.Bytes, role: crypto, facet: key-material, note: exports the private key}
+  - {api: crypto/mlkem.DecapsulationKey1024.Decapsulate, role: crypto, facet: key-material, note: the shared secret}
+  - {api: crypto/mlkem.DecapsulationKey768.Bytes, role: crypto, facet: key-material, note: exports the private key}
+  - {api: crypto/mlkem.DecapsulationKey768.Decapsulate, role: crypto, facet: key-material, note: the shared secret}
+  - {api: crypto/mlkem.EncapsulationKey1024.Encapsulate, role: crypto, facet: key-material, note: the shared secret}
+  - {api: crypto/mlkem.EncapsulationKey768.Encapsulate, role: crypto, facet: key-material, note: the shared secret}
+  - {api: crypto/mlkem.GenerateKey1024, role: crypto, facet: key-material}
+  - {api: crypto/mlkem.GenerateKey768, role: crypto, facet: key-material}
+  - {api: crypto/mlkem.NewDecapsulationKey1024, role: crypto, facet: key-material}
+  - {api: crypto/mlkem.NewDecapsulationKey768, role: crypto, facet: key-material}
+  # ── crypto/pbkdf2 ───────────────────────────────────────────────
+  - {api: crypto/pbkdf2.Key, role: crypto, facet: kdf, note: the iteration count and hash decide the strength}
+  # ── crypto/rand ─────────────────────────────────────────────────
+  - {api: crypto/rand.Int, role: crypto, facet: rng}
+  - {api: crypto/rand.Prime, role: crypto, facet: rng}
+  - {api: crypto/rand.Read, role: crypto, facet: rng, args: [0]}
+  - {api: crypto/rand.Reader, role: crypto, facet: rng, note: 'the secure source, typically passed to key generation'}
+  - {api: crypto/rand.Text, role: crypto, facet: rng}
+  # ── crypto/rc4 ──────────────────────────────────────────────────
+  - {api: crypto/rc4.Cipher.XORKeyStream, role: crypto, facet: cipher, args: [0, 1], note: BROKEN stream cipher}
+  - {api: crypto/rc4.NewCipher, role: crypto, facet: cipher, args: [0], note: BROKEN stream cipher}
+  # ── crypto/rsa ──────────────────────────────────────────────────
+  - {api: crypto/rsa.DecryptOAEP, role: crypto, facet: cipher}
+  - {api: crypto/rsa.DecryptPKCS1v15, role: crypto, facet: cipher, note: 'PKCS#1 v1.5 decryption: Bleichenbacher oracles'}
+  - {api: crypto/rsa.DecryptPKCS1v15SessionKey, role: crypto, facet: cipher, note: PKCS#1 v1.5 decryption}
+  - {api: crypto/rsa.EncryptOAEP, role: crypto, facet: cipher}
+  - {api: crypto/rsa.EncryptPKCS1v15, role: crypto, facet: cipher, note: 'PKCS#1 v1.5 encryption: Bleichenbacher oracles'}
+  - {api: crypto/rsa.GenerateKey, role: crypto, facet: key-material, note: 'the bit size: < 2048 is weak'}
+  - {api: crypto/rsa.GenerateMultiPrimeKey, role: crypto, facet: key-material, note: deprecated}
+  - {api: crypto/rsa.PrivateKey.Decrypt, role: crypto, facet: cipher, args: [1]}
+  - {api: crypto/rsa.PrivateKey.Sign, role: crypto, facet: signature}
+  - {api: crypto/rsa.PrivateKey.Validate, role: crypto, facet: key-material}
+  - {api: crypto/rsa.SignPKCS1v15, role: crypto, facet: signature}
+  - {api: crypto/rsa.SignPSS, role: crypto, facet: signature}
+  - {api: crypto/rsa.VerifyPKCS1v15, role: crypto, facet: signature}
+  - {api: crypto/rsa.VerifyPSS, role: crypto, facet: signature}
+  # ── crypto/sha1 ─────────────────────────────────────────────────
+  - {api: crypto/sha1.New, role: crypto, facet: hash, note: 'WEAK: broken for collision resistance — fine only for non-security checksums'}
+  - {api: crypto/sha1.Sum, role: crypto, facet: hash, note: 'WEAK: broken for collision resistance — fine only for non-security checksums'}
+  # ── crypto/sha256 ───────────────────────────────────────────────
+  - {api: crypto/sha256.New, role: crypto, facet: hash}
+  - {api: crypto/sha256.New224, role: crypto, facet: hash}
+  - {api: crypto/sha256.Sum224, role: crypto, facet: hash}
+  - {api: crypto/sha256.Sum256, role: crypto, facet: hash}
+  # ── crypto/sha3 ─────────────────────────────────────────────────
+  - {api: crypto/sha3.New224, role: crypto, facet: hash}
+  - {api: crypto/sha3.New256, role: crypto, facet: hash}
+  - {api: crypto/sha3.New384, role: crypto, facet: hash}
+  - {api: crypto/sha3.New512, role: crypto, facet: hash}
+  - {api: crypto/sha3.NewCSHAKE128, role: crypto, facet: hash}
+  - {api: crypto/sha3.NewCSHAKE256, role: crypto, facet: hash}
+  - {api: crypto/sha3.NewSHAKE128, role: crypto, facet: hash}
+  - {api: crypto/sha3.NewSHAKE256, role: crypto, facet: hash}
+  - {api: crypto/sha3.Sum224, role: crypto, facet: hash}
+  - {api: crypto/sha3.Sum256, role: crypto, facet: hash}
+  - {api: crypto/sha3.Sum384, role: crypto, facet: hash}
+  - {api: crypto/sha3.Sum512, role: crypto, facet: hash}
+  - {api: crypto/sha3.SumSHAKE128, role: crypto, facet: hash}
+  - {api: crypto/sha3.SumSHAKE256, role: crypto, facet: hash}
+  # ── crypto/sha512 ───────────────────────────────────────────────
+  - {api: crypto/sha512.New, role: crypto, facet: hash}
+  - {api: crypto/sha512.New384, role: crypto, facet: hash}
+  - {api: crypto/sha512.New512_224, role: crypto, facet: hash}
+  - {api: crypto/sha512.New512_256, role: crypto, facet: hash}
+  - {api: crypto/sha512.Sum384, role: crypto, facet: hash}
+  - {api: crypto/sha512.Sum512, role: crypto, facet: hash}
+  - {api: crypto/sha512.Sum512_224, role: crypto, facet: hash}
+  - {api: crypto/sha512.Sum512_256, role: crypto, facet: hash}
+  # ── crypto/subtle ───────────────────────────────────────────────
+  - {api: crypto/subtle.ConstantTimeCompare, role: guard, facet: authn, args: [0, 1]}
+  # ── crypto/tls ──────────────────────────────────────────────────
+  - {api: crypto/tls.Config, role: config, facet: tls, note: the literal; the fields below mark the settings that matter}
+  - {api: crypto/tls.Config.Certificates, role: config, facet: tls}
+  - {api: crypto/tls.Config.CipherSuites, role: config, facet: tls}
+  - {api: crypto/tls.Config.ClientAuth, role: config, facet: tls}
+  - {api: crypto/tls.Config.ClientCAs, role: config, facet: tls}
+  - {api: crypto/tls.Config.CurvePreferences, role: config, facet: tls}
+  - {api: crypto/tls.Config.GetCertificate, role: config, facet: tls}
+  - {api: crypto/tls.Config.GetClientCertificate, role: config, facet: tls}
+  - {api: crypto/tls.Config.GetConfigForClient, role: config, facet: tls}
+  - {api: crypto/tls.Config.InsecureSkipVerify, role: config, facet: tls}
+  - {api: crypto/tls.Config.KeyLogWriter, role: config, facet: tls, note: writes session secrets in NSS key-log format — traffic becomes decryptable}
+  - {api: crypto/tls.Config.MaxVersion, role: config, facet: tls}
+  - {api: crypto/tls.Config.MinVersion, role: config, facet: tls}
+  - {api: crypto/tls.Config.NameToCertificate, role: config, facet: tls}
+  - {api: crypto/tls.Config.PreferServerCipherSuites, role: config, facet: tls}
+  - {api: crypto/tls.Config.Rand, role: config, facet: tls}
+  - {api: crypto/tls.Config.Renegotiation, role: config, facet: tls}
+  - {api: crypto/tls.Config.RootCAs, role: config, facet: tls}
+  - {api: crypto/tls.Config.ServerName, role: config, facet: tls}
+  - {api: crypto/tls.Config.SessionTicketKey, role: config, facet: tls}
+  - {api: crypto/tls.Config.SessionTicketsDisabled, role: config, facet: tls}
+  - {api: crypto/tls.Config.SetSessionTicketKeys, role: config, facet: tls, args: [0]}
+  - {api: crypto/tls.Config.Time, role: config, facet: tls}
+  - {api: crypto/tls.Config.VerifyConnection, role: config, facet: tls}
+  - {api: crypto/tls.Config.VerifyPeerCertificate, role: config, facet: tls}
+  - {api: crypto/tls.Conn.Read, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction'}
+  - {api: crypto/tls.Conn.VerifyHostname, role: guard, facet: authn, args: [0]}
+  - {api: crypto/tls.ConnectionState.PeerCertificates, role: source, facet: network, note: 'the peer''s certificates: the mTLS identity'}
+  - {api: crypto/tls.ConnectionState.VerifiedChains, role: source, facet: network, note: 'verified chains: empty unless verification ran'}
+  - {api: crypto/tls.Dial, role: sink, facet: net-outbound, args: [0, 1, 2]}
+  - {api: crypto/tls.DialWithDialer, role: sink, facet: net-outbound, args: [1, 2, 3]}
+  - {api: crypto/tls.Dialer.Dial, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: crypto/tls.Dialer.DialContext, role: sink, facet: net-outbound, args: [1, 2]}
+  - {api: crypto/tls.Listen, role: entrypoint, facet: event, args: [0, 1, 2]}
+  - {api: crypto/tls.LoadX509KeyPair, roles: [{role: sink, facet: file-read, args: [0, 1]}, {role: crypto, facet: key-material, note: loads the private key}]}
+  - {api: crypto/tls.NewListener, role: entrypoint, facet: event, args: [0, 1]}
+  - {api: crypto/tls.X509KeyPair, role: crypto, facet: key-material, args: [0, 1]}
+  # ── crypto/x509 ─────────────────────────────────────────────────
+  - {api: crypto/x509.CertPool.AddCert, role: config, facet: tls, args: [0], note: adds a trust anchor}
+  - {api: crypto/x509.CertPool.AppendCertsFromPEM, role: config, facet: tls, args: [0], note: adds trust anchors}
+  - {api: crypto/x509.Certificate.BasicConstraintsValid, role: config, facet: tls, note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'}
+  - {api: crypto/x509.Certificate.CheckCRLSignature, role: crypto, facet: signature, args: [0]}
+  - {api: crypto/x509.Certificate.CheckSignature, role: crypto, facet: signature}
+  - {api: crypto/x509.Certificate.CheckSignatureFrom, role: crypto, facet: signature, args: [0]}
+  - {api: crypto/x509.Certificate.ExcludedDNSDomains, role: config, facet: tls, note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'}
+  - {api: crypto/x509.Certificate.ExtKeyUsage, role: config, facet: tls, note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'}
+  - {api: crypto/x509.Certificate.IsCA, role: config, facet: tls, note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'}
+  - {api: crypto/x509.Certificate.KeyUsage, role: config, facet: tls, note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'}
+  - {api: crypto/x509.Certificate.MaxPathLen, role: config, facet: tls, note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'}
+  - {api: crypto/x509.Certificate.NotAfter, role: config, facet: tls, note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'}
+  - {api: crypto/x509.Certificate.PermittedDNSDomains, role: config, facet: tls, note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'}
+  - {api: crypto/x509.Certificate.Verify, role: guard, facet: authn, args: [0], note: 'chain verification: the VerifyOptions decide what is trusted'}
+  - {api: crypto/x509.Certificate.VerifyHostname, role: guard, facet: authn, args: [0]}
+  - {api: crypto/x509.CertificateRequest.CheckSignature, role: crypto, facet: signature}
+  - {api: crypto/x509.CreateCertificate, role: crypto, facet: signature, args: [1, 2, 3, 4], note: 'issues a certificate: template, parent, public key, signer'}
+  - {api: crypto/x509.CreateCertificateRequest, role: crypto, facet: signature}
+  - {api: crypto/x509.CreateRevocationList, role: crypto, facet: signature}
+  - {api: crypto/x509.DecryptPEMBlock, role: crypto, facet: key-material, args: [0, 1], note: 'deprecated: legacy PEM encryption is insecure by design'}
+  - {api: crypto/x509.EncryptPEMBlock, role: crypto, facet: key-material, note: 'deprecated: legacy PEM encryption is insecure by design'}
+  - {api: crypto/x509.MarshalECPrivateKey, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.MarshalPKCS1PrivateKey, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.MarshalPKCS1PublicKey, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.MarshalPKCS8PrivateKey, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.MarshalPKIXPublicKey, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.ParseCRL, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.ParseCertificate, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.ParseCertificateRequest, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.ParseCertificates, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.ParseDERCRL, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.ParseECPrivateKey, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.ParsePKCS1PrivateKey, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.ParsePKCS1PublicKey, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.ParsePKCS8PrivateKey, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.ParsePKIXPublicKey, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.ParseRevocationList, role: crypto, facet: key-material, args: [0]}
+  - {api: crypto/x509.RevocationList.CheckSignatureFrom, role: crypto, facet: signature, args: [0]}
+  - {api: crypto/x509.SetFallbackRoots, role: config, facet: tls, args: [0]}
+  - {api: crypto/x509.VerifyOptions, role: config, facet: tls, note: 'the literal: which roots, which name, which usages'}
+  - {api: crypto/x509.VerifyOptions.CurrentTime, role: config, facet: tls}
+  - {api: crypto/x509.VerifyOptions.DNSName, role: config, facet: tls}
+  - {api: crypto/x509.VerifyOptions.Intermediates, role: config, facet: tls}
+  - {api: crypto/x509.VerifyOptions.KeyUsages, role: config, facet: tls}
+  - {api: crypto/x509.VerifyOptions.Roots, role: config, facet: tls}
+  # ── database/sql ────────────────────────────────────────────────
+  - {api: database/sql.Conn.ExecContext, role: sink, facet: sql, args: [1], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.Conn.PrepareContext, role: sink, facet: sql, args: [1], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.Conn.QueryContext, role: sink, facet: sql, args: [1], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.Conn.QueryRowContext, role: sink, facet: sql, args: [1], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.DB.Exec, role: sink, facet: sql, args: [0]}
+  - {api: database/sql.DB.ExecContext, role: sink, facet: sql, args: [1], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.DB.Prepare, role: sink, facet: sql, args: [0], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.DB.PrepareContext, role: sink, facet: sql, args: [1], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.DB.Query, role: sink, facet: sql, args: [0]}
+  - {api: database/sql.DB.QueryContext, role: sink, facet: sql, args: [1], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.DB.QueryRow, role: sink, facet: sql, args: [0], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.DB.QueryRowContext, role: sink, facet: sql, args: [1], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.Open, role: sink, facet: net-outbound, args: [1], note: 'the DSN: host, credentials and driver options'}
+  - {api: database/sql.Row.Scan, role: source, facet: database, args: [0]}
+  - {api: database/sql.Rows.Scan, role: source, facet: database, args: [0]}
+  - {api: database/sql.Tx.Exec, role: sink, facet: sql, args: [0], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.Tx.ExecContext, role: sink, facet: sql, args: [1], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.Tx.Prepare, role: sink, facet: sql, args: [0], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.Tx.PrepareContext, role: sink, facet: sql, args: [1], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.Tx.Query, role: sink, facet: sql, args: [0], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.Tx.QueryContext, role: sink, facet: sql, args: [1], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.Tx.QueryRow, role: sink, facet: sql, args: [0], note: the query TEXT; the variadic values are bound parameters}
+  - {api: database/sql.Tx.QueryRowContext, role: sink, facet: sql, args: [1], note: the query TEXT; the variadic values are bound parameters}
+  # ── debug/buildinfo ─────────────────────────────────────────────
+  - {api: debug/buildinfo.Read, role: sink, facet: deserialize, args: [0], note: parses an untrusted binary}
+  - {api: debug/buildinfo.ReadFile, role: sink, facet: deserialize, args: [0], note: parses an untrusted binary}
+  # ── debug/elf ───────────────────────────────────────────────────
+  - {api: debug/elf.NewFile, role: sink, facet: deserialize, args: [0], note: parses an untrusted binary}
+  - {api: debug/elf.Open, role: sink, facet: deserialize, args: [0], note: parses an untrusted binary}
+  # ── debug/macho ─────────────────────────────────────────────────
+  - {api: debug/macho.NewFatFile, role: sink, facet: deserialize, args: [0], note: parses an untrusted binary}
+  - {api: debug/macho.NewFile, role: sink, facet: deserialize, args: [0], note: parses an untrusted binary}
+  - {api: debug/macho.Open, role: sink, facet: deserialize, args: [0], note: parses an untrusted binary}
+  - {api: debug/macho.OpenFat, role: sink, facet: deserialize, args: [0], note: parses an untrusted binary}
+  # ── debug/pe ────────────────────────────────────────────────────
+  - {api: debug/pe.NewFile, role: sink, facet: deserialize, args: [0], note: parses an untrusted binary}
+  - {api: debug/pe.Open, role: sink, facet: deserialize, args: [0], note: parses an untrusted binary}
+  # ── encoding/asn1 ───────────────────────────────────────────────
+  - {api: encoding/asn1.Unmarshal, roles: [{role: sink, facet: deserialize, args: [0]}, {role: source, facet: deserialized, args: [1]}]}
+  - {api: encoding/asn1.UnmarshalWithParams, roles: [{role: sink, facet: deserialize, args: [0]}, {role: source, facet: deserialized, args: [1]}]}
+  # ── encoding/base32 ─────────────────────────────────────────────
+  - {api: encoding/base32.Encoding.Decode, role: propagator, facet: copy, args: [1]}
+  - {api: encoding/base32.Encoding.DecodeString, role: propagator, facet: copy, args: [0], returns: [0], note: decoding AFTER validation re-introduces what validation removed}
+  # ── encoding/base64 ─────────────────────────────────────────────
+  - {api: encoding/base64.Encoding.Decode, role: propagator, facet: copy, args: [1]}
+  - {api: encoding/base64.Encoding.DecodeString, role: propagator, facet: copy, args: [0], returns: [0], note: decoding AFTER validation re-introduces what validation removed}
+  # ── encoding/binary ─────────────────────────────────────────────
+  - {api: encoding/binary.Decode, roles: [{role: sink, facet: deserialize, args: [0]}, {role: source, facet: deserialized, args: [2]}]}
+  - {api: encoding/binary.Read, roles: [{role: sink, facet: deserialize, args: [0]}, {role: source, facet: deserialized, args: [2]}]}
+  # ── encoding/csv ────────────────────────────────────────────────
+  - {api: encoding/csv.Reader.Read, role: source, facet: deserialized, returns: [0]}
+  - {api: encoding/csv.Reader.ReadAll, role: source, facet: deserialized, returns: [0]}
+  - {api: encoding/csv.Writer.Write, role: propagator, facet: format, args: [0], note: 'CSV/formula injection: a cell starting with = + - @ runs in spreadsheets'}
+  - {api: encoding/csv.Writer.WriteAll, role: propagator, facet: format, args: [0], note: CSV/formula injection}
+  # ── encoding/gob ────────────────────────────────────────────────
+  - {api: encoding/gob.Decoder.Decode, roles: [{role: sink, facet: deserialize}, {role: source, facet: deserialized, args: [0]}], note: gob can decode into interface values of registered types}
+  - {api: encoding/gob.Decoder.DecodeValue, roles: [{role: sink, facet: deserialize}, {role: source, facet: deserialized, args: [0]}]}
+  - {api: encoding/gob.Encoder.Encode, role: propagator, facet: format, args: [0]}
+  # ── encoding/hex ────────────────────────────────────────────────
+  - {api: encoding/hex.Decode, role: propagator, facet: copy, args: [1]}
+  - {api: encoding/hex.DecodeString, role: propagator, facet: copy, args: [0], returns: [0]}
+  # ── encoding/json ───────────────────────────────────────────────
+  - {api: encoding/json.Decoder.Decode, roles: [{role: sink, facet: deserialize}, {role: source, facet: deserialized, args: [0]}]}
+  - {api: encoding/json.Decoder.DisallowUnknownFields, role: sanitizer, facet: allowlist, note: 'strict decoding: unknown fields are an error — the mass-assignment guard'}
+  - {api: encoding/json.Decoder.Token, role: source, facet: deserialized, returns: [0]}
+  - {api: encoding/json.Encoder.Encode, role: propagator, facet: format, args: [0]}
+  - {api: encoding/json.Encoder.SetEscapeHTML, role: sanitizer, facet: escape-html, args: [0], note: 'the escaping switch: false stops escaping <, >, & — JSON embedded in HTML becomes XSS'}
+  - {api: encoding/json.HTMLEscape, role: sanitizer, facet: escape-html, args: [1]}
+  - {api: encoding/json.Marshal, role: propagator, facet: format, args: [0], returns: [0]}
+  - {api: encoding/json.MarshalIndent, role: propagator, facet: format, args: [0], returns: [0]}
+  - {api: encoding/json.Unmarshal, roles: [{role: sink, facet: deserialize, args: [0]}, {role: source, facet: deserialized, args: [1], note: the value decoded into}]}
+  - {api: encoding/json.Valid, role: sanitizer, facet: allowlist, args: [0]}
+  # ── encoding/pem ────────────────────────────────────────────────
+  - {api: encoding/pem.Decode, role: crypto, facet: key-material, args: [0], returns: [0], note: usually a key or certificate}
+  - {api: encoding/pem.Encode, role: crypto, facet: key-material, args: [1], note: exports key material}
+  - {api: encoding/pem.EncodeToMemory, role: crypto, facet: key-material, args: [0]}
+  # ── encoding/xml ────────────────────────────────────────────────
+  - {api: encoding/xml.Decoder.Decode, roles: [{role: sink, facet: deserialize}, {role: source, facet: deserialized, args: [0]}]}
+  - {api: encoding/xml.Decoder.DecodeElement, roles: [{role: sink, facet: deserialize}, {role: source, facet: deserialized, args: [0]}]}
+  - {api: encoding/xml.Decoder.RawToken, role: source, facet: deserialized, returns: [0]}
+  - {api: encoding/xml.Decoder.Token, role: source, facet: deserialized, returns: [0]}
+  - {api: encoding/xml.Encoder.Encode, role: propagator, facet: format, args: [0]}
+  - {api: encoding/xml.Escape, role: sanitizer, facet: escape-html, args: [1]}
+  - {api: encoding/xml.EscapeText, role: sanitizer, facet: escape-html, args: [1]}
+  - {api: encoding/xml.Marshal, role: propagator, facet: format, args: [0], returns: [0]}
+  - {api: encoding/xml.MarshalIndent, role: propagator, facet: format, args: [0], returns: [0]}
+  - {api: encoding/xml.Unmarshal, roles: [{role: sink, facet: deserialize, args: [0]}, {role: source, facet: deserialized, args: [1]}], note: Go resolves no external entities (no XXE); the concern is the decoded structure}
+  # ── expvar ──────────────────────────────────────────────────────
+  - {api: expvar.Handler, role: entrypoint, facet: http-handler, tricky: true, match: {pattern-either: [{pattern: import _ "expvar"}, {pattern: expvar.Handler(...)}]}, note: 'a blank import registers /debug/vars on DefaultServeMux: cmdline and memstats exposed'}
+  # ── flag ────────────────────────────────────────────────────────
+  - {api: flag.Arg, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.Args, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.Bool, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.BoolFunc, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.BoolVar, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.Duration, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.DurationVar, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Arg, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Args, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Bool, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.BoolFunc, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.BoolVar, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Duration, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.DurationVar, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Float64, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Float64Var, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Func, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Int, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Int64, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Int64Var, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.IntVar, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Lookup, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.String, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.StringVar, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.TextVar, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Uint, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Uint64, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Uint64Var, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.UintVar, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.FlagSet.Var, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.Float64, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.Float64Var, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.Func, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.Int, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.Int64, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.Int64Var, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.IntVar, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.Lookup, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.String, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.StringVar, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.TextVar, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.Uint, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.Uint64, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.Uint64Var, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.UintVar, role: source, facet: cli-arg, note: a command-line flag value}
+  - {api: flag.Var, role: source, facet: cli-arg, note: a command-line flag value}
+  # ── fmt ─────────────────────────────────────────────────────────
+  - {api: fmt.Append, role: propagator, facet: format, returns: [0]}
+  - {api: fmt.Appendf, role: propagator, facet: format, returns: [0]}
+  - {api: fmt.Appendln, role: propagator, facet: format, returns: [0]}
+  - {api: fmt.Errorf, role: propagator, facet: format, returns: [0]}
+  - {api: fmt.FormatString, role: propagator, facet: format, returns: [0]}
+  - {api: fmt.Fprintf, role: sink, facet: html-render, tricky: true, match: {pattern-either: [{pattern: 'fmt.Fprintf(($W : http.ResponseWriter), ...)'}, {pattern: 'fmt.Fprint(($W : http.ResponseWriter), ...)'}, {pattern: 'fmt.Fprintln(($W : http.ResponseWriter), ...)'}]}, note: 'Only a sink when the writer is an http.ResponseWriter — a role conditional on an argument''s type, which no generated shape expresses. Covers the Fprint/Fprintln siblings too, because the condition is identical.'}
+  - {api: fmt.Fscan, role: propagator, facet: copy, args: [0]}
+  - {api: fmt.Fscanf, role: propagator, facet: copy, args: [0]}
+  - {api: fmt.Fscanln, role: propagator, facet: copy, args: [0]}
+  - {api: fmt.Print, role: sink, facet: log-write, note: 'stdout: the log of CLI programs and containers'}
+  - {api: fmt.Printf, role: sink, facet: log-write, note: 'stdout: the log of CLI programs and containers'}
+  - {api: fmt.Println, role: sink, facet: log-write, note: 'stdout: the log of CLI programs and containers'}
+  - {api: fmt.Scan, role: source, facet: ipc, note: reads stdin}
+  - {api: fmt.Scanf, role: source, facet: ipc, note: reads stdin}
+  - {api: fmt.Scanln, role: source, facet: ipc, note: reads stdin}
+  - {api: fmt.Sprint, role: propagator, facet: format, returns: [0]}
+  - {api: fmt.Sprintf, role: propagator, facet: format, args: [1], returns: [0]}
+  - {api: fmt.Sprintln, role: propagator, facet: format, returns: [0]}
+  - {api: fmt.Sscan, role: propagator, facet: copy, args: [0]}
+  - {api: fmt.Sscanf, role: propagator, facet: copy, args: [0]}
+  - {api: fmt.Sscanln, role: propagator, facet: copy, args: [0]}
+  # ── html ────────────────────────────────────────────────────────
+  - {api: html.EscapeString, role: sanitizer, facet: escape-html, args: [0], returns: [0]}
+  - {api: html.UnescapeString, role: propagator, facet: copy, args: [0], returns: [0], note: decoding AFTER escaping re-introduces markup}
+  # ── html/template ───────────────────────────────────────────────
+  - {api: html/template.CSS, role: sink, facet: html-render, note: a type CONVERSION that marks content as trusted and bypasses contextual escaping}
+  - {api: html/template.HTML, role: sink, facet: html-render, note: a type CONVERSION marking a string as trusted markup — bypasses escaping}
+  - {api: html/template.HTMLAttr, role: sink, facet: html-render, note: a type CONVERSION that marks content as trusted and bypasses contextual escaping}
+  - {api: html/template.HTMLEscape, role: sanitizer, facet: escape-html, note: 'explicit escaping — needed in text/template, redundant in html/template'}
+  - {api: html/template.HTMLEscapeString, role: sanitizer, facet: escape-html, args: [0], returns: [0]}
+  - {api: html/template.HTMLEscaper, role: sanitizer, facet: escape-html, note: 'explicit escaping — needed in text/template, redundant in html/template'}
+  - {api: html/template.JS, role: sink, facet: html-render, note: a type CONVERSION that marks content as trusted and bypasses contextual escaping}
+  - {api: html/template.JSEscape, role: sanitizer, facet: escape-html, note: 'explicit escaping — needed in text/template, redundant in html/template'}
+  - {api: html/template.JSEscapeString, role: sanitizer, facet: escape-html, note: 'explicit escaping — needed in text/template, redundant in html/template'}
+  - {api: html/template.JSEscaper, role: sanitizer, facet: escape-html, note: 'explicit escaping — needed in text/template, redundant in html/template'}
+  - {api: html/template.JSStr, role: sink, facet: html-render, note: a type CONVERSION that marks content as trusted and bypasses contextual escaping}
+  - {api: html/template.ParseFS, role: sink, facet: file-read, args: [0, 1]}
+  - {api: html/template.ParseFiles, role: sink, facet: file-read, args: [0]}
+  - {api: html/template.ParseGlob, role: sink, facet: file-read, args: [0]}
+  - {api: html/template.Srcset, role: sink, facet: html-render, note: a type CONVERSION that marks content as trusted and bypasses contextual escaping}
+  - {api: html/template.Template.Execute, role: sink, facet: template-render, args: [1]}
+  - {api: html/template.Template.ExecuteTemplate, role: sink, facet: template-render, args: [2]}
+  - {api: html/template.Template.Parse, role: sink, facet: code-eval, args: [0], note: 'template SOURCE: untrusted text here is server-side template injection'}
+  - {api: html/template.Template.ParseFS, role: sink, facet: file-read, args: [0, 1]}
+  - {api: html/template.Template.ParseFiles, role: sink, facet: file-read, args: [0]}
+  - {api: html/template.Template.ParseGlob, role: sink, facet: file-read, args: [0]}
+  - {api: html/template.URL, role: sink, facet: html-render, note: a type CONVERSION that marks content as trusted and bypasses contextual escaping}
+  - {api: html/template.URLQueryEscaper, role: sanitizer, facet: encode-url}
+  # ── image ───────────────────────────────────────────────────────
+  - {api: image.Decode, role: sink, facet: deserialize, args: [0], note: 'decodes attacker bytes — decompression bombs: check DecodeConfig dimensions first'}
+  - {api: image.DecodeConfig, role: sanitizer, facet: allowlist, args: [0], note: 'reads dimensions without decoding pixels: the decompression-bomb guard'}
+  # ── image/gif ───────────────────────────────────────────────────
+  - {api: image/gif.Decode, role: sink, facet: deserialize, args: [0], note: 'decodes attacker bytes — decompression bombs: check DecodeConfig dimensions first'}
+  - {api: image/gif.DecodeAll, role: sink, facet: deserialize, args: [0], note: 'decodes attacker bytes — decompression bombs: check DecodeConfig dimensions first'}
+  - {api: image/gif.DecodeConfig, role: sanitizer, facet: allowlist, args: [0], note: 'reads dimensions without decoding pixels: the decompression-bomb guard'}
+  # ── image/jpeg ──────────────────────────────────────────────────
+  - {api: image/jpeg.Decode, role: sink, facet: deserialize, args: [0], note: 'decodes attacker bytes — decompression bombs: check DecodeConfig dimensions first'}
+  - {api: image/jpeg.DecodeConfig, role: sanitizer, facet: allowlist, args: [0], note: 'reads dimensions without decoding pixels: the decompression-bomb guard'}
+  # ── image/png ───────────────────────────────────────────────────
+  - {api: image/png.Decode, role: sink, facet: deserialize, args: [0], note: 'decodes attacker bytes — decompression bombs: check DecodeConfig dimensions first'}
+  - {api: image/png.DecodeConfig, role: sanitizer, facet: allowlist, args: [0], note: 'reads dimensions without decoding pixels: the decompression-bomb guard'}
+  # ── io ──────────────────────────────────────────────────────────
+  - {api: io.Copy, role: propagator, facet: copy, args: [1]}
+  - {api: io.CopyBuffer, role: propagator, facet: copy, args: [1]}
+  - {api: io.CopyN, role: propagator, facet: copy, args: [1]}
+  - {api: io.LimitReader, role: propagator, facet: copy, args: [0], note: also a size limit on untrusted input}
+  - {api: io.MultiReader, role: propagator, facet: copy, args: [0]}
+  - {api: io.ReadAll, role: propagator, facet: copy, args: [0], returns: [0], note: not a source by itself — what it reads decides that (seed's io.ReadAll($R.Body) conflated the two)}
+  - {api: io.ReadAtLeast, role: propagator, facet: copy, args: [0]}
+  - {api: io.ReadFull, role: propagator, facet: copy, args: [0]}
+  - {api: io.TeeReader, role: propagator, facet: copy, args: [0]}
+  - {api: io.WriteString, role: propagator, facet: copy, args: [1]}
+  # ── io/fs ───────────────────────────────────────────────────────
+  - {api: io/fs.FS.Open, role: sink, facet: file-read, args: [0], note: 'interface: embed.FS, os.DirFS, zip.Reader — the path argument is the concern'}
+  - {api: io/fs.Glob, role: sink, facet: file-read, args: [1]}
+  - {api: io/fs.ReadDir, role: sink, facet: file-read, args: [1]}
+  - {api: io/fs.ReadFile, roles: [{role: sink, facet: file-read, args: [1]}, {role: source, facet: file-read, returns: [0]}]}
+  - {api: io/fs.Sub, role: propagator, facet: concat, args: [1], note: re-roots an FS at a subdirectory}
+  - {api: io/fs.ValidPath, role: sanitizer, facet: path-normalize, args: [0], note: 'rejects .., empty and rooted paths'}
+  - {api: io/fs.WalkDir, role: sink, facet: file-read, args: [1]}
+  # ── io/ioutil ───────────────────────────────────────────────────
+  - {api: io/ioutil.ReadAll, role: propagator, facet: copy, args: [0], returns: [0]}
+  - {api: io/ioutil.ReadDir, role: sink, facet: file-read, args: [0]}
+  - {api: io/ioutil.ReadFile, roles: [{role: sink, facet: file-read, args: [0]}, {role: source, facet: file-read, returns: [0]}], note: deprecated alias of os.ReadFile}
+  - {api: io/ioutil.TempDir, role: sink, facet: file-write, args: [0, 1]}
+  - {api: io/ioutil.TempFile, role: sink, facet: file-write, args: [0, 1]}
+  - {api: io/ioutil.WriteFile, role: sink, facet: file-write, args: [0, 1]}
+  # ── log ─────────────────────────────────────────────────────────
+  - {api: log.Fatal, role: sink, facet: log-write, args: [0], note: log injection (CRLF) and secrets in logs}
+  - {api: log.Fatalf, role: sink, facet: log-write, args: [0], note: log injection (CRLF) and secrets in logs}
+  - {api: log.Fatalln, role: sink, facet: log-write, args: [0], note: log injection (CRLF) and secrets in logs}
+  - {api: log.Logger.Fatal, role: sink, facet: log-write, args: [0]}
+  - {api: log.Logger.Fatalf, role: sink, facet: log-write, args: [0]}
+  - {api: log.Logger.Fatalln, role: sink, facet: log-write, args: [0]}
+  - {api: log.Logger.Output, role: sink, facet: log-write, args: [0]}
+  - {api: log.Logger.Panic, role: sink, facet: log-write, args: [0]}
+  - {api: log.Logger.Panicf, role: sink, facet: log-write, args: [0]}
+  - {api: log.Logger.Panicln, role: sink, facet: log-write, args: [0]}
+  - {api: log.Logger.Print, role: sink, facet: log-write, args: [0]}
+  - {api: log.Logger.Printf, role: sink, facet: log-write, args: [0]}
+  - {api: log.Logger.Println, role: sink, facet: log-write, args: [0]}
+  - {api: log.Output, role: sink, facet: log-write, args: [0], note: log injection (CRLF) and secrets in logs}
+  - {api: log.Panic, role: sink, facet: log-write, args: [0], note: log injection (CRLF) and secrets in logs}
+  - {api: log.Panicf, role: sink, facet: log-write, args: [0], note: log injection (CRLF) and secrets in logs}
+  - {api: log.Panicln, role: sink, facet: log-write, args: [0], note: log injection (CRLF) and secrets in logs}
+  - {api: log.Print, role: sink, facet: log-write, args: [0], note: log injection (CRLF) and secrets in logs}
+  - {api: log.Printf, role: sink, facet: log-write, args: [0], note: log injection (CRLF) and secrets in logs}
+  - {api: log.Println, role: sink, facet: log-write, args: [0], note: log injection (CRLF) and secrets in logs}
+  # ── log/slog ────────────────────────────────────────────────────
+  - {api: log/slog.Debug, role: sink, facet: log-write, note: the text handler does not escape newlines in values; secrets in attributes}
+  - {api: log/slog.DebugContext, role: sink, facet: log-write, note: the text handler does not escape newlines in values; secrets in attributes}
+  - {api: log/slog.Error, role: sink, facet: log-write, note: the text handler does not escape newlines in values; secrets in attributes}
+  - {api: log/slog.ErrorContext, role: sink, facet: log-write, note: the text handler does not escape newlines in values; secrets in attributes}
+  - {api: log/slog.Info, role: sink, facet: log-write, note: the text handler does not escape newlines in values; secrets in attributes}
+  - {api: log/slog.InfoContext, role: sink, facet: log-write, note: the text handler does not escape newlines in values; secrets in attributes}
+  - {api: log/slog.Log, role: sink, facet: log-write, note: the text handler does not escape newlines in values; secrets in attributes}
+  - {api: log/slog.LogAttrs, role: sink, facet: log-write, note: the text handler does not escape newlines in values; secrets in attributes}
+  - {api: log/slog.Logger.Debug, role: sink, facet: log-write}
+  - {api: log/slog.Logger.DebugContext, role: sink, facet: log-write}
+  - {api: log/slog.Logger.Error, role: sink, facet: log-write}
+  - {api: log/slog.Logger.ErrorContext, role: sink, facet: log-write}
+  - {api: log/slog.Logger.Info, role: sink, facet: log-write}
+  - {api: log/slog.Logger.InfoContext, role: sink, facet: log-write}
+  - {api: log/slog.Logger.Log, role: sink, facet: log-write}
+  - {api: log/slog.Logger.LogAttrs, role: sink, facet: log-write}
+  - {api: log/slog.Logger.Warn, role: sink, facet: log-write}
+  - {api: log/slog.Logger.WarnContext, role: sink, facet: log-write}
+  - {api: log/slog.Warn, role: sink, facet: log-write, note: the text handler does not escape newlines in values; secrets in attributes}
+  - {api: log/slog.WarnContext, role: sink, facet: log-write, note: the text handler does not escape newlines in values; secrets in attributes}
+  # ── log/syslog ──────────────────────────────────────────────────
+  - {api: log/syslog.Dial, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: log/syslog.Writer.Alert, role: sink, facet: log-write, args: [0]}
+  - {api: log/syslog.Writer.Crit, role: sink, facet: log-write, args: [0]}
+  - {api: log/syslog.Writer.Debug, role: sink, facet: log-write, args: [0]}
+  - {api: log/syslog.Writer.Emerg, role: sink, facet: log-write, args: [0]}
+  - {api: log/syslog.Writer.Err, role: sink, facet: log-write, args: [0]}
+  - {api: log/syslog.Writer.Info, role: sink, facet: log-write, args: [0]}
+  - {api: log/syslog.Writer.Notice, role: sink, facet: log-write, args: [0]}
+  - {api: log/syslog.Writer.Warning, role: sink, facet: log-write, args: [0]}
+  - {api: log/syslog.Writer.Write, role: sink, facet: log-write, args: [0]}
+  # ── math/rand ───────────────────────────────────────────────────
+  - {api: math/rand.ExpFloat64, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Float32, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Float64, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Int, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Int31, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Int31n, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Int63, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Int63n, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Intn, role: crypto, facet: rng, note: NOT cryptographically secure}
+  - {api: math/rand.New, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.NewSource, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.NormFloat64, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Perm, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Rand.Float32, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Rand.Float64, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Rand.Int, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Rand.Int31, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Rand.Int31n, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Rand.Int63, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Rand.Int63n, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Rand.Intn, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Rand.Perm, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Rand.Read, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Rand.Seed, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Rand.Shuffle, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Rand.Uint32, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Rand.Uint64, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Read, role: crypto, facet: rng, args: [0], note: NOT cryptographically secure; distinguished from crypto/rand.Read by import}
+  - {api: math/rand.Seed, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Shuffle, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Uint32, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand.Uint64, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  # ── math/rand/v2 ────────────────────────────────────────────────
+  - {api: math/rand/v2.ExpFloat64, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Float32, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Float64, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Int, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Int32, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Int32N, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Int64, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Int64N, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.IntN, role: crypto, facet: rng, note: NOT cryptographically secure; commonly imported as weakrand}
+  - {api: math/rand/v2.N, role: crypto, facet: rng, note: NOT cryptographically secure; generic}
+  - {api: math/rand/v2.New, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.NewChaCha8, role: crypto, facet: rng, args: [0], note: 'ChaCha8 is a strong generator, but seeded explicitly: the seed decides the output'}
+  - {api: math/rand/v2.NewPCG, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.NormFloat64, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Perm, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.Float32, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.Float64, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.Int, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.Int32, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.Int32N, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.Int64, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.Int64N, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.IntN, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.Perm, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.Shuffle, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.Uint, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.Uint32, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.Uint32N, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.Uint64, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.Uint64N, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Rand.UintN, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Shuffle, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Uint, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Uint32, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Uint32N, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Uint64, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.Uint64N, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  - {api: math/rand/v2.UintN, role: crypto, facet: rng, note: 'NOT cryptographically secure: predictable output'}
+  # ── mime/multipart ──────────────────────────────────────────────
+  - {api: mime/multipart.File.Read, role: source, facet: http-request, args: [0], note: uploaded file content}
+  - {api: mime/multipart.FileHeader.Filename, role: source, facet: http-request, note: the UPLOADED filename — traversal via ../ in names}
+  - {api: mime/multipart.FileHeader.Header, role: source, facet: http-request}
+  - {api: mime/multipart.FileHeader.Open, role: source, facet: http-request, returns: [0], note: uploaded file content}
+  - {api: mime/multipart.Form.File, role: source, facet: http-request}
+  - {api: mime/multipart.Form.Value, role: source, facet: http-request}
+  - {api: mime/multipart.Part.FileName, role: source, facet: http-request, returns: [0], note: 'the uploaded filename, already filepath.Base-d since go1.17 — FormName is not'}
+  - {api: mime/multipart.Part.FormName, role: source, facet: http-request, returns: [0]}
+  - {api: mime/multipart.Part.Header, role: source, facet: http-request}
+  - {api: mime/multipart.Part.Read, role: source, facet: http-request, args: [0]}
+  - {api: mime/multipart.Reader.NextPart, role: source, facet: http-request, returns: [0]}
+  - {api: mime/multipart.Reader.NextRawPart, role: source, facet: http-request, returns: [0]}
+  - {api: mime/multipart.Reader.ReadForm, role: source, facet: http-request, args: [0], returns: [0], note: also writes large parts to temp files — the argument is the memory limit}
+  # ── net ─────────────────────────────────────────────────────────
+  - {api: net.Conn.Read, role: source, facet: network, args: [0], note: interface method; bytes land in the argument buffer}
+  - {api: net.Dial, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: net.DialIP, role: sink, facet: net-outbound, args: [0, 2]}
+  - {api: net.DialTCP, role: sink, facet: net-outbound, args: [0, 2]}
+  - {api: net.DialTimeout, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: net.DialUDP, role: sink, facet: net-outbound, args: [0, 2]}
+  - {api: net.DialUnix, role: sink, facet: net-outbound, args: [0, 2]}
+  - {api: net.Dialer.Dial, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: net.Dialer.DialContext, role: sink, facet: net-outbound, args: [1, 2]}
+  - {api: net.IP.IsGlobalUnicast, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net.IP.IsInterfaceLocalMulticast, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net.IP.IsLinkLocalMulticast, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net.IP.IsLinkLocalUnicast, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net.IP.IsLoopback, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net.IP.IsMulticast, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net.IP.IsPrivate, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net.IP.IsUnspecified, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net.IPConn.Read, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  - {api: net.IPConn.ReadFrom, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  - {api: net.IPConn.ReadFromIP, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  - {api: net.IPConn.ReadMsgIP, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  - {api: net.IPNet.Contains, role: sanitizer, facet: allowlist, args: [0]}
+  - {api: net.Listen, role: entrypoint, facet: event, args: [0, 1], note: 'a raw network listener: every accepted connection is external control'}
+  - {api: net.ListenConfig.Listen, role: entrypoint, facet: event, args: [1, 2]}
+  - {api: net.ListenConfig.ListenPacket, role: entrypoint, facet: event, args: [1, 2]}
+  - {api: net.ListenIP, role: entrypoint, facet: event, args: [0, 1], note: 'a raw network listener: every accepted connection is external control'}
+  - {api: net.ListenMulticastUDP, role: entrypoint, facet: event, args: [0, 1], note: 'a raw network listener: every accepted connection is external control'}
+  - {api: net.ListenPacket, role: entrypoint, facet: event, args: [0, 1], note: 'a raw network listener: every accepted connection is external control'}
+  - {api: net.ListenTCP, role: entrypoint, facet: event, args: [0, 1], note: 'a raw network listener: every accepted connection is external control'}
+  - {api: net.ListenUDP, role: entrypoint, facet: event, args: [0, 1], note: 'a raw network listener: every accepted connection is external control'}
+  - {api: net.ListenUnix, role: entrypoint, facet: event, args: [0, 1], note: 'a raw network listener: every accepted connection is external control'}
+  - {api: net.ListenUnixgram, role: entrypoint, facet: event, args: [0, 1], note: 'a raw network listener: every accepted connection is external control'}
+  - {api: net.LookupAddr, role: sink, facet: net-outbound, args: [0], note: 'a DNS query for a possibly attacker-chosen name (DNS exfiltration, rebinding)'}
+  - {api: net.LookupCNAME, role: sink, facet: net-outbound, args: [0], note: 'a DNS query for a possibly attacker-chosen name (DNS exfiltration, rebinding)'}
+  - {api: net.LookupHost, role: sink, facet: net-outbound, args: [0], note: 'a DNS query for a possibly attacker-chosen name (DNS exfiltration, rebinding)'}
+  - {api: net.LookupIP, role: sink, facet: net-outbound, args: [0], note: 'a DNS query for a possibly attacker-chosen name (DNS exfiltration, rebinding)'}
+  - {api: net.LookupMX, role: sink, facet: net-outbound, args: [0], note: 'a DNS query for a possibly attacker-chosen name (DNS exfiltration, rebinding)'}
+  - {api: net.LookupNS, role: sink, facet: net-outbound, args: [0], note: 'a DNS query for a possibly attacker-chosen name (DNS exfiltration, rebinding)'}
+  - {api: net.LookupPort, role: sink, facet: net-outbound, args: [0], note: 'a DNS query for a possibly attacker-chosen name (DNS exfiltration, rebinding)'}
+  - {api: net.LookupSRV, role: sink, facet: net-outbound, args: [0], note: 'a DNS query for a possibly attacker-chosen name (DNS exfiltration, rebinding)'}
+  - {api: net.LookupTXT, roles: [{role: sink, facet: net-outbound, args: [0]}, {role: source, facet: network, returns: [0], note: TXT records are arbitrary attacker-controllable text}]}
+  - {api: net.PacketConn.ReadFrom, role: source, facet: network, args: [0]}
+  - {api: net.Resolver.LookupAddr, role: sink, facet: net-outbound, args: [1]}
+  - {api: net.Resolver.LookupCNAME, role: sink, facet: net-outbound, args: [1]}
+  - {api: net.Resolver.LookupHost, role: sink, facet: net-outbound, args: [1]}
+  - {api: net.Resolver.LookupIP, role: sink, facet: net-outbound, args: [1]}
+  - {api: net.Resolver.LookupIPAddr, role: sink, facet: net-outbound, args: [1]}
+  - {api: net.Resolver.LookupMX, role: sink, facet: net-outbound, args: [1]}
+  - {api: net.Resolver.LookupNS, role: sink, facet: net-outbound, args: [1]}
+  - {api: net.Resolver.LookupNetIP, role: sink, facet: net-outbound, args: [1]}
+  - {api: net.Resolver.LookupPort, role: sink, facet: net-outbound, args: [1]}
+  - {api: net.Resolver.LookupSRV, role: sink, facet: net-outbound, args: [1]}
+  - {api: net.Resolver.LookupTXT, roles: [{role: sink, facet: net-outbound, args: [1]}, {role: source, facet: network, returns: [0]}]}
+  - {api: net.TCPConn.Read, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  - {api: net.UDPConn.Read, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  - {api: net.UDPConn.ReadFrom, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  - {api: net.UDPConn.ReadFromUDP, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  - {api: net.UDPConn.ReadFromUDPAddrPort, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  - {api: net.UDPConn.ReadMsgUDP, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  - {api: net.UDPConn.ReadMsgUDPAddrPort, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  - {api: net.UnixConn.Read, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  - {api: net.UnixConn.ReadFrom, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  - {api: net.UnixConn.ReadFromUnix, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  - {api: net.UnixConn.ReadMsgUnix, role: source, facet: network, args: [0], note: 'concrete type: typed matching sees no interface satisfaction, so net.Conn.Read cannot find it'}
+  # ── net/http ────────────────────────────────────────────────────
+  - {api: net/http.AllowQuerySemicolons, role: config, facet: header, note: re-enables `;` as a query separator — parameter smuggling across proxies}
+  - {api: net/http.Client.Do, role: sink, facet: net-outbound, args: [0], note: 'the request is SENT here — http.NewRequest only builds it (classification: effect-not-constructor)'}
+  - {api: net/http.Client.Get, role: sink, facet: net-outbound, args: [0]}
+  - {api: net/http.Client.Head, role: sink, facet: net-outbound, args: [0]}
+  - {api: net/http.Client.Post, role: sink, facet: net-outbound, args: [0, 2]}
+  - {api: net/http.Client.PostForm, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: net/http.Cookie, role: config, facet: cookie, note: the literal — an ABSENT Secure/HttpOnly is as interesting as a present one}
+  - {api: net/http.Cookie.Domain, role: config, facet: cookie}
+  - {api: net/http.Cookie.Expires, role: config, facet: cookie}
+  - {api: net/http.Cookie.HttpOnly, role: config, facet: cookie}
+  - {api: net/http.Cookie.MaxAge, role: config, facet: cookie}
+  - {api: net/http.Cookie.Partitioned, role: config, facet: cookie}
+  - {api: net/http.Cookie.Path, role: config, facet: cookie}
+  - {api: net/http.Cookie.SameSite, role: config, facet: cookie}
+  - {api: net/http.Cookie.Secure, role: config, facet: cookie}
+  - {api: net/http.CrossOriginProtection.AddInsecureBypassPattern, role: config, facet: cors, args: [0], note: 'a bypass: requests matching the pattern skip CSRF checks'}
+  - {api: net/http.CrossOriginProtection.AddTrustedOrigin, role: config, facet: cors, args: [0]}
+  - {api: net/http.CrossOriginProtection.Check, role: guard, facet: csrf, args: [0]}
+  - {api: net/http.CrossOriginProtection.Handler, role: guard, facet: csrf, args: [0]}
+  - {api: net/http.Dir, role: sink, facet: file-read, args: [0], note: 'conversion: http.Dir(root) roots a file server at a host path'}
+  - {api: net/http.Dir.Open, role: sink, facet: file-read, args: [0]}
+  - {api: net/http.Error, role: sink, facet: html-render, args: [1], note: 'text/plain + nosniff, so XSS is unlikely; reflected errors are an information-disclosure spot'}
+  - {api: net/http.FileServer, role: sink, facet: file-read, args: [0], note: exposes a directory tree}
+  - {api: net/http.FileServerFS, role: sink, facet: file-read, args: [0]}
+  - {api: net/http.FileSystem.Open, role: sink, facet: file-read, args: [0]}
+  - {api: net/http.Get, role: sink, facet: net-outbound, args: [0]}
+  - {api: net/http.HTTP2Config.PermitProhibitedCipherSuites, role: config, facet: tls}
+  - {api: net/http.Handle, role: entrypoint, facet: http-handler, args: [0, 1], note: 'route registration: the pattern names the reachable path'}
+  - {api: net/http.HandleFunc, role: entrypoint, facet: http-handler, args: [0, 1], note: 'route registration: the pattern names the reachable path'}
+  - {api: net/http.HandlerFunc, role: entrypoint, facet: http-handler, note: 'matched as a SIGNATURE: any func/method/literal taking (ResponseWriter, *Request)'}
+  - {api: net/http.Head, role: sink, facet: net-outbound, args: [0]}
+  - {api: net/http.ListenAndServe, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: net/http.ListenAndServeTLS, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: net/http.MaxBytesHandler, role: config, facet: header, args: [1]}
+  - {api: net/http.MaxBytesReader, role: config, facet: header, args: [2], note: request body size limit}
+  - {api: net/http.NewCrossOriginProtection, role: guard, facet: csrf}
+  - {api: net/http.NewFileTransport, role: sink, facet: file-read, args: [0], note: 'serves file:// URLs through a client'}
+  - {api: net/http.NewFileTransportFS, role: sink, facet: file-read, args: [0]}
+  - {api: net/http.Post, role: sink, facet: net-outbound, args: [0, 2]}
+  - {api: net/http.PostForm, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: net/http.ProxyFromEnvironment, role: source, facet: env, returns: [0], note: HTTP_PROXY / HTTPS_PROXY / NO_PROXY}
+  - {api: net/http.ReadRequest, role: source, facet: http-request, returns: [0], note: parses a request from raw bytes — proxies and custom servers}
+  - {api: net/http.ReadResponse, role: source, facet: network, returns: [0]}
+  - {api: net/http.Redirect, role: sink, facet: redirect, args: [2]}
+  - {api: net/http.RedirectHandler, role: sink, facet: redirect, args: [0]}
+  - {api: net/http.Request.BasicAuth, role: source, facet: http-request, via: [typed], returns: [0]}
+  - {api: net/http.Request.Body, role: source, facet: http-request, via: [typed]}
+  - {api: net/http.Request.Cookie, role: source, facet: http-request, via: [typed], returns: [0]}
+  - {api: net/http.Request.Cookies, role: source, facet: http-request, via: [typed], returns: [0]}
+  - {api: net/http.Request.CookiesNamed, role: source, facet: http-request, via: [typed], returns: [0]}
+  - {api: net/http.Request.Form, role: source, facet: http-request, via: [typed], note: populated by ParseForm; reading the map is the source}
+  - {api: net/http.Request.FormFile, role: source, facet: http-request, via: [typed], returns: [0]}
+  - {api: net/http.Request.FormValue, role: source, facet: http-request, via: [typed], returns: [0]}
+  - {api: net/http.Request.Header, role: source, facet: http-request, via: [typed]}
+  - {api: net/http.Request.Host, role: source, facet: http-request, via: [typed]}
+  - {api: net/http.Request.Method, role: source, facet: http-request, via: [typed]}
+  - {api: net/http.Request.MultipartForm, role: source, facet: http-request, via: [typed]}
+  - {api: net/http.Request.MultipartReader, role: source, facet: http-request, via: [typed], returns: [0]}
+  - {api: net/http.Request.PathValue, role: source, facet: http-request, via: [typed], returns: [0]}
+  - {api: net/http.Request.PostForm, role: source, facet: http-request, via: [typed]}
+  - {api: net/http.Request.PostFormValue, role: source, facet: http-request, via: [typed], returns: [0]}
+  - {api: net/http.Request.Proto, role: source, facet: http-request, via: [typed]}
+  - {api: net/http.Request.Referer, role: source, facet: http-request, via: [typed], returns: [0]}
+  - {api: net/http.Request.RemoteAddr, role: source, facet: http-request, via: [typed]}
+  - {api: net/http.Request.RequestURI, role: source, facet: http-request, via: [typed]}
+  - {api: net/http.Request.TLS, role: source, facet: http-request, via: [typed]}
+  - {api: net/http.Request.Trailer, role: source, facet: http-request, via: [typed]}
+  - {api: net/http.Request.TransferEncoding, role: source, facet: http-request, via: [typed]}
+  - {api: net/http.Request.URL, role: source, facet: http-request, via: [typed], note: 'field read — path, query and host are all client-controlled; r.URL.Query() is covered here'}
+  - {api: net/http.Request.UserAgent, role: source, facet: http-request, via: [typed], returns: [0]}
+  - {api: net/http.Response.Body, role: source, facet: network, note: 'the body of a response to a request WE sent (classification: response-is-network)'}
+  - {api: net/http.Response.Cookies, role: source, facet: network, returns: [0]}
+  - {api: net/http.Response.Header, role: source, facet: network}
+  - {api: net/http.Response.Location, role: source, facet: network, returns: [0]}
+  - {api: net/http.Response.Status, role: source, facet: network}
+  - {api: net/http.Response.Trailer, role: source, facet: network}
+  - {api: net/http.ResponseWriter.Header, role: config, facet: header, note: 'response headers — CORS, CSP, cache and cookie headers are set through it'}
+  - {api: net/http.ResponseWriter.Write, role: sink, facet: html-render, args: [0], note: raw bytes into the response body — no template escaping}
+  - {api: net/http.RoundTripper.RoundTrip, role: sink, facet: net-outbound, args: [0], note: 'interface: any transport; calling it sends the request'}
+  - {api: net/http.Serve, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: net/http.ServeContent, role: sink, facet: html-render, args: [2, 4], note: content type sniffed from name and bytes}
+  - {api: net/http.ServeFile, role: sink, facet: file-read, args: [2], note: 'rejects `..` in r.URL.Path, NOT in the name argument'}
+  - {api: net/http.ServeFileFS, role: sink, facet: file-read, args: [2, 3]}
+  - {api: net/http.ServeMux.Handle, role: entrypoint, facet: http-handler, args: [0, 1], note: 'route registration: the pattern names the reachable path'}
+  - {api: net/http.ServeMux.HandleFunc, role: entrypoint, facet: http-handler, args: [0, 1], note: 'route registration: the pattern names the reachable path'}
+  - {api: net/http.ServeTLS, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: net/http.Server, role: config, facet: header, note: 'the literal: ABSENT timeouts are the concern (slowloris)'}
+  - {api: net/http.Server.IdleTimeout, role: config, facet: header}
+  - {api: net/http.Server.ListenAndServe, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: net/http.Server.ListenAndServeTLS, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: net/http.Server.MaxHeaderBytes, role: config, facet: header}
+  - {api: net/http.Server.ReadHeaderTimeout, role: config, facet: header}
+  - {api: net/http.Server.ReadTimeout, role: config, facet: header}
+  - {api: net/http.Server.Serve, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: net/http.Server.ServeTLS, role: entrypoint, facet: http-handler, note: 'server start: the listener every handler is reached through'}
+  - {api: net/http.Server.TLSConfig, role: config, facet: tls}
+  - {api: net/http.Server.WriteTimeout, role: config, facet: header}
+  - {api: net/http.SetCookie, role: config, facet: cookie, args: [1]}
+  - {api: net/http.TimeoutHandler, role: config, facet: header, args: [1]}
+  - {api: net/http.Transport.RoundTrip, role: sink, facet: net-outbound, args: [0]}
+  - {api: net/http.Transport.TLSClientConfig, role: config, facet: tls}
+  # ── net/http/cgi ────────────────────────────────────────────────
+  - {api: net/http/cgi.Handler, role: sink, facet: process-exec, note: 'the literal: a CGI handler runs a binary per request'}
+  - {api: net/http/cgi.Handler.Args, role: sink, facet: process-exec, note: field write}
+  - {api: net/http/cgi.Handler.Dir, role: sink, facet: process-exec, note: field write}
+  - {api: net/http/cgi.Handler.Env, role: sink, facet: process-exec, note: field write}
+  - {api: net/http/cgi.Handler.InheritEnv, role: sink, facet: process-exec, note: field write}
+  - {api: net/http/cgi.Handler.Path, role: sink, facet: process-exec, note: field write}
+  - {api: net/http/cgi.Handler.Root, role: sink, facet: process-exec, note: field write}
+  - {api: net/http/cgi.Handler.ServeHTTP, role: sink, facet: process-exec}
+  - {api: net/http/cgi.Request, role: source, facet: http-request, returns: [0], note: 'inside a CGI program: the request, from the environment'}
+  - {api: net/http/cgi.RequestFromMap, role: source, facet: http-request, args: [0], returns: [0]}
+  - {api: net/http/cgi.Serve, role: entrypoint, facet: http-handler, args: [0]}
+  # ── net/http/fcgi ───────────────────────────────────────────────
+  - {api: net/http/fcgi.ProcessEnv, role: source, facet: http-request, returns: [0]}
+  - {api: net/http/fcgi.Serve, role: entrypoint, facet: http-handler, args: [0, 1]}
+  # ── net/http/httputil ───────────────────────────────────────────
+  - {api: net/http/httputil.ClientConn.Do, role: sink, facet: net-outbound, args: [0]}
+  - {api: net/http/httputil.DumpRequest, role: propagator, facet: format, args: [0], returns: [0], note: 'usually logged: the dump includes Authorization and Cookie headers'}
+  - {api: net/http/httputil.DumpRequestOut, role: propagator, facet: format, args: [0], returns: [0], note: 'usually logged: the dump includes Authorization and Cookie headers'}
+  - {api: net/http/httputil.DumpResponse, role: propagator, facet: format, args: [0], returns: [0], note: 'usually logged: the dump includes Authorization and Cookie headers'}
+  - {api: net/http/httputil.NewSingleHostReverseProxy, role: sink, facet: net-outbound, args: [0], note: the proxy target}
+  - {api: net/http/httputil.ProxyRequest.In, role: source, facet: http-request}
+  - {api: net/http/httputil.ProxyRequest.SetURL, role: sink, facet: net-outbound, args: [0]}
+  - {api: net/http/httputil.ProxyRequest.SetXForwarded, role: config, facet: header, note: X-Forwarded-For trust boundary}
+  - {api: net/http/httputil.ReverseProxy.Director, role: sink, facet: net-outbound, note: 'field write: decides where requests go'}
+  - {api: net/http/httputil.ReverseProxy.Rewrite, role: sink, facet: net-outbound, note: 'field write: decides where requests go'}
+  - {api: net/http/httputil.ReverseProxy.ServeHTTP, role: sink, facet: net-outbound, args: [1], note: forwards the inbound request}
+  - {api: net/http/httputil.ServerConn.Read, role: source, facet: http-request, returns: [0]}
+  # ── net/http/pprof ──────────────────────────────────────────────
+  - {api: net/http/pprof.Handler, role: entrypoint, facet: http-handler, tricky: true, match: {pattern-either: [{pattern: import _ "net/http/pprof"}, {pattern: pprof.Handler(...)}, {pattern: pprof.Index}, {pattern: pprof.Profile}, {pattern: pprof.Cmdline}, {pattern: pprof.Symbol}, {pattern: pprof.Trace}]}, note: 'profiling endpoints: a blank import registers /debug/pprof/ on DefaultServeMux; the handlers are usually passed as VALUES, never called — hence the match override'}
+  # ── net/mail ────────────────────────────────────────────────────
+  - {api: net/mail.AddressParser.Parse, role: sanitizer, facet: allowlist, args: [0]}
+  - {api: net/mail.AddressParser.ParseList, role: sanitizer, facet: allowlist, args: [0]}
+  - {api: net/mail.ParseAddress, role: sanitizer, facet: allowlist, args: [0], note: the email-validation idiom}
+  - {api: net/mail.ParseAddressList, role: sanitizer, facet: allowlist, args: [0]}
+  - {api: net/mail.ReadMessage, role: sink, facet: deserialize, args: [0], note: parses an untrusted message}
+  # ── net/netip ───────────────────────────────────────────────────
+  - {api: net/netip.Addr.IsGlobalUnicast, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net/netip.Addr.IsInterfaceLocalMulticast, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net/netip.Addr.IsLinkLocalMulticast, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net/netip.Addr.IsLinkLocalUnicast, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net/netip.Addr.IsLoopback, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net/netip.Addr.IsMulticast, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net/netip.Addr.IsPrivate, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net/netip.Addr.IsUnspecified, role: sanitizer, facet: allowlist, note: 'address-class check: the SSRF-defence idiom'}
+  - {api: net/netip.Prefix.Contains, role: sanitizer, facet: allowlist, args: [0]}
+  # ── net/rpc ─────────────────────────────────────────────────────
+  - {api: net/rpc.Accept, role: entrypoint, facet: rpc, note: 'exposes methods to remote callers; the default codec is gob, which decodes attacker bytes'}
+  - {api: net/rpc.Client.Call, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: net/rpc.Client.Go, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: net/rpc.Dial, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: net/rpc.DialHTTP, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: net/rpc.DialHTTPPath, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: net/rpc.HandleHTTP, role: entrypoint, facet: rpc, note: 'exposes methods to remote callers; the default codec is gob, which decodes attacker bytes'}
+  - {api: net/rpc.Register, role: entrypoint, facet: rpc, note: 'exposes methods to remote callers; the default codec is gob, which decodes attacker bytes'}
+  - {api: net/rpc.RegisterName, role: entrypoint, facet: rpc, note: 'exposes methods to remote callers; the default codec is gob, which decodes attacker bytes'}
+  - {api: net/rpc.ServeCodec, role: entrypoint, facet: rpc, note: 'exposes methods to remote callers; the default codec is gob, which decodes attacker bytes'}
+  - {api: net/rpc.ServeConn, role: entrypoint, facet: rpc, note: 'exposes methods to remote callers; the default codec is gob, which decodes attacker bytes'}
+  - {api: net/rpc.ServeRequest, role: entrypoint, facet: rpc, note: 'exposes methods to remote callers; the default codec is gob, which decodes attacker bytes'}
+  - {api: net/rpc.Server.Accept, role: entrypoint, facet: rpc, note: exposes methods to remote callers}
+  - {api: net/rpc.Server.HandleHTTP, role: entrypoint, facet: rpc, note: exposes methods to remote callers}
+  - {api: net/rpc.Server.Register, role: entrypoint, facet: rpc, note: exposes methods to remote callers}
+  - {api: net/rpc.Server.RegisterName, role: entrypoint, facet: rpc, note: exposes methods to remote callers}
+  - {api: net/rpc.Server.ServeCodec, role: entrypoint, facet: rpc, note: exposes methods to remote callers}
+  - {api: net/rpc.Server.ServeConn, role: entrypoint, facet: rpc, note: exposes methods to remote callers}
+  - {api: net/rpc.Server.ServeHTTP, role: entrypoint, facet: rpc}
+  - {api: net/rpc.Server.ServeRequest, role: entrypoint, facet: rpc, note: exposes methods to remote callers}
+  # ── net/rpc/jsonrpc ─────────────────────────────────────────────
+  - {api: net/rpc/jsonrpc.Dial, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: net/rpc/jsonrpc.ServeConn, role: entrypoint, facet: rpc}
+  # ── net/smtp ────────────────────────────────────────────────────
+  - {api: net/smtp.Client.Mail, role: sink, facet: net-outbound, args: [0]}
+  - {api: net/smtp.Client.Rcpt, role: sink, facet: net-outbound, args: [0], note: 'attacker-chosen recipients: open relay'}
+  - {api: net/smtp.Client.StartTLS, role: config, facet: tls, args: [0]}
+  - {api: net/smtp.Dial, role: sink, facet: net-outbound, args: [0]}
+  - {api: net/smtp.SendMail, role: sink, facet: net-outbound, args: [0, 2, 3, 4], note: 'recipients and message: header injection via CRLF in the message'}
+  # ── net/textproto ───────────────────────────────────────────────
+  - {api: net/textproto.Conn.Cmd, role: sink, facet: net-outbound, args: [0, 1], note: 'a protocol command: CRLF in an argument injects commands'}
+  - {api: net/textproto.Conn.PrintfLine, role: sink, facet: net-outbound, args: [0, 1], note: 'a protocol line: CRLF in an argument injects commands'}
+  - {api: net/textproto.Conn.ReadCodeLine, role: source, facet: network, returns: [1]}
+  - {api: net/textproto.Conn.ReadContinuedLine, role: source, facet: network, returns: [0]}
+  - {api: net/textproto.Conn.ReadContinuedLineBytes, role: source, facet: network, returns: [0]}
+  - {api: net/textproto.Conn.ReadDotBytes, role: source, facet: network, returns: [0]}
+  - {api: net/textproto.Conn.ReadDotLines, role: source, facet: network, returns: [0]}
+  - {api: net/textproto.Conn.ReadLine, role: source, facet: network, returns: [0]}
+  - {api: net/textproto.Conn.ReadLineBytes, role: source, facet: network, returns: [0]}
+  - {api: net/textproto.Conn.ReadMIMEHeader, role: source, facet: network, returns: [0]}
+  - {api: net/textproto.Conn.ReadResponse, role: source, facet: network, returns: [1]}
+  - {api: net/textproto.Dial, role: sink, facet: net-outbound, args: [0, 1]}
+  - {api: net/textproto.Reader.ReadCodeLine, role: source, facet: network, returns: [1]}
+  - {api: net/textproto.Reader.ReadContinuedLine, role: source, facet: network, returns: [0]}
+  - {api: net/textproto.Reader.ReadContinuedLineBytes, role: source, facet: network, returns: [0]}
+  - {api: net/textproto.Reader.ReadDotBytes, role: source, facet: network, returns: [0]}
+  - {api: net/textproto.Reader.ReadDotLines, role: source, facet: network, returns: [0]}
+  - {api: net/textproto.Reader.ReadLine, role: source, facet: network, returns: [0]}
+  - {api: net/textproto.Reader.ReadLineBytes, role: source, facet: network, returns: [0]}
+  - {api: net/textproto.Reader.ReadMIMEHeader, role: source, facet: network, returns: [0]}
+  - {api: net/textproto.Reader.ReadResponse, role: source, facet: network, returns: [1]}
+  - {api: net/textproto.Writer.PrintfLine, role: sink, facet: net-outbound, args: [0, 1], note: 'a protocol line: CRLF in an argument injects commands'}
+  # ── net/url ─────────────────────────────────────────────────────
+  - {api: net/url.JoinPath, role: propagator, facet: concat, args: [0, 1]}
+  - {api: net/url.PathEscape, role: sanitizer, facet: encode-url, args: [0], returns: [0]}
+  - {api: net/url.PathUnescape, role: propagator, facet: copy, args: [0], returns: [0], note: decoding AFTER validation re-introduces ../}
+  - {api: net/url.QueryEscape, role: sanitizer, facet: encode-url, args: [0], returns: [0]}
+  - {api: net/url.QueryUnescape, role: propagator, facet: copy, args: [0], returns: [0], note: 'decoding AFTER validation re-introduces ../, %00, CRLF'}
+  - {api: net/url.URL.JoinPath, role: propagator, facet: concat, args: [0]}
+  - {api: net/url.URL.Parse, role: propagator, facet: concat, args: [0], note: 'resolves a reference against this URL: an absolute one replaces the host'}
+  - {api: net/url.URL.ResolveReference, role: propagator, facet: concat, args: [0], note: an absolute reference REPLACES the base host — SSRF via base+user reference}
+  - {api: net/url.Values.Encode, role: sanitizer, facet: encode-url, returns: [0]}
+  # ── os ──────────────────────────────────────────────────────────
+  - {api: os.Args, role: source, facet: cli-arg}
+  - {api: os.Chmod, role: config, facet: permission, args: [0, 1]}
+  - {api: os.Chown, role: config, facet: permission, args: [0, 1, 2]}
+  - {api: os.Chtimes, role: sink, facet: file-write, args: [0]}
+  - {api: os.CopyFS, role: sink, facet: file-write, args: [0, 1], note: writes a whole tree}
+  - {api: os.Create, role: sink, facet: file-write, args: [0]}
+  - {api: os.CreateTemp, role: sink, facet: file-write, args: [0, 1]}
+  - {api: os.DirFS, role: sink, facet: file-read, args: [0], note: roots an fs.FS at a host path}
+  - {api: os.Environ, role: source, facet: env, returns: [0]}
+  - {api: os.ExpandEnv, role: source, facet: env, args: [0], returns: [0]}
+  - {api: os.File.Chmod, role: config, facet: permission, args: [0]}
+  - {api: os.File.Chown, role: config, facet: permission, args: [0, 1]}
+  - {api: os.File.Read, role: source, facet: file-read, args: [0], note: bytes land in the argument buffer}
+  - {api: os.File.ReadAt, role: source, facet: file-read, args: [0]}
+  - {api: os.File.ReadFrom, role: sink, facet: file-write, args: [0]}
+  - {api: os.File.Readdirnames, role: source, facet: file-read, returns: [0], note: file NAMES are attacker-influenced where uploads land}
+  - {api: os.File.Truncate, role: sink, facet: file-write}
+  - {api: os.File.Write, role: sink, facet: file-write, args: [0], note: 'concrete *os.File has an effect io.Writer does not imply (classification: interface-at-interface)'}
+  - {api: os.File.WriteAt, role: sink, facet: file-write, args: [0]}
+  - {api: os.File.WriteString, role: sink, facet: file-write, args: [0]}
+  - {api: os.Getenv, role: source, facet: env, returns: [0]}
+  - {api: os.Lchown, role: config, facet: permission, args: [0, 1, 2]}
+  - {api: os.Link, role: sink, facet: file-write, args: [0, 1]}
+  - {api: os.LookupEnv, role: source, facet: env, returns: [0]}
+  - {api: os.Mkdir, role: sink, facet: file-write, args: [0, 1]}
+  - {api: os.MkdirAll, role: sink, facet: file-write, args: [0, 1]}
+  - {api: os.MkdirTemp, role: sink, facet: file-write, args: [0, 1]}
+  - {api: os.Open, role: sink, facet: file-read, args: [0]}
+  - {api: os.OpenFile, role: sink, facet: file-write, args: [0, 1, 2], note: flag decides read vs write; mapped as write because O_CREATE/O_WRONLY is the consequential case}
+  - {api: os.OpenInRoot, roles: [{role: sink, facet: file-read, args: [1]}, {role: sanitizer, facet: path-normalize, args: [1], note: 'confined to the root, symlinks included'}]}
+  - {api: os.OpenRoot, role: sanitizer, facet: path-normalize, args: [0], note: 'returns an os.Root: every operation through it is confined to the directory'}
+  - {api: os.ReadDir, role: sink, facet: file-read, args: [0]}
+  - {api: os.ReadFile, roles: [{role: sink, facet: file-read, args: [0], note: the path — traversal}, {role: source, facet: file-read, returns: [0], note: the bytes — untrusted content}]}
+  - {api: os.Readlink, role: sink, facet: file-read, args: [0]}
+  - {api: os.Remove, role: sink, facet: file-write, args: [0]}
+  - {api: os.RemoveAll, role: sink, facet: file-write, args: [0]}
+  - {api: os.Rename, role: sink, facet: file-write, args: [0, 1]}
+  - {api: os.Root.Chmod, role: config, facet: permission, args: [0, 1]}
+  - {api: os.Root.Chown, role: config, facet: permission, args: [0, 1, 2]}
+  - {api: os.Root.Chtimes, role: sink, facet: file-write, args: [0], note: confined to the root — not a traversal sink}
+  - {api: os.Root.Create, role: sink, facet: file-write, args: [0], note: confined to the root — not a traversal sink}
+  - {api: os.Root.Lchown, role: config, facet: permission, args: [0, 1, 2]}
+  - {api: os.Root.Link, role: sink, facet: file-write, args: [0, 1], note: confined to the root — not a traversal sink}
+  - {api: os.Root.Mkdir, role: sink, facet: file-write, args: [0, 1], note: confined to the root — not a traversal sink}
+  - {api: os.Root.MkdirAll, role: sink, facet: file-write, args: [0, 1], note: confined to the root — not a traversal sink}
+  - {api: os.Root.Open, role: sink, facet: file-read, args: [0], note: confined to the root}
+  - {api: os.Root.OpenFile, role: sink, facet: file-write, args: [0, 1, 2], note: confined to the root — not a traversal sink}
+  - {api: os.Root.ReadFile, roles: [{role: sink, facet: file-read, args: [0], note: confined to the root}, {role: source, facet: file-read, returns: [0]}]}
+  - {api: os.Root.Remove, role: sink, facet: file-write, args: [0], note: confined to the root — not a traversal sink}
+  - {api: os.Root.RemoveAll, role: sink, facet: file-write, args: [0], note: confined to the root — not a traversal sink}
+  - {api: os.Root.Rename, role: sink, facet: file-write, args: [0, 1], note: confined to the root — not a traversal sink}
+  - {api: os.Root.Symlink, role: sink, facet: file-write, args: [0, 1], note: confined to the root — not a traversal sink}
+  - {api: os.Root.WriteFile, role: sink, facet: file-write, args: [0, 1], note: confined to the root — not a traversal sink}
+  - {api: os.StartProcess, role: sink, facet: process-exec, args: [0, 1, 2]}
+  - {api: os.Stdin, role: source, facet: ipc}
+  - {api: os.Symlink, role: sink, facet: file-write, args: [0, 1]}
+  - {api: os.Truncate, role: sink, facet: file-write, args: [0]}
+  - {api: os.WriteFile, role: sink, facet: file-write, args: [0, 1]}
+  # ── os/exec ─────────────────────────────────────────────────────
+  - {api: os/exec.Cmd.Args, role: sink, facet: process-exec, note: field write}
+  - {api: os/exec.Cmd.CombinedOutput, role: sink, facet: process-exec}
+  - {api: os/exec.Cmd.Dir, role: sink, facet: process-exec, note: field write}
+  - {api: os/exec.Cmd.Env, role: sink, facet: process-exec, note: 'field write: LD_PRELOAD, PATH, … steer the child'}
+  - {api: os/exec.Cmd.Output, role: sink, facet: process-exec}
+  - {api: os/exec.Cmd.Path, role: sink, facet: process-exec, note: field write}
+  - {api: os/exec.Cmd.Run, role: sink, facet: process-exec, note: 'where the process actually starts (classification: effect-not-constructor)'}
+  - {api: os/exec.Cmd.Start, role: sink, facet: process-exec}
+  - {api: os/exec.Cmd.StderrPipe, role: source, facet: ipc, returns: [0]}
+  - {api: os/exec.Cmd.Stdin, role: sink, facet: process-exec, note: 'field write: the child''s stdin'}
+  - {api: os/exec.Cmd.StdinPipe, role: sink, facet: process-exec, returns: [0], note: what is written to it becomes the child's stdin}
+  - {api: os/exec.Cmd.StdoutPipe, role: source, facet: ipc, returns: [0]}
+  - {api: os/exec.Cmd.SysProcAttr, role: config, facet: permission, note: 'credentials, chroot, namespaces'}
+  - {api: os/exec.Command, role: sink, facet: process-exec, args: [0, 1], note: 'argv[0] is the binary; shell semantics only via `sh -c`'}
+  - {api: os/exec.CommandContext, role: sink, facet: process-exec, args: [1, 2]}
+  - {api: os/exec.ExitError.Stderr, role: source, facet: ipc}
+  - {api: os/exec.LookPath, role: sink, facet: process-exec, args: [0], note: PATH lookup decides WHICH binary runs; see ErrDot}
+  # ── os/signal ───────────────────────────────────────────────────
+  - {api: os/signal.Notify, role: entrypoint, facet: event, note: 'the channel receives OS signals: control arrives from outside'}
+  - {api: os/signal.NotifyContext, role: entrypoint, facet: event}
+  # ── path ────────────────────────────────────────────────────────
+  - {api: path.Base, role: sanitizer, facet: path-normalize, args: [0], returns: [0]}
+  - {api: path.Clean, role: sanitizer, facet: path-normalize, args: [0], returns: [0]}
+  - {api: path.Join, role: propagator, facet: concat, args: [0]}
+  # ── path/filepath ───────────────────────────────────────────────
+  - {api: path/filepath.Abs, role: sanitizer, facet: path-normalize, args: [0], returns: [0], note: cleans and anchors to cwd; does NOT confine}
+  - {api: path/filepath.Base, role: sanitizer, facet: path-normalize, args: [0], returns: [0], note: strips directories — a common traversal mitigation}
+  - {api: path/filepath.Clean, role: sanitizer, facet: path-normalize, args: [0], returns: [0], note: does NOT confine to a root; `..` survives at the front of a relative path}
+  - {api: path/filepath.EvalSymlinks, role: sanitizer, facet: path-normalize, args: [0], returns: [0], note: resolves symlinks — used before containment checks}
+  - {api: path/filepath.Glob, role: sink, facet: file-read, args: [0]}
+  - {api: path/filepath.HasPrefix, role: sanitizer, facet: path-normalize, args: [0, 1], note: deprecated and WRONG for containment (/a/bc has prefix /a/b)}
+  - {api: path/filepath.IsLocal, role: sanitizer, facet: path-normalize, args: [0]}
+  - {api: path/filepath.Join, role: propagator, facet: concat, args: [0], note: 'THE traversal pattern: Join(base, input) does not confine; Clean happens inside'}
+  - {api: path/filepath.Localize, role: sanitizer, facet: path-normalize, args: [0], returns: [0], note: rejects paths that are not local}
+  - {api: path/filepath.Rel, role: sanitizer, facet: path-normalize, args: [0, 1], returns: [0], note: 'containment check idiom: Rel then reject a `..` prefix'}
+  - {api: path/filepath.Walk, role: sink, facet: file-read, args: [0]}
+  - {api: path/filepath.WalkDir, role: sink, facet: file-read, args: [0]}
+  # ── plugin ──────────────────────────────────────────────────────
+  - {api: plugin.Open, role: sink, facet: code-eval, args: [0], note: loads and runs native code from a path}
+  - {api: plugin.Plugin.Lookup, role: sink, facet: code-eval, args: [0]}
+  # ── reflect ─────────────────────────────────────────────────────
+  - {api: reflect.MakeFunc, role: sink, facet: reflection, note: dispatch or field access by a computed name}
+  - {api: reflect.NewAt, role: sink, facet: reflection, note: escapes the type system (unsafe pointers)}
+  - {api: reflect.SliceAt, role: sink, facet: reflection, note: escapes the type system (unsafe pointers)}
+  - {api: reflect.Type.FieldByName, role: sink, facet: reflection, note: dispatch or field access by a computed name}
+  - {api: reflect.Type.FieldByNameFunc, role: sink, facet: reflection, note: dispatch or field access by a computed name}
+  - {api: reflect.Type.MethodByName, role: sink, facet: reflection, note: dispatch or field access by a computed name}
+  - {api: reflect.Value.Call, role: sink, facet: reflection, note: dispatch or field access by a computed name}
+  - {api: reflect.Value.CallSlice, role: sink, facet: reflection, note: dispatch or field access by a computed name}
+  - {api: reflect.Value.FieldByName, role: sink, facet: reflection, note: dispatch or field access by a computed name}
+  - {api: reflect.Value.FieldByNameFunc, role: sink, facet: reflection, note: dispatch or field access by a computed name}
+  - {api: reflect.Value.MethodByName, role: sink, facet: reflection, note: dispatch or field access by a computed name}
+  - {api: reflect.Value.Pointer, role: sink, facet: reflection, note: escapes the type system (unsafe pointers)}
+  - {api: reflect.Value.Set, role: sink, facet: reflection, args: [0], note: writes through reflection — mass assignment when the target field is chosen by input}
+  - {api: reflect.Value.SetBool, role: sink, facet: reflection, args: [0], note: writes through reflection — mass assignment when the target field is chosen by input}
+  - {api: reflect.Value.SetBytes, role: sink, facet: reflection, args: [0], note: writes through reflection — mass assignment when the target field is chosen by input}
+  - {api: reflect.Value.SetInt, role: sink, facet: reflection, args: [0], note: writes through reflection — mass assignment when the target field is chosen by input}
+  - {api: reflect.Value.SetMapIndex, role: sink, facet: reflection, args: [0], note: writes through reflection — mass assignment when the target field is chosen by input}
+  - {api: reflect.Value.SetPointer, role: sink, facet: reflection, note: escapes the type system (unsafe pointers)}
+  - {api: reflect.Value.SetString, role: sink, facet: reflection, args: [0], note: writes through reflection — mass assignment when the target field is chosen by input}
+  - {api: reflect.Value.UnsafeAddr, role: sink, facet: reflection, note: escapes the type system (unsafe pointers)}
+  - {api: reflect.Value.UnsafePointer, role: sink, facet: reflection, note: escapes the type system (unsafe pointers)}
+  # ── regexp ──────────────────────────────────────────────────────
+  - {api: regexp.Match, role: sanitizer, facet: allowlist, args: [1], note: 'validation: a pattern without ^…$ anchors lets surrounding input through'}
+  - {api: regexp.MatchReader, role: sanitizer, facet: allowlist, args: [1], note: 'validation: a pattern without ^…$ anchors lets surrounding input through'}
+  - {api: regexp.MatchString, role: sanitizer, facet: allowlist, args: [1], note: 'validation: a pattern without ^…$ anchors lets surrounding input through'}
+  - {api: regexp.Regexp.Match, role: sanitizer, facet: allowlist, args: [0], note: 'validation: a pattern without ^…$ anchors lets surrounding input through'}
+  - {api: regexp.Regexp.MatchReader, role: sanitizer, facet: allowlist, args: [0], note: 'validation: a pattern without ^…$ anchors lets surrounding input through'}
+  - {api: regexp.Regexp.MatchString, role: sanitizer, facet: allowlist, args: [0], note: 'validation: a pattern without ^…$ anchors lets surrounding input through'}
+  # ── runtime ─────────────────────────────────────────────────────
+  - {api: runtime.Stack, role: propagator, facet: format, args: [0], note: stack traces leak internals when sent to clients}
+  # ── runtime/debug ───────────────────────────────────────────────
+  - {api: runtime/debug.Stack, role: propagator, facet: format, returns: [0], note: stack traces leak internals when sent to clients}
+  # ── strconv ─────────────────────────────────────────────────────
+  - {api: strconv.Atoi, role: sanitizer, facet: type-coerce, args: [0], returns: [0]}
+  - {api: strconv.ParseBool, role: sanitizer, facet: type-coerce, args: [0], returns: [0]}
+  - {api: strconv.ParseComplex, role: sanitizer, facet: type-coerce, args: [0], returns: [0]}
+  - {api: strconv.ParseFloat, role: sanitizer, facet: type-coerce, args: [0], returns: [0]}
+  - {api: strconv.ParseInt, role: sanitizer, facet: type-coerce, args: [0], returns: [0]}
+  - {api: strconv.ParseUint, role: sanitizer, facet: type-coerce, args: [0], returns: [0]}
+  - {api: strconv.Unquote, role: propagator, facet: copy, args: [0], returns: [0]}
+  - {api: strconv.UnquoteChar, role: propagator, facet: copy, args: [0]}
+  # ── syscall ─────────────────────────────────────────────────────
+  - {api: syscall.Access, role: sink, facet: file-read, note: the path argument}
+  - {api: syscall.AllThreadsSyscall, role: sink, facet: reflection, note: 'a raw system call: the number and arguments are unchecked'}
+  - {api: syscall.AllThreadsSyscall6, role: sink, facet: reflection, note: 'a raw system call: the number and arguments are unchecked'}
+  - {api: syscall.CertVerifyCertificateChainPolicy, role: guard, facet: authn}
+  - {api: syscall.Chflags, role: config, facet: permission}
+  - {api: syscall.Chmod, role: config, facet: permission}
+  - {api: syscall.Chown, role: config, facet: permission}
+  - {api: syscall.Chroot, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.CommandLineToArgv, role: source, facet: cli-arg}
+  - {api: syscall.Connect, role: sink, facet: net-outbound, note: the destination address}
+  - {api: syscall.ConnectEx, role: sink, facet: net-outbound, note: the destination address}
+  - {api: syscall.Creat, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.CreateDirectory, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.CreateFile, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.CreateHardLink, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.CreateProcess, role: sink, facet: process-exec}
+  - {api: syscall.CreateProcessAsUser, role: sink, facet: process-exec}
+  - {api: syscall.CreateSymbolicLink, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Credential, role: config, facet: permission, note: 'the literal: credentials and isolation for a child process'}
+  - {api: syscall.Credential.Gid, role: config, facet: permission, note: field write}
+  - {api: syscall.Credential.Groups, role: config, facet: permission, note: field write}
+  - {api: syscall.Credential.NoSetGroups, role: config, facet: permission, note: field write}
+  - {api: syscall.Credential.Uid, role: config, facet: permission, note: field write}
+  - {api: syscall.CryptGenRandom, role: crypto, facet: rng}
+  - {api: syscall.DLL.FindProc, role: sink, facet: code-eval, note: resolves native code by name}
+  - {api: syscall.DLL.MustFindProc, role: sink, facet: code-eval, note: resolves native code by name}
+  - {api: syscall.DeleteFile, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.DnsQuery, role: sink, facet: net-outbound, args: [0], note: a DNS query for a possibly attacker-chosen name}
+  - {api: syscall.Environ, role: source, facet: env}
+  - {api: syscall.Exchangedata, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Exec, role: sink, facet: process-exec, args: [0, 1, 2]}
+  - {api: syscall.Faccessat, role: sink, facet: file-read, note: the path argument}
+  - {api: syscall.Fallocate, role: sink, facet: file-write, note: writes through a descriptor}
+  - {api: syscall.Fchflags, role: config, facet: permission}
+  - {api: syscall.Fchmod, role: config, facet: permission}
+  - {api: syscall.Fchmodat, role: config, facet: permission}
+  - {api: syscall.Fchown, role: config, facet: permission}
+  - {api: syscall.Fchownat, role: config, facet: permission}
+  - {api: syscall.FindFirstFile, role: sink, facet: file-read, note: the path argument}
+  - {api: syscall.ForkExec, role: sink, facet: process-exec}
+  - {api: syscall.Ftruncate, role: sink, facet: file-write, note: writes through a descriptor}
+  - {api: syscall.Futimesat, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.GetAddrInfoW, role: sink, facet: net-outbound, args: [0], note: a DNS query for a possibly attacker-chosen name}
+  - {api: syscall.GetCommandLine, role: source, facet: cli-arg}
+  - {api: syscall.GetEnvironmentStrings, role: source, facet: env}
+  - {api: syscall.GetEnvironmentVariable, role: source, facet: env}
+  - {api: syscall.GetHostByName, role: sink, facet: net-outbound, args: [0], note: a DNS query for a possibly attacker-chosen name}
+  - {api: syscall.GetProcAddress, role: sink, facet: code-eval, note: resolves native code by name}
+  - {api: syscall.Getenv, role: source, facet: env}
+  - {api: syscall.Ioperm, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Iopl, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.LazyDLL.NewProc, role: sink, facet: code-eval, note: resolves native code by name}
+  - {api: syscall.LazyProc.Call, role: sink, facet: reflection, note: calls native code with untyped arguments}
+  - {api: syscall.Lchown, role: config, facet: permission}
+  - {api: syscall.Link, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Listen, role: entrypoint, facet: event, note: a raw listening socket}
+  - {api: syscall.LoadDLL, role: sink, facet: code-eval, args: [0], note: 'loads a DLL by NAME: search-order hijacking unless the path is absolute'}
+  - {api: syscall.LoadLibrary, role: sink, facet: code-eval, args: [0], note: 'loads a DLL by NAME: search-order hijacking unless the path is absolute'}
+  - {api: syscall.Mkdir, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Mkdirat, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Mkfifo, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Mknod, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Mknodat, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Mmap, role: sink, facet: reflection, note: direct memory or process manipulation}
+  - {api: syscall.Mount, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.MoveFile, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Mprotect, role: sink, facet: reflection, note: direct memory or process manipulation}
+  - {api: syscall.MustLoadDLL, role: sink, facet: code-eval, args: [0], note: 'loads a DLL by NAME: search-order hijacking unless the path is absolute'}
+  - {api: syscall.NewLazyDLL, role: sink, facet: code-eval, args: [0], note: 'loads a DLL by NAME: search-order hijacking unless the path is absolute'}
+  - {api: syscall.Open, role: sink, facet: file-read, note: the path argument}
+  - {api: syscall.Openat, role: sink, facet: file-read, note: the path argument}
+  - {api: syscall.PivotRoot, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Pread, role: source, facet: file-read, args: [1], note: 'bytes from a descriptor: file, pipe or socket'}
+  - {api: syscall.Proc.Call, role: sink, facet: reflection, note: calls native code with untyped arguments}
+  - {api: syscall.PtraceAttach, role: sink, facet: reflection, note: direct memory or process manipulation}
+  - {api: syscall.PtracePokeData, role: sink, facet: reflection, note: direct memory or process manipulation}
+  - {api: syscall.PtracePokeText, role: sink, facet: reflection, note: direct memory or process manipulation}
+  - {api: syscall.PtraceSetRegs, role: sink, facet: reflection, note: direct memory or process manipulation}
+  - {api: syscall.Pwrite, role: sink, facet: file-write, note: writes through a descriptor}
+  - {api: syscall.RawSyscall, role: sink, facet: reflection, note: 'a raw system call: the number and arguments are unchecked'}
+  - {api: syscall.RawSyscall6, role: sink, facet: reflection, note: 'a raw system call: the number and arguments are unchecked'}
+  - {api: syscall.Read, role: source, facet: file-read, args: [1], note: 'bytes from a descriptor: file, pipe or socket'}
+  - {api: syscall.ReadConsole, role: source, facet: ipc}
+  - {api: syscall.ReadFile, role: source, facet: file-read, args: [1], note: 'bytes from a descriptor: file, pipe or socket'}
+  - {api: syscall.Readlink, role: sink, facet: file-read, note: the path argument}
+  - {api: syscall.Recvfrom, role: source, facet: network}
+  - {api: syscall.Recvmsg, role: source, facet: network}
+  - {api: syscall.RemoveDirectory, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Removexattr, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Rename, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Renameat, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Rmdir, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Sendmsg, role: sink, facet: net-outbound, note: the destination address}
+  - {api: syscall.SendmsgN, role: sink, facet: net-outbound, note: the destination address}
+  - {api: syscall.Sendto, role: sink, facet: net-outbound, note: the destination address}
+  - {api: syscall.SetFileAttributes, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Setegid, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Seteuid, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Setfsgid, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Setfsuid, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Setgid, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Setgroups, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Setprivexec, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Setregid, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Setresgid, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Setresuid, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Setreuid, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Setrlimit, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Setuid, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Setxattr, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.StartProcess, role: sink, facet: process-exec}
+  - {api: syscall.Symlink, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.SysProcAttr, role: config, facet: permission, note: 'the literal: credentials and isolation for a child process'}
+  - {api: syscall.SysProcAttr.AmbientCaps, role: config, facet: permission, note: field write}
+  - {api: syscall.SysProcAttr.Chroot, role: config, facet: permission, note: field write}
+  - {api: syscall.SysProcAttr.Cloneflags, role: config, facet: permission, note: field write}
+  - {api: syscall.SysProcAttr.CmdLine, role: sink, facet: process-exec, note: 'Windows: the raw command line, bypassing argument escaping'}
+  - {api: syscall.SysProcAttr.Credential, role: config, facet: permission, note: field write}
+  - {api: syscall.SysProcAttr.GidMappings, role: config, facet: permission, note: field write}
+  - {api: syscall.SysProcAttr.GidMappingsEnableSetgroups, role: config, facet: permission, note: field write}
+  - {api: syscall.SysProcAttr.Jail, role: config, facet: permission, note: field write}
+  - {api: syscall.SysProcAttr.NoInheritHandles, role: config, facet: permission, note: field write}
+  - {api: syscall.SysProcAttr.Ptrace, role: config, facet: permission, note: field write}
+  - {api: syscall.SysProcAttr.Token, role: config, facet: permission, note: field write}
+  - {api: syscall.SysProcAttr.UidMappings, role: config, facet: permission, note: field write}
+  - {api: syscall.SysProcAttr.Unshareflags, role: config, facet: permission, note: field write}
+  - {api: syscall.Syscall, role: sink, facet: reflection, note: 'a raw system call: the number and arguments are unchecked'}
+  - {api: syscall.Syscall12, role: sink, facet: reflection, note: 'a raw system call: the number and arguments are unchecked'}
+  - {api: syscall.Syscall15, role: sink, facet: reflection, note: 'a raw system call: the number and arguments are unchecked'}
+  - {api: syscall.Syscall18, role: sink, facet: reflection, note: 'a raw system call: the number and arguments are unchecked'}
+  - {api: syscall.Syscall6, role: sink, facet: reflection, note: 'a raw system call: the number and arguments are unchecked'}
+  - {api: syscall.Syscall9, role: sink, facet: reflection, note: 'a raw system call: the number and arguments are unchecked'}
+  - {api: syscall.SyscallN, role: sink, facet: reflection, note: 'a raw system call: the number and arguments are unchecked'}
+  - {api: syscall.Truncate, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Umask, role: config, facet: permission}
+  - {api: syscall.Undelete, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Unlink, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Unlinkat, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Unmount, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Unshare, role: config, facet: permission, note: process privilege or isolation}
+  - {api: syscall.Utime, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.Utimes, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.UtimesNano, role: sink, facet: file-write, note: the path argument}
+  - {api: syscall.WSARecv, role: source, facet: network}
+  - {api: syscall.WSARecvFrom, role: source, facet: network}
+  - {api: syscall.WSASendTo, role: sink, facet: net-outbound, note: the destination address}
+  - {api: syscall.WSASendto, role: sink, facet: net-outbound, note: the destination address}
+  - {api: syscall.Write, role: sink, facet: file-write, note: writes through a descriptor}
+  - {api: syscall.WriteFile, role: sink, facet: file-write, note: writes through a descriptor}
+  # ── text/template ───────────────────────────────────────────────
+  - {api: text/template.HTMLEscape, role: sanitizer, facet: escape-html, note: 'explicit escaping — needed in text/template, redundant in html/template'}
+  - {api: text/template.HTMLEscapeString, role: sanitizer, facet: escape-html}
+  - {api: text/template.HTMLEscaper, role: sanitizer, facet: escape-html, note: 'explicit escaping — needed in text/template, redundant in html/template'}
+  - {api: text/template.JSEscape, role: sanitizer, facet: escape-html, note: 'explicit escaping — needed in text/template, redundant in html/template'}
+  - {api: text/template.JSEscapeString, role: sanitizer, facet: escape-html, note: 'explicit escaping — needed in text/template, redundant in html/template'}
+  - {api: text/template.JSEscaper, role: sanitizer, facet: escape-html, note: 'explicit escaping — needed in text/template, redundant in html/template'}
+  - {api: text/template.ParseFS, role: sink, facet: file-read, args: [0, 1]}
+  - {api: text/template.ParseFiles, role: sink, facet: file-read, args: [0]}
+  - {api: text/template.ParseGlob, role: sink, facet: file-read, args: [0]}
+  - {api: text/template.Template.Execute, role: sink, facet: template-render, args: [1], note: 'no contextual escaping, unlike html/template'}
+  - {api: text/template.Template.ExecuteTemplate, role: sink, facet: template-render, args: [2]}
+  - {api: text/template.Template.Parse, role: sink, facet: code-eval, args: [0], note: 'template SOURCE: untrusted text here is server-side template injection'}
+  - {api: text/template.Template.ParseFS, role: sink, facet: file-read, args: [0, 1]}
+  - {api: text/template.Template.ParseFiles, role: sink, facet: file-read, args: [0]}
+  - {api: text/template.Template.ParseGlob, role: sink, facet: file-read, args: [0]}
+  - {api: text/template.URLQueryEscaper, role: sanitizer, facet: encode-url}
+  # ── unsafe ──────────────────────────────────────────────────────
+  - {api: unsafe.Add, role: sink, facet: reflection, note: 'unchecked memory access: bypasses the type system and bounds checks'}
+  - {api: unsafe.Pointer, role: sink, facet: reflection, note: 'unchecked memory access: bypasses the type system and bounds checks'}
+  - {api: unsafe.Slice, role: sink, facet: reflection, note: 'unchecked memory access: bypasses the type system and bounds checks'}
+  - {api: unsafe.SliceData, role: sink, facet: reflection, note: 'unchecked memory access: bypasses the type system and bounds checks'}
+  - {api: unsafe.String, role: sink, facet: reflection, note: 'unchecked memory access: bypasses the type system and bounds checks'}
+  - {api: unsafe.StringData, role: sink, facet: reflection, note: 'unchecked memory access: bypasses the type system and bounds checks'}
+
+exclusions:
+  # ── archive/tar ─────────────────────────────────────────────────
+  - {match: archive/tar.*, as_of: go1.25, reason: 'reviewed at go1.25: the Writer side builds archives; header metadata (times, ids, device numbers, PAX records), FileInfoNames, sentinel errors'}
+  # ── archive/zip ─────────────────────────────────────────────────
+  - {match: archive/zip.*, as_of: go1.25, reason: 'reviewed at go1.25: the Writer side builds archives; header metadata (sizes, times, CRC, flags), mode setters, (de)compressor registration, sentinel errors'}
+  # ── bufio ───────────────────────────────────────────────────────
+  - {match: bufio.*, as_of: go1.25, reason: 'reviewed at go1.25: buffering wrappers — the role is decided by the reader or writer they wrap'}
+  # ── bytes ───────────────────────────────────────────────────────
+  - {match: bytes.*, as_of: go1.25, reason: 'reviewed at go1.25: general byte-slice manipulation and buffers (see strings)'}
+  # ── cmp ─────────────────────────────────────────────────────────
+  - {match: cmp.*, as_of: go1.25, reason: 'reviewed at go1.25: ordering helpers'}
+  # ── compress/bzip2 ──────────────────────────────────────────────
+  - {match: compress/bzip2.*, as_of: go1.25, reason: 'reviewed at go1.25: writers, levels, dictionaries, headers and errors'}
+  # ── compress/flate ──────────────────────────────────────────────
+  - {match: compress/flate.*, as_of: go1.25, reason: 'reviewed at go1.25: writers, levels, dictionaries, headers and errors'}
+  # ── compress/gzip ───────────────────────────────────────────────
+  - {match: compress/gzip.*, as_of: go1.25, reason: 'reviewed at go1.25: writers, levels, dictionaries, headers and errors'}
+  # ── compress/lzw ────────────────────────────────────────────────
+  - {match: compress/lzw.*, as_of: go1.25, reason: 'reviewed at go1.25: writers, levels, dictionaries, headers and errors'}
+  # ── compress/zlib ───────────────────────────────────────────────
+  - {match: compress/zlib.*, as_of: go1.25, reason: 'reviewed at go1.25: writers, levels, dictionaries, headers and errors'}
+  # ── container ───────────────────────────────────────────────────
+  - {match: container/*, as_of: go1.25, reason: 'in-memory data structures (heap, list, ring); no I/O, no trust boundary'}
+  # ── context ─────────────────────────────────────────────────────
+  - {match: context.*, as_of: go1.25, reason: 'reviewed at go1.25: cancellation, deadlines, causes'}
+  # ── crypto ──────────────────────────────────────────────────────
+  - {match: crypto.*, as_of: go1.25, reason: 'reviewed at go1.25: Hash enum accessors, key interfaces, RegisterHash, public-key accessors'}
+  # ── crypto/aes ──────────────────────────────────────────────────
+  - {match: crypto/aes.*, as_of: go1.25, reason: 'reviewed at go1.25: KeySizeError'}
+  # ── crypto/cipher ───────────────────────────────────────────────
+  - {match: crypto/cipher.*, as_of: go1.25, reason: 'reviewed at go1.25: sizes, StreamReader/StreamWriter plumbing'}
+  # ── crypto/des ──────────────────────────────────────────────────
+  - {match: crypto/des.*, as_of: go1.25, reason: 'reviewed at go1.25: KeySizeError'}
+  # ── crypto/dsa ──────────────────────────────────────────────────
+  - {match: crypto/dsa.*, as_of: go1.25, reason: 'reviewed at go1.25: parameter types and sentinel errors'}
+  # ── crypto/ecdh ─────────────────────────────────────────────────
+  - {match: crypto/ecdh.*, as_of: go1.25, reason: 'reviewed at go1.25: curve selectors, public-key accessors, equality'}
+  # ── crypto/ecdsa ────────────────────────────────────────────────
+  - {match: crypto/ecdsa.*, as_of: go1.25, reason: 'reviewed at go1.25: public-key and curve arithmetic (deprecated), accessors, equality'}
+  # ── crypto/ed25519 ──────────────────────────────────────────────
+  - {match: crypto/ed25519.*, as_of: go1.25, reason: 'reviewed at go1.25: public accessors, Options'}
+  # ── crypto/elliptic ─────────────────────────────────────────────
+  - {match: crypto/elliptic.*, as_of: go1.25, reason: 'reviewed at go1.25: deprecated curve arithmetic, curve selectors, point marshalling'}
+  # ── crypto/fips140 ──────────────────────────────────────────────
+  - {match: crypto/fips140.*, as_of: go1.25, reason: 'reviewed at go1.25: a mode query'}
+  # ── crypto/hkdf ─────────────────────────────────────────────────
+  - {match: crypto/hkdf.*, as_of: go1.25, reason: 'reviewed at go1.25: nothing else'}
+  # ── crypto/mlkem ────────────────────────────────────────────────
+  - {match: crypto/mlkem.*, as_of: go1.25, reason: 'reviewed at go1.25: public encapsulation-key accessors and constructors'}
+  # ── crypto/rand ─────────────────────────────────────────────────
+  - {match: crypto/rand.*, as_of: go1.25, reason: 'reviewed at go1.25: nothing else'}
+  # ── crypto/rc4 ──────────────────────────────────────────────────
+  - {match: crypto/rc4.*, as_of: go1.25, reason: 'reviewed at go1.25: Reset, KeySizeError'}
+  # ── crypto/rsa ──────────────────────────────────────────────────
+  - {match: crypto/rsa.*, as_of: go1.25, reason: 'reviewed at go1.25: option structs, precomputation, public-key accessors, sentinel errors'}
+  # ── crypto/sha3 ─────────────────────────────────────────────────
+  - {match: crypto/sha3.*, as_of: go1.25, reason: 'reviewed at go1.25: hash-state methods (Write, Sum, Reset, Clone, marshalling) — the constructor is the point'}
+  # ── crypto/subtle ───────────────────────────────────────────────
+  - {match: crypto/subtle.*, as_of: go1.25, reason: 'reviewed at go1.25: constant-time primitives other than ConstantTimeCompare (mapped) — building blocks, not decisions'}
+  # ── crypto/tls ──────────────────────────────────────────────────
+  - {match: crypto/tls.*, as_of: go1.25, reason: 'reviewed at go1.25: handshake plumbing, connection state metadata, session resumption state, QUIC integration, cipher-suite and version enums, error types; tls.Client/Server wrap an existing conn whose dial is the sink'}
+  # ── crypto/x509 ─────────────────────────────────────────────────
+  - {match: crypto/x509.*, as_of: go1.25, reason: 'reviewed at go1.25: certificate/CRL/CSR data fields read after parsing, OIDs, algorithm enums, error types, CertPool plumbing (NewCertPool, SystemCertPool, Clone, Subjects)'}
+  # ── crypto/x509/pkix ────────────────────────────────────────────
+  - {match: crypto/x509/pkix.*, as_of: go1.25, reason: 'reviewed at go1.25: ASN.1 structures for names, extensions and CRLs'}
+  # ── database/sql ────────────────────────────────────────────────
+  - {match: database/sql.*, as_of: go1.25, reason: 'reviewed at go1.25: pool tuning, transactions'' lifecycle, Null* scanners, column metadata, named args, driver registration, sentinel errors'}
+  - {match: database/sql.Stmt.*, as_of: go1.25, reason: 'a prepared statement: its values are bound parameters — the query text was fixed at Prepare, the mapped sink'}
+  # ── database/sql/driver ─────────────────────────────────────────
+  - {match: database/sql/driver.*, as_of: go1.25, reason: 'reviewed at go1.25: interfaces for driver implementers, not for applications'}
+  # ── debug/buildinfo ─────────────────────────────────────────────
+  - {match: debug/buildinfo.*, as_of: go1.25, reason: 'reviewed at go1.25: the parsed structures, their accessors and constants'' names'}
+  # ── debug/dwarf ─────────────────────────────────────────────────
+  - {match: debug/dwarf.*, as_of: go1.25, reason: 'reviewed at go1.25: debug-information structures and readers over an already-opened binary'}
+  # ── debug/elf ───────────────────────────────────────────────────
+  - {match: debug/elf.*, as_of: go1.25, reason: 'reviewed at go1.25: the parsed structures, their accessors and constants'' names'}
+  # ── debug/gosym ─────────────────────────────────────────────────
+  - {match: debug/gosym.*, as_of: go1.25, reason: 'reviewed at go1.25: debug-information structures and readers over an already-opened binary'}
+  # ── debug/macho ─────────────────────────────────────────────────
+  - {match: debug/macho.*, as_of: go1.25, reason: 'reviewed at go1.25: the parsed structures, their accessors and constants'' names'}
+  # ── debug/pe ────────────────────────────────────────────────────
+  - {match: debug/pe.*, as_of: go1.25, reason: 'reviewed at go1.25: the parsed structures, their accessors and constants'' names'}
+  # ── debug/plan9obj ──────────────────────────────────────────────
+  - {match: debug/plan9obj.*, as_of: go1.25, reason: 'reviewed at go1.25: debug-information structures and readers over an already-opened binary'}
+  # ── embed ───────────────────────────────────────────────────────
+  - {match: embed.*, as_of: go1.25, reason: 'reviewed at go1.25: embedded files are compiled into the binary — trusted content, no host filesystem'}
+  # ── encoding ────────────────────────────────────────────────────
+  - {match: encoding.*, as_of: go1.25, reason: 'reviewed at go1.25: marshaler interfaces — implementations decide the role'}
+  # ── encoding/ascii85 ────────────────────────────────────────────
+  - {match: encoding/ascii85.*, as_of: go1.25, reason: 'reviewed at go1.25: an encoding codec'}
+  # ── encoding/asn1 ───────────────────────────────────────────────
+  - {match: encoding/asn1.*, as_of: go1.25, reason: 'reviewed at go1.25: marshalling, value types and errors'}
+  # ── encoding/base32 ─────────────────────────────────────────────
+  - {match: encoding/base32.*, as_of: go1.25, reason: 'reviewed at go1.25: encoders, streaming wrappers, alphabets and errors'}
+  # ── encoding/base64 ─────────────────────────────────────────────
+  - {match: encoding/base64.*, as_of: go1.25, reason: 'reviewed at go1.25: encoders, streaming wrappers, alphabets and errors'}
+  # ── encoding/binary ─────────────────────────────────────────────
+  - {match: encoding/binary.*, as_of: go1.25, reason: 'reviewed at go1.25: fixed-width and varint codecs of single numbers, byte orders, writers'}
+  # ── encoding/csv ────────────────────────────────────────────────
+  - {match: encoding/csv.*, as_of: go1.25, reason: 'reviewed at go1.25: reader/writer knobs and construction, parse errors'}
+  # ── encoding/gob ────────────────────────────────────────────────
+  - {match: encoding/gob.*, as_of: go1.25, reason: 'reviewed at go1.25: construction, type registration, EncodeValue, marshaler interfaces'}
+  # ── encoding/hex ────────────────────────────────────────────────
+  - {match: encoding/hex.*, as_of: go1.25, reason: 'reviewed at go1.25: encoders, dumpers, errors'}
+  # ── encoding/json ───────────────────────────────────────────────
+  - {match: encoding/json.*, as_of: go1.25, reason: 'reviewed at go1.25: NewDecoder/NewEncoder (construction; Decode is the effect), Compact/Indent, Number, RawMessage, Marshaler interfaces, error types'}
+  # ── encoding/pem ────────────────────────────────────────────────
+  - {match: encoding/pem.*, as_of: go1.25, reason: 'reviewed at go1.25: the Block type and its fields'}
+  # ── encoding/xml ────────────────────────────────────────────────
+  - {match: encoding/xml.*, as_of: go1.25, reason: 'reviewed at go1.25: decoder knobs (Strict, Entity, AutoClose, CharsetReader relax HTML-ish parsing; nothing enables external entities), token types, construction, marshaler interfaces, error types'}
+  # ── errors ──────────────────────────────────────────────────────
+  - {match: errors.*, as_of: go1.25, reason: 'reviewed at go1.25: error wrapping and inspection'}
+  # ── expvar ──────────────────────────────────────────────────────
+  - {match: expvar.*, as_of: go1.25, reason: 'reviewed at go1.25: published variable types and registry — the exposure is the handler'}
+  # ── flag ────────────────────────────────────────────────────────
+  - {match: flag.*, as_of: go1.25, reason: 'reviewed at go1.25: parsing and introspection (Parse, Set, Visit, NArg, NFlag, PrintDefaults, Usage), FlagSet construction, ErrorHandling'}
+  # ── fmt ─────────────────────────────────────────────────────────
+  - {match: fmt.Fprint, as_of: go1.25, reason: a generic writer; into an http.ResponseWriter it is matched by the fmt.Fprintf entry's override}
+  - {match: fmt.Fprintln, as_of: go1.25, reason: a generic writer; into an http.ResponseWriter it is matched by the fmt.Fprintf entry's override}
+  - {match: fmt.*, as_of: go1.25, reason: 'reviewed at go1.25: Formatter/Stringer/Scanner interfaces and scan state'}
+  # ── go/ast ──────────────────────────────────────────────────────
+  - {match: go/ast.*, as_of: go1.25, reason: 'reviewed at go1.25: Go toolchain internals — parsing, type-checking and printing Go source'}
+  # ── go/build ────────────────────────────────────────────────────
+  - {match: go/build.*, as_of: go1.25, reason: 'reviewed at go1.25: Go toolchain internals — parsing, type-checking and printing Go source'}
+  # ── go/build/constraint ─────────────────────────────────────────
+  - {match: go/build/constraint.*, as_of: go1.25, reason: 'reviewed at go1.25: Go toolchain internals — parsing, type-checking and printing Go source'}
+  # ── go/constant ─────────────────────────────────────────────────
+  - {match: go/constant.*, as_of: go1.25, reason: 'reviewed at go1.25: Go toolchain internals — parsing, type-checking and printing Go source'}
+  # ── go/doc ──────────────────────────────────────────────────────
+  - {match: go/doc.*, as_of: go1.25, reason: 'reviewed at go1.25: Go toolchain internals — parsing, type-checking and printing Go source'}
+  # ── go/doc/comment ──────────────────────────────────────────────
+  - {match: go/doc/comment.*, as_of: go1.25, reason: 'reviewed at go1.25: Go toolchain internals — parsing, type-checking and printing Go source'}
+  # ── go/format ───────────────────────────────────────────────────
+  - {match: go/format.*, as_of: go1.25, reason: 'reviewed at go1.25: Go toolchain internals — parsing, type-checking and printing Go source'}
+  # ── go/importer ─────────────────────────────────────────────────
+  - {match: go/importer.*, as_of: go1.25, reason: 'reviewed at go1.25: Go toolchain internals — parsing, type-checking and printing Go source'}
+  # ── go/parser ───────────────────────────────────────────────────
+  - {match: go/parser.*, as_of: go1.25, reason: 'reviewed at go1.25: Go toolchain internals — parsing, type-checking and printing Go source'}
+  # ── go/printer ──────────────────────────────────────────────────
+  - {match: go/printer.*, as_of: go1.25, reason: 'reviewed at go1.25: Go toolchain internals — parsing, type-checking and printing Go source'}
+  # ── go/scanner ──────────────────────────────────────────────────
+  - {match: go/scanner.*, as_of: go1.25, reason: 'reviewed at go1.25: Go toolchain internals — parsing, type-checking and printing Go source'}
+  # ── go/token ────────────────────────────────────────────────────
+  - {match: go/token.*, as_of: go1.25, reason: 'reviewed at go1.25: Go toolchain internals — parsing, type-checking and printing Go source'}
+  # ── go/types ────────────────────────────────────────────────────
+  - {match: go/types.*, as_of: go1.25, reason: 'reviewed at go1.25: Go toolchain internals — parsing, type-checking and printing Go source'}
+  # ── go/version ──────────────────────────────────────────────────
+  - {match: go/version.*, as_of: go1.25, reason: 'reviewed at go1.25: Go toolchain internals — parsing, type-checking and printing Go source'}
+  # ── hash ────────────────────────────────────────────────────────
+  - {match: hash.*, as_of: go1.25, reason: 'reviewed at go1.25: non-cryptographic checksums and hash interfaces — the crypto/* constructors are the hash points'}
+  # ── hash/adler32 ────────────────────────────────────────────────
+  - {match: hash/adler32.*, as_of: go1.25, reason: 'reviewed at go1.25: non-cryptographic checksums and hash interfaces — the crypto/* constructors are the hash points'}
+  # ── hash/crc32 ──────────────────────────────────────────────────
+  - {match: hash/crc32.*, as_of: go1.25, reason: 'reviewed at go1.25: non-cryptographic checksums and hash interfaces — the crypto/* constructors are the hash points'}
+  # ── hash/crc64 ──────────────────────────────────────────────────
+  - {match: hash/crc64.*, as_of: go1.25, reason: 'reviewed at go1.25: non-cryptographic checksums and hash interfaces — the crypto/* constructors are the hash points'}
+  # ── hash/fnv ────────────────────────────────────────────────────
+  - {match: hash/fnv.*, as_of: go1.25, reason: 'reviewed at go1.25: non-cryptographic checksums and hash interfaces — the crypto/* constructors are the hash points'}
+  # ── hash/maphash ────────────────────────────────────────────────
+  - {match: hash/maphash.*, as_of: go1.25, reason: 'reviewed at go1.25: non-cryptographic checksums and hash interfaces — the crypto/* constructors are the hash points'}
+  # ── html/template ───────────────────────────────────────────────
+  - {match: html/template.*, as_of: go1.25, reason: 'reviewed at go1.25: construction (New, Must), lookup and cloning, delimiters, options, FuncMap/Funcs (the capabilities templates may call — the Parse of untrusted text is the sink), error types'}
+  # ── image ───────────────────────────────────────────────────────
+  - {match: image.*, as_of: go1.25, reason: 'reviewed at go1.25: pixel types and accessors, encoders, drawing and colour models'}
+  # ── image/color ─────────────────────────────────────────────────
+  - {match: image/color.*, as_of: go1.25, reason: 'reviewed at go1.25: pixel types and accessors, encoders, drawing and colour models'}
+  # ── image/color/palette ─────────────────────────────────────────
+  - {match: image/color/palette.*, as_of: go1.25, reason: 'reviewed at go1.25: pixel types and accessors, encoders, drawing and colour models'}
+  # ── image/draw ──────────────────────────────────────────────────
+  - {match: image/draw.*, as_of: go1.25, reason: 'reviewed at go1.25: pixel types and accessors, encoders, drawing and colour models'}
+  # ── image/gif ───────────────────────────────────────────────────
+  - {match: image/gif.*, as_of: go1.25, reason: 'reviewed at go1.25: pixel types and accessors, encoders, drawing and colour models'}
+  # ── image/jpeg ──────────────────────────────────────────────────
+  - {match: image/jpeg.*, as_of: go1.25, reason: 'reviewed at go1.25: pixel types and accessors, encoders, drawing and colour models'}
+  # ── image/png ───────────────────────────────────────────────────
+  - {match: image/png.*, as_of: go1.25, reason: 'reviewed at go1.25: pixel types and accessors, encoders, drawing and colour models'}
+  # ── index/suffixarray ───────────────────────────────────────────
+  - {match: index/suffixarray.*, as_of: go1.25, reason: 'reviewed at go1.25: an in-memory substring index'}
+  # ── io ──────────────────────────────────────────────────────────
+  - {match: io.*, as_of: go1.25, reason: 'reviewed at go1.25: interfaces are generic (classification interface-at-interface — what implements them decides the role), plus pipes, section/offset adaptors, NopCloser, Discard and sentinel errors'}
+  # ── io/fs ───────────────────────────────────────────────────────
+  - {match: io/fs.*, as_of: go1.25, reason: 'reviewed at go1.25: interfaces other than FS.Open are generic accessors; Stat/Lstat/ReadLink are metadata; FileInfo/FileMode/DirEntry accessors, PathError, formatters, sentinel errors'}
+  # ── io/ioutil ───────────────────────────────────────────────────
+  - {match: io/ioutil.*, as_of: go1.25, reason: 'reviewed at go1.25: NopCloser and Discard'}
+  # ── iter ────────────────────────────────────────────────────────
+  - {match: iter.*, as_of: go1.25, reason: 'reviewed at go1.25: iterator types'}
+  # ── log ─────────────────────────────────────────────────────────
+  - {match: log.*, as_of: go1.25, reason: 'reviewed at go1.25: logger construction and settings (flags, prefix, output), accessors'}
+  # ── log/slog ────────────────────────────────────────────────────
+  - {match: log/slog.*, as_of: go1.25, reason: 'reviewed at go1.25: attribute and value constructors, handlers and their options, levels, records, With/WithGroup — the logging calls are the sinks'}
+  # ── log/syslog ──────────────────────────────────────────────────
+  - {match: log/syslog.*, as_of: go1.25, reason: 'reviewed at go1.25: construction and priorities'}
+  # ── maps ────────────────────────────────────────────────────────
+  - {match: maps.*, as_of: go1.25, reason: 'reviewed at go1.25: map helpers'}
+  # ── math ────────────────────────────────────────────────────────
+  - {match: math.*, as_of: go1.25, reason: 'pure floating-point arithmetic and constants; no I/O, no trust boundary'}
+  # ── math/big ────────────────────────────────────────────────────
+  - {match: math/big.*, as_of: go1.25, reason: 'reviewed at go1.25: arbitrary-precision arithmetic'}
+  # ── math/bits ───────────────────────────────────────────────────
+  - {match: math/bits.*, as_of: go1.25, reason: 'reviewed at go1.25: bit manipulation'}
+  # ── math/cmplx ──────────────────────────────────────────────────
+  - {match: math/cmplx.*, as_of: go1.25, reason: 'reviewed at go1.25: complex arithmetic'}
+  # ── math/rand ───────────────────────────────────────────────────
+  - {match: math/rand.*, as_of: go1.25, reason: 'reviewed at go1.25: Zipf distribution, Source interfaces'}
+  # ── math/rand/v2 ────────────────────────────────────────────────
+  - {match: math/rand/v2.*, as_of: go1.25, reason: 'reviewed at go1.25: Zipf distribution, PCG/ChaCha8 state methods, Source interface'}
+  # ── mime ────────────────────────────────────────────────────────
+  - {match: mime.*, as_of: go1.25, reason: 'reviewed at go1.25: media-type and encoded-word parsers and formatters (classification parsers), extension tables'}
+  # ── mime/multipart ──────────────────────────────────────────────
+  - {match: mime/multipart.*, as_of: go1.25, reason: 'reviewed at go1.25: the Writer side builds outbound bodies; NewReader, Form.RemoveAll, File''s Close/Seek/ReadAt plumbing, content-disposition helper, sentinel errors'}
+  # ── mime/quotedprintable ────────────────────────────────────────
+  - {match: mime/quotedprintable.*, as_of: go1.25, reason: 'reviewed at go1.25: an encoding codec'}
+  # ── net ─────────────────────────────────────────────────────────
+  - {match: net.JoinHostPort, as_of: go1.25, reason: string assembly for a dial target; the dial is the sink}
+  - {match: net.ParseCIDR, as_of: go1.25, reason: small-grammar parser}
+  - {match: net.ParseIP, as_of: go1.25, reason: small-grammar parser (classification parsers)}
+  - {match: net.SplitHostPort, as_of: go1.25, reason: small-grammar parser}
+  - {match: net.*, as_of: go1.25, reason: types are classified through their members, kinds: [type]}
+  - {match: net.*, as_of: go1.25, reason: 'reviewed at go1.25: writes to an already-dialled connection (its destination was decided at Dial), Accept (the listener is the entry point, reads are the sources), addresses and their accessors, local interface enumeration, deadlines and buffer tuning, file handles, error types and sentinels'}
+  - {match: net.Dialer.*, as_of: go1.25, reason: 'remaining Dialer fields: timeouts, keep-alive, local address; Control/ControlContext install the hook where SSRF defences run — the address checks inside it are the mapped sanitizers'}
+  # ── net/http ────────────────────────────────────────────────────
+  - {match: net/http.Handler.ServeHTTP, as_of: go1.25, reason: declarations are matched through the HandlerFunc signature; calls are internal dispatch}
+  - {match: net/http.HandlerFunc.ServeHTTP, as_of: go1.25, reason: as Handler.ServeHTTP}
+  - {match: net/http.NewRequest, as_of: go1.25, reason: 'builds a request without sending it; it may be sent (Client.Do), served in-process, or used in a test — see classification effect-not-constructor'}
+  - {match: net/http.NewRequestWithContext, as_of: go1.25, reason: 'as NewRequest: construction, not the effect'}
+  - {match: net/http.ParseCookie, as_of: go1.25, reason: small-grammar parser over a header already mapped as input (classification parsers)}
+  - {match: net/http.ParseSetCookie, as_of: go1.25, reason: small-grammar parser (classification parsers)}
+  - {match: net/http.Request.ParseForm, as_of: go1.25, reason: 'populates Request.Form/PostForm, which are the mapped sources'}
+  - {match: net/http.Request.ParseMultipartForm, as_of: go1.25, reason: 'populates Request.MultipartForm, the mapped source'}
+  - {match: net/http.StripPrefix, as_of: go1.25, reason: routing helper; the handler it wraps is the entry point}
+  - {match: net/http.*, as_of: go1.25, reason: 'types are classified through their members; struct types whose literal is a setting (Cookie, Server) are mapped individually', kinds: [type]}
+  - {match: net/http.*, as_of: go1.25, reason: 'reviewed at go1.25: the rest is helpers (StatusText, DetectContentType, CanonicalHeaderKey, ParseTime), error types, Protocols, ResponseController, Flusher/Hijacker/Pusher/CloseNotifier, CookieJar, http.File, context keys and default vars reached through their methods'}
+  - {match: net/http.Client.*, as_of: go1.25, reason: 'remaining Client fields and methods: timeouts, jar, redirect policy, idle connections — not security settings in the map''s sense'}
+  - {match: net/http.Cookie.*, as_of: go1.25, reason: 'cookie content fields (Name, Value, Raw, …) and methods: the content is input at Request.Cookie*/Response.Cookies, both mapped'}
+  - {match: net/http.Err*, as_of: go1.25, reason: sentinel errors, kinds: [var]}
+  - {match: net/http.HTTP2Config.*, as_of: go1.25, reason: HTTP/2 tuning knobs}
+  - {match: net/http.Header.*, as_of: go1.25, reason: 'map accessors; whether a Header is input or a setting is decided by where it came from (Request.Header source, ResponseWriter.Header config)'}
+  - {match: net/http.Request.*, as_of: go1.25, reason: 'remaining Request fields and methods: numeric/bool fields (ContentLength, Close, ProtoMajor) cannot carry a payload; Pattern is server-set; Clone/WithContext/AddCookie/Write build outbound requests'}
+  - {match: net/http.Response.*, as_of: go1.25, reason: 'remaining Response fields and methods: numeric fields, the originating Request, serialization'}
+  - {match: net/http.Server.*, as_of: go1.25, reason: 'remaining Server fields and methods: logging, contexts, lifecycle (Close, Shutdown)'}
+  - {match: net/http.Transport.*, as_of: go1.25, reason: 'remaining Transport fields and methods: dialers, pools, timeouts and protocol plumbing'}
+  # ── net/http/cgi ────────────────────────────────────────────────
+  - {match: net/http/cgi.*, as_of: go1.25, reason: 'reviewed at go1.25: logging and fallback handler fields'}
+  # ── net/http/cookiejar ──────────────────────────────────────────
+  - {match: net/http/cookiejar.*, as_of: go1.25, reason: 'reviewed at go1.25: client-side cookie storage with public-suffix handling'}
+  # ── net/http/fcgi ───────────────────────────────────────────────
+  - {match: net/http/fcgi.*, as_of: go1.25, reason: 'reviewed at go1.25: sentinel errors'}
+  # ── net/http/httptest ───────────────────────────────────────────
+  - {match: net/http/httptest.*, as_of: go1.25, reason: 'reviewed at go1.25: test scaffolding — requests, recorders and servers built for tests'}
+  # ── net/http/httptrace ──────────────────────────────────────────
+  - {match: net/http/httptrace.*, as_of: go1.25, reason: 'reviewed at go1.25: client-side tracing hooks'}
+  # ── net/http/httputil ───────────────────────────────────────────
+  - {match: net/http/httputil.*, as_of: go1.25, reason: 'reviewed at go1.25: chunked codecs, buffer pools, connection plumbing, remaining ReverseProxy hooks (ErrorHandler, ModifyResponse, Transport, FlushInterval), sentinel errors'}
+  # ── net/http/pprof ──────────────────────────────────────────────
+  - {match: net/http/pprof.*, as_of: go1.25, reason: 'covered by the net/http/pprof.Handler entry, whose match includes the import and every handler value'}
+  # ── net/mail ────────────────────────────────────────────────────
+  - {match: net/mail.*, as_of: go1.25, reason: 'reviewed at go1.25: header and address accessors, date parsing, sentinel errors'}
+  # ── net/netip ───────────────────────────────────────────────────
+  - {match: net/netip.*, as_of: go1.25, reason: 'reviewed at go1.25: parsers (small grammars), constructors, comparisons, encoding and accessors'}
+  # ── net/rpc ─────────────────────────────────────────────────────
+  - {match: net/rpc.*, as_of: go1.25, reason: 'reviewed at go1.25: codec interfaces, call/request/response records, client construction, error types'}
+  # ── net/rpc/jsonrpc ─────────────────────────────────────────────
+  - {match: net/rpc/jsonrpc.*, as_of: go1.25, reason: 'reviewed at go1.25: codec and client constructors'}
+  # ── net/smtp ────────────────────────────────────────────────────
+  - {match: net/smtp.*, as_of: go1.25, reason: 'reviewed at go1.25: auth mechanisms, session plumbing (Hello, Data, Quit, Reset, Verify, Extension), server info'}
+  # ── net/textproto ───────────────────────────────────────────────
+  - {match: net/textproto.*, as_of: go1.25, reason: 'reviewed at go1.25: MIMEHeader accessors, pipelining, dot readers/writers, trimming helpers, error types'}
+  # ── net/url ─────────────────────────────────────────────────────
+  - {match: net/url.Parse, as_of: go1.25, reason: small-grammar parser; what matters is the check made on its Host/Scheme and the dial that follows (classification parsers)}
+  - {match: net/url.ParseQuery, as_of: go1.25, reason: small-grammar parser}
+  - {match: net/url.ParseRequestURI, as_of: go1.25, reason: small-grammar parser}
+  - {match: net/url.*, as_of: go1.25, reason: 'reviewed at go1.25: URL/Values/Userinfo accessors — whether a URL is input depends on where it came from (http.Request.URL is the mapped source) — plus encoders of already-structured values and error types'}
+  # ── os ──────────────────────────────────────────────────────────
+  - {match: os.Chdir, as_of: go1.25, reason: 'changes the working directory: process state, not an operation on attacker-named data by itself'}
+  - {match: os.Getpid, as_of: go1.25, reason: 'returns the process id; not attacker-influenced, not consequential'}
+  - {match: os.Lstat, as_of: go1.25, reason: metadata only}
+  - {match: os.Setenv, as_of: go1.25, reason: 'changes the process environment; no facet fits and the effect is indirect (child processes, lookups) — the Getenv/Environ reads are the sources'}
+  - {match: os.Stat, as_of: go1.25, reason: metadata only; the open or read that follows is the sink}
+  - {match: os.TempDir, as_of: go1.25, reason: conventional location derived from TMPDIR; the env reads that matter are Getenv/Environ}
+  - {match: os.UserCacheDir, as_of: go1.25, reason: conventional location derived from XDG/HOME}
+  - {match: os.UserConfigDir, as_of: go1.25, reason: conventional location derived from XDG/HOME}
+  - {match: os.UserHomeDir, as_of: go1.25, reason: conventional location derived from HOME}
+  - {match: os.*, as_of: go1.25, reason: types are classified through their members, kinds: [type]}
+  - {match: os.*, as_of: go1.25, reason: 'reviewed at go1.25: the rest is process identity (Getuid, Getpid, Hostname, Executable, Getwd), error predicates and error types, FileInfo/FileMode accessors, Process/ProcessState control, Pipe/NewFile, Exit, Stdout/Stderr, file handles'' Close/Seek/Stat/Sync/deadlines, and Root''s metadata and plumbing methods'}
+  - {match: os.Err*, as_of: go1.25, reason: sentinel errors, kinds: [var]}
+  # ── os/exec ─────────────────────────────────────────────────────
+  - {match: os/exec.*, as_of: go1.25, reason: types are classified through their members, kinds: [type]}
+  - {match: os/exec.*, as_of: go1.25, reason: 'reviewed at go1.25: the rest is lifecycle (Wait), plumbing fields (Stdin/Stdout/Stderr writers, ExtraFiles, Cancel, WaitDelay), process state accessors and error types'}
+  # ── os/signal ───────────────────────────────────────────────────
+  - {match: os/signal.*, as_of: go1.25, reason: 'reviewed at go1.25: Ignore/Reset/Stop/Ignored change or query dispositions only'}
+  # ── os/user ─────────────────────────────────────────────────────
+  - {match: os/user.*, as_of: go1.25, reason: 'reviewed at go1.25: account-database lookups and their result types; not attacker-controlled in the map''s model'}
+  # ── path ────────────────────────────────────────────────────────
+  - {match: path.*, as_of: go1.25, reason: 'reviewed at go1.25: lexical helpers (Dir, Ext, Split, IsAbs, Match) and ErrBadPattern'}
+  # ── path/filepath ───────────────────────────────────────────────
+  - {match: path/filepath.*, as_of: go1.25, reason: 'reviewed at go1.25: lexical helpers (Dir, Ext, Split, SplitList, ToSlash, FromSlash, VolumeName, IsAbs, Match), WalkFunc, sentinel errors'}
+  # ── plugin ──────────────────────────────────────────────────────
+  - {match: plugin.*, as_of: go1.25, reason: 'reviewed at go1.25: the Symbol type'}
+  # ── reflect ─────────────────────────────────────────────────────
+  - {match: reflect.*, as_of: go1.25, reason: 'reviewed at go1.25: type construction and introspection, value accessors and predicates, iteration, struct tags, remaining setters of numeric kinds, deep equality'}
+  # ── regexp ──────────────────────────────────────────────────────
+  - {match: regexp.*, as_of: go1.25, reason: 'reviewed at go1.25: compilation (Go''s RE2 engine is linear-time, so an attacker pattern is no ReDoS), find/replace/split — string manipulation, QuoteMeta'}
+  # ── regexp/syntax ───────────────────────────────────────────────
+  - {match: regexp/syntax.*, as_of: go1.25, reason: 'reviewed at go1.25: the regexp parser''s internals'}
+  # ── runtime ─────────────────────────────────────────────────────
+  - {match: runtime.*, as_of: go1.25, reason: 'reviewed at go1.25: scheduler, GC, finalizers, caller introspection, memory statistics'}
+  # ── runtime/cgo ─────────────────────────────────────────────────
+  - {match: runtime/cgo.*, as_of: go1.25, reason: 'reviewed at go1.25: cgo handles'}
+  # ── runtime/coverage ────────────────────────────────────────────
+  - {match: runtime/coverage.*, as_of: go1.25, reason: 'reviewed at go1.25: coverage data emission'}
+  # ── runtime/debug ───────────────────────────────────────────────
+  - {match: runtime/debug.*, as_of: go1.25, reason: 'reviewed at go1.25: GC/memory/stack tuning, build info, crash output'}
+  # ── runtime/metrics ─────────────────────────────────────────────
+  - {match: runtime/metrics.*, as_of: go1.25, reason: 'reviewed at go1.25: runtime metrics'}
+  # ── runtime/pprof ───────────────────────────────────────────────
+  - {match: runtime/pprof.*, as_of: go1.25, reason: 'reviewed at go1.25: profile collection; the HTTP exposure is net/http/pprof'}
+  # ── runtime/trace ───────────────────────────────────────────────
+  - {match: runtime/trace.*, as_of: go1.25, reason: 'reviewed at go1.25: execution tracing'}
+  # ── slices ──────────────────────────────────────────────────────
+  - {match: slices.*, as_of: go1.25, reason: 'reviewed at go1.25: slice helpers'}
+  # ── sort ────────────────────────────────────────────────────────
+  - {match: sort.*, as_of: go1.25, reason: 'in-memory ordering; no I/O, no trust boundary'}
+  # ── strconv ─────────────────────────────────────────────────────
+  - {match: strconv.*, as_of: go1.25, reason: 'reviewed at go1.25: formatting and quoting of values already typed, predicates, NumError'}
+  # ── strings ─────────────────────────────────────────────────────
+  - {match: strings.*, as_of: go1.25, reason: 'reviewed at go1.25: general string manipulation. HasPrefix/Contains/ReplaceAll are often used as ad-hoc checks, but labelling them sanitizers would let sink − sanitizer hide real unguarded sinks — the map labels only dedicated validators'}
+  # ── structs ─────────────────────────────────────────────────────
+  - {match: structs.*, as_of: go1.25, reason: 'reviewed at go1.25: struct layout markers'}
+  # ── sync ────────────────────────────────────────────────────────
+  - {match: sync.*, as_of: go1.25, reason: 'reviewed at go1.25: synchronization primitives'}
+  # ── sync/atomic ─────────────────────────────────────────────────
+  - {match: sync/atomic.*, as_of: go1.25, reason: 'reviewed at go1.25: atomic operations'}
+  # ── syscall ─────────────────────────────────────────────────────
+  - {match: syscall.*, as_of: go1.25, reason: 'OS structures (sockaddrs, stat buffers, netlink/route/BPF messages, Windows handles and records) — their fields are data, not constructs', kinds: [field]}
+  - {match: syscall.*, as_of: go1.25, reason: types are classified through their members; SysProcAttr and Credential literals are mapped, kinds: [type]}
+  - {match: syscall.*, as_of: go1.25, reason: 'reviewed at go1.25: metadata (Stat/Lstat/Fstat/Statfs), descriptor plumbing (Close, Dup, Pipe, Seek, Fsync, Flock, epoll/kqueue/inotify), process identity and signals (Getpid, Kill, Wait4), socket options and addresses, env mutation (Setenv/Unsetenv — see os.Setenv), time, sysctl reads, Windows registry/handle/token plumbing, BPF/LSF filters, string/UTF-16 conversion helpers'}
+  # ── testing ─────────────────────────────────────────────────────
+  - {match: testing.*, as_of: go1.25, reason: 'reviewed at go1.25: test scaffolding'}
+  # ── testing/fstest ──────────────────────────────────────────────
+  - {match: testing/fstest.*, as_of: go1.25, reason: 'reviewed at go1.25: test scaffolding: in-memory filesystems'}
+  # ── testing/iotest ──────────────────────────────────────────────
+  - {match: testing/iotest.*, as_of: go1.25, reason: 'reviewed at go1.25: test scaffolding'}
+  # ── testing/quick ───────────────────────────────────────────────
+  - {match: testing/quick.*, as_of: go1.25, reason: 'reviewed at go1.25: test scaffolding'}
+  # ── testing/slogtest ────────────────────────────────────────────
+  - {match: testing/slogtest.*, as_of: go1.25, reason: 'reviewed at go1.25: test scaffolding'}
+  # ── testing/synctest ────────────────────────────────────────────
+  - {match: testing/synctest.*, as_of: go1.25, reason: 'reviewed at go1.25: test scaffolding'}
+  # ── text/scanner ────────────────────────────────────────────────
+  - {match: text/scanner.*, as_of: go1.25, reason: 'reviewed at go1.25: a Go-like tokenizer'}
+  # ── text/tabwriter ──────────────────────────────────────────────
+  - {match: text/tabwriter.*, as_of: go1.25, reason: 'reviewed at go1.25: column formatting'}
+  # ── text/template ───────────────────────────────────────────────
+  - {match: text/template.*, as_of: go1.25, reason: 'reviewed at go1.25: construction (New, Must), lookup and cloning, delimiters, options, FuncMap/Funcs (the capabilities templates may call — the Parse of untrusted text is the sink), error types'}
+  # ── text/template/parse ─────────────────────────────────────────
+  - {match: text/template/parse.*, as_of: go1.25, reason: 'reviewed at go1.25: parse-tree internals used by the template engines'}
+  # ── time ────────────────────────────────────────────────────────
+  - {match: time.*, as_of: go1.25, reason: 'reviewed at go1.25: clocks, durations, timers and formatting; time.Parse is a small-grammar parser'}
+  # ── unicode ─────────────────────────────────────────────────────
+  - {match: unicode.*, as_of: go1.25, reason: 'character-class tables and predicates; no I/O, no trust boundary'}
+  # ── unicode/utf16 ───────────────────────────────────────────────
+  - {match: unicode/utf16.*, as_of: go1.25, reason: 'reviewed at go1.25: UTF-16 codec'}
+  # ── unicode/utf8 ────────────────────────────────────────────────
+  - {match: unicode/utf8.*, as_of: go1.25, reason: 'reviewed at go1.25: UTF-8 codec and predicates'}
+  # ── unique ──────────────────────────────────────────────────────
+  - {match: unique.*, as_of: go1.25, reason: 'reviewed at go1.25: value interning'}
+  # ── unsafe ──────────────────────────────────────────────────────
+  - {match: unsafe.*, as_of: go1.25, reason: Sizeof/Alignof/Offsetof are compile-time constants}
+  # ── weak ────────────────────────────────────────────────────────
+  - {match: weak.*, as_of: go1.25, reason: 'reviewed at go1.25: weak pointers'}

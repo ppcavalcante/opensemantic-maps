@@ -1,0 +1,284 @@
+# GENERATED from maps/go-ext-echo.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-guard-authn--github-com_labstack_echo_v5_middleware-BasicAuth
+  message: 'guard/authn: github.com/labstack/echo/v5/middleware.BasicAuth'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/labstack/echo/v5/middleware.BasicAuth
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.BasicAuth(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-guard-authn--github-com_labstack_echo_v5_middleware-BasicAuthConfig-Validator
+  message: 'guard/authn: github.com/labstack/echo/v5/middleware.BasicAuthConfig.Validator'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/labstack/echo/v5/middleware.BasicAuthConfig.Validator
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    note: the credential check
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern-either:
+        - pattern: '($X : *middleware.BasicAuthConfig).Validator'
+        - pattern: '($X : middleware.BasicAuthConfig).Validator'
+      - pattern-not-inside: $GX.Validator = $GV
+    - patterns:
+      - pattern: $Y.Validator = $R
+      - metavariable-pattern:
+          metavariable: $R
+          pattern-either:
+          - pattern: '($X : *middleware.BasicAuthConfig).Validator'
+          - pattern: '($X : middleware.BasicAuthConfig).Validator'
+      - focus-metavariable: $R
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-guard-authn--github-com_labstack_echo_v5_middleware-BasicAuthWithConfig
+  message: 'guard/authn: github.com/labstack/echo/v5/middleware.BasicAuthWithConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/labstack/echo/v5/middleware.BasicAuthWithConfig
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.BasicAuthWithConfig(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-guard-csrf--github-com_labstack_echo_v5_middleware-CSRF
+  message: 'guard/csrf: github.com/labstack/echo/v5/middleware.CSRF'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: csrf
+    api: github.com/labstack/echo/v5/middleware.CSRF
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.CSRF(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-guard-csrf--github-com_labstack_echo_v5_middleware-CSRFWithConfig
+  message: 'guard/csrf: github.com/labstack/echo/v5/middleware.CSRFWithConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: csrf
+    api: github.com/labstack/echo/v5/middleware.CSRFWithConfig
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.CSRFWithConfig(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-guard-authn--github-com_labstack_echo_v5_middleware-KeyAuth
+  message: 'guard/authn: github.com/labstack/echo/v5/middleware.KeyAuth'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/labstack/echo/v5/middleware.KeyAuth
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.KeyAuth(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-guard-authn--github-com_labstack_echo_v5_middleware-KeyAuthConfig-Validator
+  message: 'guard/authn: github.com/labstack/echo/v5/middleware.KeyAuthConfig.Validator'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/labstack/echo/v5/middleware.KeyAuthConfig.Validator
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: field
+    since: v5.3.1
+    note: the key check
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern-either:
+        - pattern: '($X : *middleware.KeyAuthConfig).Validator'
+        - pattern: '($X : middleware.KeyAuthConfig).Validator'
+        - pattern: middleware.DefaultKeyAuthConfig.Validator
+        - patterns:
+          - pattern-either:
+            - pattern-inside: |
+                $X := *middleware.DefaultKeyAuthConfig
+                ...
+            - pattern-inside: |
+                $X = *middleware.DefaultKeyAuthConfig
+                ...
+            - pattern-inside: |
+                $X := middleware.DefaultKeyAuthConfig
+                ...
+            - pattern-inside: |
+                $X = middleware.DefaultKeyAuthConfig
+                ...
+          - pattern: $X.Validator
+      - pattern-not-inside: $GX.Validator = $GV
+    - patterns:
+      - pattern: $Y.Validator = $R
+      - metavariable-pattern:
+          metavariable: $R
+          pattern-either:
+          - pattern: '($X : *middleware.KeyAuthConfig).Validator'
+          - pattern: '($X : middleware.KeyAuthConfig).Validator'
+          - pattern: middleware.DefaultKeyAuthConfig.Validator
+          - patterns:
+            - pattern-either:
+              - pattern-inside: |
+                  $X := *middleware.DefaultKeyAuthConfig
+                  ...
+              - pattern-inside: |
+                  $X = *middleware.DefaultKeyAuthConfig
+                  ...
+              - pattern-inside: |
+                  $X := middleware.DefaultKeyAuthConfig
+                  ...
+              - pattern-inside: |
+                  $X = middleware.DefaultKeyAuthConfig
+                  ...
+            - pattern: $X.Validator
+      - focus-metavariable: $R
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-guard-authn--github-com_labstack_echo_v5_middleware-KeyAuthWithConfig
+  message: 'guard/authn: github.com/labstack/echo/v5/middleware.KeyAuthWithConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authn
+    api: github.com/labstack/echo/v5/middleware.KeyAuthWithConfig
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.KeyAuthWithConfig(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-guard-ratelimit--github-com_labstack_echo_v5_middleware-RateLimiter
+  message: 'guard/ratelimit: github.com/labstack/echo/v5/middleware.RateLimiter'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: ratelimit
+    api: github.com/labstack/echo/v5/middleware.RateLimiter
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.RateLimiter(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...
+- id: poi-go-guard-ratelimit--github-com_labstack_echo_v5_middleware-RateLimiterWithConfig
+  message: 'guard/ratelimit: github.com/labstack/echo/v5/middleware.RateLimiterWithConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: ratelimit
+    api: github.com/labstack/echo/v5/middleware.RateLimiterWithConfig
+    pkg: github.com/labstack/echo/v5/middleware
+    symbol_kind: func
+    since: v5.3.1
+    args:
+    - 0
+    map: maps/go-ext-echo.yaml
+  patterns:
+  - pattern: middleware.RateLimiterWithConfig(...)
+  - pattern-inside: |
+      import "github.com/labstack/echo/v5/middleware"
+      ...

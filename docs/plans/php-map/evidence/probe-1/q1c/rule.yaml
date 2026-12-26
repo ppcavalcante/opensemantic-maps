@@ -1,0 +1,23 @@
+rules:
+- id: guarded-exec
+  languages: [php]
+  severity: INFO
+  message: guarded
+  patterns:
+  - pattern: exec(...)
+  - pattern-not-inside: |
+      use function $NS\exec;
+      ...
+  - pattern-not-inside: |
+      function exec(...) { ... }
+      ...
+- id: guarded-exec-file
+  languages: [php]
+  severity: INFO
+  message: guarded
+  patterns:
+  - pattern: exec(...)
+  - pattern-not-inside: |
+      namespace $N;
+      ...
+      function exec(...) { ... }

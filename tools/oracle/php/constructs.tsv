@@ -1,0 +1,17 @@
+# sha256 fe55030a71e8d4290373d63cecd14d759df2f03ad62734b1854803cdaeef74d8
+# source php-8.5.12/include/php/Zend/zend_language_parser.h 10b69d3ec95a67f431f921df53309d5eef78fe19ff11dfb78fa7dcfe706af8e0
+# The call-like constructs (php-map C4, C22, C41, C43): `<name>\t<evidence>`; each is the surface id `language.<name>`,
+# kind construct. The list is C4's (the user's answer, Gate 1 Q3). Each name with a token of its own is in the token
+# list of the pinned php's parser header above, read from the Homebrew Cellar's include/php/Zend/ (php-src 8.5.12),
+# not from php-src at the 8.6 tag (C14's re-pin moves the source). `exit` and `die` are one id (C43).
+# Reviewed data: after an edit, the first line is `# sha256 ` and the sha256 of every byte after that line
+# (`tail -n +2 <file> | shasum -a 256`); build/surface_php.py and the oracle refuse a mismatch (C93).
+backtick	the shell-execution operator `...`: the parser's '`' character token, which has no name
+echo	T_ECHO "'echo'"; `<?=` is T_OPEN_TAG_WITH_ECHO "'<?='"
+eval	T_EVAL "'eval'"
+exit	T_EXIT "'exit'"; `die` is the scanner's other spelling of the same token
+include	T_INCLUDE "'include'"
+include_once	T_INCLUDE_ONCE "'include_once'"
+print	T_PRINT "'print'"
+require	T_REQUIRE "'require'"
+require_once	T_REQUIRE_ONCE "'require_once'"

@@ -1,0 +1,331 @@
+diff --git a/build/lang/python.py b/build/lang/python.py
+index 83e098a..db23665 100644
+--- a/build/lang/python.py
++++ b/build/lang/python.py
+@@ -28,7 +28,12 @@ role is wrapped by `not_assigned`; in a WRITE role the bare `$X.m` matches both
+ the read and the assignment target (C70). One rule body per (entry, label),
+ however many alternatives it holds (C72).
+ """
+-import collections, re
++import collections, os, re
++
++# probe-6: PROBE6 holds "1" (override-aware receivers) and/or "2" (anchored
++# method constructors); unset = HEAD behaviour.
++_P6 = os.environ.get("PROBE6", "")
++FIX1, FIX2 = "1" in _P6, "2" in _P6
+ 
+ EXT = "py"                         # fixture file extension
+ BASE_SURFACE = None                # the stdlib surface is the only one
+@@ -90,6 +95,7 @@ class Index:
+             for t in f.get("type", ()):
+                 self.holders[t].add(sid)
+         self._subs, self._ctors, self._holders = {}, {}, {}
++        self._mro, self.c3_failures = {}, set()
+ 
+     def module_of(self, iid):
+         return self.surface[iid].pkg if iid in self.surface else iid.rpartition(".")[0]
+@@ -124,24 +130,78 @@ class Index:
+             self._subs[t] = sorted(c for c in seen if c == t or _public(c))
+         return self._subs[t]
+ 
+-    def ctors(self, t):
++    def mro(self, c):
++        """probe-6: C3 linearisation of c over the surface's bases= (a class absent
++        from the surface has no bases). On a C3 failure (bases= is a projection
++        of the real bases), a left-to-right depth-first order keeping each class's
++        last occurrence; the failing class is recorded in c3_failures."""
++        if c in self._mro:
++            return self._mro[c]
++        self._mro[c] = [c]                                    # cycle guard
++        bases = [b for b in self.fields.get(c, {}).get("bases", ()) if b != c]
++        seqs = [list(self.mro(b)) for b in bases] + [list(bases)]
++        out = [c]
++        while True:
++            seqs = [q for q in seqs if q]
++            if not seqs:
++                break
++            head = next((q[0] for q in seqs if not any(q[0] in r[1:] for r in seqs)), None)
++            if head is None:
++                self.c3_failures.add(c)
++                dfs = []
++
++                def walk(x, path):
++                    dfs.append(x)
++                    for b in self.fields.get(x, {}).get("bases", ()):
++                        if b not in path:
++                            walk(b, path | {b})
++                walk(c, {c})
++                out = [x for i, x in enumerate(dfs) if x not in dfs[i + 1:]]
++                break
++            out.append(head)
++            for q in seqs:
++                if q[0] == head:
++                    q.pop(0)
++        self._mro[c] = out
++        return out
++
++    def resolves(self, s, t, m):
++        """probe-6: does member m looked up on s reach t's declaration? No class on
++        s's MRO before t has the surface id `X.m`."""
++        if s == t:
++            return True
++        mro = self.mro(s)
++        if t not in mro:
++            return False
++        return not any(f"{x}.{m}" in self.surface for x in mro[:mro.index(t)])
++
++    def subs_for(self, t, m):
++        """the receiver classes of member t.m: every public subclass (FIX1: only
++        those whose MRO resolves m to t)"""
++        subs = self.subclasses(t)
++        return [s for s in subs if s == t or self.resolves(s, t, m)] if FIX1 and m else subs
++
++    def ctors(self, t, m=None):
+         """C44: every function, class or method whose returns= names t or a public
+-        subclass of t, plus those classes themselves, sorted"""
+-        if t not in self._ctors:
+-            subs = self.subclasses(t)
+-            self._ctors[t] = sorted(c for c in set(subs) | {r for s in subs for r in self.returners[s]}
+-                                    if c in self.surface
+-                                    and self.surface[c].kind in ("function", "class", "method"))
+-        return self._ctors[t]
+-
+-    def typed_holders(self, t):
++        subclass of t, plus those classes themselves, sorted (FIX1: over
++        subs_for(t, m))"""
++        key = (t, m if FIX1 else None)
++        if key not in self._ctors:
++            subs = self.subs_for(t, m)
++            self._ctors[key] = sorted(c for c in set(subs) | {r for s in subs for r in self.returners[s]}
++                                      if c in self.surface
++                                      and self.surface[c].kind in ("function", "class", "method"))
++        return self._ctors[key]
++
++    def typed_holders(self, t, m=None):
+         """C62(4): public module variables, attributes and properties whose type=
+-        names t or a public subclass, sorted"""
+-        if t not in self._holders:
+-            self._holders[t] = sorted({h for s in self.subclasses(t) for h in self.holders[s]
+-                                       if _public(h) and h in self.surface
+-                                       and self.surface[h].kind in ("variable", "attribute", "property")})
+-        return self._holders[t]
++        names t or a public subclass, sorted (FIX1: over subs_for(t, m))"""
++        key = (t, m if FIX1 else None)
++        if key not in self._holders:
++            self._holders[key] = sorted({h for s in self.subs_for(t, m) for h in self.holders[s]
++                                         if _public(h) and h in self.surface
++                                         and self.surface[h].kind in ("variable", "attribute", "property")})
++        return self._holders[key]
+ 
+     def guards(self, t):
+         """the import guard modules of a member of t: t's module and each public
+@@ -197,16 +257,119 @@ def _short(t):
+     return t[len(BUILTINS) + 1:] if t.startswith(BUILTINS + ".") else t
+ 
+ 
+-def _ctor_branches(idx, t, use):
++def _anchored_method_ctors(idx, g, owners, use):
++    """probe-6 FIX2: a method constructor U.n(...) whose receiver $R is reached by a
++    one-level shape of U: $R typed U or a public subclass (metavariable-type), $R
++    assigned from a non-method constructor C of U (`$R = C(...)` / `with C(...) as
++    $R:`), or the chained `C(...).n(...)`. Each branch keeps the import guard of
++    g; `$X = R.n(...)` never matches its own right-hand side."""
++    guard, out = _import_guard([g]), []
++
++    def consume(recv, names):
++        """[(branch core for use($X) after `$X = recv.n(...)` / `with`), (core for use(recv.n(...)))]"""
++        ins = [x for n in names for x in (_inside(f"$X = {recv}.{n}(...)\n..."),
++                                          _inside(f"with {recv}.{n}(...) as $X:\n    ..."))]
++        nots = [{"pattern-not-inside": f"$X = {recv}.{n}(...)"} for n in names]
++        chained = [{"pattern": use(f"{recv}.{n}(...)")} for n in names]
++        return ([{"pattern": use("$X")}, {"pattern-either": ins}] + nots,
++                [chained[0] if len(chained) == 1 else {"pattern-either": chained}])
++
++    for u, names in sorted(owners.items()):
++        names = sorted(names)
++        for n in names:
++            types = idx.subs_for(u, n)
++            cs = [c for c in idx.ctors(u, n) if idx.surface[c].kind != "method"]
++            a, b = consume("$R", [n])
++            for s in types:                                  # typed anchor
++                mv = {"metavariable-type": {"metavariable": "$R", "type": _short(s)}}
++                out.append({"patterns": a + [mv, guard]})
++                out.append({"patterns": b + [mv, guard]})
++            qual = []
++            for c in cs:                                     # assigned / chained anchors
++                for sp, _ in idx.spelled(c):
++                    anchor = [_inside(f"$R = {sp}(...)\n..."), _inside(f"with {sp}(...) as $R:\n    ...")]
++                    ka, kb = consume(f"{sp}(...)", [n])
++                    if "." in sp:
++                        qual += anchor
++                        out.append({"patterns": ka + [guard]})
++                        out.append({"patterns": kb + [guard]})
++                    else:
++                        out += _bare([{"pattern-either": anchor}] + a + [guard], sp)
++                        out += _bare([{"pattern-either": anchor}] + b + [guard], sp)
++                        out += _bare(ka + [guard], sp)
++                        out += _bare(kb + [guard], sp)
++            if qual:
++                out.append({"patterns": [{"pattern-either": qual}] + a + [guard]})
++                out.append({"patterns": [{"pattern-either": qual}] + b + [guard]})
++    return out
++
++
++def _anchored_compact(idx, g, owners, use):
++    """probe-6 FIX2, compact layout (PROBE6 has "c"): the same anchors as
++    _anchored_method_ctors, grouped per guard module: one typed branch pair per
++    receiver type (either over the method names it anchors), one assigned branch
++    pair per set of qualified constructors anchoring the same names, one chained
++    branch pair over every (constructor, name), and one `$X = $R.$P6N(...)`
++    own-right-hand-side exclusion instead of one per name."""
++    guard, out = _import_guard([g]), []
++    typed, qual, bare = (collections.defaultdict(set) for _ in range(3))
++    for u, names in owners.items():
++        for n in names:
++            for s in idx.subs_for(u, n):
++                typed[_short(s)].add(n)
++            for c in idx.ctors(u, n):
++                if idx.surface[c].kind == "method":
++                    continue
++                for sp, _ in idx.spelled(c):
++                    (qual if "." in sp else bare)[sp].add(n)
++
++    def ab(recv, names):
++        ins = [x for n in sorted(names) for x in (_inside(f"$X = {recv}.{n}(...)\n..."),
++                                                  _inside(f"with {recv}.{n}(...) as $X:\n    ..."))]
++        ch = [{"pattern": use(f"{recv}.{n}(...)")} for n in sorted(names)]
++        return ([{"pattern": use("$X")}, {"pattern-either": ins},
++                 {"pattern-not-inside": f"$X = {recv}.$P6N(...)"}],
++                [_either(ch)])
++
++    for s, names in sorted(typed.items()):
++        a, b = ab("$R", names)
++        mv = {"metavariable-type": {"metavariable": "$R", "type": s}}
++        out += [{"patterns": a + [mv, guard]}, {"patterns": b + [mv, guard]}]
++    groups = collections.defaultdict(list)
++    for sp, names in sorted(qual.items()):
++        groups[frozenset(names)].append(sp)
++    for names, sps in sorted(groups.items(), key=lambda kv: sorted(kv[0])):
++        anchor = {"pattern-either": [x for sp in sps for x in (_inside(f"$R = {sp}(...)\n..."),
++                                                               _inside(f"with {sp}(...) as $R:\n    ..."))]}
++        a, b = ab("$R", names)
++        out += [{"patterns": [anchor] + a + [guard]}, {"patterns": [anchor] + b + [guard]}]
++    if qual:
++        ins = [x for sp, names in sorted(qual.items()) for n in sorted(names)
++               for x in (_inside(f"$X = {sp}(...).{n}(...)\n..."), _inside(f"with {sp}(...).{n}(...) as $X:\n    ..."))]
++        ch = [{"pattern": use(f"{sp}(...).{n}(...)")} for sp, names in sorted(qual.items()) for n in sorted(names)]
++        out += [{"patterns": [{"pattern": use("$X")}, {"pattern-either": ins}, guard]},
++                {"patterns": [_either(ch), guard]}]
++    for sp, names in sorted(bare.items()):
++        anchor = {"pattern-either": [_inside(f"$R = {sp}(...)\n..."), _inside(f"with {sp}(...) as $R:\n    ...")]}
++        a, b = ab("$R", names)
++        ka, kb = ab(f"{sp}(...)", names)
++        out += _bare([anchor] + a + [guard], sp) + _bare([anchor] + b + [guard], sp)
++        out += _bare(ka + [guard], sp) + _bare(kb + [guard], sp)
++    return out
++
++
++def _ctor_branches(idx, t, use, m=None):
+     """C44: `use("$X")` inside `$X = C(...)` / `with C(...) as $X:`, plus the chained
+     `use("C(...)")`; a method constructor is `$R.n(...)` and carries its module's
+     import guard. No builtins method constructor (C71)."""
+     out, qual, by_guard = [], [], collections.defaultdict(set)
+-    for c in idx.ctors(t):
++    anchored = collections.defaultdict(lambda: collections.defaultdict(set))
++    for c in idx.ctors(t, m):
+         sym = idx.surface[c]
+         if sym.kind == "method":
+             if sym.pkg != BUILTINS:
+                 by_guard[sym.pkg].add(sym.member)
++                anchored[sym.pkg][owner_id(sym)].add(sym.member)
+             continue
+         for sp, _ in idx.spelled(c):
+             ins = [_inside(f"$X = {sp}(...)\n..."), _inside(f"with {sp}(...) as $X:\n    ...")]
+@@ -218,10 +381,21 @@ def _ctor_branches(idx, t, use):
+                 out += _bare([{"pattern": use(f"{sp}(...)")}], sp)
+     if qual:
+         out.insert(0, {"patterns": [{"pattern": use("$X")}, {"pattern-either": qual}]})
++    if FIX2:
++        if "b" in _P6 and t.startswith(BUILTINS + "."):
++            return out          # probe-6 "b": no method constructor at all for a builtins owner
++        for g, owners in sorted(anchored.items()):
++            out += (_anchored_compact if "c" in _P6 else _anchored_method_ctors)(idx, g, owners, use)
++        return out
++    if "s" in _P6 and "b" in _P6 and t.startswith(BUILTINS + "."):
++        return out              # probe-6 "b" with the narrow fix: no method constructor for a builtins owner
+     for g, names in sorted(by_guard.items()):
+         ins = [x for n in sorted(names) for x in (_inside(f"$X = $R.{n}(...)\n..."),
+                                                   _inside(f"with $R.{n}(...) as $X:\n    ..."))]
+-        out.append({"patterns": [{"pattern": use("$X")}, {"pattern-either": ins}, _import_guard([g])]})
++        # probe-6 "s" (narrow Fix 2): the use is never the right-hand side of the
++        # assignment that binds $X
++        nots = [{"pattern-not-inside": f"$X = $R.{n}(...)"} for n in sorted(names)] if "s" in _P6 else []
++        out.append({"patterns": [{"pattern": use("$X")}, {"pattern-either": ins}] + nots + [_import_guard([g])]})
+         chained = [{"pattern": use(f"$R.{n}(...)")} for n in sorted(names)]
+         out.append({"patterns": [chained[0] if len(chained) == 1 else {"pattern-either": chained},
+                                  _import_guard([g])]})
+@@ -248,12 +422,12 @@ def shapes(sym, labels, idx, via=VIA):
+         t, use = owner_id(sym), _use(sym)
+         out = []
+         if "ctor" in via:
+-            out += _ctor_branches(idx, t, use)
++            out += _ctor_branches(idx, t, use, sym.member)
+         if "typed" in via:
+             out += [{"patterns": [{"pattern": use("$X")},
+                                   {"metavariable-type": {"metavariable": "$X", "type": _short(s)}}]}
+-                    for s in idx.subclasses(t)]
+-        out += [{"pattern": use(sp)} for h in idx.typed_holders(t) for sp in idx.spellings(h)]
++                    for s in idx.subs_for(t, sym.member)]
++        out += [{"pattern": use(sp)} for h in idx.typed_holders(t, sym.member) for sp in idx.spellings(h)]
+         out += [{"pattern": use(sp)} for sp in idx.spellings(t)]     # the class object
+         if t in LITERAL_OWNERS:
+             out.append({"pattern": use('"..."')})
+@@ -304,10 +478,10 @@ def not_assigned(sym, labels, main):
+ # of the role file under test. A `set()` (not None) lets generate.py add the
+ # name hits of other entries. `decoy` lines get `# ok:` for the entry itself.
+ 
+-def _ctor_pick(idx, t):
++def _ctor_pick(idx, t, m=None):
+     """the fixture's constructor: the first non-method constructor in sorted order,
+     else the first method constructor outside builtins (C71), else None"""
+-    cs = idx.ctors(t)
++    cs = idx.ctors(t, m)
+     for c in cs:
+         if idx.surface[c].kind != "method":
+             return c
+@@ -330,12 +504,12 @@ def _receivers(sym, idx, via):
+     """[(shape, detail)] the fixture exercises for a member entry"""
+     t, out = owner_id(sym), []
+     if "ctor" in via:
+-        c = _ctor_pick(idx, t)
++        c = _ctor_pick(idx, t, sym.member)
+         if c:
+             out.append(("ctor", c))
+     if "typed" in via:
+         out.append(("typed", t))
+-    hs = idx.typed_holders(t)
++    hs = idx.typed_holders(t, sym.member)
+     if hs:
+         out.append(("holder", hs[0]))
+     out.append(("class", t))
+@@ -375,15 +549,16 @@ def _reached(shape, detail, e_sym, e_via, idx, file_imports):
+         if "ctor" not in e_via:
+             return False
+         if c.kind != "method":
+-            return detail in idx.ctors(t)
++            return detail in idx.ctors(t, e_sym.member)
+         return c.pkg != BUILTINS and any(
+             idx.surface[x].kind == "method" and idx.surface[x].member == c.member
+             and idx.surface[x].pkg != BUILTINS and _met(idx.surface[x].pkg, file_imports)
+-            for x in idx.ctors(t))
++            and (not FIX2 or owner_id(c) in idx.subs_for(owner_id(idx.surface[x]), c.member))
++            for x in idx.ctors(t, e_sym.member))
+     if shape == "typed":
+-        return "typed" in e_via and detail in idx.subclasses(t)
++        return "typed" in e_via and detail in idx.subs_for(t, e_sym.member)
+     if shape == "holder":
+-        return detail in idx.typed_holders(t)
++        return detail in idx.typed_holders(t, e_sym.member)
+     if shape == "class":
+         return detail == t
+     if shape == "literal":

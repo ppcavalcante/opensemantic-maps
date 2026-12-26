@@ -1,0 +1,107 @@
+src/pip/_internal/cli/autocompletion.py:16 autocomplete
+       19  source     env             os.environ
+       23  source     env             os.environ
+       23  source     env             os._Environ.get
+       23  source     env             os.environ
+       23  source     env             os._Environ.get
+       25  source     env             os.environ
+       26  source     env             os.environ
+       68  sink       log-write       builtins.print
+       76  sink       log-write       builtins.print
+      108  sink       log-write       builtins.print
+      114  sink       log-write       builtins.print
+      131  sink       log-write       builtins.print
+src/pip/_internal/cli/base_command.py:180 _main
+      189  source     cli-arg         optparse.OptionParser.parse_args
+      196  sink       reflection      builtins.hasattr
+      210  sink       log-write       logging.Logger.warning
+      220  source     env             os.environ
+      221  sink       log-write       logging.Logger.critical
+      231  source     env             os.environ
+      234  source     env             os.environ
+      239  sink       log-write       logging.Logger.critical
+      245  sink       log-write       logging.Logger.warning
+src/pip/_internal/cli/cmdoptions.py:1138 _handle_config_settings
+     1144  sink       reflection      builtins.getattr
+     1144  source     cli-arg         optparse.OptionParser.values
+     1147  sink       reflection      builtins.setattr
+     1147  source     cli-arg         optparse.OptionParser.values
+src/pip/_internal/cli/cmdoptions.py:1005 _handle_refresh_package
+     1011  sink       reflection      builtins.getattr
+     1011  source     cli-arg         optparse.OptionParser.values
+src/pip/_internal/cli/cmdoptions.py:635 _handle_src
+      637  sink       reflection      builtins.setattr
+      637  source     cli-arg         optparse.OptionParser.values
+src/pip/_internal/cli/main.py:41 main
+       54  source     cli-arg         sys.argv
+       72  sink       file-write      typing.IO.write
+       73  sink       file-write      typing.IO.write
+       83  sink       log-write       logging.Logger.debug
+src/pip/_internal/cli/main_parser.py:71 parse_command
+       84  source     env             os.environ
+      100  source     env             os.environ
+      103  sink       process-exec    subprocess.run
+      111  sink       file-write      typing.IO.write
+      112  sink       file-write      typing.IO.write
+src/pip/_internal/commands/debug.py:166 run
+      167  sink       log-write       logging.Logger.warning
+      186  source     env             os.environ
+      186  source     env             os._Environ.get
+      187  source     env             os.environ
+      187  source     env             os._Environ.get
+src/pip/_internal/metadata/__init__.py:30 _should_use_importlib_metadata
+       52  source     env             os.environ
+       60  sink       reflection      builtins.getattr
+src/pip/_internal/network/auth.py:127 _get_creds
+      136  source     env             os.environ
+      136  source     env             os._Environ.copy
+      138  sink       process-exec    subprocess.run
+      148  source     ipc             subprocess.CompletedProcess.stderr
+      162  sink       deserialize     json.loads
+      162  source     ipc             subprocess.CompletedProcess.stdout
+src/pip/_internal/network/auth.py:165 _set_password
+      169  source     env             os.environ
+      169  source     env             os._Environ.copy
+      171  sink       process-exec    subprocess.run
+src/pip/_internal/network/session.py:83 user_agent
+      154  sink       process-exec    shutil.which
+      157  sink       process-exec    subprocess.check_output
+      157  source     ipc             subprocess.check_output
+      175  source     env             os.environ
+      175  source     env             os._Environ.get
+src/pip/_internal/operations/build/build_tracker.py:42 get_build_tracker
+       44  source     env             os.environ
+       44  source     env             os._Environ.get
+       49  sink       log-write       logging.Logger.debug
+src/pip/_internal/operations/install/wheel.py:268 get_console_script_specs
+      274  sink       file-read       pathlib.Path.copy
+      274  sink       file-write      pathlib.Path.copy
+      311  source     env             os.environ
+      314  source     env             os.environ
+      314  source     env             os._Environ.get
+      324  source     env             os.environ
+src/pip/_internal/resolution/resolvelib/resolver.py:79 resolve
+       91  source     env             os.environ
+      157  sink       log-write       logging.Logger.info
+      184  sink       log-write       logging.Logger.warning
+src/pip/_internal/utils/entrypoints.py:47 get_best_invocation_for_this_pip
+       54  source     env             os.environ
+       54  source     env             os._Environ.get
+       58  sink       process-exec    shutil.which
+src/pip/_internal/utils/misc.py:264 ask
+      268  source     ipc             builtins.input
+      271  sink       log-write       builtins.print
+src/pip/_internal/utils/subprocess.py:59 call_subprocess
+      123  source     env             os.environ
+      123  source     env             os._Environ.copy
+      129  sink       process-exec    subprocess.Popen
+      142  sink       log-write       logging.Logger.critical
+      176  sink       process-exec    subprocess.Popen.communicate
+      176  source     ipc             subprocess.Popen.communicate
+src/pip/_internal/vcs/git.py:272 fetch_new
+      276  sink       log-write       logging.Logger.info
+      284  source     env             os.environ
+      284  source     env             os._Environ.get
+      304  sink       reflection      builtins.getattr
+      305  sink       log-write       logging.Logger.debug
+      332  sink       log-write       logging.Logger.info

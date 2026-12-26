@@ -1,0 +1,5 @@
+(1) mysqli::ssl_set with a key, certificate, CA file and CA directory that do not exist
+  returns: true
+(2) mysqli_ssl_set, the same paths
+  returns: true
+done

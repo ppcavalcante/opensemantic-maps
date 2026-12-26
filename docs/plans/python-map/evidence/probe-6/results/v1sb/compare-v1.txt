@@ -1,0 +1,11 @@
+== pip: v1sb vs v1 — entries whose found or extra changed
+api                                          role       oracle       found       extra
+pathlib.Path.copy                            sink            0     0->0         1->0    
+pathlib.Path.replace                         sink            0     0->0         6->1    
+-- lost true sites: 0
+== borg: v1sb vs v1 — entries whose found or extra changed
+api                                          role       oracle       found       extra
+builtins.str.format_map                      propagator      2     1->0         0->0    
+pathlib.Path.replace                         sink            1     1->1         2->1    
+-- lost true sites: 1
+   builtins.str.format_map [propagator] src/borg/helpers/parseformat.py:473  | rf"(?<!\{{)((\{{{key}\}})|(\{{{key}:[^\}}]*\}}))", lambda match: match.group(1).format_map(mapping), format

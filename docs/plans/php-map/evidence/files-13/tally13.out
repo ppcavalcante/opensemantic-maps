@@ -1,0 +1,10 @@
+| sodium | 154 | 110 | 44 | crypto/key-material 47, crypto/cipher 31, crypto/hash 13, crypto/kdf 7, crypto/rng 5, crypto/signature 4, guard/authn 4, propagator/copy 2 |
+| openssl | 88 | 53 | 35 | crypto/key-material 27, sink/file-read 17, crypto/signature 13, sink/file-write 12, crypto/cipher 10, guard/authn 3, crypto/hash 1, crypto/kdf 1, crypto/rng 1 |
+| random | 55 | 26 | 29 | crypto/rng 26 |
+| hash | 25 | 11 | 14 | crypto/hash 6, crypto/kdf 3, sink/file-read 3, guard/authn 1 |
+| standard | 15 | 11 | 4 | crypto/hash 4, crypto/rng 4, crypto/kdf 3, sink/file-read 2, guard/authn 1 |
+| gmp | 4 | 4 | 0 | crypto/rng 4 |
+| total | 341 | 215 | 126 | |
+labels 255 {'crypto/key-material': 74, 'crypto/cipher': 41, 'crypto/rng': 40, 'crypto/hash': 24, 'sink/file-read': 22, 'crypto/signature': 17, 'crypto/kdf': 14, 'sink/file-write': 12, 'guard/authn': 9, 'propagator/copy': 2}
+entries with two labels 30 ['hash.hash_file', 'hash.hash_hmac_file', 'openssl.openssl_cms_decrypt', 'openssl.openssl_cms_encrypt', 'openssl.openssl_cms_sign', 'openssl.openssl_cms_verify', 'openssl.openssl_csr_export_to_file', 'openssl.openssl_csr_get_public_key', 'openssl.openssl_csr_get_subject', 'openssl.openssl_csr_new', 'openssl.openssl_get_privatekey', 'openssl.openssl_get_publickey', 'openssl.openssl_pkcs12_export_to_file', 'openssl.openssl_pkcs7_decrypt', 'openssl.openssl_pkcs7_encrypt', 'openssl.openssl_pkcs7_sign', 'openssl.openssl_pkcs7_verify', 'openssl.openssl_pkey_export_to_file', 'openssl.openssl_pkey_get_private', 'openssl.openssl_pkey_get_public', 'openssl.openssl_x509_checkpurpose', 'openssl.openssl_x509_export_to_file', 'openssl.openssl_x509_parse', 'openssl.openssl_x509_read', 'sodium.sodium_crypto_auth_verify', 'sodium.sodium_crypto_pwhash_scryptsalsa208sha256_str_verify', 'sodium.sodium_crypto_pwhash_str_verify', 'standard.md5_file', 'standard.password_verify', 'standard.sha1_file']
+exclusion lines: exact 126 globs 0 []

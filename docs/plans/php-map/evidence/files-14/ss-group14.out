@@ -1,0 +1,23 @@
+freshrss app/Controllers/subscriptionController.php:96 feedAction json.json_decode sink/deserialize
+freshrss lib/Minz/Request.php:568 initJSON json.json_decode sink/deserialize
+freshrss p/api/pshb.php:1 <file> json.json_decode sink/deserialize
+cacti cli/audit_database.php:232 upgrade_database standard.parse_ini_file sink/file-read
+cacti cli/genmanifest.php:1 <file> SimpleXML.simplexml_load_string sink/deserialize
+cacti cli/input_whitelist.php:1 <file> json.json_decode sink/deserialize
+cacti cli/rrdresize.php:1 <file> SimpleXML.simplexml_load_string sink/deserialize json.json_decode sink/deserialize
+cacti cmd_realtime.php:1 <file> json.json_decode sink/deserialize
+cacti data_source_profiles.php:428 profile_validate_upload json.json_decode sink/deserialize
+cacti include/auth.php:1 <file> json.json_decode sink/deserialize
+cacti install/functions.php:942 install_setup_get_templates SimpleXML.simplexml_load_string sink/deserialize json.json_decode sink/deserialize
+cacti install/step_json.php:1 <file> json.json_decode sink/deserialize
+cacti lib/api_automation.php:5475 automation_validate_upload json.json_decode sink/deserialize
+cacti lib/cache.php:277 read standard.unpack sink/deserialize
+cacti lib/utility.php:2317 utility_php_extensions json.json_decode sink/deserialize
+cacti lib/utility.php:2509 utility_php_optionals json.json_decode sink/deserialize
+cacti lib/utility.php:2378 utility_php_recommends json.json_decode sink/deserialize
+cacti package_import.php:101 form_actions json.json_decode sink/deserialize
+cacti package_import.php:482 form_save json.json_decode sink/deserialize
+cacti support.php:2009 show_tech_environment json.json_decode sink/deserialize
+cacti support.php:1282 show_tech_summary json.json_decode sink/deserialize
+cacti templates_import.php:56 form_save json.json_decode sink/deserialize
+22 functions

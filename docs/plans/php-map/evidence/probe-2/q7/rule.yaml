@@ -1,0 +1,55 @@
+# release slice 7 rework 1 (C4) renamed `$F` to `$OTHER` at line 27; the recorded run used `$F`, which no other pattern binds, so the matches are unchanged (not re-run)
+rules:
+- id: e0-bare
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: exec(...)
+- id: e1-above
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: exec(...)
+  - pattern-not-inside: |
+      function exec(...) { ... }
+      ...
+- id: e2-above-below
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: exec(...)
+  - pattern-not-inside: |
+      function exec(...) { ... }
+      ...
+  - pattern-not-inside: |
+      function $OTHER(...) { ... }
+      ...
+      function exec(...) { ... }
+- id: e3-regex
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: exec(...)
+  - pattern-not-regex: (?ms)\A(?=.*^\s*function\s+exec\s*\().*\z
+- id: p0-bare
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: new PDO(...)
+- id: p1-regex
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: new PDO(...)
+  - pattern-not-regex: (?msi)\A(?=.*^\s*namespace\s+[A-Za-z_])(?!.*^\s*use\s+(?:[^;]*,\s*)?\\?PDO\s*(?:[,;]|as\b)).*\z
+- id: e4-regex-ns
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: exec(...)
+  - pattern-not-regex: (?msi)\A(?=.*^\s*namespace\s+[A-Za-z_])(?=.*^\s*function\s+exec\s*\().*\z

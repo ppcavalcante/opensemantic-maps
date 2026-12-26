@@ -1,0 +1,4063 @@
+# GENERATED from maps/go.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-config-tls--crypto_tls-Config
+  message: 'config/tls: crypto/tls.Config'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config
+    pkg: crypto/tls
+    symbol_kind: type
+    since: go1
+    note: the literal; the fields below mark the settings that matter
+    map: maps/go.yaml
+  patterns:
+  - pattern: tls.Config{...}
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-Certificates
+  message: 'config/tls: crypto/tls.Config.Certificates'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.Certificates
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., Certificates: $V, ...}'
+    - pattern: '($X : *tls.Config).Certificates = $V'
+    - pattern: '($X : tls.Config).Certificates = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.Certificates = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-CipherSuites
+  message: 'config/tls: crypto/tls.Config.CipherSuites'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.CipherSuites
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., CipherSuites: $V, ...}'
+    - pattern: '($X : *tls.Config).CipherSuites = $V'
+    - pattern: '($X : tls.Config).CipherSuites = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.CipherSuites = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-ClientAuth
+  message: 'config/tls: crypto/tls.Config.ClientAuth'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.ClientAuth
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., ClientAuth: $V, ...}'
+    - pattern: '($X : *tls.Config).ClientAuth = $V'
+    - pattern: '($X : tls.Config).ClientAuth = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.ClientAuth = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-ClientCAs
+  message: 'config/tls: crypto/tls.Config.ClientCAs'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.ClientCAs
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., ClientCAs: $V, ...}'
+    - pattern: '($X : *tls.Config).ClientCAs = $V'
+    - pattern: '($X : tls.Config).ClientCAs = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.ClientCAs = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-CurvePreferences
+  message: 'config/tls: crypto/tls.Config.CurvePreferences'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.CurvePreferences
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1.3
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., CurvePreferences: $V, ...}'
+    - pattern: '($X : *tls.Config).CurvePreferences = $V'
+    - pattern: '($X : tls.Config).CurvePreferences = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.CurvePreferences = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-GetCertificate
+  message: 'config/tls: crypto/tls.Config.GetCertificate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.GetCertificate
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1.4
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., GetCertificate: $V, ...}'
+    - pattern: '($X : *tls.Config).GetCertificate = $V'
+    - pattern: '($X : tls.Config).GetCertificate = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.GetCertificate = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-GetClientCertificate
+  message: 'config/tls: crypto/tls.Config.GetClientCertificate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.GetClientCertificate
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1.8
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., GetClientCertificate: $V, ...}'
+    - pattern: '($X : *tls.Config).GetClientCertificate = $V'
+    - pattern: '($X : tls.Config).GetClientCertificate = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.GetClientCertificate = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-GetConfigForClient
+  message: 'config/tls: crypto/tls.Config.GetConfigForClient'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.GetConfigForClient
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1.8
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., GetConfigForClient: $V, ...}'
+    - pattern: '($X : *tls.Config).GetConfigForClient = $V'
+    - pattern: '($X : tls.Config).GetConfigForClient = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.GetConfigForClient = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-InsecureSkipVerify
+  message: 'config/tls: crypto/tls.Config.InsecureSkipVerify'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.InsecureSkipVerify
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., InsecureSkipVerify: $V, ...}'
+    - pattern: '($X : *tls.Config).InsecureSkipVerify = $V'
+    - pattern: '($X : tls.Config).InsecureSkipVerify = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.InsecureSkipVerify = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-KeyLogWriter
+  message: 'config/tls: crypto/tls.Config.KeyLogWriter'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.KeyLogWriter
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1.8
+    note: writes session secrets in NSS key-log format — traffic becomes decryptable
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., KeyLogWriter: $V, ...}'
+    - pattern: '($X : *tls.Config).KeyLogWriter = $V'
+    - pattern: '($X : tls.Config).KeyLogWriter = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.KeyLogWriter = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-MaxVersion
+  message: 'config/tls: crypto/tls.Config.MaxVersion'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.MaxVersion
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1.2
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., MaxVersion: $V, ...}'
+    - pattern: '($X : *tls.Config).MaxVersion = $V'
+    - pattern: '($X : tls.Config).MaxVersion = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.MaxVersion = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-MinVersion
+  message: 'config/tls: crypto/tls.Config.MinVersion'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.MinVersion
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1.2
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., MinVersion: $V, ...}'
+    - pattern: '($X : *tls.Config).MinVersion = $V'
+    - pattern: '($X : tls.Config).MinVersion = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.MinVersion = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-NameToCertificate
+  message: 'config/tls: crypto/tls.Config.NameToCertificate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.NameToCertificate
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1
+    deprecated: go1.16
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., NameToCertificate: $V, ...}'
+    - pattern: '($X : *tls.Config).NameToCertificate = $V'
+    - pattern: '($X : tls.Config).NameToCertificate = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.NameToCertificate = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-PreferServerCipherSuites
+  message: 'config/tls: crypto/tls.Config.PreferServerCipherSuites'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.PreferServerCipherSuites
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1.1
+    deprecated: go1.18
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., PreferServerCipherSuites: $V, ...}'
+    - pattern: '($X : *tls.Config).PreferServerCipherSuites = $V'
+    - pattern: '($X : tls.Config).PreferServerCipherSuites = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.PreferServerCipherSuites = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-Rand
+  message: 'config/tls: crypto/tls.Config.Rand'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.Rand
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., Rand: $V, ...}'
+    - pattern: '($X : *tls.Config).Rand = $V'
+    - pattern: '($X : tls.Config).Rand = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.Rand = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-Renegotiation
+  message: 'config/tls: crypto/tls.Config.Renegotiation'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.Renegotiation
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1.7
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., Renegotiation: $V, ...}'
+    - pattern: '($X : *tls.Config).Renegotiation = $V'
+    - pattern: '($X : tls.Config).Renegotiation = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.Renegotiation = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-RootCAs
+  message: 'config/tls: crypto/tls.Config.RootCAs'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.RootCAs
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., RootCAs: $V, ...}'
+    - pattern: '($X : *tls.Config).RootCAs = $V'
+    - pattern: '($X : tls.Config).RootCAs = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.RootCAs = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-ServerName
+  message: 'config/tls: crypto/tls.Config.ServerName'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.ServerName
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., ServerName: $V, ...}'
+    - pattern: '($X : *tls.Config).ServerName = $V'
+    - pattern: '($X : tls.Config).ServerName = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.ServerName = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-SessionTicketKey
+  message: 'config/tls: crypto/tls.Config.SessionTicketKey'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.SessionTicketKey
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1.1
+    deprecated: go1.16
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., SessionTicketKey: $V, ...}'
+    - pattern: '($X : *tls.Config).SessionTicketKey = $V'
+    - pattern: '($X : tls.Config).SessionTicketKey = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.SessionTicketKey = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-SessionTicketsDisabled
+  message: 'config/tls: crypto/tls.Config.SessionTicketsDisabled'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.SessionTicketsDisabled
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1.1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., SessionTicketsDisabled: $V, ...}'
+    - pattern: '($X : *tls.Config).SessionTicketsDisabled = $V'
+    - pattern: '($X : tls.Config).SessionTicketsDisabled = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.SessionTicketsDisabled = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-SetSessionTicketKeys
+  message: 'config/tls: crypto/tls.Config.SetSessionTicketKeys'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.SetSessionTicketKeys
+    pkg: crypto/tls
+    symbol_kind: method
+    since: go1.5
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *tls.Config).SetSessionTicketKeys(...)'
+    - pattern: '($X : tls.Config).SetSessionTicketKeys(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.SetSessionTicketKeys(...)
+    - pattern: '($Y : *tls.Config).Clone(...).SetSessionTicketKeys(...)'
+    - pattern: '($Y : *tls.Config).Clone(...).$M1(...).SetSessionTicketKeys(...)'
+    - pattern: '($Y : *tls.Config).Clone(...).$M1(...).$M2(...).SetSessionTicketKeys(...)'
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-Time
+  message: 'config/tls: crypto/tls.Config.Time'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.Time
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., Time: $V, ...}'
+    - pattern: '($X : *tls.Config).Time = $V'
+    - pattern: '($X : tls.Config).Time = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.Time = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-VerifyConnection
+  message: 'config/tls: crypto/tls.Config.VerifyConnection'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.VerifyConnection
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1.15
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., VerifyConnection: $V, ...}'
+    - pattern: '($X : *tls.Config).VerifyConnection = $V'
+    - pattern: '($X : tls.Config).VerifyConnection = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.VerifyConnection = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_tls-Config-VerifyPeerCertificate
+  message: 'config/tls: crypto/tls.Config.VerifyPeerCertificate'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/tls.Config.VerifyPeerCertificate
+    pkg: crypto/tls
+    symbol_kind: field
+    since: go1.8
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'tls.Config{..., VerifyPeerCertificate: $V, ...}'
+    - pattern: '($X : *tls.Config).VerifyPeerCertificate = $V'
+    - pattern: '($X : tls.Config).VerifyPeerCertificate = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *tls.Config).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *tls.Config).Clone(...)
+            ...
+      - pattern: $X.VerifyPeerCertificate = $V
+  - pattern-inside: |
+      import "crypto/tls"
+      ...
+- id: poi-go-config-tls--crypto_x509-CertPool-AddCert
+  message: 'config/tls: crypto/x509.CertPool.AddCert'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.CertPool.AddCert
+    pkg: crypto/x509
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    note: adds a trust anchor
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *x509.CertPool).AddCert(...)'
+    - pattern: '($X : x509.CertPool).AddCert(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *x509.CertPool).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *x509.CertPool).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *x509.CertPool).Clone(...)
+            ...
+        - pattern-inside: |
+            $X := x509.NewCertPool(...)
+            ...
+        - pattern-inside: |
+            $X = x509.NewCertPool(...)
+            ...
+        - pattern-inside: |
+            var $X = x509.NewCertPool(...)
+            ...
+        - pattern-inside: |
+            $X, $E := x509.SystemCertPool(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.SystemCertPool(...)
+            ...
+      - pattern: $X.AddCert(...)
+    - pattern: '($Y : *x509.CertPool).Clone(...).AddCert(...)'
+    - pattern: '($Y : *x509.CertPool).Clone(...).$M1(...).AddCert(...)'
+    - pattern: '($Y : *x509.CertPool).Clone(...).$M1(...).$M2(...).AddCert(...)'
+    - pattern: x509.NewCertPool(...).AddCert(...)
+    - pattern: x509.NewCertPool(...).$M1(...).AddCert(...)
+    - pattern: x509.NewCertPool(...).$M1(...).$M2(...).AddCert(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-CertPool-AppendCertsFromPEM
+  message: 'config/tls: crypto/x509.CertPool.AppendCertsFromPEM'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.CertPool.AppendCertsFromPEM
+    pkg: crypto/x509
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    note: adds trust anchors
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *x509.CertPool).AppendCertsFromPEM(...)'
+    - pattern: '($X : x509.CertPool).AppendCertsFromPEM(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *x509.CertPool).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *x509.CertPool).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *x509.CertPool).Clone(...)
+            ...
+        - pattern-inside: |
+            $X := x509.NewCertPool(...)
+            ...
+        - pattern-inside: |
+            $X = x509.NewCertPool(...)
+            ...
+        - pattern-inside: |
+            var $X = x509.NewCertPool(...)
+            ...
+        - pattern-inside: |
+            $X, $E := x509.SystemCertPool(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.SystemCertPool(...)
+            ...
+      - pattern: $X.AppendCertsFromPEM(...)
+    - pattern: '($Y : *x509.CertPool).Clone(...).AppendCertsFromPEM(...)'
+    - pattern: '($Y : *x509.CertPool).Clone(...).$M1(...).AppendCertsFromPEM(...)'
+    - pattern: '($Y : *x509.CertPool).Clone(...).$M1(...).$M2(...).AppendCertsFromPEM(...)'
+    - pattern: x509.NewCertPool(...).AppendCertsFromPEM(...)
+    - pattern: x509.NewCertPool(...).$M1(...).AppendCertsFromPEM(...)
+    - pattern: x509.NewCertPool(...).$M1(...).$M2(...).AppendCertsFromPEM(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-Certificate-BasicConstraintsValid
+  message: 'config/tls: crypto/x509.Certificate.BasicConstraintsValid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.Certificate.BasicConstraintsValid
+    pkg: crypto/x509
+    symbol_kind: field
+    since: go1
+    note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'x509.Certificate{..., BasicConstraintsValid: $V, ...}'
+    - pattern: '($X : *x509.Certificate).BasicConstraintsValid = $V'
+    - pattern: '($X : x509.Certificate).BasicConstraintsValid = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+      - pattern: $X.BasicConstraintsValid = $V
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-Certificate-ExcludedDNSDomains
+  message: 'config/tls: crypto/x509.Certificate.ExcludedDNSDomains'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.Certificate.ExcludedDNSDomains
+    pkg: crypto/x509
+    symbol_kind: field
+    since: go1.9
+    note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'x509.Certificate{..., ExcludedDNSDomains: $V, ...}'
+    - pattern: '($X : *x509.Certificate).ExcludedDNSDomains = $V'
+    - pattern: '($X : x509.Certificate).ExcludedDNSDomains = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+      - pattern: $X.ExcludedDNSDomains = $V
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-Certificate-ExtKeyUsage
+  message: 'config/tls: crypto/x509.Certificate.ExtKeyUsage'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.Certificate.ExtKeyUsage
+    pkg: crypto/x509
+    symbol_kind: field
+    since: go1
+    note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'x509.Certificate{..., ExtKeyUsage: $V, ...}'
+    - pattern: '($X : *x509.Certificate).ExtKeyUsage = $V'
+    - pattern: '($X : x509.Certificate).ExtKeyUsage = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+      - pattern: $X.ExtKeyUsage = $V
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-Certificate-IsCA
+  message: 'config/tls: crypto/x509.Certificate.IsCA'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.Certificate.IsCA
+    pkg: crypto/x509
+    symbol_kind: field
+    since: go1
+    note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'x509.Certificate{..., IsCA: $V, ...}'
+    - pattern: '($X : *x509.Certificate).IsCA = $V'
+    - pattern: '($X : x509.Certificate).IsCA = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+      - pattern: $X.IsCA = $V
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-Certificate-KeyUsage
+  message: 'config/tls: crypto/x509.Certificate.KeyUsage'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.Certificate.KeyUsage
+    pkg: crypto/x509
+    symbol_kind: field
+    since: go1
+    note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'x509.Certificate{..., KeyUsage: $V, ...}'
+    - pattern: '($X : *x509.Certificate).KeyUsage = $V'
+    - pattern: '($X : x509.Certificate).KeyUsage = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+      - pattern: $X.KeyUsage = $V
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-Certificate-MaxPathLen
+  message: 'config/tls: crypto/x509.Certificate.MaxPathLen'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.Certificate.MaxPathLen
+    pkg: crypto/x509
+    symbol_kind: field
+    since: go1
+    note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'x509.Certificate{..., MaxPathLen: $V, ...}'
+    - pattern: '($X : *x509.Certificate).MaxPathLen = $V'
+    - pattern: '($X : x509.Certificate).MaxPathLen = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+      - pattern: $X.MaxPathLen = $V
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-Certificate-NotAfter
+  message: 'config/tls: crypto/x509.Certificate.NotAfter'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.Certificate.NotAfter
+    pkg: crypto/x509
+    symbol_kind: field
+    since: go1
+    note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'x509.Certificate{..., NotAfter: $V, ...}'
+    - pattern: '($X : *x509.Certificate).NotAfter = $V'
+    - pattern: '($X : x509.Certificate).NotAfter = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+      - pattern: $X.NotAfter = $V
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-Certificate-PermittedDNSDomains
+  message: 'config/tls: crypto/x509.Certificate.PermittedDNSDomains'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.Certificate.PermittedDNSDomains
+    pkg: crypto/x509
+    symbol_kind: field
+    since: go1
+    note: 'field write on a certificate TEMPLATE: what the issued certificate is allowed to do'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'x509.Certificate{..., PermittedDNSDomains: $V, ...}'
+    - pattern: '($X : *x509.Certificate).PermittedDNSDomains = $V'
+    - pattern: '($X : x509.Certificate).PermittedDNSDomains = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X, $E = x509.ParseCertificate(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *httptest.Server).Certificate(...)
+            ...
+      - pattern: $X.PermittedDNSDomains = $V
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-SetFallbackRoots
+  message: 'config/tls: crypto/x509.SetFallbackRoots'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.SetFallbackRoots
+    pkg: crypto/x509
+    symbol_kind: func
+    since: go1.20
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.SetFallbackRoots(...)
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-VerifyOptions
+  message: 'config/tls: crypto/x509.VerifyOptions'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.VerifyOptions
+    pkg: crypto/x509
+    symbol_kind: type
+    since: go1
+    note: 'the literal: which roots, which name, which usages'
+    map: maps/go.yaml
+  patterns:
+  - pattern: x509.VerifyOptions{...}
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-VerifyOptions-CurrentTime
+  message: 'config/tls: crypto/x509.VerifyOptions.CurrentTime'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.VerifyOptions.CurrentTime
+    pkg: crypto/x509
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'x509.VerifyOptions{..., CurrentTime: $V, ...}'
+    - pattern: '($X : *x509.VerifyOptions).CurrentTime = $V'
+    - pattern: '($X : x509.VerifyOptions).CurrentTime = $V'
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-VerifyOptions-DNSName
+  message: 'config/tls: crypto/x509.VerifyOptions.DNSName'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.VerifyOptions.DNSName
+    pkg: crypto/x509
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'x509.VerifyOptions{..., DNSName: $V, ...}'
+    - pattern: '($X : *x509.VerifyOptions).DNSName = $V'
+    - pattern: '($X : x509.VerifyOptions).DNSName = $V'
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-VerifyOptions-Intermediates
+  message: 'config/tls: crypto/x509.VerifyOptions.Intermediates'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.VerifyOptions.Intermediates
+    pkg: crypto/x509
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'x509.VerifyOptions{..., Intermediates: $V, ...}'
+    - pattern: '($X : *x509.VerifyOptions).Intermediates = $V'
+    - pattern: '($X : x509.VerifyOptions).Intermediates = $V'
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-VerifyOptions-KeyUsages
+  message: 'config/tls: crypto/x509.VerifyOptions.KeyUsages'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.VerifyOptions.KeyUsages
+    pkg: crypto/x509
+    symbol_kind: field
+    since: go1.1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'x509.VerifyOptions{..., KeyUsages: $V, ...}'
+    - pattern: '($X : *x509.VerifyOptions).KeyUsages = $V'
+    - pattern: '($X : x509.VerifyOptions).KeyUsages = $V'
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-tls--crypto_x509-VerifyOptions-Roots
+  message: 'config/tls: crypto/x509.VerifyOptions.Roots'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: crypto/x509.VerifyOptions.Roots
+    pkg: crypto/x509
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'x509.VerifyOptions{..., Roots: $V, ...}'
+    - pattern: '($X : *x509.VerifyOptions).Roots = $V'
+    - pattern: '($X : x509.VerifyOptions).Roots = $V'
+  - pattern-inside: |
+      import "crypto/x509"
+      ...
+- id: poi-go-config-header--net_http-AllowQuerySemicolons
+  message: 'config/header: net/http.AllowQuerySemicolons'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: net/http.AllowQuerySemicolons
+    pkg: net/http
+    symbol_kind: func
+    since: go1.17
+    note: re-enables `;` as a query separator — parameter smuggling across proxies
+    map: maps/go.yaml
+  patterns:
+  - pattern: http.AllowQuerySemicolons(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-cookie--net_http-Cookie
+  message: 'config/cookie: net/http.Cookie'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: net/http.Cookie
+    pkg: net/http
+    symbol_kind: type
+    since: go1
+    note: the literal — an ABSENT Secure/HttpOnly is as interesting as a present one
+    map: maps/go.yaml
+  patterns:
+  - pattern: http.Cookie{...}
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-cookie--net_http-Cookie-Domain
+  message: 'config/cookie: net/http.Cookie.Domain'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: net/http.Cookie.Domain
+    pkg: net/http
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Cookie{..., Domain: $V, ...}'
+    - pattern: '($X : *http.Cookie).Domain = $V'
+    - pattern: '($X : http.Cookie).Domain = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E := http.ParseSetCookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = http.ParseSetCookie(...)
+            ...
+      - pattern: $X.Domain = $V
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-cookie--net_http-Cookie-Expires
+  message: 'config/cookie: net/http.Cookie.Expires'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: net/http.Cookie.Expires
+    pkg: net/http
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Cookie{..., Expires: $V, ...}'
+    - pattern: '($X : *http.Cookie).Expires = $V'
+    - pattern: '($X : http.Cookie).Expires = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E := http.ParseSetCookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = http.ParseSetCookie(...)
+            ...
+      - pattern: $X.Expires = $V
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-cookie--net_http-Cookie-HttpOnly
+  message: 'config/cookie: net/http.Cookie.HttpOnly'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: net/http.Cookie.HttpOnly
+    pkg: net/http
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Cookie{..., HttpOnly: $V, ...}'
+    - pattern: '($X : *http.Cookie).HttpOnly = $V'
+    - pattern: '($X : http.Cookie).HttpOnly = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E := http.ParseSetCookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = http.ParseSetCookie(...)
+            ...
+      - pattern: $X.HttpOnly = $V
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-cookie--net_http-Cookie-MaxAge
+  message: 'config/cookie: net/http.Cookie.MaxAge'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: net/http.Cookie.MaxAge
+    pkg: net/http
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Cookie{..., MaxAge: $V, ...}'
+    - pattern: '($X : *http.Cookie).MaxAge = $V'
+    - pattern: '($X : http.Cookie).MaxAge = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E := http.ParseSetCookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = http.ParseSetCookie(...)
+            ...
+      - pattern: $X.MaxAge = $V
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-cookie--net_http-Cookie-Partitioned
+  message: 'config/cookie: net/http.Cookie.Partitioned'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: net/http.Cookie.Partitioned
+    pkg: net/http
+    symbol_kind: field
+    since: go1.23
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Cookie{..., Partitioned: $V, ...}'
+    - pattern: '($X : *http.Cookie).Partitioned = $V'
+    - pattern: '($X : http.Cookie).Partitioned = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E := http.ParseSetCookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = http.ParseSetCookie(...)
+            ...
+      - pattern: $X.Partitioned = $V
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-cookie--net_http-Cookie-Path
+  message: 'config/cookie: net/http.Cookie.Path'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: net/http.Cookie.Path
+    pkg: net/http
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Cookie{..., Path: $V, ...}'
+    - pattern: '($X : *http.Cookie).Path = $V'
+    - pattern: '($X : http.Cookie).Path = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E := http.ParseSetCookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = http.ParseSetCookie(...)
+            ...
+      - pattern: $X.Path = $V
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-cookie--net_http-Cookie-SameSite
+  message: 'config/cookie: net/http.Cookie.SameSite'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: net/http.Cookie.SameSite
+    pkg: net/http
+    symbol_kind: field
+    since: go1.11
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Cookie{..., SameSite: $V, ...}'
+    - pattern: '($X : *http.Cookie).SameSite = $V'
+    - pattern: '($X : http.Cookie).SameSite = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E := http.ParseSetCookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = http.ParseSetCookie(...)
+            ...
+      - pattern: $X.SameSite = $V
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-cookie--net_http-Cookie-Secure
+  message: 'config/cookie: net/http.Cookie.Secure'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: net/http.Cookie.Secure
+    pkg: net/http
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Cookie{..., Secure: $V, ...}'
+    - pattern: '($X : *http.Cookie).Secure = $V'
+    - pattern: '($X : http.Cookie).Secure = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *http.Request).Cookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E := http.ParseSetCookie(...)
+            ...
+        - pattern-inside: |
+            $X, $E = http.ParseSetCookie(...)
+            ...
+      - pattern: $X.Secure = $V
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-cors--net_http-CrossOriginProtection-AddInsecureBypassPattern
+  message: 'config/cors: net/http.CrossOriginProtection.AddInsecureBypassPattern'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cors
+    api: net/http.CrossOriginProtection.AddInsecureBypassPattern
+    pkg: net/http
+    symbol_kind: method
+    since: go1.25
+    args:
+    - 0
+    note: 'a bypass: requests matching the pattern skip CSRF checks'
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *http.CrossOriginProtection).AddInsecureBypassPattern(...)'
+    - pattern: '($X : http.CrossOriginProtection).AddInsecureBypassPattern(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := http.NewCrossOriginProtection(...)
+            ...
+        - pattern-inside: |
+            $X = http.NewCrossOriginProtection(...)
+            ...
+        - pattern-inside: |
+            var $X = http.NewCrossOriginProtection(...)
+            ...
+      - pattern: $X.AddInsecureBypassPattern(...)
+    - pattern: http.NewCrossOriginProtection(...).AddInsecureBypassPattern(...)
+    - pattern: http.NewCrossOriginProtection(...).$M1(...).AddInsecureBypassPattern(...)
+    - pattern: http.NewCrossOriginProtection(...).$M1(...).$M2(...).AddInsecureBypassPattern(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-cors--net_http-CrossOriginProtection-AddTrustedOrigin
+  message: 'config/cors: net/http.CrossOriginProtection.AddTrustedOrigin'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cors
+    api: net/http.CrossOriginProtection.AddTrustedOrigin
+    pkg: net/http
+    symbol_kind: method
+    since: go1.25
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *http.CrossOriginProtection).AddTrustedOrigin(...)'
+    - pattern: '($X : http.CrossOriginProtection).AddTrustedOrigin(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := http.NewCrossOriginProtection(...)
+            ...
+        - pattern-inside: |
+            $X = http.NewCrossOriginProtection(...)
+            ...
+        - pattern-inside: |
+            var $X = http.NewCrossOriginProtection(...)
+            ...
+      - pattern: $X.AddTrustedOrigin(...)
+    - pattern: http.NewCrossOriginProtection(...).AddTrustedOrigin(...)
+    - pattern: http.NewCrossOriginProtection(...).$M1(...).AddTrustedOrigin(...)
+    - pattern: http.NewCrossOriginProtection(...).$M1(...).$M2(...).AddTrustedOrigin(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-tls--net_http-HTTP2Config-PermitProhibitedCipherSuites
+  message: 'config/tls: net/http.HTTP2Config.PermitProhibitedCipherSuites'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: net/http.HTTP2Config.PermitProhibitedCipherSuites
+    pkg: net/http
+    symbol_kind: field
+    since: go1.24
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.HTTP2Config{..., PermitProhibitedCipherSuites: $V, ...}'
+    - pattern: '($X : *http.HTTP2Config).PermitProhibitedCipherSuites = $V'
+    - pattern: '($X : http.HTTP2Config).PermitProhibitedCipherSuites = $V'
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-header--net_http-MaxBytesHandler
+  message: 'config/header: net/http.MaxBytesHandler'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: net/http.MaxBytesHandler
+    pkg: net/http
+    symbol_kind: func
+    since: go1.18
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: http.MaxBytesHandler(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-header--net_http-MaxBytesReader
+  message: 'config/header: net/http.MaxBytesReader'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: net/http.MaxBytesReader
+    pkg: net/http
+    symbol_kind: func
+    since: go1
+    args:
+    - 2
+    note: request body size limit
+    map: maps/go.yaml
+  patterns:
+  - pattern: http.MaxBytesReader(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-header--net_http-ResponseWriter-Header
+  message: 'config/header: net/http.ResponseWriter.Header'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: net/http.ResponseWriter.Header
+    pkg: net/http
+    symbol_kind: imethod
+    since: go1
+    note: response headers — CORS, CSP, cache and cookie headers are set through it
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *http.ResponseWriter).Header(...)'
+    - pattern: '($X : http.ResponseWriter).Header(...)'
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-header--net_http-Server
+  message: 'config/header: net/http.Server'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: net/http.Server
+    pkg: net/http
+    symbol_kind: type
+    since: go1
+    note: 'the literal: ABSENT timeouts are the concern (slowloris)'
+    map: maps/go.yaml
+  patterns:
+  - pattern: http.Server{...}
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-header--net_http-Server-IdleTimeout
+  message: 'config/header: net/http.Server.IdleTimeout'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: net/http.Server.IdleTimeout
+    pkg: net/http
+    symbol_kind: field
+    since: go1.8
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Server{..., IdleTimeout: $V, ...}'
+    - pattern: '($X : *http.Server).IdleTimeout = $V'
+    - pattern: '($X : http.Server).IdleTimeout = $V'
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-header--net_http-Server-MaxHeaderBytes
+  message: 'config/header: net/http.Server.MaxHeaderBytes'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: net/http.Server.MaxHeaderBytes
+    pkg: net/http
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Server{..., MaxHeaderBytes: $V, ...}'
+    - pattern: '($X : *http.Server).MaxHeaderBytes = $V'
+    - pattern: '($X : http.Server).MaxHeaderBytes = $V'
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-header--net_http-Server-ReadHeaderTimeout
+  message: 'config/header: net/http.Server.ReadHeaderTimeout'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: net/http.Server.ReadHeaderTimeout
+    pkg: net/http
+    symbol_kind: field
+    since: go1.8
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Server{..., ReadHeaderTimeout: $V, ...}'
+    - pattern: '($X : *http.Server).ReadHeaderTimeout = $V'
+    - pattern: '($X : http.Server).ReadHeaderTimeout = $V'
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-header--net_http-Server-ReadTimeout
+  message: 'config/header: net/http.Server.ReadTimeout'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: net/http.Server.ReadTimeout
+    pkg: net/http
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Server{..., ReadTimeout: $V, ...}'
+    - pattern: '($X : *http.Server).ReadTimeout = $V'
+    - pattern: '($X : http.Server).ReadTimeout = $V'
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-tls--net_http-Server-TLSConfig
+  message: 'config/tls: net/http.Server.TLSConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: net/http.Server.TLSConfig
+    pkg: net/http
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Server{..., TLSConfig: $V, ...}'
+    - pattern: '($X : *http.Server).TLSConfig = $V'
+    - pattern: '($X : http.Server).TLSConfig = $V'
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-header--net_http-Server-WriteTimeout
+  message: 'config/header: net/http.Server.WriteTimeout'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: net/http.Server.WriteTimeout
+    pkg: net/http
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Server{..., WriteTimeout: $V, ...}'
+    - pattern: '($X : *http.Server).WriteTimeout = $V'
+    - pattern: '($X : http.Server).WriteTimeout = $V'
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-cookie--net_http-SetCookie
+  message: 'config/cookie: net/http.SetCookie'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: net/http.SetCookie
+    pkg: net/http
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: http.SetCookie(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-header--net_http-TimeoutHandler
+  message: 'config/header: net/http.TimeoutHandler'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: net/http.TimeoutHandler
+    pkg: net/http
+    symbol_kind: func
+    since: go1
+    args:
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: http.TimeoutHandler(...)
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-tls--net_http-Transport-TLSClientConfig
+  message: 'config/tls: net/http.Transport.TLSClientConfig'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: net/http.Transport.TLSClientConfig
+    pkg: net/http
+    symbol_kind: field
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'http.Transport{..., TLSClientConfig: $V, ...}'
+    - pattern: '($X : *http.Transport).TLSClientConfig = $V'
+    - pattern: '($X : http.Transport).TLSClientConfig = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *http.Transport).Clone(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *http.Transport).Clone(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *http.Transport).Clone(...)
+            ...
+      - pattern: $X.TLSClientConfig = $V
+  - pattern-inside: |
+      import "net/http"
+      ...
+- id: poi-go-config-header--net_http_httputil-ProxyRequest-SetXForwarded
+  message: 'config/header: net/http/httputil.ProxyRequest.SetXForwarded'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: net/http/httputil.ProxyRequest.SetXForwarded
+    pkg: net/http/httputil
+    symbol_kind: method
+    since: go1.20
+    note: X-Forwarded-For trust boundary
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *httputil.ProxyRequest).SetXForwarded(...)'
+    - pattern: '($X : httputil.ProxyRequest).SetXForwarded(...)'
+  - pattern-inside: |
+      import "net/http/httputil"
+      ...
+- id: poi-go-config-tls--net_smtp-Client-StartTLS
+  message: 'config/tls: net/smtp.Client.StartTLS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: net/smtp.Client.StartTLS
+    pkg: net/smtp
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *smtp.Client).StartTLS(...)'
+    - pattern: '($X : smtp.Client).StartTLS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := smtp.Dial(...)
+            ...
+        - pattern-inside: |
+            $X, $E = smtp.Dial(...)
+            ...
+        - pattern-inside: |
+            $X, $E := smtp.NewClient(...)
+            ...
+        - pattern-inside: |
+            $X, $E = smtp.NewClient(...)
+            ...
+      - pattern: $X.StartTLS(...)
+  - pattern-inside: |
+      import "net/smtp"
+      ...
+- id: poi-go-config-permission--os-Chmod
+  message: 'config/permission: os.Chmod'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.Chmod
+    pkg: os
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern: os.Chmod(...)
+  - pattern-inside: |
+      import "os"
+      ...
+- id: poi-go-config-permission--os-Chown
+  message: 'config/permission: os.Chown'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.Chown
+    pkg: os
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    - 2
+    map: maps/go.yaml
+  patterns:
+  - pattern: os.Chown(...)
+  - pattern-inside: |
+      import "os"
+      ...
+- id: poi-go-config-permission--os-File-Chmod
+  message: 'config/permission: os.File.Chmod'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.File.Chmod
+    pkg: os
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *os.File).Chmod(...)'
+    - pattern: '($X : os.File).Chmod(...)'
+    - pattern: os.Stderr.Chmod(...)
+    - pattern: os.Stdin.Chmod(...)
+    - pattern: os.Stdout.Chmod(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *os.Root).Create(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *os.Root).Create(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *os.Root).Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *os.Root).Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *os.Root).OpenFile(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *os.Root).OpenFile(...)
+            ...
+        - pattern-inside: |
+            $X, $E := os.Create(...)
+            ...
+        - pattern-inside: |
+            $X, $E = os.Create(...)
+            ...
+        - pattern-inside: |
+            $X, $E := os.CreateTemp(...)
+            ...
+        - pattern-inside: |
+            $X, $E = os.CreateTemp(...)
+            ...
+        - pattern-inside: |
+            $X := os.NewFile(...)
+            ...
+        - pattern-inside: |
+            $X = os.NewFile(...)
+            ...
+        - pattern-inside: |
+            var $X = os.NewFile(...)
+            ...
+        - pattern-inside: |
+            $X, $E := os.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = os.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E := os.OpenFile(...)
+            ...
+        - pattern-inside: |
+            $X, $E = os.OpenFile(...)
+            ...
+        - pattern-inside: |
+            $X, $E := os.OpenInRoot(...)
+            ...
+        - pattern-inside: |
+            $X, $E = os.OpenInRoot(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := os.Pipe(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = os.Pipe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *net.IPConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *net.IPConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *net.TCPConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *net.TCPConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *net.TCPListener).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *net.TCPListener).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *net.UDPConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *net.UDPConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *net.UnixConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *net.UnixConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *net.UnixListener).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *net.UnixListener).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ioutil.TempFile(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ioutil.TempFile(...)
+            ...
+      - pattern: $X.Chmod(...)
+    - pattern: os.NewFile(...).Chmod(...)
+    - pattern: os.NewFile(...).$M1(...).Chmod(...)
+    - pattern: os.NewFile(...).$M1(...).$M2(...).Chmod(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *os.Stderr
+            ...
+        - pattern-inside: |
+            $X = *os.Stderr
+            ...
+        - pattern-inside: |
+            $X := os.Stderr
+            ...
+        - pattern-inside: |
+            $X = os.Stderr
+            ...
+        - pattern-inside: |
+            $X := *os.Stdin
+            ...
+        - pattern-inside: |
+            $X = *os.Stdin
+            ...
+        - pattern-inside: |
+            $X := os.Stdin
+            ...
+        - pattern-inside: |
+            $X = os.Stdin
+            ...
+        - pattern-inside: |
+            $X := *os.Stdout
+            ...
+        - pattern-inside: |
+            $X = *os.Stdout
+            ...
+        - pattern-inside: |
+            $X := os.Stdout
+            ...
+        - pattern-inside: |
+            $X = os.Stdout
+            ...
+      - pattern: $X.Chmod(...)
+  - pattern-inside: |
+      import "os"
+      ...
+- id: poi-go-config-permission--os-File-Chown
+  message: 'config/permission: os.File.Chown'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.File.Chown
+    pkg: os
+    symbol_kind: method
+    since: go1
+    args:
+    - 0
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *os.File).Chown(...)'
+    - pattern: '($X : os.File).Chown(...)'
+    - pattern: os.Stderr.Chown(...)
+    - pattern: os.Stdin.Chown(...)
+    - pattern: os.Stdout.Chown(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *os.Root).Create(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *os.Root).Create(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *os.Root).Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *os.Root).Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *os.Root).OpenFile(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *os.Root).OpenFile(...)
+            ...
+        - pattern-inside: |
+            $X, $E := os.Create(...)
+            ...
+        - pattern-inside: |
+            $X, $E = os.Create(...)
+            ...
+        - pattern-inside: |
+            $X, $E := os.CreateTemp(...)
+            ...
+        - pattern-inside: |
+            $X, $E = os.CreateTemp(...)
+            ...
+        - pattern-inside: |
+            $X := os.NewFile(...)
+            ...
+        - pattern-inside: |
+            $X = os.NewFile(...)
+            ...
+        - pattern-inside: |
+            var $X = os.NewFile(...)
+            ...
+        - pattern-inside: |
+            $X, $E := os.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E = os.Open(...)
+            ...
+        - pattern-inside: |
+            $X, $E := os.OpenFile(...)
+            ...
+        - pattern-inside: |
+            $X, $E = os.OpenFile(...)
+            ...
+        - pattern-inside: |
+            $X, $E := os.OpenInRoot(...)
+            ...
+        - pattern-inside: |
+            $X, $E = os.OpenInRoot(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 := os.Pipe(...)
+            ...
+        - pattern-inside: |
+            $X, $E1, $E2 = os.Pipe(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *net.IPConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *net.IPConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *net.TCPConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *net.TCPConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *net.TCPListener).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *net.TCPListener).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *net.UDPConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *net.UDPConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *net.UnixConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *net.UnixConn).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ($Y : *net.UnixListener).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *net.UnixListener).File(...)
+            ...
+        - pattern-inside: |
+            $X, $E := ioutil.TempFile(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ioutil.TempFile(...)
+            ...
+      - pattern: $X.Chown(...)
+    - pattern: os.NewFile(...).Chown(...)
+    - pattern: os.NewFile(...).$M1(...).Chown(...)
+    - pattern: os.NewFile(...).$M1(...).$M2(...).Chown(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := *os.Stderr
+            ...
+        - pattern-inside: |
+            $X = *os.Stderr
+            ...
+        - pattern-inside: |
+            $X := os.Stderr
+            ...
+        - pattern-inside: |
+            $X = os.Stderr
+            ...
+        - pattern-inside: |
+            $X := *os.Stdin
+            ...
+        - pattern-inside: |
+            $X = *os.Stdin
+            ...
+        - pattern-inside: |
+            $X := os.Stdin
+            ...
+        - pattern-inside: |
+            $X = os.Stdin
+            ...
+        - pattern-inside: |
+            $X := *os.Stdout
+            ...
+        - pattern-inside: |
+            $X = *os.Stdout
+            ...
+        - pattern-inside: |
+            $X := os.Stdout
+            ...
+        - pattern-inside: |
+            $X = os.Stdout
+            ...
+      - pattern: $X.Chown(...)
+  - pattern-inside: |
+      import "os"
+      ...
+- id: poi-go-config-permission--os-Lchown
+  message: 'config/permission: os.Lchown'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.Lchown
+    pkg: os
+    symbol_kind: func
+    since: go1
+    args:
+    - 0
+    - 1
+    - 2
+    map: maps/go.yaml
+  patterns:
+  - pattern: os.Lchown(...)
+  - pattern-inside: |
+      import "os"
+      ...
+- id: poi-go-config-permission--os-Root-Chmod
+  message: 'config/permission: os.Root.Chmod'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.Root.Chmod
+    pkg: os
+    symbol_kind: method
+    since: go1.25
+    args:
+    - 0
+    - 1
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *os.Root).Chmod(...)'
+    - pattern: '($X : os.Root).Chmod(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *os.Root).OpenRoot(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *os.Root).OpenRoot(...)
+            ...
+        - pattern-inside: |
+            $X, $E := os.OpenRoot(...)
+            ...
+        - pattern-inside: |
+            $X, $E = os.OpenRoot(...)
+            ...
+      - pattern: $X.Chmod(...)
+  - pattern-inside: |
+      import "os"
+      ...
+- id: poi-go-config-permission--os-Root-Chown
+  message: 'config/permission: os.Root.Chown'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.Root.Chown
+    pkg: os
+    symbol_kind: method
+    since: go1.25
+    args:
+    - 0
+    - 1
+    - 2
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *os.Root).Chown(...)'
+    - pattern: '($X : os.Root).Chown(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *os.Root).OpenRoot(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *os.Root).OpenRoot(...)
+            ...
+        - pattern-inside: |
+            $X, $E := os.OpenRoot(...)
+            ...
+        - pattern-inside: |
+            $X, $E = os.OpenRoot(...)
+            ...
+      - pattern: $X.Chown(...)
+  - pattern-inside: |
+      import "os"
+      ...
+- id: poi-go-config-permission--os-Root-Lchown
+  message: 'config/permission: os.Root.Lchown'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os.Root.Lchown
+    pkg: os
+    symbol_kind: method
+    since: go1.25
+    args:
+    - 0
+    - 1
+    - 2
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *os.Root).Lchown(...)'
+    - pattern: '($X : os.Root).Lchown(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X, $E := ($Y : *os.Root).OpenRoot(...)
+            ...
+        - pattern-inside: |
+            $X, $E = ($Y : *os.Root).OpenRoot(...)
+            ...
+        - pattern-inside: |
+            $X, $E := os.OpenRoot(...)
+            ...
+        - pattern-inside: |
+            $X, $E = os.OpenRoot(...)
+            ...
+      - pattern: $X.Lchown(...)
+  - pattern-inside: |
+      import "os"
+      ...
+- id: poi-go-config-permission--os_exec-Cmd-SysProcAttr
+  message: 'config/permission: os/exec.Cmd.SysProcAttr'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: os/exec.Cmd.SysProcAttr
+    pkg: os/exec
+    symbol_kind: field
+    since: go1
+    note: credentials, chroot, namespaces
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'exec.Cmd{..., SysProcAttr: $V, ...}'
+    - pattern: '($X : *exec.Cmd).SysProcAttr = $V'
+    - pattern: '($X : exec.Cmd).SysProcAttr = $V'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := exec.Command(...)
+            ...
+        - pattern-inside: |
+            $X = exec.Command(...)
+            ...
+        - pattern-inside: |
+            var $X = exec.Command(...)
+            ...
+        - pattern-inside: |
+            $X := exec.CommandContext(...)
+            ...
+        - pattern-inside: |
+            $X = exec.CommandContext(...)
+            ...
+        - pattern-inside: |
+            var $X = exec.CommandContext(...)
+            ...
+      - pattern: $X.SysProcAttr = $V
+  - pattern-inside: |
+      import "os/exec"
+      ...
+- id: poi-go-config-permission--syscall-Chflags
+  message: 'config/permission: syscall.Chflags'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Chflags
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Chflags(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Chmod
+  message: 'config/permission: syscall.Chmod'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Chmod
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Chmod(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Chown
+  message: 'config/permission: syscall.Chown'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Chown
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Chown(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Chroot
+  message: 'config/permission: syscall.Chroot'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Chroot
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Chroot(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Credential
+  message: 'config/permission: syscall.Credential'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Credential
+    pkg: syscall
+    symbol_kind: type
+    since: go1
+    note: 'the literal: credentials and isolation for a child process'
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Credential{...}
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Credential-Gid
+  message: 'config/permission: syscall.Credential.Gid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Credential.Gid
+    pkg: syscall
+    symbol_kind: field
+    since: go1
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.Credential{..., Gid: $V, ...}'
+    - pattern: '($X : *syscall.Credential).Gid = $V'
+    - pattern: '($X : syscall.Credential).Gid = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Credential-Groups
+  message: 'config/permission: syscall.Credential.Groups'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Credential.Groups
+    pkg: syscall
+    symbol_kind: field
+    since: go1
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.Credential{..., Groups: $V, ...}'
+    - pattern: '($X : *syscall.Credential).Groups = $V'
+    - pattern: '($X : syscall.Credential).Groups = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Credential-NoSetGroups
+  message: 'config/permission: syscall.Credential.NoSetGroups'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Credential.NoSetGroups
+    pkg: syscall
+    symbol_kind: field
+    since: go1.9
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.Credential{..., NoSetGroups: $V, ...}'
+    - pattern: '($X : *syscall.Credential).NoSetGroups = $V'
+    - pattern: '($X : syscall.Credential).NoSetGroups = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Credential-Uid
+  message: 'config/permission: syscall.Credential.Uid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Credential.Uid
+    pkg: syscall
+    symbol_kind: field
+    since: go1
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.Credential{..., Uid: $V, ...}'
+    - pattern: '($X : *syscall.Credential).Uid = $V'
+    - pattern: '($X : syscall.Credential).Uid = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Fchflags
+  message: 'config/permission: syscall.Fchflags'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Fchflags
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Fchflags(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Fchmod
+  message: 'config/permission: syscall.Fchmod'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Fchmod
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Fchmod(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Fchmodat
+  message: 'config/permission: syscall.Fchmodat'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Fchmodat
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Fchmodat(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Fchown
+  message: 'config/permission: syscall.Fchown'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Fchown
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Fchown(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Fchownat
+  message: 'config/permission: syscall.Fchownat'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Fchownat
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Fchownat(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Ioperm
+  message: 'config/permission: syscall.Ioperm'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Ioperm
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Ioperm(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Iopl
+  message: 'config/permission: syscall.Iopl'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Iopl
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Iopl(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Lchown
+  message: 'config/permission: syscall.Lchown'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Lchown
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Lchown(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Mount
+  message: 'config/permission: syscall.Mount'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Mount
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Mount(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-PivotRoot
+  message: 'config/permission: syscall.PivotRoot'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.PivotRoot
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.PivotRoot(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Setegid
+  message: 'config/permission: syscall.Setegid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Setegid
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Setegid(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Seteuid
+  message: 'config/permission: syscall.Seteuid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Seteuid
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Seteuid(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Setfsgid
+  message: 'config/permission: syscall.Setfsgid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Setfsgid
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Setfsgid(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Setfsuid
+  message: 'config/permission: syscall.Setfsuid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Setfsuid
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Setfsuid(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Setgid
+  message: 'config/permission: syscall.Setgid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Setgid
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Setgid(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Setgroups
+  message: 'config/permission: syscall.Setgroups'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Setgroups
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Setgroups(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Setprivexec
+  message: 'config/permission: syscall.Setprivexec'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Setprivexec
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Setprivexec(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Setregid
+  message: 'config/permission: syscall.Setregid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Setregid
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Setregid(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Setresgid
+  message: 'config/permission: syscall.Setresgid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Setresgid
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Setresgid(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Setresuid
+  message: 'config/permission: syscall.Setresuid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Setresuid
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Setresuid(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Setreuid
+  message: 'config/permission: syscall.Setreuid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Setreuid
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Setreuid(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Setrlimit
+  message: 'config/permission: syscall.Setrlimit'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Setrlimit
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Setrlimit(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Setuid
+  message: 'config/permission: syscall.Setuid'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Setuid
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Setuid(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-SysProcAttr
+  message: 'config/permission: syscall.SysProcAttr'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.SysProcAttr
+    pkg: syscall
+    symbol_kind: type
+    since: go1
+    note: 'the literal: credentials and isolation for a child process'
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.SysProcAttr{...}
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-SysProcAttr-AmbientCaps
+  message: 'config/permission: syscall.SysProcAttr.AmbientCaps'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.SysProcAttr.AmbientCaps
+    pkg: syscall
+    symbol_kind: field
+    since: go1.9
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.SysProcAttr{..., AmbientCaps: $V, ...}'
+    - pattern: '($X : *syscall.SysProcAttr).AmbientCaps = $V'
+    - pattern: '($X : syscall.SysProcAttr).AmbientCaps = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-SysProcAttr-Chroot
+  message: 'config/permission: syscall.SysProcAttr.Chroot'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.SysProcAttr.Chroot
+    pkg: syscall
+    symbol_kind: field
+    since: go1
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.SysProcAttr{..., Chroot: $V, ...}'
+    - pattern: '($X : *syscall.SysProcAttr).Chroot = $V'
+    - pattern: '($X : syscall.SysProcAttr).Chroot = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-SysProcAttr-Cloneflags
+  message: 'config/permission: syscall.SysProcAttr.Cloneflags'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.SysProcAttr.Cloneflags
+    pkg: syscall
+    symbol_kind: field
+    since: go1.2
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.SysProcAttr{..., Cloneflags: $V, ...}'
+    - pattern: '($X : *syscall.SysProcAttr).Cloneflags = $V'
+    - pattern: '($X : syscall.SysProcAttr).Cloneflags = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-SysProcAttr-Credential
+  message: 'config/permission: syscall.SysProcAttr.Credential'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.SysProcAttr.Credential
+    pkg: syscall
+    symbol_kind: field
+    since: go1
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.SysProcAttr{..., Credential: $V, ...}'
+    - pattern: '($X : *syscall.SysProcAttr).Credential = $V'
+    - pattern: '($X : syscall.SysProcAttr).Credential = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-SysProcAttr-GidMappings
+  message: 'config/permission: syscall.SysProcAttr.GidMappings'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.SysProcAttr.GidMappings
+    pkg: syscall
+    symbol_kind: field
+    since: go1.4
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.SysProcAttr{..., GidMappings: $V, ...}'
+    - pattern: '($X : *syscall.SysProcAttr).GidMappings = $V'
+    - pattern: '($X : syscall.SysProcAttr).GidMappings = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-SysProcAttr-GidMappingsEnableSetgroups
+  message: 'config/permission: syscall.SysProcAttr.GidMappingsEnableSetgroups'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.SysProcAttr.GidMappingsEnableSetgroups
+    pkg: syscall
+    symbol_kind: field
+    since: go1.5
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.SysProcAttr{..., GidMappingsEnableSetgroups: $V, ...}'
+    - pattern: '($X : *syscall.SysProcAttr).GidMappingsEnableSetgroups = $V'
+    - pattern: '($X : syscall.SysProcAttr).GidMappingsEnableSetgroups = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-SysProcAttr-Jail
+  message: 'config/permission: syscall.SysProcAttr.Jail'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.SysProcAttr.Jail
+    pkg: syscall
+    symbol_kind: field
+    since: go1.21
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.SysProcAttr{..., Jail: $V, ...}'
+    - pattern: '($X : *syscall.SysProcAttr).Jail = $V'
+    - pattern: '($X : syscall.SysProcAttr).Jail = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-SysProcAttr-NoInheritHandles
+  message: 'config/permission: syscall.SysProcAttr.NoInheritHandles'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.SysProcAttr.NoInheritHandles
+    pkg: syscall
+    symbol_kind: field
+    since: go1.16
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.SysProcAttr{..., NoInheritHandles: $V, ...}'
+    - pattern: '($X : *syscall.SysProcAttr).NoInheritHandles = $V'
+    - pattern: '($X : syscall.SysProcAttr).NoInheritHandles = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-SysProcAttr-Ptrace
+  message: 'config/permission: syscall.SysProcAttr.Ptrace'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.SysProcAttr.Ptrace
+    pkg: syscall
+    symbol_kind: field
+    since: go1
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.SysProcAttr{..., Ptrace: $V, ...}'
+    - pattern: '($X : *syscall.SysProcAttr).Ptrace = $V'
+    - pattern: '($X : syscall.SysProcAttr).Ptrace = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-SysProcAttr-Token
+  message: 'config/permission: syscall.SysProcAttr.Token'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.SysProcAttr.Token
+    pkg: syscall
+    symbol_kind: field
+    since: go1.10
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.SysProcAttr{..., Token: $V, ...}'
+    - pattern: '($X : *syscall.SysProcAttr).Token = $V'
+    - pattern: '($X : syscall.SysProcAttr).Token = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-SysProcAttr-UidMappings
+  message: 'config/permission: syscall.SysProcAttr.UidMappings'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.SysProcAttr.UidMappings
+    pkg: syscall
+    symbol_kind: field
+    since: go1.4
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.SysProcAttr{..., UidMappings: $V, ...}'
+    - pattern: '($X : *syscall.SysProcAttr).UidMappings = $V'
+    - pattern: '($X : syscall.SysProcAttr).UidMappings = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-SysProcAttr-Unshareflags
+  message: 'config/permission: syscall.SysProcAttr.Unshareflags'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.SysProcAttr.Unshareflags
+    pkg: syscall
+    symbol_kind: field
+    since: go1.7
+    note: field write
+    map: maps/go.yaml
+  patterns:
+  - pattern-either:
+    - pattern: 'syscall.SysProcAttr{..., Unshareflags: $V, ...}'
+    - pattern: '($X : *syscall.SysProcAttr).Unshareflags = $V'
+    - pattern: '($X : syscall.SysProcAttr).Unshareflags = $V'
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Umask
+  message: 'config/permission: syscall.Umask'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Umask
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Umask(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Unmount
+  message: 'config/permission: syscall.Unmount'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Unmount
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Unmount(...)
+  - pattern-inside: |
+      import "syscall"
+      ...
+- id: poi-go-config-permission--syscall-Unshare
+  message: 'config/permission: syscall.Unshare'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: syscall.Unshare
+    pkg: syscall
+    symbol_kind: func
+    since: go1
+    note: process privilege or isolation
+    map: maps/go.yaml
+  patterns:
+  - pattern: syscall.Unshare(...)
+  - pattern-inside: |
+      import "syscall"
+      ...

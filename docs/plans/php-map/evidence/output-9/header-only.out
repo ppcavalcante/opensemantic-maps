@@ -1,0 +1,9 @@
+freshrss new 22 header-only 9 header-only-no-Location-line 5
+    app/Controllers/indexController.php:259 rssAction
+    p/api/greader.php:1096 parse
+    p/api/misc.php:1 <file>
+    p/api/pshb.php:1 <file>
+    p/api/query.php:1 <file>
+cacti new 149 header-only 41 header-only-no-Location-line 2
+    include/csrf.php:456 csrf_require_post
+    user_group_admin.php:1 <file>

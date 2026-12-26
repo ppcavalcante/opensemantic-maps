@@ -1,0 +1,4539 @@
+# GENERATED from maps/go-ext-gin.yaml by build/generate.py — do not edit
+rules:
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-Engine-NoMethod
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.Engine.NoMethod'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.Engine.NoMethod
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Engine).NoMethod(...)'
+    - pattern: '($X : gin.Engine).NoMethod(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.NoMethod(...)
+      - pattern-not: gin.NoMethod(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.NoMethod(...)
+    - pattern: '($Y : *gin.Engine).Delims(...).NoMethod(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).NoMethod(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).$M2(...).NoMethod(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).NoMethod(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).NoMethod(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).$M2(...).NoMethod(...)'
+    - pattern: '($Y : *gin.Engine).With(...).NoMethod(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).NoMethod(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).$M2(...).NoMethod(...)'
+    - pattern: gin.Default(...).NoMethod(...)
+    - pattern: gin.Default(...).$M1(...).NoMethod(...)
+    - pattern: gin.Default(...).$M1(...).$M2(...).NoMethod(...)
+    - pattern: gin.New(...).NoMethod(...)
+    - pattern: gin.New(...).$M1(...).NoMethod(...)
+    - pattern: gin.New(...).$M1(...).$M2(...).NoMethod(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-Engine-NoRoute
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.Engine.NoRoute'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.Engine.NoRoute
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: handler for every unmatched path
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Engine).NoRoute(...)'
+    - pattern: '($X : gin.Engine).NoRoute(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.NoRoute(...)
+      - pattern-not: gin.NoRoute(...)
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.NoRoute(...)
+    - pattern: '($Y : *gin.Engine).Delims(...).NoRoute(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).NoRoute(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).$M2(...).NoRoute(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).NoRoute(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).NoRoute(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).$M2(...).NoRoute(...)'
+    - pattern: '($Y : *gin.Engine).With(...).NoRoute(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).NoRoute(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).$M2(...).NoRoute(...)'
+    - pattern: gin.Default(...).NoRoute(...)
+    - pattern: gin.Default(...).$M1(...).NoRoute(...)
+    - pattern: gin.Default(...).$M1(...).$M2(...).NoRoute(...)
+    - pattern: gin.New(...).NoRoute(...)
+    - pattern: gin.New(...).$M1(...).NoRoute(...)
+    - pattern: gin.New(...).$M1(...).$M2(...).NoRoute(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-Engine-Run
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.Engine.Run'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.Engine.Run
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Engine).Run(...)'
+    - pattern: '($X : gin.Engine).Run(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.Run(...)
+    - pattern: '($Y : *gin.Engine).Delims(...).Run(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).Run(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).$M2(...).Run(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).Run(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).Run(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).$M2(...).Run(...)'
+    - pattern: '($Y : *gin.Engine).With(...).Run(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).Run(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).$M2(...).Run(...)'
+    - pattern: gin.Default(...).Run(...)
+    - pattern: gin.Default(...).$M1(...).Run(...)
+    - pattern: gin.Default(...).$M1(...).$M2(...).Run(...)
+    - pattern: gin.New(...).Run(...)
+    - pattern: gin.New(...).$M1(...).Run(...)
+    - pattern: gin.New(...).$M1(...).$M2(...).Run(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-Engine-RunFd
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.Engine.RunFd'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.Engine.RunFd
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Engine).RunFd(...)'
+    - pattern: '($X : gin.Engine).RunFd(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.RunFd(...)
+    - pattern: '($Y : *gin.Engine).Delims(...).RunFd(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).RunFd(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).$M2(...).RunFd(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).RunFd(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).RunFd(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).$M2(...).RunFd(...)'
+    - pattern: '($Y : *gin.Engine).With(...).RunFd(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).RunFd(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).$M2(...).RunFd(...)'
+    - pattern: gin.Default(...).RunFd(...)
+    - pattern: gin.Default(...).$M1(...).RunFd(...)
+    - pattern: gin.Default(...).$M1(...).$M2(...).RunFd(...)
+    - pattern: gin.New(...).RunFd(...)
+    - pattern: gin.New(...).$M1(...).RunFd(...)
+    - pattern: gin.New(...).$M1(...).$M2(...).RunFd(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-Engine-RunListener
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.Engine.RunListener'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.Engine.RunListener
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Engine).RunListener(...)'
+    - pattern: '($X : gin.Engine).RunListener(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.RunListener(...)
+    - pattern: '($Y : *gin.Engine).Delims(...).RunListener(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).RunListener(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).$M2(...).RunListener(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).RunListener(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).RunListener(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).$M2(...).RunListener(...)'
+    - pattern: '($Y : *gin.Engine).With(...).RunListener(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).RunListener(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).$M2(...).RunListener(...)'
+    - pattern: gin.Default(...).RunListener(...)
+    - pattern: gin.Default(...).$M1(...).RunListener(...)
+    - pattern: gin.Default(...).$M1(...).$M2(...).RunListener(...)
+    - pattern: gin.New(...).RunListener(...)
+    - pattern: gin.New(...).$M1(...).RunListener(...)
+    - pattern: gin.New(...).$M1(...).$M2(...).RunListener(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-Engine-RunQUIC
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.Engine.RunQUIC'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.Engine.RunQUIC
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Engine).RunQUIC(...)'
+    - pattern: '($X : gin.Engine).RunQUIC(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.RunQUIC(...)
+    - pattern: '($Y : *gin.Engine).Delims(...).RunQUIC(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).RunQUIC(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).$M2(...).RunQUIC(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).RunQUIC(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).RunQUIC(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).$M2(...).RunQUIC(...)'
+    - pattern: '($Y : *gin.Engine).With(...).RunQUIC(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).RunQUIC(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).$M2(...).RunQUIC(...)'
+    - pattern: gin.Default(...).RunQUIC(...)
+    - pattern: gin.Default(...).$M1(...).RunQUIC(...)
+    - pattern: gin.Default(...).$M1(...).$M2(...).RunQUIC(...)
+    - pattern: gin.New(...).RunQUIC(...)
+    - pattern: gin.New(...).$M1(...).RunQUIC(...)
+    - pattern: gin.New(...).$M1(...).$M2(...).RunQUIC(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-Engine-RunTLS
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.Engine.RunTLS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.Engine.RunTLS
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Engine).RunTLS(...)'
+    - pattern: '($X : gin.Engine).RunTLS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.RunTLS(...)
+    - pattern: '($Y : *gin.Engine).Delims(...).RunTLS(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).RunTLS(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).$M2(...).RunTLS(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).RunTLS(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).RunTLS(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).$M2(...).RunTLS(...)'
+    - pattern: '($Y : *gin.Engine).With(...).RunTLS(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).RunTLS(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).$M2(...).RunTLS(...)'
+    - pattern: gin.Default(...).RunTLS(...)
+    - pattern: gin.Default(...).$M1(...).RunTLS(...)
+    - pattern: gin.Default(...).$M1(...).$M2(...).RunTLS(...)
+    - pattern: gin.New(...).RunTLS(...)
+    - pattern: gin.New(...).$M1(...).RunTLS(...)
+    - pattern: gin.New(...).$M1(...).$M2(...).RunTLS(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-Engine-RunUnix
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.Engine.RunUnix'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.Engine.RunUnix
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    note: 'server start: the listener every handler is reached through'
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.Engine).RunUnix(...)'
+    - pattern: '($X : gin.Engine).RunUnix(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Delims(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).SecureJsonPrefix(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).With(...)
+            ...
+        - pattern-inside: |
+            $X := gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.Default(...)
+            ...
+        - pattern-inside: |
+            $X := gin.New(...)
+            ...
+        - pattern-inside: |
+            $X = gin.New(...)
+            ...
+        - pattern-inside: |
+            var $X = gin.New(...)
+            ...
+      - pattern: $X.RunUnix(...)
+    - pattern: '($Y : *gin.Engine).Delims(...).RunUnix(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).RunUnix(...)'
+    - pattern: '($Y : *gin.Engine).Delims(...).$M1(...).$M2(...).RunUnix(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).RunUnix(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).RunUnix(...)'
+    - pattern: '($Y : *gin.Engine).SecureJsonPrefix(...).$M1(...).$M2(...).RunUnix(...)'
+    - pattern: '($Y : *gin.Engine).With(...).RunUnix(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).RunUnix(...)'
+    - pattern: '($Y : *gin.Engine).With(...).$M1(...).$M2(...).RunUnix(...)'
+    - pattern: gin.Default(...).RunUnix(...)
+    - pattern: gin.Default(...).$M1(...).RunUnix(...)
+    - pattern: gin.Default(...).$M1(...).$M2(...).RunUnix(...)
+    - pattern: gin.New(...).RunUnix(...)
+    - pattern: gin.New(...).$M1(...).RunUnix(...)
+    - pattern: gin.New(...).$M1(...).$M2(...).RunUnix(...)
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-HandlerFunc
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.HandlerFunc'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.HandlerFunc
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: type
+    since: v1.12.0
+    note: 'matched as a SIGNATURE: any func/method/literal taking (*gin.Context)'
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: func $F($P0 *gin.Context) { ... }
+    - pattern: func ($S $T) $F($P0 *gin.Context) { ... }
+    - pattern: func ($T) $F($P0 *gin.Context) { ... }
+    - pattern: func($P0 *gin.Context) { ... }
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-IRoutes-Any
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.IRoutes.Any'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.IRoutes.Any
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: imethod
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.IRoutes).Any(...)'
+    - pattern: '($X : gin.IRoutes).Any(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.Any(...)
+      - pattern-not: gin.Any(...)
+      - pattern-not: '($X : *gin.RouterGroup).Any(...)'
+      - pattern-not: '($X : gin.RouterGroup).Any(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+      - pattern: $X.Any(...)
+    - pattern: '($Y : *gin.Engine).Use(...).Any(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).$M2(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).$M2(...).Any(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-IRoutes-DELETE
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.IRoutes.DELETE'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.IRoutes.DELETE
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: imethod
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.IRoutes).DELETE(...)'
+    - pattern: '($X : gin.IRoutes).DELETE(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.DELETE(...)
+      - pattern-not: gin.DELETE(...)
+      - pattern-not: '($X : *gin.RouterGroup).DELETE(...)'
+      - pattern-not: '($X : gin.RouterGroup).DELETE(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+      - pattern: $X.DELETE(...)
+    - pattern: '($Y : *gin.Engine).Use(...).DELETE(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).$M2(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).$M2(...).DELETE(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-IRoutes-GET
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.IRoutes.GET'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.IRoutes.GET
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: imethod
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.IRoutes).GET(...)'
+    - pattern: '($X : gin.IRoutes).GET(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.GET(...)
+      - pattern-not: gin.GET(...)
+      - pattern-not: '($X : *gin.RouterGroup).GET(...)'
+      - pattern-not: '($X : gin.RouterGroup).GET(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+      - pattern: $X.GET(...)
+    - pattern: '($Y : *gin.Engine).Use(...).GET(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).$M2(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).$M2(...).GET(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-IRoutes-HEAD
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.IRoutes.HEAD'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.IRoutes.HEAD
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: imethod
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.IRoutes).HEAD(...)'
+    - pattern: '($X : gin.IRoutes).HEAD(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.HEAD(...)
+      - pattern-not: gin.HEAD(...)
+      - pattern-not: '($X : *gin.RouterGroup).HEAD(...)'
+      - pattern-not: '($X : gin.RouterGroup).HEAD(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+      - pattern: $X.HEAD(...)
+    - pattern: '($Y : *gin.Engine).Use(...).HEAD(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).$M2(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).$M2(...).HEAD(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-IRoutes-Handle
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.IRoutes.Handle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.IRoutes.Handle
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: imethod
+    since: v1.12.0
+    args:
+    - 1
+    - 2
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.IRoutes).Handle(...)'
+    - pattern: '($X : gin.IRoutes).Handle(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.Handle(...)
+      - pattern-not: gin.Handle(...)
+      - pattern-not: '($X : *gin.RouterGroup).Handle(...)'
+      - pattern-not: '($X : gin.RouterGroup).Handle(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+      - pattern: $X.Handle(...)
+    - pattern: '($Y : *gin.Engine).Use(...).Handle(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).$M2(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).$M2(...).Handle(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-IRoutes-Match
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.IRoutes.Match'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.IRoutes.Match
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: imethod
+    since: v1.12.0
+    args:
+    - 1
+    - 2
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.IRoutes).Match(...)'
+    - pattern: '($X : gin.IRoutes).Match(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.Match(...)
+      - pattern-not: gin.Match(...)
+      - pattern-not: '($X : *gin.RouterGroup).Match(...)'
+      - pattern-not: '($X : gin.RouterGroup).Match(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+      - pattern: $X.Match(...)
+    - pattern: '($Y : *gin.Engine).Use(...).Match(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).$M2(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).$M2(...).Match(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-IRoutes-OPTIONS
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.IRoutes.OPTIONS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.IRoutes.OPTIONS
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: imethod
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.IRoutes).OPTIONS(...)'
+    - pattern: '($X : gin.IRoutes).OPTIONS(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.OPTIONS(...)
+      - pattern-not: gin.OPTIONS(...)
+      - pattern-not: '($X : *gin.RouterGroup).OPTIONS(...)'
+      - pattern-not: '($X : gin.RouterGroup).OPTIONS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+      - pattern: $X.OPTIONS(...)
+    - pattern: '($Y : *gin.Engine).Use(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).$M2(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).$M2(...).OPTIONS(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-IRoutes-PATCH
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.IRoutes.PATCH'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.IRoutes.PATCH
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: imethod
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.IRoutes).PATCH(...)'
+    - pattern: '($X : gin.IRoutes).PATCH(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.PATCH(...)
+      - pattern-not: gin.PATCH(...)
+      - pattern-not: '($X : *gin.RouterGroup).PATCH(...)'
+      - pattern-not: '($X : gin.RouterGroup).PATCH(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+      - pattern: $X.PATCH(...)
+    - pattern: '($Y : *gin.Engine).Use(...).PATCH(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).$M2(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).$M2(...).PATCH(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-IRoutes-POST
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.IRoutes.POST'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.IRoutes.POST
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: imethod
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.IRoutes).POST(...)'
+    - pattern: '($X : gin.IRoutes).POST(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.POST(...)
+      - pattern-not: gin.POST(...)
+      - pattern-not: '($X : *gin.RouterGroup).POST(...)'
+      - pattern-not: '($X : gin.RouterGroup).POST(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+      - pattern: $X.POST(...)
+    - pattern: '($Y : *gin.Engine).Use(...).POST(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).$M2(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).$M2(...).POST(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-IRoutes-PUT
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.IRoutes.PUT'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.IRoutes.PUT
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: imethod
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.IRoutes).PUT(...)'
+    - pattern: '($X : gin.IRoutes).PUT(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.PUT(...)
+      - pattern-not: gin.PUT(...)
+      - pattern-not: '($X : *gin.RouterGroup).PUT(...)'
+      - pattern-not: '($X : gin.RouterGroup).PUT(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+      - pattern: $X.PUT(...)
+    - pattern: '($Y : *gin.Engine).Use(...).PUT(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).$M2(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).$M2(...).PUT(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-IRoutes-Static
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.IRoutes.Static'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.IRoutes.Static
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: imethod
+    since: v1.12.0
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.IRoutes).Static(...)'
+    - pattern: '($X : gin.IRoutes).Static(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.Static(...)
+      - pattern-not: gin.Static(...)
+      - pattern-not: '($X : *gin.RouterGroup).Static(...)'
+      - pattern-not: '($X : gin.RouterGroup).Static(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+      - pattern: $X.Static(...)
+    - pattern: '($Y : *gin.Engine).Use(...).Static(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).$M2(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).$M2(...).Static(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-IRoutes-StaticFS
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.IRoutes.StaticFS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.IRoutes.StaticFS
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: imethod
+    since: v1.12.0
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.IRoutes).StaticFS(...)'
+    - pattern: '($X : gin.IRoutes).StaticFS(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.StaticFS(...)
+      - pattern-not: gin.StaticFS(...)
+      - pattern-not: '($X : *gin.RouterGroup).StaticFS(...)'
+      - pattern-not: '($X : gin.RouterGroup).StaticFS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+      - pattern: $X.StaticFS(...)
+    - pattern: '($Y : *gin.Engine).Use(...).StaticFS(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).$M2(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).$M2(...).StaticFS(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-IRoutes-StaticFile
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.IRoutes.StaticFile'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.IRoutes.StaticFile
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: imethod
+    since: v1.12.0
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.IRoutes).StaticFile(...)'
+    - pattern: '($X : gin.IRoutes).StaticFile(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.StaticFile(...)
+      - pattern-not: gin.StaticFile(...)
+      - pattern-not: '($X : *gin.RouterGroup).StaticFile(...)'
+      - pattern-not: '($X : gin.RouterGroup).StaticFile(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+      - pattern: $X.StaticFile(...)
+    - pattern: '($Y : *gin.Engine).Use(...).StaticFile(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).$M2(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).$M2(...).StaticFile(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-IRoutes-StaticFileFS
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.IRoutes.StaticFileFS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.IRoutes.StaticFileFS
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: imethod
+    since: v1.12.0
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.IRoutes).StaticFileFS(...)'
+    - pattern: '($X : gin.IRoutes).StaticFileFS(...)'
+    - patterns:
+      - pattern-inside: |
+          import "github.com/gin-gonic/gin"
+          ...
+      - pattern: $X.StaticFileFS(...)
+      - pattern-not: gin.StaticFileFS(...)
+      - pattern-not: '($X : *gin.RouterGroup).StaticFileFS(...)'
+      - pattern-not: '($X : gin.RouterGroup).StaticFileFS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.Engine).Use(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Any(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).DELETE(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).GET(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).HEAD(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Handle(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Match(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).OPTIONS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PATCH(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).POST(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).PUT(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Static(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFile(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).StaticFileFS(...)
+            ...
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Use(...)
+            ...
+      - pattern: $X.StaticFileFS(...)
+    - pattern: '($Y : *gin.Engine).Use(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.Engine).Use(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Any(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).DELETE(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).GET(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).HEAD(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Handle(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Match(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).OPTIONS(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PATCH(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).POST(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).PUT(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Static(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFS(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFile(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).StaticFileFS(...).$M1(...).$M2(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Use(...).$M1(...).$M2(...).StaticFileFS(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-RouterGroup-Any
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.RouterGroup.Any'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.RouterGroup.Any
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.RouterGroup).Any(...)'
+    - pattern: '($X : gin.RouterGroup).Any(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+      - pattern: $X.Any(...)
+    - pattern: '($Y : *gin.RouterGroup).Group(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).Any(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).$M2(...).Any(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-RouterGroup-DELETE
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.RouterGroup.DELETE'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.RouterGroup.DELETE
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.RouterGroup).DELETE(...)'
+    - pattern: '($X : gin.RouterGroup).DELETE(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+      - pattern: $X.DELETE(...)
+    - pattern: '($Y : *gin.RouterGroup).Group(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).DELETE(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).$M2(...).DELETE(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-RouterGroup-GET
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.RouterGroup.GET'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.RouterGroup.GET
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.RouterGroup).GET(...)'
+    - pattern: '($X : gin.RouterGroup).GET(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+      - pattern: $X.GET(...)
+    - pattern: '($Y : *gin.RouterGroup).Group(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).GET(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).$M2(...).GET(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-RouterGroup-HEAD
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.RouterGroup.HEAD'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.RouterGroup.HEAD
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.RouterGroup).HEAD(...)'
+    - pattern: '($X : gin.RouterGroup).HEAD(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+      - pattern: $X.HEAD(...)
+    - pattern: '($Y : *gin.RouterGroup).Group(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).HEAD(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).$M2(...).HEAD(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-RouterGroup-Handle
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.RouterGroup.Handle'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.RouterGroup.Handle
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 1
+    - 2
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.RouterGroup).Handle(...)'
+    - pattern: '($X : gin.RouterGroup).Handle(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+      - pattern: $X.Handle(...)
+    - pattern: '($Y : *gin.RouterGroup).Group(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).Handle(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).$M2(...).Handle(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-RouterGroup-Match
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.RouterGroup.Match'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.RouterGroup.Match
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 1
+    - 2
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.RouterGroup).Match(...)'
+    - pattern: '($X : gin.RouterGroup).Match(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+      - pattern: $X.Match(...)
+    - pattern: '($Y : *gin.RouterGroup).Group(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).Match(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).$M2(...).Match(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-RouterGroup-OPTIONS
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.RouterGroup.OPTIONS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.RouterGroup.OPTIONS
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.RouterGroup).OPTIONS(...)'
+    - pattern: '($X : gin.RouterGroup).OPTIONS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+      - pattern: $X.OPTIONS(...)
+    - pattern: '($Y : *gin.RouterGroup).Group(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).OPTIONS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).$M2(...).OPTIONS(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-RouterGroup-PATCH
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.RouterGroup.PATCH'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.RouterGroup.PATCH
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.RouterGroup).PATCH(...)'
+    - pattern: '($X : gin.RouterGroup).PATCH(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+      - pattern: $X.PATCH(...)
+    - pattern: '($Y : *gin.RouterGroup).Group(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).PATCH(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).$M2(...).PATCH(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-RouterGroup-POST
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.RouterGroup.POST'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.RouterGroup.POST
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.RouterGroup).POST(...)'
+    - pattern: '($X : gin.RouterGroup).POST(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+      - pattern: $X.POST(...)
+    - pattern: '($Y : *gin.RouterGroup).Group(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).POST(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).$M2(...).POST(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-RouterGroup-PUT
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.RouterGroup.PUT'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.RouterGroup.PUT
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    - 1
+    note: route registration
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.RouterGroup).PUT(...)'
+    - pattern: '($X : gin.RouterGroup).PUT(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+      - pattern: $X.PUT(...)
+    - pattern: '($Y : *gin.RouterGroup).Group(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).PUT(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).$M2(...).PUT(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-RouterGroup-Static
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.RouterGroup.Static'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.RouterGroup.Static
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.RouterGroup).Static(...)'
+    - pattern: '($X : gin.RouterGroup).Static(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+      - pattern: $X.Static(...)
+    - pattern: '($Y : *gin.RouterGroup).Group(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).Static(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).$M2(...).Static(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-RouterGroup-StaticFS
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.RouterGroup.StaticFS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.RouterGroup.StaticFS
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.RouterGroup).StaticFS(...)'
+    - pattern: '($X : gin.RouterGroup).StaticFS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+      - pattern: $X.StaticFS(...)
+    - pattern: '($Y : *gin.RouterGroup).Group(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).StaticFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).$M2(...).StaticFS(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-RouterGroup-StaticFile
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.RouterGroup.StaticFile'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.RouterGroup.StaticFile
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.RouterGroup).StaticFile(...)'
+    - pattern: '($X : gin.RouterGroup).StaticFile(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+      - pattern: $X.StaticFile(...)
+    - pattern: '($Y : *gin.RouterGroup).Group(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).StaticFile(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).$M2(...).StaticFile(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...
+- id: poi-go-entrypoint-http-handler--github-com_gin-gonic_gin-RouterGroup-StaticFileFS
+  message: 'entrypoint/http-handler: github.com/gin-gonic/gin.RouterGroup.StaticFileFS'
+  languages:
+  - go
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: github.com/gin-gonic/gin.RouterGroup.StaticFileFS
+    pkg: github.com/gin-gonic/gin
+    symbol_kind: method
+    since: v1.12.0
+    args:
+    - 0
+    note: route serving host files
+    map: maps/go-ext-gin.yaml
+  patterns:
+  - pattern-either:
+    - pattern: '($X : *gin.RouterGroup).StaticFileFS(...)'
+    - pattern: '($X : gin.RouterGroup).StaticFileFS(...)'
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            $X := ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+        - pattern-inside: |
+            var $X = ($Y : *gin.RouterGroup).Group(...)
+            ...
+      - pattern: $X.StaticFileFS(...)
+    - pattern: '($Y : *gin.RouterGroup).Group(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).StaticFileFS(...)'
+    - pattern: '($Y : *gin.RouterGroup).Group(...).$M1(...).$M2(...).StaticFileFS(...)'
+  - pattern-inside: |
+      import "github.com/gin-gonic/gin"
+      ...

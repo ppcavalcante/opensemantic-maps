@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- php-map slice 11, fix round 1: soap-probe.php's local WSDL. One rpc/encoded operation op,
+     whose argument and return are declared xsd:string, and one complex type Foo with a cmd field. -->
+<definitions name="probe" targetNamespace="urn:x" xmlns:tns="urn:x" xmlns:ns="urn:x"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <types>
+    <xsd:schema targetNamespace="urn:x">
+      <xsd:complexType name="Foo"><xsd:all><xsd:element name="cmd" type="xsd:string"/></xsd:all></xsd:complexType>
+    </xsd:schema>
+  </types>
+  <message name="opRequest"><part name="a" type="xsd:string"/></message>
+  <message name="opResponse"><part name="return" type="xsd:string"/></message>
+  <portType name="P"><operation name="op"><input message="tns:opRequest"/><output message="tns:opResponse"/></operation></portType>
+  <binding name="B" type="tns:P">
+    <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="op"><soap:operation soapAction="urn:x#op"/>
+      <input><soap:body use="encoded" namespace="urn:x" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></input>
+      <output><soap:body use="encoded" namespace="urn:x" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></output>
+    </operation>
+  </binding>
+  <service name="S"><port name="Port" binding="tns:B"><soap:address location="http://127.0.0.1:9/"/></port></service>
+</definitions>

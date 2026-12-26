@@ -1,0 +1,18 @@
+rules:
+- id: branch-p1
+  languages:
+  - php
+  severity: INFO
+  message: x
+  pattern-either:
+  - patterns:
+    - pattern: new $C(...)
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^PDO$
+    - pattern-not-regex: (?smi)\A<\?php(?:\s++|/\*.*?\*/|//[^\n]*+|#(?!\[)[^\n]*+|declare\s*+\([^)]{0,256}\)\s*+;)*+namespace\s++[A-Za-z_\\][A-Za-z0-9_\\]{0,256}+\s*+[;{](?!.*?\bnamespace\s*+\{)(?!.*?^[ \t]*+use\s[^;]{0,4096}?\bPDO\b).*\z
+  - patterns:
+    - pattern: new $C(...)
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\PDO$

@@ -1,0 +1,52 @@
+{
+ "_generated": "by build/coverage.py from coverage/go-ext-gorm-api-surface.txt \u2014 do not edit",
+ "lang": "go",
+ "surface": "coverage/go-ext-gorm-api-surface.txt",
+ "summary": {
+  "symbols": 439,
+  "mapped": 50,
+  "excluded": 389,
+  "unreviewed": 0,
+  "reviewed_pct": 100.0,
+  "packages": 1,
+  "packages_done": 1,
+  "packages_partial": 0,
+  "packages_untouched": 0
+ },
+ "by_kind": {
+  "field": {
+   "excluded": 87
+  },
+  "func": {
+   "excluded": 5,
+   "mapped": 1
+  },
+  "imethod": {
+   "excluded": 134,
+   "mapped": 23
+  },
+  "method": {
+   "excluded": 100,
+   "mapped": 26
+  },
+  "type": {
+   "excluded": 41
+  },
+  "var": {
+   "excluded": 22
+  }
+ },
+ "packages": {
+  "gorm.io/gorm": {
+   "symbols": 439,
+   "mapped": 50,
+   "excluded": 389,
+   "unreviewed": 0,
+   "status": "done",
+   "entries_by_role": {
+    "sink": 43,
+    "source": 14
+   }
+  }
+ }
+}

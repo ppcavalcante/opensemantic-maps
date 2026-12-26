@@ -1,0 +1,58 @@
+php 8.5.12, drivers dblib mysql odbc pgsql sqlite
+(1) new PDO('sqlite:path') creates the file; PDO::connect and the 8.4 driver classes
+  exists before: false
+  exists after: true; new PDO gives PDO
+  PDO::connect('sqlite::memory:') gives Pdo\Sqlite
+  new Pdo\Sqlite('sqlite::memory:') gives Pdo\Sqlite
+  PDOException: Pdo\Mysql::__construct() cannot be used for connecting to the "sqlite" driver, either call Pdo\Sqlite::__construct() or PDO::__construct() instead
+(2) exec runs every ;-separated statement; query and prepare compile the first
+  rows after exec of three statements: 2
+  rows after query(two inserts): 3
+  rows after prepare(two inserts)->execute(): 4
+(3) quote adds the quotes and doubles the inner ones
+  'it''s'
+(4) a bound value is data: execute with an injection string matches no row
+  rows: 0
+(5) fetchObject(class): the row's columns are set as properties BEFORE the constructor runs; an unknown column goes to __set
+  Probe::__set(extra)
+  Probe::__construct sees a='one'
+  got Probe a=one
+(5b) FETCH_PROPS_LATE: the constructor first
+  Probe::__construct sees a=NULL
+(6) FETCH_CLASS | FETCH_CLASSTYPE: the row's FIRST column names the class; an unknown name reaches the autoloader
+  warning: Creation of dynamic property Gadget::$a is deprecated
+  Gadget::__construct ran
+  first column 'Gadget' gave Gadget
+  Gadget::__destruct ran
+  Probe::__construct sees a='v'
+  first column 'Probe' gave Probe
+  autoload asked for class 'App\\\\Model\\\\FromRow'
+  first column 'App\\Model\\FromRow' gave stdClass
+(7) FETCH_SERIALIZE (deprecated): the column is passed to the class's own Serializable::unserialize
+  warning: PDOStatement::fetchAll(): The PDO::FETCH_SERIALIZE mode is deprecated
+  Ser::unserialize got 'O:6:"Gadget":0:{}'
+(8) debugDumpParams writes the SQL text and the bound parameters to the output
+  SQL: [31] SELECT a FROM t WHERE a = :name
+  Params:  1
+  Key: Name: [5] :name
+  paramno=0
+  name=[5] ":name"
+  is_param=1
+  param_type=2
+(9) Pdo\Sqlite::loadExtension under -n, with sqlite3.extension_dir unset: an absolute path is dlopen'ed
+  PDOException: Unable to load extension "dlopen(<tmp>/junk_ext.dylib, 0x000A): tried: (the dyld search list, cut)
+(10) Pdo\Sqlite::openBlob returns a stream over the cell
+  resource (stream) read: ABCD
+(11) Pdo\Sqlite::setAuthorizer: DENY on a read refuses the query
+  PDOException: SQLSTATE[HY000]: General error: 23 access to t.a is prohibited
+(12) sqliteCreateFunction (deprecated in 8.5) and Pdo\Sqlite::createFunction: SQL calls the PHP callable
+  warning: Method PDO::sqliteCreateFunction() is deprecated since 8.5, use Pdo\Sqlite::createFunction() instead
+  php saw one
+(13) PDOStatement has no connect method; foreach over a statement yields its rows; getIterator
+  method_exists(PDOStatement, connect): false
+  foreach row: ["one"]
+  foreach row: ["two"]
+  getIterator gives InternalIterator
+(14) the statement's queryString is the SQL text it was prepared from
+  SELECT a FROM t WHERE b = ?
+done

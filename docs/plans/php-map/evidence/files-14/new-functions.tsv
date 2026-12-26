@@ -1,0 +1,5 @@
+cacti	lib/cache.php:277	read
+cacti	lib/utility.php:2317	utility_php_extensions
+cacti	lib/utility.php:2378	utility_php_recommends
+cacti	lib/utility.php:2509	utility_php_optionals
+freshrss	app/Controllers/subscriptionController.php:96	feedAction

@@ -1,0 +1,53 @@
+rules:
+- id: get-bare
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: $_GET
+- id: get-index
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: $_GET[...]
+- id: argv
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: $argv
+- id: hrh
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: $http_response_header
+- id: server
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: $_SERVER['HTTP_HOST']
+- id: metavar-X
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: htmlspecialchars($X)
+- id: globals
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: $GLOBALS
+- id: get-regex
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $V
+  - metavariable-regex:
+      metavariable: $V
+      regex: ^\$_(GET|POST|COOKIE|REQUEST|FILES|SERVER|ENV)$
+- id: get-not-write
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $_GET
+  - pattern-not-inside: $_GET[...] = $V;
+  - pattern-not-inside: $_GET = $V;

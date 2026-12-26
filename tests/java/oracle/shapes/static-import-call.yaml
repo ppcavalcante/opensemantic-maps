@@ -1,0 +1,8 @@
+rules:
+  - id: static-import-call
+    languages: [java]
+    severity: INFO
+    message: static-import-call
+    pattern-either:
+      - pattern: java.lang.Math.max(...)
+      - pattern: java.util.Objects.requireNonNull(...)

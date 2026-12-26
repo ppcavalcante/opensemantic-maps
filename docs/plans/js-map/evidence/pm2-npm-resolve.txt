@@ -1,0 +1,17 @@
+$ .venv/bin/python tools/oracle/javascript/deps/make-lock.py npm-resolve corpus/pm2/package.json <scratch>/pm2-resolve   # 2026-10-09T09:30:26Z, pm2 at cd6b1b4
+
+up to date in 3s
+exit=0
+
+# rerun after the security-review fix: NPM_FLAGS now also pass --allow-git=none --allow-remote=none --allow-file=none --allow-directory=none
+$ .venv/bin/python tools/oracle/javascript/deps/make-lock.py npm-resolve corpus/pm2/package.json <scratch>/pm2-resolve   # 2026-10-09T10:58:09Z, pm2 at cd6b1b4
+
+up to date in 4s
+exit=0
+$ .venv/bin/python tools/oracle/javascript/deps/make-lock.py npm <scratch>/pm2-resolve/package-lock.json --scope . > <scratch>/pm2.lock
+workspace: . (left out, its dependencies followed, C93)
+dropped duplicate: async	2.6.4 (kept 3.2.6)
+dropped duplicate: debug	4.3.7 (kept 4.4.3)
+exit=0
+$ cmp <scratch>/pm2.lock tools/oracle/javascript/deps/pm2.lock    # byte-identical
+exit=0   (sha256 f3f50df670df746cd7f4e5262e060eacc1c10ab0f2535456bee5f722cc545e77 both)

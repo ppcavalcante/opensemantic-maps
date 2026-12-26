@@ -1,0 +1,45 @@
+(1) parse_str decodes a query string into the array given: brackets make nested arrays, keys are percent-decoded, '.' and ' ' in a key become '_'
+    parse_str: array (   'a' =>    array (     'b' => 'c',     0 => 'd',   ),   'x' => '1',   'e' =>    array (     'f' => '<g>',   ),   'k_y' => '1',   'k_z' => '2', )
+    nested five levels: array (   'a' =>    array (     'a[a[a[a[' => 'deep',   ), )
+    one argument: ArgumentCountError: parse_str() expects exactly 2 arguments, 1 given
+(2) mb_parse_str does the same with the internal encoding
+    mb_parse_str: array (   'a' =>    array (     'b' => 'c',   ),   'x' => '€', )
+(3) parse_ini_string expands ${VAR} from the environment and a bare constant name; INI_SCANNER_RAW expands nothing; INI_SCANNER_TYPED gives typed values
+    default: array (   's' =>    array (     'env' => 'from-env',     'const' => '8.5.12',     'num' => '42',     'flag' => '1',     'list' =>      array (       0 => 'a',       1 => 'b',     ),   ), )
+    INI_SCANNER_RAW: array (   's' =>    array (     'env' => '${PROBE_ENV}',     'const' => 'PHP_VERSION',     'num' => '42',     'flag' => 'yes',     'list' =>      array (       0 => 'a',       1 => 'b',     ),   ), )
+    INI_SCANNER_TYPED: array (   's' =>    array (     'env' => 'from-env',     'const' => '8.5.12',     'num' => 42,     'flag' => true,     'list' =>      array (       0 => 'a',       1 => 'b',     ),   ), )
+(4) parse_ini_file opens the path given through PHP's stream layer (a php://filter URL is read) and parses it as parse_ini_string does
+    parse_ini_file(path): array (   'k' => 'v',   'env' => 'from-env', )
+    parse_ini_file(php://filter URL): array (   'K' => 'V',   'ENV' => 'from-env', )
+    warning: parse_ini_file(<tmp>/none.ini): Failed to open stream: No such file or directory
+    parse_ini_file(missing path): false
+(5) str_getcsv splits one CSV record into fields; a field starting with = is kept as is
+    str_getcsv: array (   0 => 'a',   1 => 'b,c',   2 => '=HYPERLINK("x")',   3 => 'd"e', )
+(6) iptcparse decodes an IPTC block into an array of its records
+    iptcparse: array (   '2#005' =>    array (     0 => 'TITLE',   ),   '2#120' =>    array (     0 => 'CAPTION',   ), )
+    iptcparse(not IPTC): false
+(7) pack and unpack: fixed-layout binary records by a format string; unpack's format names the fields
+    pack(NnC, 1, 2, 3) hex: '00000001000203'
+    unpack(Nlen/nport/Cflag): array (   'len' => 1,   'port' => 2,   'flag' => 3, )
+    warning: unpack(): Type N: not enough input values, need 4 values but only 1 was provided
+    unpack(N, short data): false
+(8) base64_decode, hex2bin, quoted_printable_decode and convert_uudecode undo their encodings: a validated encoded string decodes to markup or a traversal
+    base64_decode: '<script>../../etc'
+    base64_decode non-strict skips bad characters: '<script>'
+    base64_decode strict refuses them: false
+    hex2bin: '<script>'
+    warning: hex2bin(): Hexadecimal input string must have an even length
+    hex2bin odd length: false
+    quoted_printable_decode: '<script>'
+    convert_uudecode: '<script>'
+    base64_encode: 'PGE+'
+    bin2hex: '3c613e'
+    quoted_printable_encode: '<a>=3D'
+    convert_uuencode: '#/&$^ ` '
+(9) token_get_all and PhpToken::tokenize split PHP source into tokens and run none of it
+    token_get_all count: 11
+    token 1: array (   0 => 'T_ECHO',   1 => 'echo', )
+    PhpToken::tokenize count: 11
+    PhpToken 1: array (   0 => 'T_ECHO',   1 => 'echo',   2 => 1,   3 => 6, )
+    TOKEN_PARSE on invalid code: NULL
+    ParseError: Unclosed '('

@@ -1,0 +1,87 @@
+# Regression corpora. Referenced by commit, never vendored — `tools/fetch-corpus.sh`
+# materialises these under corpus/ (gitignored). Pinned commits make per-rule hit
+# counts reproducible across machines.
+corpora:
+  - name: caddy
+    repo: https://github.com/caddyserver/caddy
+    commit: "c18099a0af5e88c8d9da0b9d797f6f2c62d60a23"
+    langs: [go]
+  - name: filebrowser
+    repo: https://github.com/filebrowser/filebrowser
+    commit: "833d908884d5c801f30f5c098d7977177eb3a36b"
+    langs: [go]
+  - name: gotify
+    repo: https://github.com/gotify/server
+    commit: "74b75e931e61e44b72eb9cfeb8489e61f60b5ace"
+    langs: [go]          # gin, gorm
+  - name: memos
+    repo: https://github.com/usememos/memos
+    commit: "61ea0711f8844c1b073d51dcc6e622d1cfe02f0a"
+    langs: [go]          # echo v5, grpc
+  - name: shiori
+    repo: https://github.com/go-shiori/shiori
+    commit: "9a9a426acaca0e57e205bf20266a44954aaa8264"
+    langs: [go]          # sqlx, httprouter
+  - name: jinja
+    repo: https://github.com/pallets/jinja
+    commit: "5ef70112a1ff19c05324ff889dd30405b1002044"
+    langs: [python]
+  - name: stapler
+    repo: https://github.com/jenkinsci/stapler
+    commit: "794e4799238d458f20cd7e1a391ab16f80bc5ee4"
+    langs: [java]
+    # main sources only: the jar locks are compile-scope (java-map 02 Fit)
+    paths: [core/src/main/java/, jelly/src/main/java/, groovy/src/main/java/, jsp/src/main/java/]
+  - name: remoting
+    repo: https://github.com/jenkinsci/remoting
+    commit: "a37faa305d6de11901911082432e6d72746eae20"   # 3391.va_37fa_a_305d6d
+    langs: [java]
+    paths: [src/main/java/]
+  - name: pip
+    repo: https://github.com/pypa/pip
+    commit: "892d13b34a20b3244a05d90622bbb5bf8e7ccf46"
+    langs: [python]
+    paths: [src/pip/]
+    exclude: [src/pip/_vendor/]
+  - name: borg
+    repo: https://github.com/borgbackup/borg
+    commit: "0dd454d7f8147e901ba8a20ea3fbb14891e4b23c"
+    langs: [python]
+    paths: [src/borg/]
+    exclude: [src/borg/testsuite/, src/borg/conftest.py]
+  - name: pm2
+    repo: https://github.com/Unitech/pm2
+    commit: "cd6b1b4c592117212d7349d6932288613f336c15"   # v7.0.4 (js-map C7)
+    langs: [javascript]
+    paths: [lib/, bin/, index.js]
+  - name: verdaccio
+    repo: https://github.com/verdaccio/verdaccio
+    commit: "8e9efd1a907706d6e67416f102cd33f54b6d6fb0"   # main, 2026-10-08 (js-map C7)
+    langs: [javascript]
+    paths: [packages/]
+    # test, e2e and *-test* directories (js-map 03 corpus section); tests/ counted as test/
+    exclude: ["*/test/*", "*/tests/*", "*/e2e/*", "*-test*/*", "packages/ui-components/", "packages/plugins/ui-theme/"]
+    # its lock's express is 5.x: the oracle reads the pinned 5.x typings (express-map C15, C54)
+    express: 5
+  - name: growthbook
+    repo: https://github.com/growthbook/growthbook
+    commit: "ddd1141a419f56441ea754c5aa42795e81080291"   # main, 2026-10-22 (express-map C44)
+    langs: [javascript]
+    # the back-end's source; src/enterprise is under the GrowthBook Enterprise License (C44)
+    paths: [packages/back-end/src/]
+    exclude: [packages/back-end/src/enterprise/]
+    # its lock's express is 4.21.2: the oracle reads the pinned 4.x typings (express-map C15, C44)
+    express: 4
+  - name: freshrss
+    repo: https://github.com/FreshRSS/FreshRSS
+    commit: "6af8ebcbff9f10ec8fc7573879aa6151bc68ac56"   # edge, 2026-11-10 (php-map C19)
+    langs: [php]
+    # its four bundled libraries are excluded, as its own phpstan.dist.neon does, and analysed as
+    # scan directories (php-map C114); tests are kept
+    exclude: [lib/marienfressinaud/, lib/phpgt/, lib/phpmailer/, lib/simplepie/, extensions/node_modules/, extensions/symbolic/, extensions/vendor/, node_modules/, vendor/]
+  - name: cacti
+    repo: https://github.com/Cacti/cacti
+    commit: "42a8591b78c588f9060c7f6a36e1101341665d65"   # develop, 2026-11-10 (php-map C19)
+    langs: [php]
+    # its locked dependencies (include/vendor/, slice 5), plugins, tests and the rector config
+    exclude: [include/vendor/, plugins/, rector.php, tests/]

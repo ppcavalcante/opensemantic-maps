@@ -1,0 +1,1607 @@
+# GENERATED from maps/php.yaml by build/generate.py — do not edit
+rules:
+- id: poi-php-config-tls--ftp-ftp__ssl__connect
+  message: 'config/tls: ftp.ftp_ssl_connect'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ftp.ftp_ssl_connect
+    pkg: ftp
+    symbol_kind: function
+    since: php7.4
+    note: 'chooses TLS (AUTH TLS, then PBSZ 0 and PROT P before the login) and does NOT verify the server
+      certificate: a self-signed one for another name was accepted and the login sent through it (files-11/tls-probe.out
+      (1)); ftplib.FTP_TLS''s default context does not verify either (python.yaml L798; judgement calls
+      15 and 20)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: ftp_ssl_connect(...)
+  - pattern: \ftp_ssl_connect(...)
+- id: poi-php-config-tls--ldap-ldap__start__tls
+  message: 'config/tls: ldap.ldap_start_tls'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: ldap.ldap_start_tls
+    pkg: ldap
+    symbol_kind: function
+    since: php7.4
+    note: starts TLS on the connection, the peer checked as LDAP_OPT_X_TLS_* set it (stream_socket_enable_crypto,
+      this map; smtplib.SMTP.starttls, python.yaml L1891; departs from javax.naming.ldap.StartTlsResponse.*,
+      java.yaml L3820, whose negotiate is excluded; judgement call 7)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: ldap_start_tls(...)
+  - pattern: \ldap_start_tls(...)
+- id: poi-php-config-tls--mysqli-mysqli-ssl__set
+  message: 'config/tls: mysqli.mysqli.ssl_set'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: mysqli.mysqli.ssl_set
+    pkg: mysqli
+    symbol_kind: method
+    since: php7.4
+    args:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    note: 'the client key, certificate, CA file, CA directory and cipher list the next connect uses for
+      TLS (the stub''s documentation; unprobed: needs a server) (ssl.SSLContext.load_verify_locations,
+      python.yaml L1982; ssl.SSLContext.set_ciphers, python.yaml L1988; judgement call 6)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->ssl_set(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - mysqli
+        - \mysqli
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... mysqli $P; ... }
+      - pattern-inside: trait $C { ... mysqli $P; ... }
+    - pattern: $this->$Q->ssl_set(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:mysqli)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->ssl_set(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static mysqli $P; ... }
+      - pattern-inside: trait $C { ... static mysqli $P; ... }
+    - pattern-either:
+      - pattern: self::$P->ssl_set(...)
+      - pattern: static::$P->ssl_set(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:mysqli)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->ssl_set(...)
+      - pattern: static::$P->ssl_set(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->ssl_set(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:mysqli)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (mysqli $E) { ... }
+      - pattern-inside: try { ... } catch (mysqli $E) { ... } finally { ... }
+    - pattern: $E->ssl_set(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:mysqli)\s*(?:\|.*)?$
+    - pattern: $E->ssl_set(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new mysqli(...))->ssl_set(...)
+  - patterns:
+    - pattern: (new $K(...))->ssl_set(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:mysqli)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new mysqli(...);
+          ...
+    - pattern: $S->ssl_set(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:mysqli)$
+    - pattern: $S->ssl_set(...)
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern-inside: |-
+            $S = $G(...);
+            ...
+        - pattern: $S->ssl_set(...)
+      - pattern: $G(...)->ssl_set(...)
+    - metavariable-regex:
+        metavariable: $G
+        regex: (?i)^\\?(?:mysqli_connect|mysqli_init)$
+  - patterns:
+    - pattern-either:
+      - pattern: mysqli::ssl_set(...)
+  - patterns:
+    - pattern: $K::ssl_set(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:mysqli)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends mysqli { ... }
+      - pattern-inside: |-
+          class $A extends mysqli { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::ssl_set(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:mysqli)$
+    - pattern: parent::ssl_set(...)
+- id: poi-php-config-tls--mysqli-mysqli__ssl__set
+  message: 'config/tls: mysqli.mysqli_ssl_set'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: mysqli.mysqli_ssl_set
+    pkg: mysqli
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    note: 'ssl_set''s function form, the link first: the key, certificate, CA file, CA directory and cipher
+      list of the next connect (ssl.SSLContext.load_verify_locations, python.yaml L1982; ssl.SSLContext.set_ciphers,
+      python.yaml L1988; judgement call 6)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: mysqli_ssl_set(...)
+  - pattern: \mysqli_ssl_set(...)
+- id: poi-php-config-permission--pcntl-pcntl__unshare
+  message: 'config/permission: pcntl.pcntl_unshare'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: pcntl.pcntl_unshare
+    pkg: pcntl
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'moves the process into new namespaces: process privilege or isolation (os.unshare, python.yaml
+      L1555)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: pcntl_unshare(...)
+  - pattern: \pcntl_unshare(...)
+- id: poi-php-config-permission--posix-posix__initgroups
+  message: 'config/permission: posix.posix_initgroups'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: posix.posix_initgroups
+    pkg: posix
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    note: 'sets the supplementary groups from the group database: process privilege (os.initgroups, python.yaml
+      L1497)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: posix_initgroups(...)
+  - pattern: \posix_initgroups(...)
+- id: poi-php-config-permission--posix-posix__setegid
+  message: 'config/permission: posix.posix_setegid'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: posix.posix_setegid
+    pkg: posix
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'changes the process''s credentials: process privilege (os.setegid, python.yaml L1529; syscall.Setegid)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: posix_setegid(...)
+  - pattern: \posix_setegid(...)
+- id: poi-php-config-permission--posix-posix__seteuid
+  message: 'config/permission: posix.posix_seteuid'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: posix.posix_seteuid
+    pkg: posix
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'changes the process''s credentials: process privilege (os.seteuid, python.yaml L1530; syscall.Seteuid,
+      go.yaml L1149)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: posix_seteuid(...)
+  - pattern: \posix_seteuid(...)
+- id: poi-php-config-permission--posix-posix__setgid
+  message: 'config/permission: posix.posix_setgid'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: posix.posix_setgid
+    pkg: posix
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'changes the process''s credentials: process privilege (os.setgid, python.yaml L1531; syscall.Setgid,
+      go.yaml L1152)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: posix_setgid(...)
+  - pattern: \posix_setgid(...)
+- id: poi-php-config-permission--posix-posix__setrlimit
+  message: 'config/permission: posix.posix_setrlimit'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: posix.posix_setrlimit
+    pkg: posix
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    - 2
+    note: 'sets a process resource limit: process privilege or isolation (resource.setrlimit, python.yaml
+      L1811; syscall.Setrlimit, go.yaml L1159)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: posix_setrlimit(...)
+  - pattern: \posix_setrlimit(...)
+- id: poi-php-config-permission--posix-posix__setuid
+  message: 'config/permission: posix.posix_setuid'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: posix.posix_setuid
+    pkg: posix
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'changes the process''s credentials: process privilege (os.setuid, python.yaml L1538; syscall.Setuid,
+      go.yaml L1160)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: posix_setuid(...)
+  - pattern: \posix_setuid(...)
+- id: poi-php-config-cookie--session-session__set__cookie__params
+  message: 'config/cookie: session.session_set_cookie_params'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: session.session_set_cookie_params
+    pkg: session
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    note: sets the session cookie's lifetime, path, domain, Secure, HttpOnly and SameSite attributes (net/http.Cookie,
+      go.yaml)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: session_set_cookie_params(...)
+  - pattern: \session_set_cookie_params(...)
+- id: poi-php-config-permission--shmop-shmop__open
+  message: 'config/permission: shmop.shmop_open'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: shmop.shmop_open
+    pkg: shmop
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 2
+    note: 'creates (or attaches) a System V IPC object for an integer key with the permission bits given,
+      0666 by default for shm_attach, msg_get_queue and sem_get: who else on the host may read and write
+      it (judgement call 18; multiprocessing.shared_memory.SharedMemory, python.yaml L1399, is labelled
+      file-write, a named /dev/shm object)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: shmop_open(...)
+  - pattern: \shmop_open(...)
+- id: poi-php-config-permission--standard-chgrp
+  message: 'config/permission: standard.chgrp'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: standard.chgrp
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    note: sets a file's group (os.Chown, go.yaml L912)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: chgrp(...)
+  - pattern: \chgrp(...)
+- id: poi-php-config-permission--standard-chmod
+  message: 'config/permission: standard.chmod'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: standard.chmod
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    note: sets a file's mode bits (os.Chmod, go.yaml L911; os.chmod, python.yaml L1473; fs.chmod, javascript.yaml
+      L350)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: chmod(...)
+  - pattern: \chmod(...)
+- id: poi-php-config-permission--standard-chown
+  message: 'config/permission: standard.chown'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: standard.chown
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    note: sets a file's owner (os.Chown, go.yaml L912; os.chown, python.yaml L1474)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: chown(...)
+  - pattern: \chown(...)
+- id: poi-php-config-permission--standard-chroot
+  message: 'config/permission: standard.chroot'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: standard.chroot
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: changes the process's root directory, CLI with root only (os.chroot, python.yaml L1475)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: chroot(...)
+  - pattern: \chroot(...)
+- id: poi-php-config-header--standard-header
+  message: 'config/header: standard.header'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: standard.header
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'sets a raw response header: CSP, CORS, cache, Content-Type, Content-Disposition and Set-Cookie
+      are set through it; a value holding a second header line (CR or LF) is refused since 5.1.2 (docs/plans/php-map/evidence/output-9/probe.out)
+      (net/http.ResponseWriter.Header, go.yaml L775; http.ServerResponse.setHeader, javascript.yaml L688)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: header(...)
+  - pattern: \header(...)
+- id: poi-php-config-permission--standard-lchgrp
+  message: 'config/permission: standard.lchgrp'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: standard.lchgrp
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    note: sets a symlink's own group (os.Lchown, go.yaml L931)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: lchgrp(...)
+  - pattern: \lchgrp(...)
+- id: poi-php-config-permission--standard-lchown
+  message: 'config/permission: standard.lchown'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: standard.lchown
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    note: sets a symlink's own owner (os.Lchown, go.yaml L931; os.lchown, python.yaml L1500)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: lchown(...)
+  - pattern: \lchown(...)
+- id: poi-php-config-header--standard-set__time__limit
+  message: 'config/header: standard.set_time_limit'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: header
+    api: standard.set_time_limit
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'sets the script''s execution time limit, 0 for none: a server limit (net/http.TimeoutHandler,
+      go.yaml L797; http.Server.setTimeout, javascript.yaml L683; judgement call 12)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: set_time_limit(...)
+  - pattern: \set_time_limit(...)
+- id: poi-php-config-cookie--standard-setcookie
+  message: 'config/cookie: standard.setcookie'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: standard.setcookie
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    note: 'sends a Set-Cookie header with the name, the url-encoded value and the attributes, positional
+      or (7.3+) an options array: an absent secure, httponly or samesite is as interesting as a present
+      one (net/http.SetCookie, go.yaml L796; express.Response.cookie, javascript-ext-express.yaml L129)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: setcookie(...)
+  - pattern: \setcookie(...)
+- id: poi-php-config-cookie--standard-setrawcookie
+  message: 'config/cookie: standard.setrawcookie'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: cookie
+    api: standard.setrawcookie
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    note: 'sends a Set-Cookie header with the name, the value as given, not url-encoded and the attributes,
+      positional or (7.3+) an options array: an absent secure, httponly or samesite is as interesting
+      as a present one (net/http.SetCookie, go.yaml L796; express.Response.cookie, javascript-ext-express.yaml
+      L129)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: setrawcookie(...)
+  - pattern: \setrawcookie(...)
+- id: poi-php-config-tls--standard-stream__context__create
+  message: 'config/tls: standard.stream_context_create'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: standard.stream_context_create
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: a context from the option array given, whose ssl options (verify_peer, verify_peer_name, allow_self_signed,
+      cafile, peer_name, crypto_method, …) are the TLS settings of every stream opened with it; its http,
+      ftp and socket options are other settings, and an array's keys get no point of their own (https.Agent,
+      javascript.yaml L765; ssl.create_default_context, python.yaml L2019; judgement call 8)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: stream_context_create(...)
+  - pattern: \stream_context_create(...)
+- id: poi-php-config-tls--standard-stream__context__get__default
+  message: 'config/tls: standard.stream_context_get_default'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: standard.stream_context_get_default
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: returns the default context, first setting the option array given, ssl options included, on
+      it; every call is a point, with options or none (https.globalAgent, javascript.yaml L790; judgement
+      call 8)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: stream_context_get_default(...)
+  - pattern: \stream_context_get_default(...)
+- id: poi-php-config-tls--standard-stream__context__set__default
+  message: 'config/tls: standard.stream_context_set_default'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: standard.stream_context_set_default
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: 'sets the option array given, ssl options included, on the default context streams without one
+      use: stream_socket_client took verify_peer off from it, fsockopen did not (files-11/tls-probe.out
+      (2)) (https.globalAgent, javascript.yaml L790; judgement call 8)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: stream_context_set_default(...)
+  - pattern: \stream_context_set_default(...)
+- id: poi-php-config-tls--standard-stream__context__set__option
+  message: 'config/tls: standard.stream_context_set_option'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: standard.stream_context_set_option
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    note: 'sets an option, ssl ones included, on a context or stream. args [1] is the wrapper name (ssl,
+      http) in the four-argument form (context, wrapper, option, value) and the options array in the two-argument
+      form: the option and its value are not in args (ssl.SSLContext.verify_mode, python.yaml L1999; judgement
+      call 8)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: stream_context_set_option(...)
+  - pattern: \stream_context_set_option(...)
+- id: poi-php-config-tls--standard-stream__context__set__options
+  message: 'config/tls: standard.stream_context_set_options'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: standard.stream_context_set_options
+    pkg: standard
+    symbol_kind: function
+    since: php8.3
+    args:
+    - 1
+    note: sets the option array given, ssl options included, on a context (8.3) (https.Agent, javascript.yaml
+      L765; judgement call 8)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: stream_context_set_options(...)
+  - pattern: \stream_context_set_options(...)
+- id: poi-php-config-tls--standard-stream__context__set__params
+  message: 'config/tls: standard.stream_context_set_params'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: standard.stream_context_set_params
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    note: 'sets a context''s parameters: its notification callback and, under the options key, its options,
+      ssl ones included (judgement call 8)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: stream_context_set_params(...)
+  - pattern: \stream_context_set_params(...)
+- id: poi-php-config-tls--standard-stream__socket__enable__crypto
+  message: 'config/tls: standard.stream_socket_enable_crypto'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: standard.stream_socket_enable_crypto
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    - 2
+    note: turns TLS on or off on a connected stream, with the crypto method given (TLS versions); the
+      peer check comes from the stream's context (smtplib.SMTP.starttls, python.yaml L1891; net/smtp.Client.StartTLS,
+      go.yaml L873)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: stream_socket_enable_crypto(...)
+  - pattern: \stream_socket_enable_crypto(...)
+- id: poi-php-config-permission--standard-umask
+  message: 'config/permission: standard.umask'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: standard.umask
+    pkg: standard
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 0
+    note: sets the mask every later file and directory is created under (syscall.Umask, go.yaml L1186;
+      os.umask, python.yaml L1553)
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: umask(...)
+  - pattern: \umask(...)
+- id: poi-php-config-tls--stream-ssl_c_s_s
+  message: 'config/tls: stream.ssl://'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: stream.ssl://
+    pkg: stream
+    symbol_kind: stream
+    since: php7.4
+    note: 'a literal ssl:// address at a path= argument (fsockopen, stream_socket_client, stream_socket_server):
+      TLS on the socket, with the versions the crypto_method context option allows (ssl.SSLContext.wrap_socket,
+      python.yaml L2001; judgement call 1)'
+    map: maps/php.yaml
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern: $F("$S", ...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:bzopen|chgrp|chmod|chown|copy|dir|exif_imagetype|exif_read_data|exif_thumbnail|file|file_exists|file_get_contents|file_put_contents|fileatime|filectime|filegroup|fileinode|filemtime|fileowner|fileperms|filesize|filetype|fopen|fsockopen|get_headers|get_meta_tags|getimagesize|gzfile|gzopen|highlight_file|is_dir|is_executable|is_file|is_link|is_readable|is_writable|is_writeable|lstat|md5_file|mkdir|opendir|parse_ini_file|pfsockopen|php_strip_whitespace|readfile|readgzfile|rename|rmdir|scandir|sha1_file|show_source|simplexml_load_file|stat|stream_socket_client|stream_socket_server|touch|unlink|xmlwriter_open_uri)$
+    - patterns:
+      - pattern: $F($A0, "$S", ...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:copy|finfo_file|hash_file|hash_hmac_file|hash_update_file|rename)$
+    - patterns:
+      - pattern-either:
+        - pattern: $X->$M("$S", ...)
+        - pattern: $K::$M("$S", ...)
+      - metavariable-regex:
+          metavariable: $M
+          regex: (?i)^(?:createFromFile|file|load|loadHTMLFile|open|openUri)$
+    - patterns:
+      - pattern: new $K("$S", ...)
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|RecursiveDirectoryIterator|SplFileObject)$
+    - pattern: include "$S"
+    - pattern: include_once "$S"
+    - pattern: require "$S"
+    - pattern: require_once "$S"
+    - patterns:
+      - pattern: '$F(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:bzopen|chgrp|chmod|chown|copy|dir|exif_imagetype|exif_read_data|exif_thumbnail|file|file_exists|file_get_contents|file_put_contents|fileatime|filectime|filegroup|fileinode|filemtime|fileowner|fileperms|filesize|filetype|finfo_file|fopen|fsockopen|get_headers|get_meta_tags|getimagesize|gzfile|gzopen|hash_file|hash_hmac_file|hash_update_file|highlight_file|is_dir|is_executable|is_file|is_link|is_readable|is_writable|is_writeable|lstat|md5_file|mkdir|opendir|parse_ini_file|pfsockopen|php_strip_whitespace|readfile|readgzfile|rename|rmdir|scandir|sha1_file|show_source|simplexml_load_file|stat|stream_socket_client|stream_socket_server|touch|unlink|xmlwriter_open_uri)$
+    - patterns:
+      - pattern-either:
+        - pattern: '$X->$M(..., $N: "$S", ...)'
+        - pattern: '$K::$M(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $M
+          regex: (?i)^(?:createFromFile|file|load|loadHTMLFile|open|openUri)$
+    - patterns:
+      - pattern: 'new $K(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|RecursiveDirectoryIterator|SplFileObject)$
+  - metavariable-regex:
+      metavariable: $S
+      regex: (?i)^ssl://
+- id: poi-php-config-tls--stream-sslv3_c_s_s
+  message: 'config/tls: stream.sslv3://'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: stream.sslv3://
+    pkg: stream
+    symbol_kind: stream
+    since: php7.4
+    note: 'a literal sslv3:// address: SSL 3.0 only, a broken protocol; the transport is registered on
+      8.5.12 (files-11/net-probe.out (1)) (ssl.SSLContext.minimum_version, python.yaml L1984; judgement
+      call 1)'
+    map: maps/php.yaml
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern: $F("$S", ...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:bzopen|chgrp|chmod|chown|copy|dir|exif_imagetype|exif_read_data|exif_thumbnail|file|file_exists|file_get_contents|file_put_contents|fileatime|filectime|filegroup|fileinode|filemtime|fileowner|fileperms|filesize|filetype|fopen|fsockopen|get_headers|get_meta_tags|getimagesize|gzfile|gzopen|highlight_file|is_dir|is_executable|is_file|is_link|is_readable|is_writable|is_writeable|lstat|md5_file|mkdir|opendir|parse_ini_file|pfsockopen|php_strip_whitespace|readfile|readgzfile|rename|rmdir|scandir|sha1_file|show_source|simplexml_load_file|stat|stream_socket_client|stream_socket_server|touch|unlink|xmlwriter_open_uri)$
+    - patterns:
+      - pattern: $F($A0, "$S", ...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:copy|finfo_file|hash_file|hash_hmac_file|hash_update_file|rename)$
+    - patterns:
+      - pattern-either:
+        - pattern: $X->$M("$S", ...)
+        - pattern: $K::$M("$S", ...)
+      - metavariable-regex:
+          metavariable: $M
+          regex: (?i)^(?:createFromFile|file|load|loadHTMLFile|open|openUri)$
+    - patterns:
+      - pattern: new $K("$S", ...)
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|RecursiveDirectoryIterator|SplFileObject)$
+    - pattern: include "$S"
+    - pattern: include_once "$S"
+    - pattern: require "$S"
+    - pattern: require_once "$S"
+    - patterns:
+      - pattern: '$F(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:bzopen|chgrp|chmod|chown|copy|dir|exif_imagetype|exif_read_data|exif_thumbnail|file|file_exists|file_get_contents|file_put_contents|fileatime|filectime|filegroup|fileinode|filemtime|fileowner|fileperms|filesize|filetype|finfo_file|fopen|fsockopen|get_headers|get_meta_tags|getimagesize|gzfile|gzopen|hash_file|hash_hmac_file|hash_update_file|highlight_file|is_dir|is_executable|is_file|is_link|is_readable|is_writable|is_writeable|lstat|md5_file|mkdir|opendir|parse_ini_file|pfsockopen|php_strip_whitespace|readfile|readgzfile|rename|rmdir|scandir|sha1_file|show_source|simplexml_load_file|stat|stream_socket_client|stream_socket_server|touch|unlink|xmlwriter_open_uri)$
+    - patterns:
+      - pattern-either:
+        - pattern: '$X->$M(..., $N: "$S", ...)'
+        - pattern: '$K::$M(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $M
+          regex: (?i)^(?:createFromFile|file|load|loadHTMLFile|open|openUri)$
+    - patterns:
+      - pattern: 'new $K(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|RecursiveDirectoryIterator|SplFileObject)$
+  - metavariable-regex:
+      metavariable: $S
+      regex: (?i)^sslv3://
+- id: poi-php-config-tls--stream-tls_c_s_s
+  message: 'config/tls: stream.tls://'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: stream.tls://
+    pkg: stream
+    symbol_kind: stream
+    since: php7.4
+    note: 'a literal tls:// address at a path= argument: TLS on the socket (ssl.SSLContext.wrap_socket,
+      python.yaml L2001; judgement call 1)'
+    map: maps/php.yaml
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern: $F("$S", ...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:bzopen|chgrp|chmod|chown|copy|dir|exif_imagetype|exif_read_data|exif_thumbnail|file|file_exists|file_get_contents|file_put_contents|fileatime|filectime|filegroup|fileinode|filemtime|fileowner|fileperms|filesize|filetype|fopen|fsockopen|get_headers|get_meta_tags|getimagesize|gzfile|gzopen|highlight_file|is_dir|is_executable|is_file|is_link|is_readable|is_writable|is_writeable|lstat|md5_file|mkdir|opendir|parse_ini_file|pfsockopen|php_strip_whitespace|readfile|readgzfile|rename|rmdir|scandir|sha1_file|show_source|simplexml_load_file|stat|stream_socket_client|stream_socket_server|touch|unlink|xmlwriter_open_uri)$
+    - patterns:
+      - pattern: $F($A0, "$S", ...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:copy|finfo_file|hash_file|hash_hmac_file|hash_update_file|rename)$
+    - patterns:
+      - pattern-either:
+        - pattern: $X->$M("$S", ...)
+        - pattern: $K::$M("$S", ...)
+      - metavariable-regex:
+          metavariable: $M
+          regex: (?i)^(?:createFromFile|file|load|loadHTMLFile|open|openUri)$
+    - patterns:
+      - pattern: new $K("$S", ...)
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|RecursiveDirectoryIterator|SplFileObject)$
+    - pattern: include "$S"
+    - pattern: include_once "$S"
+    - pattern: require "$S"
+    - pattern: require_once "$S"
+    - patterns:
+      - pattern: '$F(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:bzopen|chgrp|chmod|chown|copy|dir|exif_imagetype|exif_read_data|exif_thumbnail|file|file_exists|file_get_contents|file_put_contents|fileatime|filectime|filegroup|fileinode|filemtime|fileowner|fileperms|filesize|filetype|finfo_file|fopen|fsockopen|get_headers|get_meta_tags|getimagesize|gzfile|gzopen|hash_file|hash_hmac_file|hash_update_file|highlight_file|is_dir|is_executable|is_file|is_link|is_readable|is_writable|is_writeable|lstat|md5_file|mkdir|opendir|parse_ini_file|pfsockopen|php_strip_whitespace|readfile|readgzfile|rename|rmdir|scandir|sha1_file|show_source|simplexml_load_file|stat|stream_socket_client|stream_socket_server|touch|unlink|xmlwriter_open_uri)$
+    - patterns:
+      - pattern-either:
+        - pattern: '$X->$M(..., $N: "$S", ...)'
+        - pattern: '$K::$M(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $M
+          regex: (?i)^(?:createFromFile|file|load|loadHTMLFile|open|openUri)$
+    - patterns:
+      - pattern: 'new $K(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|RecursiveDirectoryIterator|SplFileObject)$
+  - metavariable-regex:
+      metavariable: $S
+      regex: (?i)^tls://
+- id: poi-php-config-tls--stream-tlsv1-0_c_s_s
+  message: 'config/tls: stream.tlsv1.0://'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: stream.tlsv1.0://
+    pkg: stream
+    symbol_kind: stream
+    since: php7.4
+    note: 'a literal tlsv1.0:// address: TLS 1.0 only, a deprecated version (ssl.SSLContext.minimum_version,
+      python.yaml L1984; judgement call 1)'
+    map: maps/php.yaml
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern: $F("$S", ...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:bzopen|chgrp|chmod|chown|copy|dir|exif_imagetype|exif_read_data|exif_thumbnail|file|file_exists|file_get_contents|file_put_contents|fileatime|filectime|filegroup|fileinode|filemtime|fileowner|fileperms|filesize|filetype|fopen|fsockopen|get_headers|get_meta_tags|getimagesize|gzfile|gzopen|highlight_file|is_dir|is_executable|is_file|is_link|is_readable|is_writable|is_writeable|lstat|md5_file|mkdir|opendir|parse_ini_file|pfsockopen|php_strip_whitespace|readfile|readgzfile|rename|rmdir|scandir|sha1_file|show_source|simplexml_load_file|stat|stream_socket_client|stream_socket_server|touch|unlink|xmlwriter_open_uri)$
+    - patterns:
+      - pattern: $F($A0, "$S", ...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:copy|finfo_file|hash_file|hash_hmac_file|hash_update_file|rename)$
+    - patterns:
+      - pattern-either:
+        - pattern: $X->$M("$S", ...)
+        - pattern: $K::$M("$S", ...)
+      - metavariable-regex:
+          metavariable: $M
+          regex: (?i)^(?:createFromFile|file|load|loadHTMLFile|open|openUri)$
+    - patterns:
+      - pattern: new $K("$S", ...)
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|RecursiveDirectoryIterator|SplFileObject)$
+    - pattern: include "$S"
+    - pattern: include_once "$S"
+    - pattern: require "$S"
+    - pattern: require_once "$S"
+    - patterns:
+      - pattern: '$F(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:bzopen|chgrp|chmod|chown|copy|dir|exif_imagetype|exif_read_data|exif_thumbnail|file|file_exists|file_get_contents|file_put_contents|fileatime|filectime|filegroup|fileinode|filemtime|fileowner|fileperms|filesize|filetype|finfo_file|fopen|fsockopen|get_headers|get_meta_tags|getimagesize|gzfile|gzopen|hash_file|hash_hmac_file|hash_update_file|highlight_file|is_dir|is_executable|is_file|is_link|is_readable|is_writable|is_writeable|lstat|md5_file|mkdir|opendir|parse_ini_file|pfsockopen|php_strip_whitespace|readfile|readgzfile|rename|rmdir|scandir|sha1_file|show_source|simplexml_load_file|stat|stream_socket_client|stream_socket_server|touch|unlink|xmlwriter_open_uri)$
+    - patterns:
+      - pattern-either:
+        - pattern: '$X->$M(..., $N: "$S", ...)'
+        - pattern: '$K::$M(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $M
+          regex: (?i)^(?:createFromFile|file|load|loadHTMLFile|open|openUri)$
+    - patterns:
+      - pattern: 'new $K(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|RecursiveDirectoryIterator|SplFileObject)$
+  - metavariable-regex:
+      metavariable: $S
+      regex: (?i)^tlsv1\.0://
+- id: poi-php-config-tls--stream-tlsv1-1_c_s_s
+  message: 'config/tls: stream.tlsv1.1://'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: stream.tlsv1.1://
+    pkg: stream
+    symbol_kind: stream
+    since: php7.4
+    note: 'a literal tlsv1.1:// address: TLS 1.1 only, a deprecated version (ssl.SSLContext.minimum_version,
+      python.yaml L1984; judgement call 1)'
+    map: maps/php.yaml
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern: $F("$S", ...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:bzopen|chgrp|chmod|chown|copy|dir|exif_imagetype|exif_read_data|exif_thumbnail|file|file_exists|file_get_contents|file_put_contents|fileatime|filectime|filegroup|fileinode|filemtime|fileowner|fileperms|filesize|filetype|fopen|fsockopen|get_headers|get_meta_tags|getimagesize|gzfile|gzopen|highlight_file|is_dir|is_executable|is_file|is_link|is_readable|is_writable|is_writeable|lstat|md5_file|mkdir|opendir|parse_ini_file|pfsockopen|php_strip_whitespace|readfile|readgzfile|rename|rmdir|scandir|sha1_file|show_source|simplexml_load_file|stat|stream_socket_client|stream_socket_server|touch|unlink|xmlwriter_open_uri)$
+    - patterns:
+      - pattern: $F($A0, "$S", ...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:copy|finfo_file|hash_file|hash_hmac_file|hash_update_file|rename)$
+    - patterns:
+      - pattern-either:
+        - pattern: $X->$M("$S", ...)
+        - pattern: $K::$M("$S", ...)
+      - metavariable-regex:
+          metavariable: $M
+          regex: (?i)^(?:createFromFile|file|load|loadHTMLFile|open|openUri)$
+    - patterns:
+      - pattern: new $K("$S", ...)
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|RecursiveDirectoryIterator|SplFileObject)$
+    - pattern: include "$S"
+    - pattern: include_once "$S"
+    - pattern: require "$S"
+    - pattern: require_once "$S"
+    - patterns:
+      - pattern: '$F(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:bzopen|chgrp|chmod|chown|copy|dir|exif_imagetype|exif_read_data|exif_thumbnail|file|file_exists|file_get_contents|file_put_contents|fileatime|filectime|filegroup|fileinode|filemtime|fileowner|fileperms|filesize|filetype|finfo_file|fopen|fsockopen|get_headers|get_meta_tags|getimagesize|gzfile|gzopen|hash_file|hash_hmac_file|hash_update_file|highlight_file|is_dir|is_executable|is_file|is_link|is_readable|is_writable|is_writeable|lstat|md5_file|mkdir|opendir|parse_ini_file|pfsockopen|php_strip_whitespace|readfile|readgzfile|rename|rmdir|scandir|sha1_file|show_source|simplexml_load_file|stat|stream_socket_client|stream_socket_server|touch|unlink|xmlwriter_open_uri)$
+    - patterns:
+      - pattern-either:
+        - pattern: '$X->$M(..., $N: "$S", ...)'
+        - pattern: '$K::$M(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $M
+          regex: (?i)^(?:createFromFile|file|load|loadHTMLFile|open|openUri)$
+    - patterns:
+      - pattern: 'new $K(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|RecursiveDirectoryIterator|SplFileObject)$
+  - metavariable-regex:
+      metavariable: $S
+      regex: (?i)^tlsv1\.1://
+- id: poi-php-config-tls--stream-tlsv1-2_c_s_s
+  message: 'config/tls: stream.tlsv1.2://'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: stream.tlsv1.2://
+    pkg: stream
+    symbol_kind: stream
+    since: php7.4
+    note: 'a literal tlsv1.2:// address: TLS 1.2 only (ssl.SSLContext.minimum_version, python.yaml L1984;
+      judgement call 1)'
+    map: maps/php.yaml
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern: $F("$S", ...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:bzopen|chgrp|chmod|chown|copy|dir|exif_imagetype|exif_read_data|exif_thumbnail|file|file_exists|file_get_contents|file_put_contents|fileatime|filectime|filegroup|fileinode|filemtime|fileowner|fileperms|filesize|filetype|fopen|fsockopen|get_headers|get_meta_tags|getimagesize|gzfile|gzopen|highlight_file|is_dir|is_executable|is_file|is_link|is_readable|is_writable|is_writeable|lstat|md5_file|mkdir|opendir|parse_ini_file|pfsockopen|php_strip_whitespace|readfile|readgzfile|rename|rmdir|scandir|sha1_file|show_source|simplexml_load_file|stat|stream_socket_client|stream_socket_server|touch|unlink|xmlwriter_open_uri)$
+    - patterns:
+      - pattern: $F($A0, "$S", ...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:copy|finfo_file|hash_file|hash_hmac_file|hash_update_file|rename)$
+    - patterns:
+      - pattern-either:
+        - pattern: $X->$M("$S", ...)
+        - pattern: $K::$M("$S", ...)
+      - metavariable-regex:
+          metavariable: $M
+          regex: (?i)^(?:createFromFile|file|load|loadHTMLFile|open|openUri)$
+    - patterns:
+      - pattern: new $K("$S", ...)
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|RecursiveDirectoryIterator|SplFileObject)$
+    - pattern: include "$S"
+    - pattern: include_once "$S"
+    - pattern: require "$S"
+    - pattern: require_once "$S"
+    - patterns:
+      - pattern: '$F(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:bzopen|chgrp|chmod|chown|copy|dir|exif_imagetype|exif_read_data|exif_thumbnail|file|file_exists|file_get_contents|file_put_contents|fileatime|filectime|filegroup|fileinode|filemtime|fileowner|fileperms|filesize|filetype|finfo_file|fopen|fsockopen|get_headers|get_meta_tags|getimagesize|gzfile|gzopen|hash_file|hash_hmac_file|hash_update_file|highlight_file|is_dir|is_executable|is_file|is_link|is_readable|is_writable|is_writeable|lstat|md5_file|mkdir|opendir|parse_ini_file|pfsockopen|php_strip_whitespace|readfile|readgzfile|rename|rmdir|scandir|sha1_file|show_source|simplexml_load_file|stat|stream_socket_client|stream_socket_server|touch|unlink|xmlwriter_open_uri)$
+    - patterns:
+      - pattern-either:
+        - pattern: '$X->$M(..., $N: "$S", ...)'
+        - pattern: '$K::$M(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $M
+          regex: (?i)^(?:createFromFile|file|load|loadHTMLFile|open|openUri)$
+    - patterns:
+      - pattern: 'new $K(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|RecursiveDirectoryIterator|SplFileObject)$
+  - metavariable-regex:
+      metavariable: $S
+      regex: (?i)^tlsv1\.2://
+- id: poi-php-config-tls--stream-tlsv1-3_c_s_s
+  message: 'config/tls: stream.tlsv1.3://'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: tls
+    api: stream.tlsv1.3://
+    pkg: stream
+    symbol_kind: stream
+    since: php7.4
+    note: 'a literal tlsv1.3:// address: TLS 1.3 only (ssl.SSLContext.minimum_version, python.yaml L1984;
+      judgement call 1)'
+    map: maps/php.yaml
+  patterns:
+  - pattern-either:
+    - patterns:
+      - pattern: $F("$S", ...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:bzopen|chgrp|chmod|chown|copy|dir|exif_imagetype|exif_read_data|exif_thumbnail|file|file_exists|file_get_contents|file_put_contents|fileatime|filectime|filegroup|fileinode|filemtime|fileowner|fileperms|filesize|filetype|fopen|fsockopen|get_headers|get_meta_tags|getimagesize|gzfile|gzopen|highlight_file|is_dir|is_executable|is_file|is_link|is_readable|is_writable|is_writeable|lstat|md5_file|mkdir|opendir|parse_ini_file|pfsockopen|php_strip_whitespace|readfile|readgzfile|rename|rmdir|scandir|sha1_file|show_source|simplexml_load_file|stat|stream_socket_client|stream_socket_server|touch|unlink|xmlwriter_open_uri)$
+    - patterns:
+      - pattern: $F($A0, "$S", ...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:copy|finfo_file|hash_file|hash_hmac_file|hash_update_file|rename)$
+    - patterns:
+      - pattern-either:
+        - pattern: $X->$M("$S", ...)
+        - pattern: $K::$M("$S", ...)
+      - metavariable-regex:
+          metavariable: $M
+          regex: (?i)^(?:createFromFile|file|load|loadHTMLFile|open|openUri)$
+    - patterns:
+      - pattern: new $K("$S", ...)
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|RecursiveDirectoryIterator|SplFileObject)$
+    - pattern: include "$S"
+    - pattern: include_once "$S"
+    - pattern: require "$S"
+    - pattern: require_once "$S"
+    - patterns:
+      - pattern: '$F(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $F
+          regex: (?i)^\\?(?:bzopen|chgrp|chmod|chown|copy|dir|exif_imagetype|exif_read_data|exif_thumbnail|file|file_exists|file_get_contents|file_put_contents|fileatime|filectime|filegroup|fileinode|filemtime|fileowner|fileperms|filesize|filetype|finfo_file|fopen|fsockopen|get_headers|get_meta_tags|getimagesize|gzfile|gzopen|hash_file|hash_hmac_file|hash_update_file|highlight_file|is_dir|is_executable|is_file|is_link|is_readable|is_writable|is_writeable|lstat|md5_file|mkdir|opendir|parse_ini_file|pfsockopen|php_strip_whitespace|readfile|readgzfile|rename|rmdir|scandir|sha1_file|show_source|simplexml_load_file|stat|stream_socket_client|stream_socket_server|touch|unlink|xmlwriter_open_uri)$
+    - patterns:
+      - pattern-either:
+        - pattern: '$X->$M(..., $N: "$S", ...)'
+        - pattern: '$K::$M(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $M
+          regex: (?i)^(?:createFromFile|file|load|loadHTMLFile|open|openUri)$
+    - patterns:
+      - pattern: 'new $K(..., $N: "$S", ...)'
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i)^\\?(?:DirectoryIterator|FilesystemIterator|GlobIterator|Phar|PharData|RecursiveDirectoryIterator|SplFileObject)$
+  - metavariable-regex:
+      metavariable: $S
+      regex: (?i)^tlsv1\.3://
+- id: poi-php-config-permission--sysvmsg-msg__get__queue
+  message: 'config/permission: sysvmsg.msg_get_queue'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: sysvmsg.msg_get_queue
+    pkg: sysvmsg
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    note: 'creates (or attaches) a System V IPC object for an integer key with the permission bits given,
+      0666 by default for shm_attach, msg_get_queue and sem_get: who else on the host may read and write
+      it (judgement call 18; multiprocessing.shared_memory.SharedMemory, python.yaml L1399, is labelled
+      file-write, a named /dev/shm object)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: msg_get_queue(...)
+  - pattern: \msg_get_queue(...)
+- id: poi-php-config-permission--sysvmsg-msg__set__queue
+  message: 'config/permission: sysvmsg.msg_set_queue'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: sysvmsg.msg_set_queue
+    pkg: sysvmsg
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 1
+    note: 'sets a message queue''s owner, mode and size limit (msg_perm.uid, gid, mode; msg_qbytes): who
+      may read and write it (judgement call 18)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: msg_set_queue(...)
+  - pattern: \msg_set_queue(...)
+- id: poi-php-config-permission--sysvsem-sem__get
+  message: 'config/permission: sysvsem.sem_get'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: sysvsem.sem_get
+    pkg: sysvsem
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 2
+    note: 'creates (or attaches) a System V IPC object for an integer key with the permission bits given,
+      0666 by default for shm_attach, msg_get_queue and sem_get: who else on the host may read and write
+      it (judgement call 18; multiprocessing.shared_memory.SharedMemory, python.yaml L1399, is labelled
+      file-write, a named /dev/shm object)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: sem_get(...)
+  - pattern: \sem_get(...)
+- id: poi-php-config-permission--sysvshm-shm__attach
+  message: 'config/permission: sysvshm.shm_attach'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: sysvshm.shm_attach
+    pkg: sysvshm
+    symbol_kind: function
+    since: php7.4
+    args:
+    - 2
+    note: 'creates (or attaches) a System V IPC object for an integer key with the permission bits given,
+      0666 by default for shm_attach, msg_get_queue and sem_get: who else on the host may read and write
+      it (judgement call 18; multiprocessing.shared_memory.SharedMemory, python.yaml L1399, is labelled
+      file-write, a named /dev/shm object)'
+    map: maps/php.yaml
+  pattern-either:
+  - pattern: shm_attach(...)
+  - pattern: \shm_attach(...)
+- id: poi-php-config-permission--xsl-XSLTProcessor-setSecurityPrefs
+  message: 'config/permission: xsl.XSLTProcessor.setSecurityPrefs'
+  languages:
+  - php
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: config
+    facet: permission
+    api: xsl.XSLTProcessor.setSecurityPrefs
+    pkg: xsl
+    symbol_kind: method
+    since: php7.4
+    args:
+    - 0
+    note: 'sets what a stylesheet may do as the transform runs: by default exsl:document''s file write
+      is refused and document()''s read allowed; XSL_SECPREF_NONE lets the stylesheet write files (files-14/xpath-xslt-probe.out
+      (9)) (java.io.ObjectInputStream.setObjectInputFilter, java.yaml L286; judgement call 6)'
+    map: maps/php.yaml
+  pattern-either:
+  - patterns:
+    - pattern: $X->setSecurityPrefs(...)
+    - metavariable-type:
+        metavariable: $X
+        types:
+        - XSLTProcessor
+        - \XSLTProcessor
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... XSLTProcessor $P; ... }
+      - pattern-inside: trait $C { ... XSLTProcessor $P; ... }
+    - pattern: $this->$Q->setSecurityPrefs(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... $T $P; ... }
+      - pattern-inside: trait $C { ... $T $P; ... }
+      - pattern-inside: class $C { ... private $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public $T $P = $I0; ... }
+      - pattern-inside: class $C { ... var $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... var $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:XSLTProcessor)(?:\s*\|\s*null)?$
+    - pattern: $this->$Q->setSecurityPrefs(...)
+    - metavariable-comparison:
+        comparison: str($P) == f"${$Q}"
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static XSLTProcessor $P; ... }
+      - pattern-inside: trait $C { ... static XSLTProcessor $P; ... }
+    - pattern-either:
+      - pattern: self::$P->setSecurityPrefs(...)
+      - pattern: static::$P->setSecurityPrefs(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $C { ... static $T $P; ... }
+      - pattern-inside: trait $C { ... static $T $P; ... }
+      - pattern-inside: class $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... private static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... protected static $T $P = $I0; ... }
+      - pattern-inside: class $C { ... public static $T $P = $I0; ... }
+      - pattern-inside: trait $C { ... public static $T $P = $I0; ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\?(?:XSLTProcessor)(?:\s*\|\s*null)?$
+    - pattern-either:
+      - pattern: self::$P->setSecurityPrefs(...)
+      - pattern: static::$P->setSecurityPrefs(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: function $F(..., $T $X, ...) { ... }
+      - pattern-inside: function (..., $T $X, ...) { ... }
+      - pattern-inside: fn(..., $T $X, ...) => $B
+      - pattern-inside: function $F(..., $T &$X, ...) { ... }
+      - pattern-inside: function (..., $T &$X, ...) { ... }
+      - pattern-inside: fn(..., $T &$X, ...) => $B
+    - pattern: $X->setSecurityPrefs(...)
+    - metavariable-regex:
+        metavariable: $T
+        regex: (?i)^(?:\?|null\s*\|\s*)?\\(?:XSLTProcessor)(?:\s*\|\s*null)?$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch (XSLTProcessor $E) { ... }
+      - pattern-inside: try { ... } catch (XSLTProcessor $E) { ... } finally { ... }
+    - pattern: $E->setSecurityPrefs(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: try { ... } catch ($K $E) { ... }
+      - pattern-inside: try { ... } catch ($K $E) { ... } finally { ... }
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?is)^(?:.*\|)?\s*\\?(?:XSLTProcessor)\s*(?:\|.*)?$
+    - pattern: $E->setSecurityPrefs(...)
+  - patterns:
+    - pattern-either:
+      - pattern: (new XSLTProcessor(...))->setSecurityPrefs(...)
+  - patterns:
+    - pattern: (new $K(...))->setSecurityPrefs(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:XSLTProcessor)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |-
+          $S = new XSLTProcessor(...);
+          ...
+    - pattern: $S->setSecurityPrefs(...)
+  - patterns:
+    - pattern-inside: |-
+        $S = new $K(...);
+        ...
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:XSLTProcessor)$
+    - pattern: $S->setSecurityPrefs(...)
+  - patterns:
+    - pattern-either:
+      - pattern: XSLTProcessor::setSecurityPrefs(...)
+  - patterns:
+    - pattern: $K::setSecurityPrefs(...)
+    - metavariable-regex:
+        metavariable: $K
+        regex: (?i)^\\(?:XSLTProcessor)$
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends XSLTProcessor { ... }
+      - pattern-inside: |-
+          class $A extends XSLTProcessor { ... }
+          ...
+          class $K extends $A { ... }
+    - pattern: parent::setSecurityPrefs(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: class $K extends $C { ... }
+      - pattern-inside: |-
+          class $A extends $C { ... }
+          ...
+          class $K extends $A { ... }
+    - metavariable-regex:
+        metavariable: $C
+        regex: (?i)^\\(?:XSLTProcessor)$
+    - pattern: parent::setSecurityPrefs(...)

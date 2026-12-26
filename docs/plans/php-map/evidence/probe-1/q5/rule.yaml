@@ -1,0 +1,57 @@
+rules:
+- id: lit-input
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: file_get_contents("php://input")
+- id: lit-input-sq
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: file_get_contents('php://input')
+- id: fopen-lit
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: fopen('php://input', ...)
+- id: regex-input
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $F("$S", ...)
+  - metavariable-regex:
+      metavariable: $S
+      regex: ^php://input$
+- id: regex-phar
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: '"$S"'
+  - metavariable-regex:
+      metavariable: $S
+      regex: ^phar://
+- id: string-any
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $S
+  - metavariable-regex:
+      metavariable: $S
+      regex: ^["']php://input["']$
+- id: concat-phar
+  languages: [php]
+  severity: INFO
+  message: x
+  pattern: "'phar://' . $X"
+- id: concat-deep
+  languages: [php]
+  severity: INFO
+  message: x
+  patterns:
+  - pattern: $F(<... "$S" ...>, ...)
+  - metavariable-regex:
+      metavariable: $S
+      regex: ^phar://

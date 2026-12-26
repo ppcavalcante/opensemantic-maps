@@ -1,0 +1,53 @@
+rules:
+# A: the probe-1 echo form, transplanted to print: metavariable-pattern + pattern-not '"..."'
+- id: print-mvp
+  languages: [php]
+  severity: INFO
+  options:
+    constant_propagation: false
+  message: x
+  patterns:
+  - pattern: print $X
+  - metavariable-pattern:
+      metavariable: $X
+      patterns:
+      - pattern-not: '"..."'
+# B: pattern-not directly
+- id: print-not
+  languages: [php]
+  severity: INFO
+  options:
+    constant_propagation: false
+  message: x
+  patterns:
+  - pattern: print $X
+  - pattern-not: print "..."
+# C: echo form of probe-1
+- id: echo-mvp
+  languages: [php]
+  severity: INFO
+  options:
+    constant_propagation: false
+  message: x
+  patterns:
+  - pattern: echo ..., $X, ...;
+  - metavariable-pattern:
+      metavariable: $X
+      patterns:
+      - pattern-not: '"..."'
+# D: bare print, no guard, for reference
+- id: print-bare
+  languages: [php]
+  severity: INFO
+  options:
+    constant_propagation: false
+  message: x
+  pattern: print $X
+# E: what does '"..."' match alone?
+- id: str-any
+  languages: [php]
+  severity: INFO
+  options:
+    constant_propagation: false
+  message: x
+  pattern: '"..."'
