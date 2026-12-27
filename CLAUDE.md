@@ -244,10 +244,14 @@ anchorable points on caddy versus 85 from the entire bug-oriented Go corpus.
 
 ## The engine is a dependency, not part of this repo
 
-`engine.yaml` pins Opengrep 1.30.0 at commit `43622ac0b`. The checkout lives at
-`../opengrep` (override with `$OPENGREP_BIN`). **Never edit it from here.**
-Building it is non-trivial; `docs/BUILD.md` has the procedure and the three
-gotchas that will otherwise cost you an hour.
+`engine.yaml` pins Opengrep 1.30.0 at commit
+`43622ac0bd991ed85b0de359f0b626241194c26f`. No published Opengrep release is that
+commit, so build it from source with `docs/BUILD.md`, which has the procedure
+and the gotchas that will otherwise cost you an hour.
+
+The tools use `$OPENGREP_BIN` first, then a sibling checkout at
+`../opengrep/bin/opengrep`, then an `opengrep` on `PATH` (with a `note:` on
+stderr). **Never edit the engine checkout from here.**
 
 Before moving the pin, run corpus regression. Upstream behaviour has been
 observed to change silently — see the duplicate-class-name bug in
@@ -318,6 +322,18 @@ D4 — `tools/curate.sh` was deliberately removed for this reason.
 Phases 1–9 done: 1–4 for Go, 5 for Python, 6 for Java, 7 for JavaScript/TypeScript,
 8 for its Express framework map, 9 for PHP (below).
 
+Released publicly on 2026-12-27 as OpenSemantic Maps, under Apache-2.0
+(`LICENSE`, `NOTICE`).
+- **Repository:** `github.com/ppcavalcante/opensemantic-maps`.
+- **Platform:** macOS arm64 only; Linux is a later release.
+- **Engine:** stock Opengrep 1.30.0, built from source at the pin
+  (`docs/BUILD.md`). The project ships no engine binary.
+- **Check:** a fresh clone of the first release commit passed `make check`.
+  It passed `make regress` with the scan limits raised (Known limits Java (l)),
+  and its summary equalled, line for line, the one measured on the development
+  checkout.
+- **Releases since:** they changed `README.md` only.
+
 Phases 1–4 done for Go (2026-09-22). `maps/go.yaml` classifies every one of
 the 10,303 stdlib symbols — 1,116 mapped, 9,187 excluded with reasons, 0
 unreviewed — into 1,135 rules. Ten framework maps (gorilla mux/websocket, jwt,
@@ -326,7 +342,9 @@ symbols, all reviewed. Measured against a go/types oracle on five corpora, map
 alone: caddy 93.9% recall / 100% precision, filebrowser 99.6% / 100%; with the
 per-project overlay (D21) the stdlib map reaches 97.5–100% on all five, the
 framework maps 97–100% except jwt on filebrowser (80%) (`docs/BASELINES.md`).
-Labelling precedent is D18 and D22. Remote: `origin`, the public repository `github.com/ppcavalcante/opensemantic-maps`.
+Labelling precedent is D18 and D22.
+
+Remote: the public repository `github.com/ppcavalcante/opensemantic-maps`.
 
 Phase 5 done for Python (2026-09-26, D24; plan and evidence in
 `docs/plans/python-map/`). The surface was widened on 2026-09-29
@@ -734,6 +752,16 @@ Java (Phase 6, D25). Each item's measurements are in the Limits sections of
   regress read 5- and 15-minute load averages of 12.12 and 13.25
   (java-map slice-20.md). A role that grows further needs the
   budget lowered again.
+  The release's fresh-clone run (2026-12-26) hit the limit:
+  - remoting's scan passed `SCAN_SECONDS` (1,800 s) twice, at load averages
+    of 13–17;
+  - with `SCAN_SECONDS=5400 SCAN_SECONDS_growthbook=5400`, `make regress`
+    passed in 5,438 s, with the same summary;
+  - on the same 20 of remoting's 187 files, two builds of the pin took 342 s
+    and 612 s at similar load. So the machine's load, not the engine,
+    explains the timeouts.
+
+  The README says how to raise the limit.
 
 JavaScript (Phase 7, D26). Each item's measurements are in the Limits sections
 of `docs/plans/js-map/evidence/slice-N.md`; slice-25.md lists every carried
