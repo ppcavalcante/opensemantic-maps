@@ -9,38 +9,125 @@ review; they assert no defect.**
 OpenSemantic Maps is independent of the Opengrep project. It uses Opengrep as
 its engine, and neither ships nor endorses an Opengrep build.
 
-When you land in an unfamiliar codebase and have to reason about its security,
-the first questions are structural:
+## What it is for
+
+When you review the security of an unfamiliar codebase, the first questions are
+about its structure:
 
 - Where does untrusted data enter?
-- Where does the program execute, write, query or send something?
+- Where does the program run, write, query or send something?
 - Where are the checks, and what do they guard?
 
-Bug-finding tools answer a different question: *"is this pattern a bug?"* They
-are incomplete in a way you cannot measure, because you never learn what they
-did not look at. This project builds the **map** instead of the verdict. For
-each language it enumerates the API surface and classifies every symbol. Every
-point found in a scanned codebase is then labelled with a role and anchored to
-its enclosing function. The output asserts no defect.
+OpenSemantic Maps gives you a list of **points** to start from. A point is a
+place where the code matches a rule for a mapped API, and it carries:
+
+- a **role**: `source`, `sink`, `sanitizer`, `guard`, and four more (see
+  [The vocabulary](#the-vocabulary));
+- a **facet** within that role, such as `http-request`, `process-exec` or `sql`;
+- the mapped API it matched, such as `os/exec.Command`. A rule matches a code
+  pattern, and a pattern can catch an unrelated API of the same name, so check
+  it against the code;
+- its enclosing function, when one is found.
+
+Points in the same function can be joined. A function that holds both an
+external source and a sink is a place worth reading; a sink with no sanitizer
+beside it is another. A join shows only that two points sit in the same
+function. It does not prove that a value flows from one to the other, or that
+a guard or sanitizer works. The labels assert no defect.
+
+Each map is complete in one sense: every symbol of its declared API surface is
+either labelled or excluded with a written reason, so it states exactly which
+APIs it covers. Finding every call to those APIs is a separate question. The
+recall measured on the pinned corpora ([Status](#status)) answers it for those
+corpora, and promises nothing for another codebase.
 
 ```text
 maps/<lang>.yaml ──build/generate.py──▶ rules/<lang>/poi-<role>.yaml ──opengrep──▶ labelled points
 (the artifact)                           (a build output)                           joined per function
 ```
 
-## Why a map and not a rule pack
+## An example: filebrowser
 
-A rule pack grows by accretion, so it cannot tell you what it covers. A map is
-an **enumeration**:
+`filebrowser` is one of the pinned regression corpora (`corpus.yaml`). On
+2026-12-26, at its pinned commit, a scan with the Go maps took 3.5 seconds of
+wall time on a shared Apple-silicon Mac. It reported 544 points in 141
+functions. The five largest groups, and the command-execution sinks:
 
-- every symbol of the language's API surface is either **mapped** (labelled)
-  or **excluded** with a written reason;
-- a coverage report distinguishes *excluded* (reviewed) from *unreviewed*
-  (nobody looked) and never merges the two into one percentage.
+| Points | Role / facet |
+|---:|---|
+| 118 | `source/http-request` |
+| 80 | `sink/log-write` |
+| 66 | `propagator/format` |
+| 41 | `entrypoint/http-handler` |
+| 38 | `config/header` |
+| 16 | `sink/process-exec` |
 
-That matters because the useful questions are intersections: `source ∩ sink`,
-`sink − sanitizer`, `entrypoint − guard`. An intersection is only as sound as
-the less complete of its two sides.
+The `source-sink` query narrows those to the 18 functions where an external
+source and a sink sit in the same function. One of them is filebrowser's
+command hook:
+
+```text
+auth/hook.go:87 RunCommand
+       90  sink       process-exec    os/exec.Command
+       91  sink       process-exec    os/exec.Cmd.Env
+       91  source     env             os.Environ
+       92  sink       process-exec    os/exec.Cmd.Env
+       93  sink       process-exec    os/exec.Cmd.Output
+```
+
+Each point is one JSON record. The enclosing function (`RunCommand`, line 87) is
+the key that queries join on:
+
+```json
+{"where": {"file": "auth/hook.go", "line": 90, "function": "RunCommand", "function_line": 87, "test": false},
+ "labels": {"role": "sink", "facet": "process-exec", "api": "os/exec.Command", "origin": "map"},
+ "code": "cmd := exec.Command(command[0], command[1:]...)"}
+```
+
+That record is trimmed to its main fields; `docs/TOOLING.md` lists them all.
+
+To reproduce it, after [Install](#install), run `tools/fetch-corpus.sh` to check
+the corpus out under `corpus/`, then run exactly these commands:
+
+```sh
+tools/scan.sh corpus/filebrowser rules/go rules/go-ext-*
+.venv/bin/python tools/feed.py scan-results/filebrowser.json --root corpus/filebrowser > scan-results/filebrowser.poi.jsonl
+.venv/bin/python tools/compose.py scan-results/filebrowser.poi.jsonl source-sink
+```
+
+## How the maps work
+
+- **A map is an enumeration of an API surface.** Every symbol of the declared
+  surface is either **mapped** (labelled) or **excluded** with a written
+  reason. Which calls the generated rules recognise is a separate question,
+  measured as recall (see [Status](#status)).
+- **Coverage keeps two numbers apart.** The coverage report counts *excluded*
+  (someone reviewed it) and *unreviewed* (nobody looked) separately, and never
+  merges them into one percentage.
+- **The useful questions are intersections:** `source ∩ sink`,
+  `sink − sanitizer`, `entrypoint − guard`. An intersection is only as sound as
+  the less complete of its two sides, which is why both sides must be
+  enumerated.
+- **The vocabulary is closed.** Labels only intersect if both sides come from
+  one fixed set.
+- **Pattern matching only.** The maps use Opengrep's pattern engine, which is
+  strong, and not its taint engine, which resolves 3 of 14 propagation
+  mechanisms (`docs/ENGINE-NOTES.md`).
+
+### The vocabulary
+
+Eight roles, each with a closed set of facets (`schema/roles.yaml`):
+
+| Role | Meaning | Facets |
+|---|---|---|
+| `source` | untrusted data enters | `http-request`, `cli-arg`, `env`, `file-read`, `network`, `ipc`, `database`, `deserialized` |
+| `sink` | an effect that is hard to undo | `process-exec`, `sql`, `file-write`, `file-read`, `net-outbound`, `deserialize`, `template-render`, `html-render`, `log-write`, `redirect`, `reflection`, `code-eval` |
+| `sanitizer` | a value is made safe for one context | `escape-html`, `escape-sql`, `path-normalize`, `allowlist`, `type-coerce`, `encode-url` |
+| `propagator` | data passes through, and the label carries | `copy`, `concat`, `format`, `collection` |
+| `entrypoint` | a handler the outside world can call | `http-handler`, `cli-main`, `rpc`, `event`, `scheduled` |
+| `guard` | a check that controls access | `authn`, `authz`, `csrf`, `ratelimit` |
+| `crypto` | cryptographic construction or use | `rng`, `hash`, `cipher`, `kdf`, `signature`, `key-material` |
+| `config` | security-relevant configuration | `tls`, `cors`, `cookie`, `header`, `permission` |
 
 ## Status
 
@@ -60,13 +147,19 @@ figures come from `coverage/*-coverage.json`; rule counts from
 
 These maps compile to 8,700 Opengrep rules.
 
-Recall is measured against a type-checking oracle for each language, which
-lists every site the type checker resolves to a mapped symbol, on corpora
-pinned by commit in `corpus.yaml`. *Map alone* is the rules as generated. The
-per-project *overlay* (D21) adds path-scoped rules derived from the same
-oracle's type facts, so only the map-alone figures are independent of the
-oracle. Every figure is from `docs/BASELINES.md`, which says how each was
-measured.
+### Measured recall
+
+Recall is measured on corpora pinned by commit in `corpus.yaml`, against a
+type-checking oracle for each language: the oracle lists every site its type
+checker resolves to a mapped symbol. Two settings are measured:
+
+- **Map alone** is the rules as generated. These figures are independent of
+  the oracle.
+- **+overlay** adds a per-project overlay (D21): path-scoped rules built from
+  the same oracle's type facts. These figures are not independent of the
+  oracle.
+
+Every figure is from `docs/BASELINES.md`, which says how each was measured.
 
 | Corpus | Map | Oracle | Recall, map alone | Recall, +overlay | Precision |
 |---|---|---|---:|---:|---:|
@@ -86,17 +179,23 @@ measured.
 | FreshRSS | PHP | PHPStan 2.3.5 | 93.8% | 94.4% | 100.0% / 98.2% |
 | Cacti | PHP | PHPStan 2.3.5 | 99.9% | 100.0% | 100.0% / 99.9% |
 
-Where a row gives two precision figures they are map alone / +overlay; one
-figure is +overlay where the column says so, and otherwise holds for every run
-of that row. For Express, *claimed* is the map alone over the uses in the
-shapes it claims to reach (inline handlers on an app or router it reaches,
-Express-typed parameters, chains on them, the `express` module and its makers);
-*total* is over every use, including those through a project's own alias of an
-Express type or a project wrapper, which the overlay reaches.
+Reading the precision column:
+
+- Two figures are map alone / +overlay.
+- One figure marked `(+overlay)` is the +overlay run's.
+- One unmarked figure holds for every run of that row.
+
+The Express rows count two ways:
+
+- *claimed* is the map alone over the uses in the shapes it claims to reach:
+  inline handlers on an app or router it reaches, Express-typed parameters,
+  chains on them, and the `express` module and its makers;
+- *total* is over every use, including those through a project's own alias of
+  an Express type or a project wrapper, which only the overlay reaches.
 
 Each map's plan and per-slice evidence are under `docs/plans/`: `python-map/`,
 `python-surface-gaps/`, `java-map/`, `js-map/`, `express-map/`, `php-map/`.
-The design choices are `docs/DECISIONS.md` (D24–D28 for the languages after
+The design choices are in `docs/DECISIONS.md` (D24–D28 for the languages after
 Go), and the known limits of each map are in `CLAUDE.md`.
 
 ## Requirements
@@ -155,8 +254,21 @@ Linux is a later release.
 
 ## Quick start
 
-Scan a repository with every map's rules, then list the functions where an
-external source and a sink meet:
+Every scan has the same three steps:
+
+1. `tools/scan.sh` runs the engine with a set of rules and writes
+   `scan-results/<dir>.json`, named after the scanned directory. It always
+   passes the flags this project depends on (`--output-enclosing-context` and
+   the taint flags).
+2. `tools/feed.py` turns the findings into one record per point, with its role,
+   facet, API, enclosing function and a test-file flag.
+3. `tools/compose.py` runs a query: `source-sink`, `sink-sanitizer` (add
+   `--facet process-exec` to narrow it) or `entrypoint-guard`. `--json` gives
+   machine-readable output.
+
+`docs/TOOLING.md` documents every tool and the full record schema.
+
+### Go, or every map at once
 
 ```sh
 tools/scan.sh /path/to/repo rules
@@ -164,22 +276,26 @@ tools/scan.sh /path/to/repo rules
 .venv/bin/python tools/compose.py poi.jsonl source-sink
 ```
 
-This works as written only if no JavaScript or TypeScript rule fires. On the
-first `.js`, `.ts` or other JS/TS point, `feed.py` exits with status 2 and
-asks for `--anchors` (below).
+`rules` is every map; name `rules/go rules/go-ext-*` for Go only, as in the
+example above. This works as written only if no JavaScript or TypeScript rule
+fires. On the first `.js`, `.ts` or other JS/TS point, `feed.py` exits with
+status 2 and asks for `--anchors` (below).
 
-For a Python, Java, JavaScript or PHP repository, list its files and scan them
-with that language's rules. `SCAN_FILES` mode also removes the engine's
-per-rule timeout, which otherwise drops points of the largest rules:
+### Python, Java and PHP
+
+List the repository's files and scan them with that language's rules.
+`SCAN_FILES` mode also removes the engine's per-rule timeout, which otherwise
+drops points of the largest rules:
 
 ```sh
 (cd /path/to/repo && git ls-files '*.py') > scan-results/repo.files
 SCAN_FILES=scan-results/repo.files tools/scan.sh /path/to/repo rules/python
 ```
 
+For Java use `'*.java'` and `rules/java`; for PHP, `'*.php'` and `rules/php`.
 `feed.py` and `compose.py` then run as above.
 
-### JavaScript and TypeScript: `--anchors`
+### JavaScript and TypeScript
 
 A JavaScript or TypeScript point takes its enclosing function from the
 project's anchor lister, `jsmap.js anchors`, not from the engine, so `feed.py`
@@ -205,69 +321,9 @@ env -i PATH=/opt/homebrew/Cellar/node/26.7.0/bin:/usr/bin:/bin HOME="$PWD/scan-r
 .venv/bin/python tools/compose.py poi.jsonl source-sink
 ```
 
-Pass the same `--anchors` file to the every-map scan above when the
-repository holds JavaScript or TypeScript. Add `rules/javascript-ext-express`
-to the scan for the Express map.
-
-`tools/scan.sh` writes `scan-results/<name>.{json,sarif,md}` (JSON only in
-`SCAN_FILES` mode) and always passes the flags this project depends on
-(`--output-enclosing-context` and the taint flags). `feed.py` turns findings
-into one record per point. Each record carries its role, facet, API, enclosing
-function, and a test-file flag. `compose.py` runs the intersections:
-`source-sink`, `sink-sanitizer` and `entrypoint-guard`.
-
-## Example: filebrowser
-
-`filebrowser` is one of the pinned regression corpora (`corpus.yaml`); run
-`tools/fetch-corpus.sh` (after `make check`) to check it out under `corpus/`.
-The figures below were measured on 2026-12-26 at the pinned commit, with
-exactly these commands:
-
-```sh
-tools/scan.sh corpus/filebrowser rules/go rules/go-ext-*
-.venv/bin/python tools/feed.py scan-results/filebrowser.json --root corpus/filebrowser > scan-results/filebrowser.poi.jsonl
-.venv/bin/python tools/compose.py scan-results/filebrowser.poi.jsonl source-sink
-```
-
-The scan took 3.5 seconds of wall time on a shared Apple-silicon Mac and
-reported 544 points in 141 functions. Its output is named after the scanned
-directory (`scan-results/<dir>.json`). The five largest groups, and the
-command-execution sinks:
-
-| Points | Role / facet |
-|---:|---|
-| 118 | `source/http-request` |
-| 80 | `sink/log-write` |
-| 66 | `propagator/format` |
-| 41 | `entrypoint/http-handler` |
-| 38 | `config/header` |
-| 16 | `sink/process-exec` |
-
-`source-sink` narrows those to the 18 functions where an external source and a
-sink sit in the same function. One of them is filebrowser's command hook:
-
-```text
-auth/hook.go:87 RunCommand
-       90  sink       process-exec    os/exec.Command
-       91  sink       process-exec    os/exec.Cmd.Env
-       91  source     env             os.Environ
-       92  sink       process-exec    os/exec.Cmd.Env
-       93  sink       process-exec    os/exec.Cmd.Output
-```
-
-Each record in `poi.jsonl` carries its role, facet and API. It also records the
-enclosing function (`RunCommand`, line 87), which is the key that queries join on:
-
-```json
-{"where": {"file": "auth/hook.go", "line": 90, "function": "RunCommand", "function_line": 87, "test": false},
- "labels": {"role": "sink", "facet": "process-exec", "api": "os/exec.Command", "origin": "map"},
- "code": "cmd := exec.Command(command[0], command[1:]...)"}
-```
-
-That record is trimmed to its main fields; `docs/TOOLING.md` lists them all.
-The other queries are `sink-sanitizer` (add `--facet process-exec` to narrow
-it) and `entrypoint-guard`. `--json` gives machine-readable output.
-`docs/TOOLING.md` documents every tool and the full record schema.
+Add `rules/javascript-ext-express` to the scan for the Express map. Pass the
+same `--anchors` file to the every-map scan above when the repository holds
+JavaScript or TypeScript.
 
 ## Measuring against the corpora
 
@@ -288,20 +344,28 @@ make regress            # oracle, overlay, scan, recall, floor and source-sink, 
 Besides the engine, `make regress` needs the Go toolchain and the Go module
 proxy, `proxy.golang.org` and `sum.golang.org`: the Go oracle is built from
 `tools/oracle/go` and each Go corpus's modules are downloaded before it is
-type-checked. The oracle needs Go 1.26 (its `go.mod` says `go 1.26.0`).
-`make regress` sets no `GOTOOLCHAIN`, so Go's default applies: a local Go older
-than that (1.21 or later) fetches go1.26.0 through the module proxy and runs it. A
-corpus whose `go.mod` asks for a newer Go is handled the same way: memos says
-`go 1.27.0`, so its download fetches go1.27.0. `make regress` also needs the
-Homebrew openjdk 27, node 26.7.0 (with npm 11.19.0) and php 8.5.12 the Makefile
-names by path, and network for GitHub (the corpora, the PHPStan phar, Cacti's
-packages), PyPI, Maven Central and repo.jenkins-ci.org, and the npm registry.
-On a shared machine the whole run has taken more than an hour; growthbook's
-scan alone took 2,040 s of its own 3,600 s limit (`docs/BASELINES.md`). Each
-scan stops at `SCAN_SECONDS` (1,800 s; growthbook's at `SCAN_SECONDS_growthbook`,
-3,600 s). On a busy machine remoting's scan has passed that limit, so raise it,
-for example `make regress SCAN_SECONDS=5400 SCAN_SECONDS_growthbook=5400`; the
-limit stops a scan and changes no number.
+type-checked.
+
+The oracle needs Go 1.26 (its `go.mod` says `go 1.26.0`). `make regress` sets
+no `GOTOOLCHAIN`, so Go's default applies: a local Go older than that (1.21 or
+later) fetches go1.26.0 through the module proxy and runs it. A corpus whose
+`go.mod` asks for a newer Go is handled the same way: memos says `go 1.27.0`,
+so its download fetches go1.27.0.
+
+It also needs:
+
+- the Homebrew openjdk 27, node 26.7.0 (with npm 11.19.0) and php 8.5.12 the
+  Makefile names by path;
+- network for GitHub (the corpora, the PHPStan phar, Cacti's packages), PyPI,
+  Maven Central and repo.jenkins-ci.org, and the npm registry.
+
+**Time.** On a shared machine the whole run has taken more than an hour;
+growthbook's scan alone took 2,040 s of its own 3,600 s limit
+(`docs/BASELINES.md`). Each scan stops at `SCAN_SECONDS` (1,800 s; growthbook's
+at `SCAN_SECONDS_growthbook`, 3,600 s). On a busy machine remoting's scan has
+passed that limit, so raise it, for example
+`make regress SCAN_SECONDS=5400 SCAN_SECONDS_growthbook=5400`; the limit stops
+a scan and changes no number.
 
 ## Optional test suites
 
@@ -316,24 +380,6 @@ fails instead of skipping. `docs/TOOLING.md` has the same table.
 | `JAVA_REQUIRED` | `make java-test` | Homebrew openjdk 27 at `/opt/homebrew/Cellar/openjdk/27/`, checked against `JAVA_FINGERPRINT` |
 | `JS_REQUIRED` | `make js-test` | Homebrew node 26.7.0 at `/opt/homebrew/Cellar/node/26.7.0/bin` (npm 11.19.0), and `make js-tool` |
 | `PHP_REQUIRED` | `make php-test` | Homebrew php 8.5.12 at `/opt/homebrew/Cellar/php/8.5.12_1/bin/php`, and `make php-tool` |
-
-## The vocabulary
-
-Eight roles, each with a closed set of facets (`schema/roles.yaml`):
-
-| Role | Meaning | Facets |
-|---|---|---|
-| `source` | untrusted data enters | `http-request`, `cli-arg`, `env`, `file-read`, `network`, `ipc`, `database`, `deserialized` |
-| `sink` | an effect that is hard to undo | `process-exec`, `sql`, `file-write`, `file-read`, `net-outbound`, `deserialize`, `template-render`, `html-render`, `log-write`, `redirect`, `reflection`, `code-eval` |
-| `sanitizer` | a value is made safe for one context | `escape-html`, `escape-sql`, `path-normalize`, `allowlist`, `type-coerce`, `encode-url` |
-| `propagator` | data passes through, and the label carries | `copy`, `concat`, `format`, `collection` |
-| `entrypoint` | a handler the outside world can call | `http-handler`, `cli-main`, `rpc`, `event`, `scheduled` |
-| `guard` | a check that controls access | `authn`, `authz`, `csrf`, `ratelimit` |
-| `crypto` | cryptographic construction or use | `rng`, `hash`, `cipher`, `kdf`, `signature`, `key-material` |
-| `config` | security-relevant configuration | `tls`, `cors`, `cookie`, `header`, `permission` |
-
-The vocabulary is closed on purpose: labels only intersect if both sides are
-drawn from one fixed set.
 
 ## Working on the maps
 
@@ -377,14 +423,13 @@ Apache-2.0 (`LICENSE`). `NOTICE` credits the third-party sources the API
 surfaces are read from, the corpora quoted in the evidence notes, and MITRE's
 CWE.
 
-## Design and background
+## Further reading
 
 - `docs/specs/2026-09-22-semantic-maps-design.md`: the design and roadmap.
-- `docs/ENGINE-NOTES.md`: the Opengrep measurements that shape the design. The
-  pattern engine is strong; the taint engine resolves 3 of 14 propagation
-  mechanisms, so the maps rely on pattern matching only.
+- `docs/ENGINE-NOTES.md`: the Opengrep measurements that shape the design.
 - `docs/DECISIONS.md`: decisions taken and alternatives rejected.
 - `docs/BASELINES.md`: every number above, and how it was measured.
 - `docs/TOOLING.md`: each tool and the point record schema.
 - `docs/BUILD.md`: building the pinned engine.
-- `CLAUDE.md`: orientation for working in this repository.
+- `CLAUDE.md`: orientation for working in this repository, and each map's
+  known limits.
