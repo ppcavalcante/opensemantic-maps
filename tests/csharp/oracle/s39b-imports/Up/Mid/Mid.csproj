@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- csharp-map S39b (C40): its own directory holds a directory named Directory.Build.props;
+       the search steps over it, as MSBuild's GetPathOfFileAbove does, to Up/Directory.Build.props -->
+</Project>

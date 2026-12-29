@@ -1,0 +1,19 @@
+# sha256 188114949fe5f16498bd6c1aa9bdd7f46bf33fb194022f0fa323ef9c5e737271
+# The C# language constructs that are surface items (csharp-map C4, C53, C76), reviewed.
+# Columns: id (csharp.<word>), the first release whose default language version has it,
+# the Roslyn SyntaxKind names that spell it (CsMap checks each exists in the pinned SDK's
+# Roslyn, exit 3 otherwise), and the C# language specification (ECMA-334, and the feature
+# specifications of later versions) section it is read from, by title.
+# dynamic has no SyntaxKind of its own: the type is the contextual identifier `dynamic`.
+# __arglist, __makeref, __reftype and __refvalue are undocumented in the specification;
+# Roslyn's own keyword and expression kinds name them.
+csharp.__arglist	netcoreapp3.1	ArgListKeyword,ArgListExpression	not in the specification; Roslyn ArgListKeyword (varargs `__arglist`)
+csharp.__makeref	netcoreapp3.1	MakeRefKeyword,MakeRefExpression	not in the specification; Roslyn MakeRefKeyword (TypedReference)
+csharp.__reftype	netcoreapp3.1	RefTypeKeyword,RefTypeExpression	not in the specification; Roslyn RefTypeKeyword (TypedReference)
+csharp.__refvalue	netcoreapp3.1	RefValueKeyword,RefValueExpression	not in the specification; Roslyn RefValueKeyword (TypedReference)
+csharp.dynamic	netcoreapp3.1	IdentifierName	Types: The dynamic type (the contextual identifier `dynamic`)
+csharp.fixed	netcoreapp3.1	FixedStatement,FixedKeyword	Unsafe code: The fixed statement; Fixed-size buffers
+csharp.function_pointer	net5.0	FunctionPointerType	C# 9.0 feature specification: Function pointers (`delegate*`)
+csharp.pointer	netcoreapp3.1	PointerType,PointerIndirectionExpression,PointerMemberAccessExpression,AddressOfExpression	Unsafe code: Pointer types; Pointers in expressions
+csharp.stackalloc	netcoreapp3.1	StackAllocArrayCreationExpression,ImplicitStackAllocArrayCreationExpression	Expressions: Stack allocation
+csharp.unsafe	netcoreapp3.1	UnsafeStatement,UnsafeKeyword	Unsafe code: Unsafe contexts

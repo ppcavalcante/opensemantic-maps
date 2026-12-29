@@ -1,0 +1,7 @@
+# csharp-map slice 2 (S15; C28 (3), C53, C91): construction under the type's id, and an
+# object-initializer member's point at the `new` expression's first line
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: System.Diagnostics.ProcessStartInfo, role: sink, facet: process-exec}
+  - {api: System.Diagnostics.ProcessStartInfo.FileName, role: sink, facet: process-exec}

@@ -1,0 +1,17 @@
+@page "{id?}"
+@model App.Pages.IndexModel
+@using System.Text
+@inject System.Net.Http.IHttpClientFactory Factory
+<h1>@Directory.GetParent(Model.Name)</h1>
+<p>@(new StringBuilder().Append(Encoder.Encode("x")))</p>
+@{
+    var exists = Directory.Exists(Model.Name);
+}
+@functions {
+    public string Read(string p) => System.IO.File.ReadAllText(p);
+}
+@{
+#line 900
+    var late = Directory.Exists("late");
+#line default
+}

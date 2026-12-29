@@ -6,10 +6,12 @@ The regression corpora pinned in corpus.yaml: fetch, verify, and list scope.
     corpus.py verify NAME                  exit 0 only at the pin with a clean tree
     corpus.py files NAME --refused TSV     in-scope source files at the verified pin:
                                            .py, .java, the eight JS/TS extensions
-                                           (never a .d.ts, .d.mts or .d.cts), or .php
-                                           and .phtml, by the corpus's one python,
-                                           java, javascript or php lang (java-map C52,
-                                           js-map C45, php-map C28)
+                                           (never a .d.ts, .d.mts or .d.cts), .php
+                                           and .phtml, or .cs, .cshtml and .razor
+                                           (matched case-sensitively), by the
+                                           corpus's one python, java, javascript, php
+                                           or csharp lang (java-map C52, js-map C45,
+                                           php-map C28, csharp-map C33)
     corpus.py express NAME                 the corpus's committed Express major (the
                                            `express:` field, 4 or 5): exit 0 printing
                                            it; exit 1 when it has none (the Node-only
@@ -30,12 +32,13 @@ Corpus = collections.namedtuple("Corpus", "name repo commit langs paths exclude"
 
 NAME = re.compile(r"[a-z0-9][a-z0-9-]*")
 SHA = re.compile(r"[0-9a-f]{40}")
-LANGS = ("go", "python", "java", "javascript", "php")
+LANGS = ("go", "python", "java", "javascript", "php", "csharp")
 EXPRESS_MAJORS = (4, 5)                            # express-map C15: `express4`, `express5`
 # the languages `files` lists, each with its source extensions (js-map C45)
 EXT = {"python": (".py",), "java": (".java",),
        "javascript": (".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx"),
-       "php": (".php", ".phtml")}
+       "php": (".php", ".phtml"),
+       "csharp": (".cs", ".cshtml", ".razor")}    # views reach the oracle through its shadows (csharp-map C29, C33)
 DECLARATION = (".d.ts", ".d.mts", ".d.cts")         # TypeScript declaration files: never a source
 
 
@@ -181,10 +184,10 @@ def neon_refused(rel, unsafe):
 
 def extension(c):
     """the source extensions `files` lists for c (a tuple): its one python, java,
-    javascript or php lang"""
+    javascript, php or csharp lang"""
     exts = [EXT[l] for l in c.langs if l in EXT]
     if len(exts) != 1:
-        raise ConfigError(f"corpus {c.name}: files needs exactly one of python, java, javascript or php in langs")
+        raise ConfigError(f"corpus {c.name}: files needs exactly one of python, java, javascript, php or csharp in langs")
     return exts[0]
 
 

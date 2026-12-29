@@ -1,0 +1,8 @@
+# C# fixture surface with no handler base type (csharp-map slice 2 review item 5): a guard attribute
+# then has no class to fan out to, so it takes a class point on every class. Rows copied from
+# coverage/csharp-api-surface.txt.
+# split: module
+# package Microsoft.AspNetCore.Authorization Microsoft.AspNetCore.Authorization
+# package System System
+Microsoft.AspNetCore.Authorization.AuthorizeAttribute	attribute	netcoreapp3.1	-	bases=System.Attribute
+System.Attribute	class	netcoreapp3.1	-	-

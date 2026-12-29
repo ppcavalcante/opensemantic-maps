@@ -39,7 +39,7 @@ Python, Java and PHP by their language); a record with no `rule` or no known ste
 `mixed`. Lines `by-origin <bucket> <n>`, then `by-origin total <n>`, the sum.
 """
 import argparse, collections, json, pathlib, re, sys, unicodedata
-from feed import JS_EXT, PHP_EXT, js_name   # tools/feed.py: the one JS name rule (js-map C28, C56)
+from feed import CS_EXT, JS_EXT, PHP_EXT, js_name   # tools/feed.py: the one JS name rule (js-map C28, C56)
 
 # `deserialized`, `network`, `file-read` and `database` are the output of the
 # program's own operation (a decode, a request it sent, a read, a query): their
@@ -164,10 +164,10 @@ def q_source_sink_calls(g, a):
 
 
 def map_stems():
-    """the origins a rule id can name, longest first: Go, Python, Java and PHP by their
-    language (their framework maps keep it, express-map C45; php-map C29) and every JS
-    map's stem"""
-    stems = {"go", "python", "java", "javascript", "php"}
+    """the origins a rule id can name, longest first: Go, Python, Java, PHP and C# by their
+    language (their framework maps keep it, express-map C45; php-map C29; csharp-map C32) and
+    every JS map's stem"""
+    stems = {"go", "python", "java", "javascript", "php", "csharp"}
     for m in sorted((pathlib.Path(__file__).resolve().parent.parent / "maps").glob("*.yaml")):
         with open(m, encoding="utf-8", errors="replace") as f:
             head = [next(f, "") for _ in range(50)]
@@ -207,10 +207,11 @@ def js_path(path):
 
 
 def shown(f, fn):
-    """(file, function) as printed: escaped and cut on a JS/TS or PHP file, by its
-    extension, never on a Go, Python or Java one (C44, C56; php-map C38). feed.py has
-    already escaped a PHP name and written its <file> anchor; js_name leaves both as they are"""
-    return (js_path(f), js_name(fn)) if f.endswith(JS_EXT + PHP_EXT) else (f, fn)
+    """(file, function) as printed: escaped and cut on a JS/TS, PHP or C# file, by its
+    extension, never on a Go, Python or Java one (C44, C56; php-map C38; csharp-map C44).
+    feed.py has already escaped a PHP or C# name and written its <file> or <top-level>
+    anchor; js_name leaves both as they are"""
+    return (js_path(f), js_name(fn)) if f.endswith(JS_EXT + PHP_EXT + CS_EXT) else (f, fn)
 
 
 QUERIES = {"source-sink": q_source_sink, "sink-sanitizer": q_sink_sanitizer,

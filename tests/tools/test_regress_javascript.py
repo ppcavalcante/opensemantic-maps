@@ -13,10 +13,12 @@ import base64, collections, fnmatch, json, os, pathlib, re, shlex, subprocess, s
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 # the nested make must not join an outer make's jobserver or inherit its flags
 MAKE_ENV = {k: v for k, v in os.environ.items() if k not in ("MAKEFLAGS", "MFLAGS", "MAKELEVEL")}
-RULE_DIRS = ("go", "go-ext-chi", "python", "java", "javascript", "javascript-ext-express", "php")
+RULE_DIRS = ("go", "go-ext-chi", "python", "java", "javascript", "javascript-ext-express", "php", "csharp")
 JS_RULE_DIRS = ("javascript", "javascript-ext-express")
 # php-map C111: the Go scan takes no PHP rules either (GO_RULES filters rules/php%)
 PHP_RULE_DIRS = ("php",)
+# csharp-map C74, S68: nor the C# ones (GO_RULES filters rules/csharp%)
+CS_RULE_DIRS = ("csharp",)
 
 
 def dry_run(target, cwd):
@@ -39,6 +41,7 @@ class MakefileSelectors(unittest.TestCase):
         (d / "maps/java.yaml").write_text("lang: java\nentries: []\n")
         (d / "maps/javascript.yaml").write_text("lang: javascript\nentries: []\n")
         (d / "maps/php.yaml").write_text("lang: php\nentries: []\n")
+        (d / "maps/csharp.yaml").write_text("lang: csharp\nentries: []\n")
         for r in RULE_DIRS:
             (d / "rules" / r).mkdir(parents=True)
         # the recipes' prerequisite $(PY): present and newer than requirements.txt
@@ -67,7 +70,7 @@ class MakefileSelectors(unittest.TestCase):
         # target, then the rule sets, then the overlay
         self.assertEqual(args[0], "corpus/$c")
         self.assertEqual(args[-1], "scan-results/$c.overlay.yaml")
-        self.assertEqual(sorted(args[1:-1]), sorted(f"rules/{r}" for r in RULE_DIRS if r not in JS_RULE_DIRS + PHP_RULE_DIRS))
+        self.assertEqual(sorted(args[1:-1]), sorted(f"rules/{r}" for r in RULE_DIRS if r not in JS_RULE_DIRS + PHP_RULE_DIRS + CS_RULE_DIRS))
 
     def test_EX_E43_no_go_scan_takes_the_express_rules(self):
         out = dry_run("regress", self.dir)
@@ -79,12 +82,21 @@ class MakefileSelectors(unittest.TestCase):
         self.assertIn("rules/go", args)
         self.assertEqual([a for a in args if a.startswith("rules/javascript")], [], args)
         self.assertEqual([a for a in args if a.startswith("rules/php")], [], args)     # php-map C111
+        self.assertEqual([a for a in args if a.startswith("rules/csharp")], [], args)  # csharp-map S68
         # regress-php's one scan (php-map C111): the PHP rules and its corpus's own overlays only,
         # never the Go overlay or the JavaScript rules
         php = [s for s in scans if "rules/php" in shlex.split(s)]
         self.assertEqual(len(php), 1, scans)
         args = shlex.split(php[0])
         self.assertEqual(args[1:], ["rules/php", "$d/*.overlay.yaml"], args)
+
+    def test_CS_S68_regress_csharp_scans_its_rules_and_its_corpus_overlay_once(self):
+        out = dry_run("regress", self.dir)
+        scans = re.findall(r"tools/scan\.sh (.*?)\)", out)
+        cs = [s for s in scans if "rules/csharp" in shlex.split(s)]
+        self.assertEqual(len(cs), 1, scans)
+        self.assertEqual(shlex.split(cs[0])[1:], ["rules/csharp", "$d/*.overlay.yaml"])
+        self.assertEqual([s for s in scans if "rules/csharp" in s and s is not cs[0]], [])
 
     def test_JS_T47_java_test_runs_every_java_module_and_no_js_module(self):
         out = dry_run("java-test", ROOT)

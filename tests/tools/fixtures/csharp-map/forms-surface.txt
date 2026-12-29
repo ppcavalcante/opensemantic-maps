@@ -1,0 +1,130 @@
+# C# fixture surface for the generator's forms (csharp-map slice 2: S14-S23, S91, S14b), in the
+# shape build/surface_csharp.py writes. Rows are copied from coverage/csharp-api-surface.txt with
+# their bases= cut to the rows kept here, MemoryStream.Read kept as an override of Stream.Read
+# and FileStream's own Read left out, so a subtype branch and the override stop are both seen.
+# Hub.Context (a HubCallerContext) and RazorPage.Context (an HttpContext) share a name, as on the
+# real surface (slice 2 review item 2). IFeatureCollection's bases= are cut (review round 2 item 1).
+# split: module
+# package Microsoft.AspNetCore.Authorization Microsoft.AspNetCore.Authorization
+# package Microsoft.AspNetCore.Builder Microsoft.AspNetCore.Builder
+# package Microsoft.AspNetCore.Components Microsoft.AspNetCore.Components
+# package Microsoft.AspNetCore.Html Microsoft.AspNetCore.Html
+# package Microsoft.AspNetCore.Http Microsoft.AspNetCore.Http
+# package Microsoft.AspNetCore.Http.Features Microsoft.AspNetCore.Http.Features
+# package Microsoft.AspNetCore.Mvc Microsoft.AspNetCore.Mvc
+# package Microsoft.AspNetCore.Mvc.Razor Microsoft.AspNetCore.Mvc.Razor
+# package Microsoft.AspNetCore.Mvc.RazorPages Microsoft.AspNetCore.Mvc.RazorPages
+# package Microsoft.AspNetCore.Mvc.Rendering Microsoft.AspNetCore.Mvc.Rendering
+# package Microsoft.AspNetCore.Routing Microsoft.AspNetCore.Routing
+# package Microsoft.AspNetCore.SignalR Microsoft.AspNetCore.SignalR
+# package Microsoft.Extensions.Configuration Microsoft.Extensions.Configuration
+# package Microsoft.Extensions.DependencyInjection Microsoft.Extensions.DependencyInjection
+# package Microsoft.Extensions.Primitives Microsoft.Extensions.Primitives
+# package System System
+# package System.Collections.Generic System.Collections.Generic
+# package System.ComponentModel.DataAnnotations System.ComponentModel.Annotations
+# package System.Diagnostics System.Diagnostics
+# package System.IO System.IO
+# package System.Runtime.InteropServices System.Runtime.InteropServices
+# package System.Threading System.Threading
+# package csharp -
+Microsoft.AspNetCore.Authorization.AllowAnonymousAttribute	attribute	netcoreapp3.1	-	bases=System.Attribute
+Microsoft.AspNetCore.Authorization.AuthorizeAttribute	attribute	netcoreapp3.1	-	bases=System.Attribute
+Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions	class	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapGet	method	netcoreapp3.1	-	returns=Microsoft.AspNetCore.Builder.RouteHandlerBuilder;extension=Microsoft.AspNetCore.Routing.IEndpointRouteBuilder;static
+Microsoft.AspNetCore.Builder.RouteHandlerBuilder	class	net7.0	-	added=net7.0
+Microsoft.AspNetCore.Builder.WebApplication	class	net6.0	-	added=net6.0;bases=Microsoft.AspNetCore.Routing.IEndpointRouteBuilder
+Microsoft.AspNetCore.Components.ComponentBase	class	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Components.ParameterAttribute	attribute	netcoreapp3.1	-	bases=System.Attribute
+Microsoft.AspNetCore.Components.RouteAttribute	attribute	netcoreapp3.1	-	bases=System.Attribute
+Microsoft.AspNetCore.Components.SupplyParameterFromFormAttribute	attribute	net8.0	-	added=net8.0;bases=System.Attribute
+Microsoft.AspNetCore.Components.SupplyParameterFromQueryAttribute	attribute	net8.0	-	added=net8.0;bases=System.Attribute
+Microsoft.AspNetCore.Html.IHtmlContent	interface	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Http.HttpContext	class	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Http.HttpContext.Features	property	netcoreapp3.1	-	type=Microsoft.AspNetCore.Http.Features.IFeatureCollection
+Microsoft.AspNetCore.Http.HttpContext.Request	property	netcoreapp3.1	-	type=Microsoft.AspNetCore.Http.HttpRequest
+Microsoft.AspNetCore.Http.Features.IFeatureCollection	interface	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Http.Features.IFeatureCollection.Get	method	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Http.HttpRequest	class	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Http.HttpRequest.Query	property	netcoreapp3.1	-	type=Microsoft.AspNetCore.Http.IQueryCollection
+Microsoft.AspNetCore.Http.HttpResponse	class	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Http.HttpResponse.Headers	property	netcoreapp3.1	-	type=Microsoft.AspNetCore.Http.IHeaderDictionary
+Microsoft.AspNetCore.Http.IHeaderDictionary	interface	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Http.IHeaderDictionary.Item	property	netcoreapp3.1	-	type=Microsoft.Extensions.Primitives.StringValues
+Microsoft.AspNetCore.Http.IQueryCollection	interface	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Mvc.BindPropertyAttribute	attribute	netcoreapp3.1	-	bases=System.Attribute
+Microsoft.AspNetCore.Mvc.Controller	class	netcoreapp3.1	-	bases=Microsoft.AspNetCore.Mvc.ControllerBase
+Microsoft.AspNetCore.Mvc.ControllerBase	class	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Mvc.ControllerBase.HttpContext	property	netcoreapp3.1	-	type=Microsoft.AspNetCore.Http.HttpContext
+Microsoft.AspNetCore.Mvc.ControllerBase.Redirect	method	netcoreapp3.1	-	returns=Microsoft.AspNetCore.Mvc.RedirectResult
+Microsoft.AspNetCore.Mvc.ControllerBase.Request	property	netcoreapp3.1	-	type=Microsoft.AspNetCore.Http.HttpRequest
+Microsoft.AspNetCore.Mvc.FromQueryAttribute	attribute	netcoreapp3.1	-	bases=System.Attribute
+Microsoft.AspNetCore.Mvc.FromServicesAttribute	attribute	netcoreapp3.1	-	bases=System.Attribute
+Microsoft.AspNetCore.Mvc.NonActionAttribute	attribute	netcoreapp3.1	-	bases=System.Attribute
+Microsoft.AspNetCore.Mvc.Razor.RazorPage	class	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Mvc.Razor.RazorPage.Context	property	netcoreapp3.1	-	type=Microsoft.AspNetCore.Http.HttpContext
+Microsoft.AspNetCore.Mvc.Razor.RazorPage`1	class	netcoreapp3.1	-	bases=Microsoft.AspNetCore.Mvc.Razor.RazorPage
+Microsoft.AspNetCore.Mvc.RazorPages.PageModel	class	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Mvc.RazorPages.PageModel.HttpContext	property	netcoreapp3.1	-	type=Microsoft.AspNetCore.Http.HttpContext
+Microsoft.AspNetCore.Mvc.RazorPages.PageModel.Request	property	netcoreapp3.1	-	type=Microsoft.AspNetCore.Http.HttpRequest
+Microsoft.AspNetCore.Mvc.RazorPages.PageModel.TryUpdateModelAsync	method	netcoreapp3.1	-	returns=System.Threading.Tasks.Task`1;protected
+Microsoft.AspNetCore.Mvc.RedirectResult	class	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Mvc.Rendering.IHtmlHelper	interface	netcoreapp3.1	-	-
+Microsoft.AspNetCore.Mvc.Rendering.IHtmlHelper.Raw	method	netcoreapp3.1	-	returns=Microsoft.AspNetCore.Html.IHtmlContent
+Microsoft.AspNetCore.Mvc.Rendering.IHtmlHelper`1	interface	netcoreapp3.1	-	bases=Microsoft.AspNetCore.Mvc.Rendering.IHtmlHelper
+Microsoft.AspNetCore.Routing.IEndpointRouteBuilder	interface	netcoreapp3.1	-	-
+Microsoft.AspNetCore.SignalR.Hub	class	netcoreapp3.1	-	-
+Microsoft.AspNetCore.SignalR.Hub.Context	property	netcoreapp3.1	-	type=Microsoft.AspNetCore.SignalR.HubCallerContext
+Microsoft.AspNetCore.SignalR.Hub`1	class	netcoreapp3.1	-	bases=Microsoft.AspNetCore.SignalR.Hub
+Microsoft.AspNetCore.SignalR.HubCallerContext	class	netcoreapp3.1	-	-
+Microsoft.Extensions.Configuration.IConfiguration	interface	netcoreapp3.1	-	-
+Microsoft.Extensions.Configuration.IConfiguration.Item	property	netcoreapp3.1	-	type=System.String
+Microsoft.Extensions.DependencyInjection.FromKeyedServicesAttribute	attribute	net8.0	-	added=net8.0;bases=System.Attribute
+Microsoft.Extensions.Primitives.StringValues	struct	netcoreapp3.1	-	-
+System.Attribute	class	netcoreapp3.1	-	-
+System.Boolean	struct	netcoreapp3.1	-	-
+System.Collections.Generic.Dictionary`2	class	netcoreapp3.1	-	-
+System.Collections.Generic.Dictionary`2.Add	method	netcoreapp3.1	-	-
+System.Collections.Generic.Dictionary`2.Item	property	netcoreapp3.1	-	-
+System.Collections.Generic.List`1	class	netcoreapp3.1	-	-
+System.Collections.Generic.List`1.Add	method	netcoreapp3.1	-	-
+System.ComponentModel.DataAnnotations.RequiredAttribute	attribute	netcoreapp3.1	-	bases=System.Attribute
+System.Decimal	struct	netcoreapp3.1	-	-
+System.Decimal.op_Addition	method	netcoreapp3.1	-	returns=System.Decimal;static
+System.Diagnostics.Process	class	netcoreapp3.1	-	-
+System.Diagnostics.Process.Exited	event	netcoreapp3.1	-	type=System.EventHandler
+System.Diagnostics.Process.GetProcessById	method	netcoreapp3.1	-	returns=System.Diagnostics.Process;static
+System.Diagnostics.Process.HasExited	property	netcoreapp3.1	-	type=System.Boolean
+System.Diagnostics.Process.Kill	method	netcoreapp3.1	-	-
+System.Diagnostics.Process.Start	method	netcoreapp3.1	-	returns=System.Boolean,System.Diagnostics.Process;static-mixed
+System.Diagnostics.Process.StartInfo	property	netcoreapp3.1	-	type=System.Diagnostics.ProcessStartInfo
+System.Diagnostics.ProcessStartInfo	class	netcoreapp3.1	-	-
+System.Diagnostics.ProcessStartInfo.FileName	property	netcoreapp3.1	-	type=System.String
+System.EventHandler	delegate	netcoreapp3.1	-	-
+System.Environment	class	netcoreapp3.1	-	-
+System.Environment.CurrentDirectory	property	netcoreapp3.1	-	type=System.String;static
+System.IO.File	class	netcoreapp3.1	-	-
+System.IO.File.ReadAllText	method	netcoreapp3.1	-	returns=System.String;static
+System.IO.FileStream	class	netcoreapp3.1	-	bases=System.IO.Stream
+System.IO.MemoryStream	class	netcoreapp3.1	-	bases=System.IO.Stream
+System.IO.MemoryStream.Read	method	netcoreapp3.1	-	returns=System.Int32
+System.IO.Stream	class	netcoreapp3.1	-	-
+System.IO.Stream.Read	method	netcoreapp3.1	-	returns=System.Int32
+System.Int32	struct	netcoreapp3.1	-	-
+System.MemoryExtensions	class	netcoreapp3.1	-	-
+System.MemoryExtensions.AsSpan	method	netcoreapp3.1	-	returns=System.ReadOnlySpan`1,System.Span`1;extension=System.String;static
+System.Runtime.InteropServices.DllImportAttribute	attribute	netcoreapp3.1	-	bases=System.Attribute
+System.ReadOnlySpan`1	struct	netcoreapp3.1	-	-
+System.Span`1	struct	netcoreapp3.1	-	-
+System.String	class	netcoreapp3.1	-	-
+System.Threading.CancellationToken	struct	netcoreapp3.1	-	-
+csharp.__arglist	construct	netcoreapp3.1	-	-
+csharp.__makeref	construct	netcoreapp3.1	-	-
+csharp.__reftype	construct	netcoreapp3.1	-	-
+csharp.__refvalue	construct	netcoreapp3.1	-	-
+csharp.dynamic	construct	netcoreapp3.1	-	-
+csharp.fixed	construct	netcoreapp3.1	-	-
+csharp.function_pointer	construct	net5.0	-	added=net5.0
+csharp.pointer	construct	netcoreapp3.1	-	-
+csharp.stackalloc	construct	netcoreapp3.1	-	-
+csharp.unsafe	construct	netcoreapp3.1	-	-

@@ -1,0 +1,5 @@
+# csharp-map slice 2 (S98a; C102): a mapped interface entry
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/check-surface.txt
+entries:
+  - {api: System.IDisposable, role: sink, facet: file-write}

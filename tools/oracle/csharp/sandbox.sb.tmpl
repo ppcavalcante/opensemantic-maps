@@ -1,0 +1,31 @@
+;; The sandbox-exec profile of every jailed dotnet process (csharp-map C41, C64, C98, C99 (2)),
+;; measured in docs/plans/csharp-map/evidence/sdk-measurements/profile.sb. launch.py renders it
+;; into the run directory: SDK and RUN come as -D parameters; the subcommand's own read roots
+;; replace the READS line, and verify-pack's one trust-agent lookup replaces the MACH line.
+(version 1)
+(deny default)
+(deny network*)
+(allow process-fork)
+(allow process-exec (literal (string-append (param "SDK") "/dotnet")) (literal (string-append (param "SDK") "/sdk/11.0.101/Roslyn/bincore/csc")))
+(allow signal (target same-sandbox))
+(allow sysctl-read)
+(allow file-read-metadata)
+(allow file-read*
+  (literal "/")
+  (subpath (param "SDK"))
+  (subpath (param "RUN"))
+  (subpath "/System/Library")
+  (subpath "/System/Cryptexes")
+  (subpath "/usr/lib")
+  (subpath "/usr/share/icu")
+  (subpath "/private/var/db/dyld")
+  (subpath "/private/var/db/timezone")
+  (subpath "/usr/share/zoneinfo")
+  (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random") (literal "/dev/zero")
+  (literal "/private/etc/localtime"))
+;; @READS@
+(allow file-write* (subpath (param "RUN")) (literal "/dev/null"))
+(allow file-ioctl (literal "/dev/null"))
+(allow ipc-posix-shm*)
+(allow ipc-posix-sem*)
+;; @MACH@

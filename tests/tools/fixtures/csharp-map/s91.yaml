@@ -1,0 +1,14 @@
+# csharp-map slice 2 (S91; C49 (d), C53, C91; probe-3 §1, §2): indexers as their metadata property,
+# construction, an object-initializer member and an event subscription; an operator and a method
+# group give no point
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: Microsoft.AspNetCore.Http.IHeaderDictionary.Item, role: config, facet: header}
+  - {api: Microsoft.Extensions.Configuration.IConfiguration.Item, role: source, facet: env}
+  - {api: System.Diagnostics.Process, role: sink, facet: process-exec}
+  - {api: System.Diagnostics.Process.StartInfo, role: sink, facet: process-exec}
+  - {api: System.Diagnostics.ProcessStartInfo, role: sink, facet: process-exec}
+  - {api: System.Diagnostics.Process.Exited, role: entrypoint, facet: event}
+  - {api: System.IO.File.ReadAllText, role: sink, facet: file-read}
+  - {api: System.Decimal.op_Addition, role: propagator, facet: format}

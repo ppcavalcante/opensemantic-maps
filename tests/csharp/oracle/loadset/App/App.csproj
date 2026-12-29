@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- S29 (C41): an analyzer the corpus names; the oracle never loads it -->
+    <Analyzer Include="analyzers/Fixture.Analyzer.dll" />
+  </ItemGroup>
+</Project>

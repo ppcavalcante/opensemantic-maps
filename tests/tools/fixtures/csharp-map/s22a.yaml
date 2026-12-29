@@ -1,0 +1,7 @@
+# csharp-map slice 2 (S22a, the map half; C32, C49 (b), C93 (iv); red-team-1 t4): a bound
+# property's declaration points and its join-only read points
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: Microsoft.AspNetCore.Mvc.BindPropertyAttribute, role: source, facet: http-request}
+  - {api: System.IO.File.ReadAllText, role: sink, facet: file-read}

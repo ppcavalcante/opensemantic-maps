@@ -1,0 +1,9 @@
+<Project>
+  <!-- each read of this file counts one unevaluated-condition, so a second read shows as 2 -->
+  <ItemGroup Condition="Exists('x')">
+    <PackageReference Include="Hidden.c" Version="1.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="C.Pkg" Version="1.0.0" />
+  </ItemGroup>
+</Project>

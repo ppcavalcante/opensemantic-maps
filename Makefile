@@ -8,7 +8,7 @@
 #   make oracle-test  the unit tests again, with the mypy ones (network: PyPI, T31)
 #   make generate  maps/ -> rules/ + tests/*/generated/ + coverage/*.json
 #   make fmt       canonical map layout (validate fails without it)
-#   make regress   corpus measurements: regress-go, regress-python, regress-java, regress-javascript, regress-php (needs tools/fetch-corpus.sh, Go, oracle-venv, the pinned JDK, java-deps, js-tool, js-deps, php-tool, php-deps)
+#   make regress   corpus measurements: regress-go, regress-python, regress-java, regress-javascript, regress-php, regress-csharp (needs tools/fetch-corpus.sh, Go, oracle-venv, the pinned JDK, java-deps, js-tool, js-deps, php-tool, php-deps, csharp-tool, csharp-deps; regress-csharp fetches the packs when absent)
 #   make surface   re-enumerate the Go API surface (after a Go toolchain bump)
 #   make surface-ext  re-enumerate pinned third-party surfaces (coverage/go-ext.yaml)
 #   make surface-python  re-enumerate the Python stdlib surface (pinned mypy typeshed; needs oracle-venv)
@@ -25,6 +25,11 @@
 #   make surface-php  re-enumerate the PHP surface, 7.4-8.6, from the phar's phpstorm-stubs (needs php-tool)
 #   make php-test  the PHP tests, with the pinned php and the phar required (PHP_REQUIRED=1)
 #   make php-deps  fetch the PHP corpora's reviewed dependency zipballs into .php-deps/ (network: api.github.com, codeload.github.com)
+#   make csharp-tool  check the pinned .NET SDK against sdk.lock and build our C# tool into .csharp-tool/ inside the no-network profile
+#   make csharp-packs fetch (when absent) and verify the 16 pinned reference packs into .csharp-packs/ (network: api.nuget.org)
+#   make surface-csharp  re-enumerate the C# surface, netcoreapp3.1 and net5.0-net11.0, from the reference packs (needs csharp-tool)
+#   make csharp-deps  check, fetch (when it does not verify) and verify the C# corpora's reviewed dependency locks into .csharp-deps/ (network: api.nuget.org)
+#   make csharp-test  the C# tests, with the SDK, our tool, the packs and the engine required (CSHARP_REQUIRED=1)
 
 # The interpreter that builds .venv (release C23, C40, C53): Python 3.11–3.14, refused otherwise
 # by the $(PY) recipe before .venv is made or removed. Exported, so tools/test-rules.sh and the
@@ -48,6 +53,7 @@ PY_MAPS := $(shell grep -l '^lang: python' $(MAPS))
 JAVA_MAPS := $(shell grep -l '^lang: java$$' $(MAPS))
 JS_MAPS   := $(shell grep -l '^lang: javascript$$' $(MAPS))
 PHP_MAPS  := $(shell grep -l '^lang: php$$' $(MAPS))
+CS_MAPS   := $(shell grep -l '^lang: csharp$$' $(MAPS))
 SCRATCH := scan-results
 
 # The pinned JDK (java-map C20; gate2-measurements M4). `:=`, so an exported
@@ -64,7 +70,7 @@ JAVA_SURFACE := coverage/java-api-surface.txt
 JAVA_DEPS  := .java-deps
 JAVA_LOCKS := tools/oracle/java/deps
 
-.PHONY: check validate drift unit test generate coverage regress regress-go regress-python regress-java regress-javascript surface surface-ext surface-python surface-java java-fingerprint java-test java-deps venv clean fmt oracle-venv oracle-test js-tool js-test surface-javascript surface-express js-deps php-tool surface-php php-test php-measure php-deps regress-php go-test venv-rebuild venv-force
+.PHONY: check validate drift unit test generate coverage regress regress-go regress-python regress-java regress-javascript surface surface-ext surface-python surface-java java-fingerprint java-test java-deps venv clean fmt oracle-venv oracle-test js-tool js-test surface-javascript surface-express js-deps php-tool surface-php php-test php-measure php-deps regress-php go-test venv-rebuild venv-force csharp-tool csharp-packs csharp-deps surface-csharp csharp-test regress-csharp
 
 check: validate drift unit test
 
@@ -366,6 +372,79 @@ php-measure: $(PY)
 	PHP_MEASURE=1 PHP_REQUIRED=1 $(PY) -m unittest -v "$${k[@]}" $(addprefix tests.tools.,$(PHP_TEST_MODULES) $(PHP_SHARED_TESTS)) 2>&1 | tee "$$log"; \
 	for r in $$rows; do grep -qE "^test_PHP_$${r}_.* \.\.\. ok$$" "$$log" || { echo "error: php-measure: row $$r did not print ... ok" >&2; exit 1; }; done
 
+# C# (csharp-map). The pinned SDK 11.0.101 from the dotnet-sdk cask (C47, C96): DOTNET_BIN is a
+# literal path, so the witnesses and tests read it with sed (C74); `:=`, so only a make
+# command-line override (tests) replaces it, and CSHARP_ORACLE likewise (C86). Every dotnet
+# process goes through the launcher, which checks the SDK against tools/oracle/csharp/sdk.lock
+# and runs it with no network (C38, C41). Our tool is built into CSHARP_TOOL; the 16 reference
+# packs, pinned by tools/oracle/csharp/packs.lock, are fetched into CSHARP_PACKS (C39, C82).
+DOTNET_BIN := /usr/local/share/dotnet/dotnet
+CSHARP_TOOL    := .csharp-tool
+CSHARP_PACKS   := .csharp-packs
+CSHARP_DEPS    := .csharp-deps
+CSHARP_LOCKS   := tools/oracle/csharp/deps
+CSHARP_CORPORA := btcpay jackett
+CSHARP_SCRATCH := $(SCRATCH)/csharp-map/regress
+CSHARP_ORACLE  := $(PY) -I tools/oracle/csharp/launch.py
+
+# Our tool (C64, C79): `check` compares the SDK with sdk.lock, then `build` builds
+# tools/oracle/csharp/CsMap/'s committed files in a fresh run directory inside the no-network
+# profile and writes CsMap.dll, its two json files and the stamp into CSHARP_TOOL.
+csharp-tool: SHELL := bash
+csharp-tool: $(PY)
+	@set -euo pipefail; \
+	$(CSHARP_ORACLE) check --dotnet "$(DOTNET_BIN)"; \
+	$(CSHARP_ORACLE) build --dotnet "$(DOTNET_BIN)" --tool "$(abspath $(CSHARP_TOOL))"
+
+# The reference packs (C39, C82, C105): fetched from api.nuget.org when CSHARP_PACKS is absent,
+# each .nupkg against its lock line's sha512 and each extraction against its manifest sha256,
+# then verified in full; a present tree is only verified (remove it to fetch it again).
+csharp-packs: $(PY)
+	@[ -e "$(CSHARP_PACKS)" ] || $(PY) -I tools/csdeps.py packs fetch tools/oracle/csharp/packs.lock $(CSHARP_PACKS)
+	$(PY) -I tools/csdeps.py packs verify tools/oracle/csharp/packs.lock $(CSHARP_PACKS)
+
+# The C# corpora's dependencies (csharp-map C39, C66, C84 (2), C94 (4), C116 (8)): each reviewed
+# lock under CSHARP_LOCKS, made by tools/oracle/csharp/deps/make-lock.py at pin time, is checked
+# against the projects TSV it was made from (no SDK), fetched into CSHARP_DEPS/<corpus> under
+# CSHARP_DEPS_SECONDS (a tree that already verifies is kept), then verified in full; csdeps.py
+# prints `<corpus>: <n> packages verified`. Every corpus of CSHARP_CORPORA must have its lock:
+# a missing one is an error naming the corpus, before any fetch, as is an empty CSHARP_CORPORA.
+CSHARP_DEPS_SECONDS := 3600
+csharp-deps: $(PY)
+	@set -e; [ -n "$(strip $(CSHARP_CORPORA))" ] || { echo "error: CSHARP_CORPORA is empty" >&2; exit 1; }; \
+	for c in $(CSHARP_CORPORA); do \
+	  [ -f $(CSHARP_LOCKS)/$$c.lock ] || { echo "error: corpus $$c has no lock $(CSHARP_LOCKS)/$$c.lock (CSHARP_CORPORA)" >&2; exit 1; }; \
+	done; \
+	for c in $(CSHARP_CORPORA); do \
+	  l=$(CSHARP_LOCKS)/$$c.lock; \
+	  $(PY) -I tools/csdeps.py check-lock "$$l" $(CSHARP_LOCKS)/$$c.projects || exit 1; \
+	  $(LIMIT) --seconds $(CSHARP_DEPS_SECONDS) -- $(PY) -I tools/csdeps.py fetch "$$l" $(CSHARP_DEPS)/$$c || exit 1; \
+	  $(PY) -I tools/csdeps.py verify "$$l" $(CSHARP_DEPS)/$$c || exit 1; \
+	done
+
+# The C# surface (csharp-map 03 `build/surface_csharp.py`): our tool reads each release's two
+# packs through the launcher; a committed surface is passed as --keep, so a build that drops one
+# of its ids is refused (C60).
+CSHARP_SURFACE := coverage/csharp-api-surface.txt
+surface-csharp: SHELL := bash
+surface-csharp: csharp-packs
+	@set -euo pipefail; keep=; [ ! -f $(CSHARP_SURFACE) ] || keep="--keep $(CSHARP_SURFACE)"; \
+	$(PY) build/surface_csharp.py --packs "$(abspath $(CSHARP_PACKS))" --lock "$(abspath tools/oracle/csharp/packs.lock)" \
+	  --oracle tools/oracle/csharp --out $(CSHARP_SURFACE) --dotnet "$(DOTNET_BIN)" --tool "$(abspath $(CSHARP_TOOL))" $$keep; \
+	grep -vc '^#' $(CSHARP_SURFACE)
+
+# The C# tests (csharp-map C109): its own modules, then the shared ones it changes, each with the
+# SDK, our tool and the packs required (CSHARP_REQUIRED=1); CSHARP_NETWORK=1 runs the rows that
+# reach api.nuget.org.
+CSHARP_TEST_MODULES := test_surface_csharp test_generate_csharp test_lang_csharp test_csdeps test_oracle_csharp test_overlay_csharp test_regress_csharp
+CSHARP_SHARED_TESTS := test_common test_validate test_corpus test_recall test_feed test_floor test_regress_javascript test_regress_php
+csharp-test: SHELL := bash
+csharp-test: $(PY)
+	@set -euo pipefail; \
+	for m in $(CSHARP_TEST_MODULES) $(CSHARP_SHARED_TESTS); do test -f tests/tools/$$m.py || { echo "error: tests/tools/$$m.py missing (CSHARP_TEST_MODULES, CSHARP_SHARED_TESTS)" >&2; exit 1; }; done; \
+	CSHARP_REQUIRED=1 CSHARP_NETWORK="$(CSHARP_NETWORK)" $(PY) -m unittest -v $(addprefix tests.tools.,$(CSHARP_TEST_MODULES)); \
+	CSHARP_REQUIRED=1 CSHARP_NETWORK="$(CSHARP_NETWORK)" $(PY) -m unittest -v $(addprefix tests.tools.,$(CSHARP_SHARED_TESTS))
+
 # Third-party surfaces pinned in coverage/go-ext.yaml (network: go get).
 surface-ext: $(PY)
 	@$(PY) -c 'import yaml; [print(s["name"], s["module"], *s["packages"]) for s in yaml.safe_load(open("coverage/go-ext.yaml"))["surfaces"]]' | \
@@ -376,7 +455,7 @@ surface-ext: $(PY)
 	done
 
 # Corpus regression. `make regress` = regress-go, regress-python, regress-java,
-# regress-javascript, then regress-php; they share scan-results/, so never run them with `make -j`. Each
+# regress-javascript, regress-php, then regress-csharp; they share scan-results/, so never run them with `make -j`. Each
 # recipe runs as ONE bash command under `set -euo pipefail` (GNU Make 3.81 ignores
 # .SHELLFLAGS). A failed step prints `error: <corpus>: <step> failed` and exits
 # non-zero at once: a failed oracle, scan, feed or recall step stops the corpus
@@ -391,8 +470,8 @@ GO_CORPORA := caddy filebrowser gotify memos shiori
 # every rules directory but the JS ones, which today's `rules` scan would reach
 # (js-map C43, C91; express-map C50); the same directory set as before rules/javascript existed.
 # `=`, so JS_RULES, set with the JS recipe below, is read where GO_RULES is used.
-# Nor the PHP ones (php-map C111): rules/php and any rules/php-ext-*
-GO_RULES = $(filter-out $(JS_RULES) rules/php%,$(wildcard rules/*))
+# Nor the PHP ones (php-map C111): rules/php and any rules/php-ext-*, nor the C# ones (csharp-map C74)
+GO_RULES = $(filter-out $(JS_RULES) rules/php% rules/csharp%,$(wildcard rules/*))
 # module prefixes the oracle resolves besides the stdlib (the go-ext-* maps)
 ORACLE_EXT := github.com/gorilla/,github.com/golang-jwt/,github.com/go-chi/,github.com/gin-gonic/,github.com/labstack/,google.golang.org/grpc,gorm.io/,github.com/jmoiron/,github.com/julienschmidt/
 
@@ -424,7 +503,7 @@ LIMIT_MEM_MB   ?= 8192
 LIMIT  = $(PY) tools/limit.py --mem-mb $(LIMIT_MEM_MB)
 CORPUS = $(PY) tools/corpus.py --config "$(CORPUS_YAML)" --corpus-dir "$(CORPUS_DIR)"
 
-regress: regress-go regress-python regress-java regress-javascript regress-php
+regress: regress-go regress-python regress-java regress-javascript regress-php regress-csharp
 
 regress-go: SHELL := bash
 regress-go: $(PY)
@@ -755,6 +834,144 @@ regress-php: $(PY)
 	    echo "  $$n"; echo "    map      $$ta"; echo "    +overlay $$tb"; \
 	  done; \
 	  $(LIMIT) --seconds $(FILES_SECONDS) -- $(PY) tools/floor.py "$(CORPUS_DIR)/$$c" "$$d/poi.jsonl" --phpcs $(PHP_FLOOR_KEYS) --files "$$d/files" --allow-empty || { echo "error: $$c: floor failed" >&2; exit 1; }; \
+	  $(LIMIT) --seconds $(FILES_SECONDS) -- $(PY) tools/compose.py "$$d/poi.jsonl" source-sink --map-only > "$$d/source-sink-map.txt" 2> "$$d/source-sink-map.err" || { cat "$$d/source-sink-map.err" >&2; echo "error: $$c: compose failed" >&2; exit 1; }; \
+	  $(LIMIT) --seconds $(FILES_SECONDS) -- $(PY) tools/compose.py "$$d/poi.jsonl" source-sink --json > "$$d/source-sink-overlay.jsonl" 2> "$$d/source-sink-overlay.err" || { cat "$$d/source-sink-overlay.err" >&2; echo "error: $$c: compose failed" >&2; exit 1; }; \
+	  nm=$$(sed -n 's/^\([0-9][0-9]*\) functions (source-sink; .*/\1/p' "$$d/source-sink-map.err"); \
+	  no=$$(sed -n 's/^\([0-9][0-9]*\) functions (source-sink; .*/\1/p' "$$d/source-sink-overlay.err"); \
+	  [ -n "$$nm" ] && [ -n "$$no" ] || { echo "error: $$c: compose printed no function count" >&2; exit 1; }; \
+	  cat "$$d/source-sink-map.txt"; \
+	  echo "  source-sink map $$nm"; \
+	  echo "  source-sink +overlay $$no"; \
+	  bm=$$($(LIMIT) --seconds $(FILES_SECONDS) -- $(PY) tools/compose.py "$$d/poi.jsonl" source-sink --map-only --by-origin 2> "$$d/by-origin-map.err") || { cat "$$d/by-origin-map.err" >&2; echo "error: $$c: compose failed" >&2; exit 1; }; \
+	  bo=$$($(LIMIT) --seconds $(FILES_SECONDS) -- $(PY) tools/compose.py "$$d/poi.jsonl" source-sink --by-origin 2> "$$d/by-origin-overlay.err") || { cat "$$d/by-origin-overlay.err" >&2; echo "error: $$c: compose failed" >&2; exit 1; }; \
+	  sed 's/^by-origin /  by-origin map /' <<< "$$bm"; sed 's/^by-origin /  by-origin +overlay /' <<< "$$bo"; \
+	done
+
+# C#, per corpus (csharp-map C73 as amended by C81, C82, C86, C94 (3), C105 (3), C113, C117):
+# the reference packs are fetched once when CSHARP_PACKS is absent and verified, then CSHARP_DEPS
+# and CSHARP_PACKS are digested before the loop, and ONE EXIT handler (the recipe's only trap)
+# removes every run directory this run made and digests both again; a difference fails the run,
+# keeping an earlier failure's status (C81 (1)). Per corpus: verify the pin, list the in-scope
+# files, verify the corpus's dependencies and the packs (C82), make the run directory
+# regress/<c>/run with mkdir -m 0700, refusing one that exists (exit 2, C81 (2)), digest
+# <corpus>/.git but objects/ (phpdeps.py digest, the same digest regress-php takes), run the
+# jailed oracle (it writes the shadows and their manifest into the run directory), compare the
+# digest and re-verify the pin (`<c>: corpus changed during oracle`) and the dependencies
+# (`<c>: deps changed during oracle`), append the refused paths, fail the corpus on a C67 fatal
+# count (a syntax-error, Razor-error or timeout file), compare the TSV's unbound and
+# semantic-error counts with the approved caps (C117, C136: over a cap fails the corpus with no
+# TOTAL), build the overlay (build/overlay_csharp.py), then ONE
+# scan of the `.cs` files and the shadows (listed relative to the root, with `..`, C88) with
+# rules/csharp and the overlay, feed with the manifest (its name-line fallback count fails the
+# corpus, C94 (3)), recall map alone with the claimed line and +overlay (C94 (2)), the floor
+# (C23) and `source-sink`, printing C113's lines. `oracle s:` and `scan s:` are the two steps'
+# seconds. CSHARP_ORACLE is `:=` (C86): only a make command-line override replaces it (tests).
+CS_RULES          = $(patsubst maps/%.yaml,rules/%,$(CS_MAPS))
+CSHARP_FLOOR_KEYS := tools/oracle/csharp/floor-keys.txt
+CSHARP_PACKS_LOCK := tools/oracle/csharp/packs.lock
+# C136: the counts slice 4 measured, with no margin; a rise fails the regress until a cap is
+# raised on purpose with a reason. A corpus with no cap here has cap 0 (C117)
+CSHARP_UNBOUND_CAP_btcpay := 1
+CSHARP_SEMANTIC_CAP_btcpay := 3
+CSHARP_UNBOUND_CAP_jackett := 0
+CSHARP_SEMANTIC_CAP_jackett := 0
+
+# the shadows regress-csharp scans: the manifest's `view` names only, each a regular file (lstat,
+# no symlink followed), relative to the corpus root (security review LOW 8)
+define CSHARP_SHADOW_LIST_PY
+import os, re, stat, sys
+r, s = os.path.realpath(sys.argv[1]), os.path.realpath(sys.argv[2])
+with open(os.path.join(s, "manifest.tsv"), encoding="utf-8") as f:
+    names = sorted({row[1] for row in (line.split("\t") for line in f.read().splitlines()) if row[0] == "view" and len(row) > 1})
+for n in names:
+    p = os.path.join(s, n)
+    try:
+        mode = os.lstat(p).st_mode
+    except OSError:
+        mode = 0
+    if not re.fullmatch(r"[0-9]+[.]cs", n) or not stat.S_ISREG(mode):
+        sys.exit(f"error: shadow {n} is not a regular file (C81)")
+    print(os.path.relpath(p, r))
+endef
+export CSHARP_SHADOW_LIST_PY
+
+regress-csharp: SHELL := bash
+regress-csharp: $(PY)
+	@set -euo pipefail; \
+	test -n "$(strip $(CS_MAPS))" || { echo "error: no C# map (CS_MAPS is empty)" >&2; exit 1; }; \
+	test -n "$(strip $(CSHARP_CORPORA))" || { echo "error: no C# corpus (CSHARP_CORPORA is empty)" >&2; exit 1; }; \
+	for c in $(CSHARP_CORPORA); do test -d "$(CORPUS_DIR)/$$c" || { echo "error: $(CORPUS_DIR)/$$c missing — run tools/fetch-corpus.sh" >&2; exit 1; }; done; \
+	[ -e "$(CSHARP_PACKS)" ] || $(PY) -I tools/csdeps.py packs fetch $(CSHARP_PACKS_LOCK) $(CSHARP_PACKS) || { echo "error: packs fetch failed" >&2; exit 1; }; \
+	$(PY) -I tools/csdeps.py packs verify $(CSHARP_PACKS_LOCK) $(CSHARP_PACKS) || { echo "error: packs verify failed" >&2; exit 1; }; \
+	mkdir -p $(CSHARP_SCRATCH) $(CSHARP_DEPS); \
+	digest() { $(LIMIT) --seconds $(FILES_SECONDS) -- $(PY) -I tools/phpdeps.py digest "$$@"; }; \
+	deps0=$$(digest $(CSHARP_DEPS)) || { echo "error: digest of $(CSHARP_DEPS) failed" >&2; exit 1; }; \
+	packs0=$$(digest $(CSHARP_PACKS)) || { echo "error: digest of $(CSHARP_PACKS) failed" >&2; exit 1; }; \
+	runs=(); \
+	trap 'rc=$$?; set +eu; for x in "$${runs[@]}"; do rm -rf "$$x"; done; \
+	  a=$$(digest $(CSHARP_DEPS)); if [ $$? -ne 0 ] || [ "$$a" != "$$deps0" ]; then echo "error: $(CSHARP_DEPS) changed during regress-csharp" >&2; rc=$$(( rc ? rc : 1 )); fi; \
+	  a=$$(digest $(CSHARP_PACKS)); if [ $$? -ne 0 ] || [ "$$a" != "$$packs0" ]; then echo "error: $(CSHARP_PACKS) changed during regress-csharp" >&2; rc=$$(( rc ? rc : 1 )); fi; \
+	  exit $$rc' EXIT; \
+	$(foreach c,$(CSHARP_CORPORA),cap_unbound_$(subst -,_,$(c))="$(CSHARP_UNBOUND_CAP_$(c))"; cap_semantic_error_$(subst -,_,$(c))="$(CSHARP_SEMANTIC_CAP_$(c))"; ) \
+	cap() { local v="cap_$${2//-/_}_$${1//-/_}"; echo "$${!v:-0}"; }; \
+	count() { awk -F'\t' -v k="$$1" '$$1=="#count" && $$2==k {s+=$$4} END {print s+0}' "$$2"; }; \
+	$(foreach v,$(filter SCAN_SECONDS_%,$(.VARIABLES)),$(subst -,_,$(v))="$($(v))"; ) \
+	scan_limit() { local v="SCAN_SECONDS_$${1//-/_}"; echo "$${!v:-$(SCAN_SECONDS)}"; }; \
+	now() { $(PY) -c 'import time; print(time.time())'; }; \
+	since() { $(PY) -c "import time; print(f'{time.time() - $$1:.1f}')"; }; \
+	for c in $(CSHARP_CORPORA); do \
+	  echo "== $$c"; \
+	  d=$(abspath $(CSHARP_SCRATCH))/$$c; r="$(abspath $(CORPUS_DIR))/$$c"; run="$$d/run"; \
+	  mkdir -p "$$d"; find "$$d" -mindepth 1 -maxdepth 1 ! -name run -exec rm -rf {} +; \
+	  $(LIMIT) --seconds $(FILES_SECONDS) -- $(CORPUS) verify $$c || { echo "error: $$c: verify failed" >&2; exit 1; }; \
+	  $(LIMIT) --seconds $(FILES_SECONDS) -- $(CORPUS) files $$c --refused "$$d/refused.tsv" > "$$d/files" || { echo "error: $$c: files failed" >&2; exit 1; }; \
+	  $(LIMIT) --seconds $(FILES_SECONDS) -- $(PY) -I tools/csdeps.py verify "$(CSHARP_LOCKS)/$$c.lock" "$(CSHARP_DEPS)/$$c" || { echo "error: $$c: deps failed" >&2; exit 1; }; \
+	  $(PY) -I tools/csdeps.py packs verify $(CSHARP_PACKS_LOCK) $(CSHARP_PACKS) || { echo "error: $$c: packs failed" >&2; exit 1; }; \
+	  mkdir -m 0700 "$$run" || { echo "error: $$c: $$run exists or cannot be made (C81)" >&2; exit 2; }; runs+=("$$run"); \
+	  g0=$$(digest "$$r/.git" --skip objects) || { echo "error: $$c: .git digest failed" >&2; exit 1; }; \
+	  t0=$$(now); orc=0; \
+	  $(LIMIT) --seconds $(ORACLE_SECONDS) -- $(CSHARP_ORACLE) oracle --dotnet "$(DOTNET_BIN)" --root "$$r" --files "$$d/files" \
+	    --deps "$(abspath $(CSHARP_DEPS))/$$c" --surface "$(abspath $(CSHARP_SURFACE))" --packs "$(abspath $(CSHARP_PACKS))" \
+	    --run "$$run" --out "$$d/oracle.raw.tsv" || orc=$$?; \
+	  g1=$$(digest "$$r/.git" --skip objects) || g1=""; \
+	  if [ -z "$$g1" ] || [ "$$g1" != "$$g0" ]; then rm -f "$$d/oracle.raw.tsv"; echo "error: $$c: corpus changed during oracle" >&2; exit 1; fi; \
+	  [ $$orc -eq 0 ] || { rm -f "$$d/oracle.raw.tsv"; echo "error: $$c: oracle failed" >&2; exit 1; }; \
+	  $(LIMIT) --seconds $(FILES_SECONDS) -- $(CORPUS) verify $$c || { rm -f "$$d/oracle.raw.tsv"; echo "error: $$c: corpus changed during oracle" >&2; exit 1; }; \
+	  $(LIMIT) --seconds $(FILES_SECONDS) -- $(PY) -I tools/csdeps.py verify "$(CSHARP_LOCKS)/$$c.lock" "$(CSHARP_DEPS)/$$c" 2>/dev/null || { rm -f "$$d/oracle.raw.tsv"; echo "error: $$c: deps changed during oracle" >&2; exit 1; }; \
+	  echo "  oracle s: $$(since $$t0)"; \
+	  cat "$$d/oracle.raw.tsv" "$$d/refused.tsv" > "$$d/oracle.tsv.tmp" && mv "$$d/oracle.tsv.tmp" "$$d/oracle.tsv" && rm "$$d/oracle.raw.tsv" || { rm -f "$$d/oracle.tsv.tmp"; echo "error: $$c: merge failed" >&2; exit 1; }; \
+	  for k in syntax-error-file razor-error-file timeout-file; do n=$$(count $$k "$$d/oracle.tsv"); \
+	    [ "$$n" -eq 0 ] || { echo "error: $$c: $$k failed ($$n files)" >&2; exit 1; }; done; \
+	  for k in unbound semantic-error; do n=$$(count $$k "$$d/oracle.tsv"); x=$$(cap $$c $$k); \
+	    [ "$$n" -le "$$x" ] || { echo "error: $$c: $$k $$n is over its cap $$x (C117)" >&2; exit 1; }; done; \
+	  sha=$$(awk -F'\t' 'NR==2 && $$1=="#shadows" {print $$2}' "$$d/oracle.tsv"); \
+	  [ -n "$$sha" ] || { echo "error: $$c: the TSV has no #shadows line (C81)" >&2; exit 1; }; \
+	  [[ "$$sha" =~ ^[0-9a-f]{64}$$ ]] || { echo "error: $$c: the TSV's #shadows line is not a sha256 (C81)" >&2; exit 1; }; \
+	  for m in $(CS_MAPS); do n=$$(basename $$m .yaml); sf=$$(sed -n 's/^surface: *//p' "$$m"); \
+	    $(LIMIT) --seconds $(ORACLE_SECONDS) -- $(PY) -I build/overlay_csharp.py --tsv "$$d/oracle.tsv" --root "$$r" --surface "$$sf" \
+	      --map $$m --shadows "$$run/shadows/manifest.tsv" --out "$$d/$$n.overlay.yaml" || { echo "error: $$c: overlay failed" >&2; exit 1; }; done; \
+	  { grep '\.cs$$' "$$d/files" || true; $(PY) -I -c "$$CSHARP_SHADOW_LIST_PY" "$$r" "$$run/shadows"; } > "$$d/scan-files" || { echo "error: $$c: shadow listing failed" >&2; exit 1; }; \
+	  [ -s "$$d/scan-files" ] || { echo "error: $$c: no .cs file or shadow to scan" >&2; exit 1; }; \
+	  t0=$$(now); \
+	  s=$$(SCAN_FILES="$$d/scan-files" $(LIMIT) --seconds $$(scan_limit $$c) -- tools/scan.sh "$(CORPUS_DIR)/$$c" $(CS_RULES) "$$d"/*.overlay.yaml) || { rm -f $(SCRATCH)/$$c.json; echo "error: $$c: scan failed" >&2; exit 1; }; \
+	  tail -1 <<< "$$s"; \
+	  echo "  scan s: $$(since $$t0)"; \
+	  mv $(SCRATCH)/$$c.json "$$d/scan.json"; \
+	  $(LIMIT) --seconds $(FILES_SECONDS) -- $(PY) tools/feed.py "$$d/scan.json" --root "$(CORPUS_DIR)/$$c" --shadows "$$run/shadows/manifest.tsv" --shadows-sha256 "$$sha" > "$$d/poi.jsonl" 2> "$$d/feed.json" || { cat "$$d/feed.json" >&2; echo "error: $$c: feed failed" >&2; exit 1; }; \
+	  st=$$(tail -1 "$$d/feed.json"); \
+	  echo "  engine errors: $$(jq '.engine_errors // 0' <<< "$$st")"; echo "  shadow engine errors: $$(jq '.shadow_engine_errors // 0' <<< "$$st")"; \
+	  echo "  shadow-unreached: $$(count shadow-unreached "$$d/oracle.tsv")"; \
+	  fb=$$(jq '.csharp_name_line_fallback // 0' <<< "$$st"); [ "$$fb" -eq 0 ] || { echo "error: $$c: feed's name-line fallback $$fb (C80, C94 (3))" >&2; exit 1; }; \
+	  for m in $(CS_MAPS); do n=$$(basename $$m .yaml); o="$$d/$$n.overlay.yaml"; \
+	    rs=(--scan "$$d/scan.json" --shadows "$$run/shadows/manifest.tsv" --shadows-sha256 "$$sha"); \
+	    a=$$($(LIMIT) --seconds $(FILES_SECONDS) -- $(PY) tools/recall.py $$m "$$d/oracle.tsv" "$$d/poi.jsonl" "$${rs[@]}" --overlay "$$o" --map-only) || { echo "error: $$c: recall failed" >&2; exit 1; }; \
+	    b=$$($(LIMIT) --seconds $(FILES_SECONDS) -- $(PY) tools/recall.py $$m "$$d/oracle.tsv" "$$d/poi.jsonl" "$${rs[@]}" --overlay "$$o") || { echo "error: $$c: recall failed" >&2; exit 1; }; \
+	    printf '%s\n' "$$a" > "$$d/recall-map.txt"; printf '%s\n' "$$b" > "$$d/recall-overlay.txt"; \
+	    ta=$$(grep '^TOTAL' <<< "$$a"); tb=$$(grep '^TOTAL' <<< "$$b"); ca=$$(grep '^claimed map-alone ' <<< "$$a"); \
+	    ce=$$(grep '^component-extra ' <<< "$$a"); \
+	    echo "  $$n"; echo "    map      $$ta"; echo "    $$ca"; echo "    +overlay $$tb"; echo "  $$ce"; \
+	  done; \
+	  $(LIMIT) --seconds $(FILES_SECONDS) -- $(PY) tools/floor.py "$(CORPUS_DIR)/$$c" "$$d/poi.jsonl" --csharp $(CSHARP_FLOOR_KEYS) --files "$$d/files" --allow-empty || { echo "error: $$c: floor failed" >&2; exit 1; }; \
 	  $(LIMIT) --seconds $(FILES_SECONDS) -- $(PY) tools/compose.py "$$d/poi.jsonl" source-sink --map-only > "$$d/source-sink-map.txt" 2> "$$d/source-sink-map.err" || { cat "$$d/source-sink-map.err" >&2; echo "error: $$c: compose failed" >&2; exit 1; }; \
 	  $(LIMIT) --seconds $(FILES_SECONDS) -- $(PY) tools/compose.py "$$d/poi.jsonl" source-sink --json > "$$d/source-sink-overlay.jsonl" 2> "$$d/source-sink-overlay.err" || { cat "$$d/source-sink-overlay.err" >&2; echo "error: $$c: compose failed" >&2; exit 1; }; \
 	  nm=$$(sed -n 's/^\([0-9][0-9]*\) functions (source-sink; .*/\1/p' "$$d/source-sink-map.err"); \

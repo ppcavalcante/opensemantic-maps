@@ -1,0 +1,7 @@
+# csharp-map slice 2 (S91; C91; review round 2 item 11): an index initializer is an indexer's
+# initializer-member site, at the `new` expression's first line, nested in a member initializer
+# one level deep too (review round 3 cause D); its writes stay points (WRITE_ROLES)
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/writes-surface.txt
+entries:
+  - {api: 'System.Collections.Generic.Dictionary`2.Item', role: sink, facet: process-exec}

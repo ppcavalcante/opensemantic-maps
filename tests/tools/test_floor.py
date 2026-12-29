@@ -546,5 +546,183 @@ class Phpcs(unittest.TestCase):
                                                        "fsb spans with no listed key: 2\n"), r.stderr)
 
 
+# csharp-map slice 5: `--csharp KEYS --files LIST` (C23, C44)
+CS_KEYS = """\
+# test keys
+CA5359\tSystem.Net.ServicePointManager.ServerCertificateValidationCallback
+CA5350\t-
+CA2100\t-
+CA5394\tSystem.Random
+SCS0005\tSystem.Random
+"""
+CS_A = """\
+using System.Diagnostics.CodeAnalysis;
+class A
+{
+#pragma warning disable CA5359 // Do Not Disable Certificate Validation
+    void F() { X(); }
+#pragma warning restore CA5359 // Do Not Disable Certificate Validation
+    void G() { Y(); }
+    [SuppressMessage("Security", "CA5350:Do Not Use Weak Cryptographic Algorithms", Justification = "x")]
+    void M()
+    {
+        Z("}");
+    }
+    [SuppressMessage("ReSharper", "InconsistentNaming")]
+    void N() { }
+#pragma warning disable CA1820
+    void O() { }
+#pragma warning restore
+}
+[System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Security", "CA2100")]
+[Serializable]
+class T
+{
+    int P { get; set; }
+}
+[assembly: SuppressMessage("Security", "CA5394")]
+#pragma warning disable
+#pragma warning disable CA1820, SCS0005 // x
+class U { void V() { W(); } }
+"""
+CS_B = """\
+@page "/x"
+@code {
+#pragma warning disable CA5394
+    int R() => new System.Random().Next();
+#pragma warning restore CA5394
+}
+"""
+CS_OUT = ("csharp-reviewed pragma regions covered: 2/3 (67%)\n"
+          "csharp-reviewed SuppressMessage spans covered: 1/2 (50%)\n"
+          "csharp markers with no listed id: 4\n")
+
+
+class CSharp(unittest.TestCase):
+    """csharp-map slice 5: `--csharp KEYS --files LIST` (C23, C44)"""
+    write = Python.write
+
+    def setUp(self):
+        Python.setUp(self)
+        (self.tmp / "keys.txt").write_text(CS_KEYS)
+        self.write("src/a.cs", CS_A, (5, 7, 11, 28))
+        self.write("Pages/b.razor", CS_B)
+        self.write("c.txt", "#pragma warning disable CA5359\n", (1,))
+        (self.tmp / "files").write_text("src/a.cs\nPages/b.razor\nc.txt\n")
+
+    def run_floor(self, *extra, keys=None):
+        return floor(self.root, self.poi, "--csharp", keys or self.tmp / "keys.txt", "--files", self.tmp / "files", *extra)
+
+    def test_CS_S66_pragma_regions_and_suppressmessage_spans_naming_a_key_are_the_floor(self):
+        r = self.run_floor()
+        self.assertEqual((r.returncode, r.stdout), (0, CS_OUT), r.stderr)
+        r = self.run_floor("--misses")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.splitlines()[3:], ["  miss Pages/b.razor:3 CA5394", "  miss src/a.cs:19 CA2100"])
+        for text in ("Random", "Certificate", "class", "Security"):
+            self.assertNotIn(text, r.stdout)
+        # a restore naming another id leaves a region open to the end of the file: a point on line
+        # 6, past that restore, covers it (review round 1, item 3)
+        self.write("Pages/b.razor", CS_B.replace("restore CA5394", "restore CA5359"), (6,))
+        self.assertEqual(self.run_floor().stdout.splitlines()[0], "csharp-reviewed pragma regions covered: 3/3 (100%)")
+        self.write("Pages/b.razor", CS_B)                               # restored by its own id: line 6 is past it
+        self.assertEqual(self.run_floor().stdout.splitlines()[0], "csharp-reviewed pragma regions covered: 2/3 (67%)")
+        # no marker naming a key: exit 1, or 0/0 with --allow-empty
+        self.write("src/a.cs", "class A { void F() { X(); } } // #pragma warning disable CA5359\n")
+        self.write("Pages/b.razor", "#pragma warning disable CA1820\n")
+        r = self.run_floor()
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("nothing measured", r.stderr)
+        r = self.run_floor("--allow-empty")
+        self.assertEqual((r.returncode, r.stdout), (0, "csharp-reviewed pragma regions covered: 0/0 (no regions in scope)\n"
+                                                       "csharp-reviewed SuppressMessage spans covered: 0/0 (no spans in scope)\n"
+                                                       "csharp markers with no listed id: 1\n"), r.stderr)
+
+    def test_CS_S66b_every_attribute_in_a_list_is_read_and_only_live_pragmas_open_regions(self):
+        # review round 1, item 8: SuppressMessage after another attribute in one `[...]` list is a
+        # span; a `#pragma` inside a comment, a verbatim string or a `#if false` block is no region
+        self.write("src/d.cs", "class D\n{\n    [Obsolete, SuppressMessage(\"Security\", \"CA5350\")]\n"
+                               "    void F() { G(); }\n/*\n#pragma warning disable CA5359\n*/\n"
+                               "    string S = @\"\n#pragma warning disable CA5359\n\";\n#if false\n"
+                               "#pragma warning disable CA5359\n#endif\n"
+                               "    [Obsolete(\"x\"), System.Diagnostics.CodeAnalysis.SuppressMessage(\"Security\", \"CA5394\")]\n"
+                               "    void H() { G(); }\n}\n", (4, 15))
+        (self.tmp / "files").write_text("src/d.cs\n")
+        r = self.run_floor()
+        self.assertEqual((r.returncode, r.stdout), (0, "csharp-reviewed pragma regions covered: 0/0 (no regions in scope)\n"
+                                                       "csharp-reviewed SuppressMessage spans covered: 2/2 (100%)\n"
+                                                       "csharp markers with no listed id: 0\n"), r.stderr)
+
+    def test_CS_S66c_a_hostile_20k_line_file_is_read_in_under_5_s(self):
+        # review round 1, item 7: an unmatched `(`, a run of escaped quotes, a `{` after each
+        # attribute and 20k attribute lists before one declaration each finish in linear time
+        sys.path.insert(0, str(ROOT / "tools"))
+        import floor as fl
+        lex = fl._feed().cs_tokens
+        n, attr = 20000, '[SuppressMessage("Security", "CA5350")]'
+        for name, text, spans in (("unmatched (", "[SuppressMessage(\n" * n, 0),
+                                  ("escaped quotes", "[SuppressMessage(\n" + ('"' + '\\"' * 300 + "\n") * n
+                                   + ")] class C {}\n", 0),
+                                  ("a { per attribute", (attr + " class C { }\n") * n, n),
+                                  ("one declaration", (attr + "\n") * n + "class C { }\n", n)):
+            with self.subTest(name):
+                t = time.monotonic()
+                got = fl.csharp_sites(text, {"CA5350": ()}, lex)
+                self.assertLess(time.monotonic() - t, 5.0)
+                self.assertEqual(len(got[1]), spans)
+                if name == "one declaration":
+                    self.assertEqual({(s, e) for s, e, _ in got[1]}, {(k, n + 1) for k in range(1, n + 1)})
+
+    def test_CS_S67_the_committed_keys_are_the_security_ids_and_the_modes_stay_apart(self):
+        # C23: the 95 CA security ids (Learn's 94 and the SDK list's CA3005) and SCS0001-SCS0034
+        # less SCS0014, SCS0020 and SCS0025 (evidence/research-4.md), each surface id in the surface
+        ca = ([2100, 2109, 2119, 2153, 2300, 2301, 2302, 2305, 2310, 2311, 2312, 2315, 2321, 2322, 2326, 2327, 2328,
+               2329, 2330, *range(2350, 2357), 2361, 2362, *range(3001, 3013), 3061, 3075, 3076, 3077, 3147, 5350, 5351,
+               *range(5358, 5406)])
+        want = {f"CA{n}" for n in ca} | {f"SCS{n:04d}" for n in range(1, 35) if n not in (14, 20, 25)}
+        self.assertEqual((len({f"CA{n}" for n in ca}), len(want)), (95, 126))
+        keys = ROOT / "tools/oracle/csharp/floor-keys.txt"
+        rows = [l.split("\t") for l in keys.read_text().splitlines() if l and not l.startswith("#")]
+        self.assertEqual(sorted(r[0] for r in rows), sorted(want))
+        if HAVE_YAML:
+            sys.path.insert(0, str(ROOT / "build"))
+            from common import load_surface
+            surface = load_surface("coverage/csharp-api-surface.txt")
+            for code, ids in rows:
+                for sid in ids.split(","):
+                    self.assertTrue(sid == "-" and ids == "-" or sid in surface, (code, sid))
+        r = floor(self.root, self.poi, "--csharp", keys, "--files", self.tmp / "files")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        # --csharp is its own mode: each other mode's flag exits 2 with the guard's text
+        for extra in (["--spans", self.tmp / "s.spans"], ["--keys", self.tmp / "keys.txt"], ["--marker", "x"],
+                      ["--ext", ".cs"], ["--comment", "#"], ["--same-line"], ["--next-line"], ["--label", "x"],
+                      ["--phpcs", self.tmp / "keys.txt"]):
+            with self.subTest(extra=extra):
+                r = self.run_floor(*extra)
+                self.assertEqual((r.returncode, r.stdout), (2, ""), r.stderr)
+                self.assertIn("--csharp excludes", r.stderr)
+                self.assertNotIn("unrecognized arguments", r.stderr)
+        r = floor(self.root, self.poi, "--phpcs", self.tmp / "keys.txt", "--files", self.tmp / "files",
+                  "--csharp", self.tmp / "keys.txt")
+        self.assertEqual(r.returncode, 2)
+        r = floor(self.root, self.poi, "--csharp", self.tmp / "keys.txt")                  # no --files
+        self.assertEqual((r.returncode, r.stdout), (2, ""))
+        self.assertIn("--csharp needs --files", r.stderr)
+        for bad in ("CA5359 x\n", "CA5359\t\n", "CA5359\t-,System.Random\n", "CA5359\t-\nCA5359\t-\n", "# x\n",
+                    "Squiz.PHP.Eval\t-\n"):
+            with self.subTest(bad=bad):
+                (self.tmp / "bad.txt").write_text(bad)
+                r = self.run_floor(keys=self.tmp / "bad.txt")
+                self.assertEqual((r.returncode, r.stdout), (2, ""), r.stderr)
+        # the Go, Python, Java and PHP floors print as before (Phpcs P71 pins the rest)
+        r = floor(GO, GO / "poi.jsonl")
+        self.assertEqual((r.returncode, r.stdout), (0, (GO / "expected.txt").read_text()), r.stderr)
+        self.write("x.php", "<?php\neval($a); // phpcs:ignore Squiz.PHP.Eval\n", (2,))
+        (self.tmp / "pfiles").write_text("x.php\n")
+        (self.tmp / "pkeys.txt").write_text("Squiz.PHP.Eval\tlanguage.eval\n")
+        r = floor(self.root, self.poi, "--phpcs", self.tmp / "pkeys.txt", "--files", self.tmp / "pfiles")
+        self.assertEqual((r.returncode, r.stdout.splitlines()[0]), (0, "phpcs-reviewed ignore lines covered: 1/1 (100%)"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -17,6 +17,12 @@ tools/oracle/javascript/node_modules/
 .php-tool/
 # PHP corpora's dependency trees, fetched by `make php-deps` from the reviewed locks (php-map C35, C56)
 .php-deps/
+# our C# tool (CsMap.dll, its json files and stamp), built by `make csharp-tool` inside the no-network profile (csharp-map C64, C74)
+.csharp-tool/
+# the 16 pinned C# reference packs, fetched and verified by `make csharp-packs` against packs.lock (csharp-map C39, C74, C82)
+.csharp-packs/
+# C# corpora's dependency trees, fetched by `make csharp-deps` from the reviewed locks (csharp-map C39, C74)
+.csharp-deps/
 
 # Local agent tooling (Software Factory bundle); not part of this project.
 .claude/

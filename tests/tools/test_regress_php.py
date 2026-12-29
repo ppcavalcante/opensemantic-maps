@@ -15,7 +15,7 @@ import json, os, pathlib, re, shlex, shutil, subprocess, sys, tempfile, time, un
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 # the nested make must not join an outer make's jobserver or inherit its flags
 MAKE_ENV = {k: v for k, v in os.environ.items() if k not in ("MAKEFLAGS", "MFLAGS", "MAKELEVEL")}
-RULE_DIRS = ("go", "python", "java", "javascript", "javascript-ext-express", "php")
+RULE_DIRS = ("go", "python", "java", "javascript", "javascript-ext-express", "php", "csharp")
 
 
 def dry_run(target, cwd, *overrides):
@@ -34,7 +34,7 @@ class Selectors(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         d = pathlib.Path(cls.tmp.name)
         (d / "maps").mkdir()
-        for lang in ("go", "java", "javascript", "php"):
+        for lang in ("go", "java", "javascript", "php", "csharp"):
             (d / f"maps/{lang}.yaml").write_text(f"lang: {lang}\nentries: []\n")
         for r in RULE_DIRS:
             (d / "rules" / r).mkdir(parents=True)
@@ -61,7 +61,7 @@ class Selectors(unittest.TestCase):
         self.assertEqual(args[1:-1], ["rules/php"])
         self.assertNotIn("scan-results/$c.overlay.yaml", scans[0])       # E43: never the Go overlay's place
         self.assertTrue(args[-1].endswith("/*.overlay.yaml"), args)
-        self.assertEqual(self.out.count("launch.py oracle"), 1, self.out)
+        self.assertEqual(self.out.count("tools/oracle/php/launch.py oracle"), 1, self.out)
         self.assertNotIn("--probe", self.out)                                # C94
         # C118: the two measured lines
         self.assertIn('echo "  oracle s: ', self.out)
@@ -69,12 +69,26 @@ class Selectors(unittest.TestCase):
 
     def test_PHP_P72_regress_runs_regress_php_and_the_go_scan_takes_no_php_rules(self):
         out = dry_run("regress", self.dir)
-        self.assertEqual(out.count("launch.py oracle"), 1, out)
+        # csharp-map S68: regress-csharp's launcher is its own, so the PHP count names PHP's
+        self.assertEqual(out.count("tools/oracle/php/launch.py oracle"), 1, out)
         scans = re.findall(r"tools/scan\.sh (.*?)\)", out)
         go = [s for s in scans if s.endswith(" scan-results/$c.overlay.yaml")]
         self.assertEqual(len(go), 1, scans)
         self.assertEqual([a for a in shlex.split(go[0]) if a.startswith("rules/php")], [])
         self.assertEqual(len([s for s in scans if " rules/php " in f" {s} "]), 1, scans)
+
+    def test_CS_S68_regress_runs_regress_csharp_with_one_scan_of_its_rules_and_overlay_and_no_go_scan_takes_them(self):
+        out = dry_run("regress", self.dir)
+        self.assertEqual(out.count("tools/oracle/csharp/launch.py oracle"), 1, out)
+        scans = re.findall(r"tools/scan\.sh (.*?)\)", out)
+        cs = [s for s in scans if "rules/csharp" in shlex.split(s)]
+        self.assertEqual(len(cs), 1, scans)
+        self.assertEqual(shlex.split(cs[0]), ["corpus/$c", "rules/csharp", "$d/*.overlay.yaml"])
+        go = [s for s in scans if s.endswith(" scan-results/$c.overlay.yaml")]
+        self.assertEqual(len(go), 1, scans)
+        self.assertEqual([a for a in shlex.split(go[0]) if a.startswith("rules/csharp")], [])
+        # the C# scan's limit is scan_limit's, per corpus (express-map C91)
+        self.assertRegex(out, r"--seconds \$\(scan_limit \$c\) -- tools/scan\.sh \"corpus/\$c\" rules/csharp ")
 
     def test_PHP_P72_each_corpus_gets_its_scan_dirs_list(self):
         # C114: the recipe's own definitions and scan_dirs function, run in bash from the root

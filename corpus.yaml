@@ -85,3 +85,16 @@ corpora:
     langs: [php]
     # its locked dependencies (include/vendor/, slice 5), plugins, tests and the rector config
     exclude: [include/vendor/, plugins/, rector.php, tests/]
+  - name: btcpay
+    repo: https://github.com/btcpayserver/btcpayserver
+    commit: "2868deedd9d911b715fec7306ea9cada36d86bff"   # v2.4.7, 2026-10-29 (csharp-map C22)
+    langs: [csharp]
+    # its test project (csharp-map C33)
+    exclude: [BTCPayServer.Tests/]
+  - name: jackett
+    repo: https://github.com/Jackett/Jackett
+    commit: "a575eecbf0fced7360dd113f28336342f3ab759e"   # v0.25.77, 2026-12-02 (csharp-map C22)
+    langs: [csharp]
+    # src/ without its tests and its two net10.0-windows projects, the tray app and the service (csharp-map C22, C33)
+    paths: [src/]
+    exclude: [src/Jackett.Test/, src/Jackett.IntegrationTests/, src/Jackett.Tray/, src/Jackett.Service/]

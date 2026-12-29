@@ -31,7 +31,10 @@ NAME_KINDS = {"go": ("method", "imethod", "field"), "python": ("method", "attrib
               "java": ("method", "field", "enum-constant"),
               "javascript": ("method", "property", "event"),
               # php-map C29: read only for a `via: import` entry, and PHP's VIA_ENUM has none
-              "php": ("method", "property")}
+              "php": ("method", "property"),
+              # csharp-map 03 `build/common.py`: read only for a `via: import` entry, which C#
+              # never writes; present so name_groups never raises KeyError on a C# map
+              "csharp": ("method", "property", "field", "event")}
 
 
 def split_api(api, packages=None):
@@ -63,11 +66,15 @@ def vkey(v):
     Java surface 'jdk27' -> ('jdk', (27,)) (java-map C31); JS/TS surface 'node22' ->
     ('node', (22,)) (js-map 03, `common.py`); Express surface 'express4' -> ('express', (4,))
     (express-map 03 `build/common.py`); PHP surface 'php8.6' -> ('php', (8, 6)) (php-map 03
-    `build/common.py`; 'php8' and 'php8.6.1' are refused).
+    `build/common.py`; 'php8' and 'php8.6.1' are refused); C# surface 'netcoreapp3.1' ->
+    ('net', (3, 1)) and 'net<n>.0' -> ('net', (n, 0)) for n 5-11, through one pair of capture
+    groups (csharp-map C69; any other text starting 'net', such as 'net5', 'net12.0',
+    'netstandard2.0' or 'net10.0-windows', is refused).
     Only keys of the same format compare meaningfully (excluded_by refuses others)."""
     for fmt, rx in (("go", r"go(\d+)(?:\.(\d+))?()$"), ("v", r"v(\d+)\.(\d+)\.(\d+)"),
                     ("mypy", r"mypy(\d+)\.(\d+)\.(\d+)$"), ("jdk", r"jdk(\d+)$"),
-                    ("node", r"node(\d+)$"), ("express", r"express(\d+)$"), ("php", r"php(\d+)\.(\d+)$")):
+                    ("node", r"node(\d+)$"), ("express", r"express(\d+)$"), ("php", r"php(\d+)\.(\d+)$"),
+                    ("net", r"net(?:coreapp(?=3\.1$)|(?=(?:[5-9]|1[01])\.0$))(\d+)\.(\d+)$")):
         m = re.match(rx, v)
         if m:
             return fmt, tuple(int(g or 0) for g in m.groups())

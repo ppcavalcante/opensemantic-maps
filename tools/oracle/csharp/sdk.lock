@@ -1,0 +1,16 @@
+# The pinned .NET SDK (csharp-map C41, C85, C96, C99), read by launch.py before every dotnet
+# process: paths are relative to the directory of --dotnet (the cask's /usr/local/share/dotnet).
+# The file sha256s are sdk-measurements.md section 2's; the two tree lines were measured at pin time
+# (slice 1) by launch.py's tree_sha, one sha256 over the sorted (path, sha256) list of every
+# file under the listed directories, which reproduces section 2's 3d182541... over sdk/11.0.101 and packs.
+sdk-version 11.0.101
+runtime-version 11.0.1
+file dotnet 909e913c718f7afe21c68a2c76a6f1158327c6f806a2538e8327751f17928cbb
+file host/fxr/11.0.1/libhostfxr.dylib c9930d5307ba93f380ca4a654d7110e1ee21d9df2d1d1aac0e905e79b3a733f7
+file shared/Microsoft.NETCore.App/11.0.1/libhostpolicy.dylib 4a3827bc53b9a61416764b0854dbdb1d2a0b1409b0ae10d0cf4ed066c30d2cc7
+file sdk/11.0.101/Roslyn/bincore/Microsoft.CodeAnalysis.dll 2278b6809796271655fd1b074b0fae26a64b75c660ca35cb3018a56458ef3d51
+file sdk/11.0.101/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll 222c8c593278291dfcf543d15822893f47215bc57c4a0c902e78477853b2bd27
+file sdk/11.0.101/Sdks/Microsoft.NET.Sdk.Razor/source-generators/Microsoft.CodeAnalysis.Razor.Compiler.dll 6f0d832ea92cb7d010a94ad7642d969f24f58d48786ed545d339c21972c0cab7
+file sdk/11.0.101/Sdks/Microsoft.NET.Sdk.Razor/source-generators/Microsoft.AspNetCore.Razor.Utilities.Shared.dll 6c425b4d0b4aa5243645c8a08e0736c16f293bb96f1ec5c2579d663ac6a8059d
+tree shared/Microsoft.NETCore.App/11.0.1 121307e11bf1f4271afb0c53aad0644783f8b5a4c7e060ebdd083e7742609dc0
+tree sdk/11.0.101,sdk-manifests,packs 94c6fe320a369ec041436b07f8205b19bec9dad57dd426dbefbe74fd3d828b4f

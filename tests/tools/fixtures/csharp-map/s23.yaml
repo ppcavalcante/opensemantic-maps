@@ -1,0 +1,16 @@
+# csharp-map slice 2 (S23; C28 (7), (8), C4, C76): an extension method on a typed receiver and in
+# its static spelling, and the constructs
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: System.MemoryExtensions.AsSpan, role: propagator, facet: copy}
+  - {api: csharp.unsafe, role: sink, facet: reflection}
+  - {api: csharp.fixed, role: sink, facet: reflection}
+  - {api: csharp.stackalloc, role: sink, facet: reflection}
+  - {api: csharp.pointer, role: sink, facet: reflection}
+  - {api: csharp.function_pointer, role: sink, facet: reflection}
+  - {api: csharp.dynamic, role: sink, facet: reflection}
+  - {api: csharp.__arglist, role: sink, facet: reflection}
+  - {api: csharp.__makeref, role: sink, facet: reflection}
+  - {api: csharp.__reftype, role: sink, facet: reflection}
+  - {api: csharp.__refvalue, role: sink, facet: reflection}

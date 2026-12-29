@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- csharp-map S39b (C40, C50): d.props, then the same file spelled in another case and an
+       e.props reached only through an NFD spelling of its NFC name; a case- or
+       normalization-insensitive volume opens both, a case-sensitive one neither -->
+  <Import Project="../props/d.props" />
+  <Import Project="../props/D.props" />
+  <Import Project="../props/é.props" />
+</Project>

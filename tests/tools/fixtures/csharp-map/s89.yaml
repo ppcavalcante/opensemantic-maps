@@ -1,0 +1,6 @@
+# csharp-map slice 5 (S89a; C42, C78, C88): the map half of tools/scan.sh's shadow run over
+# tests/tools/fixtures/csharp-map/s89/: a view's shadow in a run directory beside the corpus root
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: System.IO.File.ReadAllText, role: sink, facet: file-read}

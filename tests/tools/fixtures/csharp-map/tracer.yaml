@@ -1,0 +1,5 @@
+# csharp-map slice 1 tracer map (C109, S14a): one static method entry over the fixture surface
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/surface.txt
+entries:
+  - {api: System.IO.File.ReadAllText, role: sink, facet: file-read}

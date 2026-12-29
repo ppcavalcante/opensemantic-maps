@@ -72,7 +72,7 @@ On a map whose surface holds Express ids (express-map slice 4):
   is found by a Node point of its id's hierarchy or by an Express point of the
   inherited row whose parent it is, one to one, with the row's labels (C9, C19).
 """
-import collections, hashlib, json, pathlib, re, sys, unicodedata
+import collections, hashlib, json, os, pathlib, re, sys, unicodedata
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "build"))
 from common import labels_of, load_map, load_surface, name_groups   # noqa: E402
@@ -105,6 +105,19 @@ COUNTED_EXPRESS = ("express-not-in-surface", "express-event-generic", "express-f
 SHAPES = ("inline-route", "typed", "chain", "module", "maker",
           "alias", "wrapper", "destructured", "untyped-receiver", "other")
 CLAIMED = SHAPES[:5]
+# the C# oracle's (csharp-map C67, C90; tools/oracle/csharp/CsMap/Oracle.cs Categories), in its
+# order: none is a site, and each row is a count of uses in one file. A non-zero CS_FATAL count
+# fails the corpus with no TOTAL (C45); `shadow-unreached` is reported only (C90)
+COUNTED_CSHARP = ("not-in-surface", "refused-path", "syntax-error-file", "razor-error-file", "timeout-file",
+                  "semantic-error", "unbound", "unbound-surface-name", "expression-too-complex", "shadowed",
+                  "package-overridden", "escaped-spelling", "fact-name-skipped", "line-remap", "viewimports-skipped",
+                  "import-skipped", "unevaluated-property", "unevaluated-condition", "shadow-unreached")
+CS_FATAL = ("syntax-error-file", "razor-error-file", "timeout-file")
+# C49 (c), C58, C77: the C# oracle's shape tags on handler and bound-data sites, and the tags the
+# claimed map-alone bar counts; Express's SHAPES and CLAIMED are its own
+CS_SHAPES = ("direct-base", "partial-part", "indirect-base", "method-group", "lambda", "other", "property", "component")
+CS_CLAIMED = frozenset({"direct-base", "lambda", "property", "component"})
+CS_TAGGED = ("handler", "param")                  # the site kinds a shape tag is read on (C77, C89)
 # express-map C57, C65: the C9 rows, extracted once in slice 1; recall --c9 takes
 # that file only
 C9_ROWS = 65
@@ -132,6 +145,28 @@ def forms_for(sym, role, lang=None):
         if sym.kind in ("field", "enum-constant"):
             return {"ref"} | ({"write"} if role in JAVA_WRITE_ROLES else set())
         return {"call", "ref"}
+    if lang == "csharp":
+        # csharp-map 03 `tools/recall.py`, C89, C102, C104: a method is called; a property or field
+        # read, and in a WRITE role also written; an event read and written (subscribed); a type
+        # or construct is constructed (call) or used as an attribute (attr). An entrypoint label
+        # adds the handler kind, a source label on a class, method or attribute the param kind
+        # (C116 (4)); a binding attribute labelled source takes param only; an interface or an
+        # enum is no mapped kind. lang.csharp only here, never at module level
+        from lang.csharp import WRITE_ROLES as CS_WRITE_ROLES, BOUND_PARAMETER, BOUND_PROPERTY, COMPONENT_PARAMETER
+        if sym.kind in ("interface", "enum"):
+            return set()
+        if sym.kind in ("property", "field"):
+            return {"ref"} | ({"write"} if role in CS_WRITE_ROLES else set())
+        if sym.kind == "event":
+            return {"ref", "write"}
+        if role == "source" and sym.id in BOUND_PARAMETER + BOUND_PROPERTY + COMPONENT_PARAMETER:
+            return {"param"}
+        forms = {"call"} if sym.kind == "method" else {"call", "attr"}
+        if role == "entrypoint" and sym.kind in ("method", "class"):
+            forms.add("handler")
+        if role == "source" and sym.kind in ("method", "class", "attribute"):
+            forms.add("param")
+        return forms
     if lang == "php":
         # php-map C54: a call (`new` is printed as call) of every kind but these two; a
         # superglobal is read only (C41 excludes writes on both sides); a property is read,
@@ -243,13 +278,15 @@ def shape_rank(a, b):
 
 JS_EXT = (".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx")   # tools/corpus.py's javascript
 PHP_EXT = (".php", ".phtml")                                              # tools/corpus.py's php (php-map C54)
+CS_EXT = (".cs", ".cshtml", ".razor")                                     # tools/corpus.py's csharp (csharp-map C88)
+CS_VIEWS = (".cshtml", ".razor")                                          # read through their shadows (C87)
 
 
 def shown(path):
-    """a JS/TS or PHP path as a listing prints it (js-map C56, php-map C38): every Cc, Cf,
-    Cs, Zl or Zp character as \\uXXXX in UTF-16 units, as feed.py writes names; other paths
-    unchanged"""
-    if not path.endswith(JS_EXT + PHP_EXT):
+    """a JS/TS, PHP or C# path as a listing prints it (js-map C56, php-map C38, csharp-map C44):
+    every Cc, Cf, Cs, Zl or Zp character as \\uXXXX in UTF-16 units, as feed.py writes names;
+    other paths unchanged"""
+    if not path.endswith(JS_EXT + PHP_EXT + CS_EXT):
         return path
     out = []
     for c in path:
@@ -315,6 +352,30 @@ def express_typings(path):
         if m:
             out[m.group(2)] = f"#typings\t{m.group(1)}\t-\t0"
     return out
+
+
+def dotnet_binding(path):
+    """the #dotnet line a C# surface's `# dotnet-ref: <sha256> <sdk>` header stands for
+    (csharp-map C68), or None when the header block holds no such line or two"""
+    heads = []
+    for line in (ROOT / path).read_text().splitlines():
+        if not line.startswith("#"):
+            break
+        if line.startswith("# dotnet-ref:"):
+            heads.append(re.fullmatch(r"# dotnet-ref: ([0-9a-f]{64}) ([0-9A-Za-z.+-]+)", line))
+    if len(heads) != 1 or heads[0] is None:
+        return None
+    return f"#dotnet\t{heads[0].group(1)}\t{heads[0].group(2)}\t0"
+
+
+def load_feed():
+    """tools/feed.py as a module (is_test, Shadows), loaded from recall's own directory as build/
+    is (ROOT), never from sys.path: it runs under `python -I` too"""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("feed", ROOT / "tools" / "feed.py")
+    feed = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(feed)
+    return feed
 
 
 def surface_base(path):
@@ -384,6 +445,10 @@ def main():
     overlay = sys.argv[sys.argv.index("--overlay") + 1] if "--overlay" in sys.argv[4:-1] else None
     # --c9 <rows>: the 65 C9 label rows (express-map C57, C65), on an Express map
     c9 = sys.argv[sys.argv.index("--c9") + 1] if "--c9" in sys.argv[4:-1] else None
+    # --shadows <manifest> --shadows-sha256 <hex>: a C# run's shadow manifest and the sha256 its
+    # TSV's #shadows line names, so a scanned shadow counts its view as read (csharp-map C81, C87)
+    shadows_path = sys.argv[sys.argv.index("--shadows") + 1] if "--shadows" in sys.argv[4:-1] else None
+    shadows_sha = sys.argv[sys.argv.index("--shadows-sha256") + 1] if "--shadows-sha256" in sys.argv[4:-1] else None
     if overlay is not None:
         want = overlay_tsv_sha256(overlay)
         have = hashlib.sha256(pathlib.Path(oracle_path).read_bytes()).hexdigest()
@@ -401,8 +466,16 @@ def main():
     java = lang == "java"
     js = lang == "javascript"
     php = lang == "php"
-    closed = lang in ("python", "java", "javascript", "php")   # a Go oracle reports ids of every map
-    categories = COUNTED_JAVA if java else COUNTED_JS if js else COUNTED_PHP if php else COUNTED
+    cs = lang == "csharp"
+    closed = lang in ("python", "java", "javascript", "php", "csharp")   # a Go oracle reports ids of every map
+    categories = (COUNTED_JAVA if java else COUNTED_JS if js else COUNTED_PHP if php else COUNTED_CSHARP if cs
+                  else COUNTED)
+    if (shadows_path or shadows_sha) and not cs:
+        print(f"error: --shadows is a C# map's (C# map guard, csharp-map C87), not {lang}'s", file=sys.stderr)
+        sys.exit(2)
+    if bool(shadows_path) != bool(shadows_sha):
+        print("error: --shadows and --shadows-sha256 go together (csharp-map C81)", file=sys.stderr)
+        sys.exit(2)
     # express-map C18, C41, C49: a JS map's sites are its own surface's; another JS
     # surface's are other-map, an Express-map inherited site is both
     express = js and any(i.startswith("express.") for i in surface)
@@ -421,18 +494,18 @@ def main():
     per_map = collections.Counter()                # JS: own, inherited, other-map site lines
     typing_sets = collections.defaultdict(list)    # JS: Express typing set -> its #typings lines
     tags = (("#file", "#count", "#jdk") if java else ("#file", "#count", "#node", "#typings", "#framework", "#unresolved") if js
-            else ("#file", "#count", "#phpstan") if php else ("#file", "#count"))
+            else ("#file", "#count", "#phpstan") if php else ("#file", "#count", "#dotnet", "#extra") if cs
+            else ("#file", "#count"))
     jdk = []                                       # the Java oracle's #jdk lines (C42)
     phpstan = []                                   # the PHP oracle's #phpstan lines (php-map C52)
-    test_sites = 0                                 # PHP: site lines in files feed.is_test flags (C130)
-    if php:
-        # tools/feed.py's is_test, the points' own test flag, loaded from recall's own directory
-        # as build/ is (ROOT), never from sys.path: it runs under `python -I` too
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("feed", ROOT / "tools" / "feed.py")
-        feed = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(feed)
+    test_sites = 0                                 # PHP, C#: site lines in files feed.is_test flags (C130, C77)
+    if php or cs:
+        # tools/feed.py's is_test, the points' own test flag (load_feed)
+        feed = load_feed()
         php_is_test = feed.is_test
+    dotnet, shadow_lines = [], []                  # C#: the #dotnet and #shadows lines (C68, C81)
+    extras = collections.defaultdict(set)          # C#: (id, file) -> the lines of its #extra lines (C104)
+    cs_tag = {}                                    # C#: (id, kind, file, line) -> shape tag (C77)
     binding = []                                   # the JS oracle's #node and #typings lines (C54)
     outside = collections.Counter()                # JS: site ids outside the surface
     framework = set()                              # JS: (id, file, line) of each #framework site
@@ -443,7 +516,8 @@ def main():
     # #node, #typings and #phpstan byte for byte, so a CR is refused, never turned into a newline
     # read as UTF-8 whatever the locale; a byte that is not becomes a lone surrogate
     # (surrogateescape), found on its own line and refused there, never a traceback
-    tsv = open(oracle_path, encoding="utf-8", errors="surrogateescape", newline="\n" if java or js or php else None)
+    tsv = open(oracle_path, encoding="utf-8", errors="surrogateescape",
+               newline="\n" if java or js or php or cs else None)
     for n, line in enumerate(tsv, 1):
         if not line.isascii():
             try:
@@ -452,12 +526,25 @@ def main():
                 print(f"error: {oracle_path}:{n}: not UTF-8", file=sys.stderr)
                 sys.exit(2)
         row = line.rstrip("\n").split("\t")
-        if (java or js or php) and "\r" in line:
+        if (java or js or php or cs) and "\r" in line:
             print(f"error: {oracle_path}:{n}: malformed oracle line (a carriage return)", file=sys.stderr)
             sys.exit(2)
         if row[0] in ("#call", "#fact"):
             continue                               # call edges, facts: not sites
-        if (js or php) and row[0] == "#literal":
+        if not cs and (row[0] in ("#dotnet", "#shadows", "#extra") or row[0] == "#count" and len(row) > 1
+                       and row[1] in COUNTED_CSHARP and row[1] not in accepted):
+            # a C# oracle's line on another map: refused by name, never read as that map's
+            # (csharp-map C30; red-team-2 F13)
+            print(f"error: {oracle_path}:{n}: a C# oracle line on a {lang} map (C# map guard)", file=sys.stderr)
+            sys.exit(2)
+        if cs and row[0] == "#shadows":
+            # C81: `#shadows\t<sha256 of the manifest>`, one at most
+            if len(row) != 2 or not re.fullmatch(r"[0-9a-f]{64}", row[1]) or shadow_lines:
+                print(f"error: {oracle_path}:{n}: malformed oracle line (#shadows)", file=sys.stderr)
+                sys.exit(2)
+            shadow_lines.append(row[1])
+            continue
+        if (js or php or cs) and row[0] == "#literal":
             # C128 (2): `#literal\t<id>\t<file>\t<line>\t<i>[,<i>…]`, beside a call or `new` site;
             # PHP's marks an include operand built of literal leaves only (php-map C42, C61)
             if not (len(row) == 5 and row[3].isascii() and row[3].isdigit()
@@ -480,6 +567,13 @@ def main():
             tag, row = row[4][len("shape="):], row[:4]
             if tag not in SHAPES:
                 print(f"error: {oracle_path}:{n}: unknown shape tag {tag!r} (express-map C56)", file=sys.stderr)
+                sys.exit(2)
+        if cs and len(row) == 5 and not row[0].startswith("#") and row[4].startswith("shape="):
+            # C49 (c), C58, C77: read on handler and bound-data sites only, from the closed set
+            tag, row = row[4][len("shape="):], row[:4]
+            if tag not in CS_SHAPES or row[1] not in CS_TAGGED:
+                print(f"error: {oracle_path}:{n}: shape tag {tag!r} on a {row[1]!r} site (csharp-map C77)",
+                      file=sys.stderr)
                 sys.exit(2)
         if (len(row) != 4 or not (row[3].isascii() and row[3].isdigit())
                 or row[0].startswith("#") and row[0] not in tags
@@ -514,8 +608,15 @@ def main():
         if sym == "#file":
             checked.add(f)
         elif sym == "#count":
-            counted[form] += 1
+            counted[form] += int(ln) if cs else 1   # C#: a row is a file's count of uses (Oracle.cs)
             has_count = True
+        elif sym == "#dotnet":
+            dotnet.append(line.rstrip("\n"))
+        elif sym == "#extra":
+            if form not in surface:
+                print(f"error: {oracle_path}:{n}: an #extra line whose id is not in {doc['surface']}", file=sys.stderr)
+                sys.exit(3)
+            extras[(form, f)].add(int(ln))         # C104 (2): a [Parameter] no route makes a site
         elif sym == "#jdk":
             jdk.append(line.rstrip("\n"))
         elif sym == "#phpstan":
@@ -533,11 +634,13 @@ def main():
             # the oracle resolved what the surface lacks; jsmap.js's and the PHP
             # extension's own `#count not-in-surface` (a declaration its id rule
             # cannot name) is no site and stays a count
-            (outside if js or php else counted)["not-in-surface"] += 1
-        elif php and php_is_test(f):
+            (outside if js or php or cs else counted)["not-in-surface"] += 1
+        elif (php or cs) and php_is_test(f):
             test_sites += 1                        # C130: as feed's `test` points, never compared
         else:
             oracle[(sym, form)].add((f, int(ln)))
+            if cs and tag:
+                cs_tag[(sym, form, f, int(ln))] = tag
     if java:
         # the oracle's JDK must be the surface's, byte for byte (C20, C42); the
         # surface header is the only witness: JAVA_HOME is never read here
@@ -578,13 +681,31 @@ def main():
             print(f"error: {oracle_path}: #phpstan lines {phpstan!r}; want exactly {want!r} "
                   f"from {doc['surface']}'s phpstan-stubs header", file=sys.stderr)
             sys.exit(4)
+    if cs:
+        # C68: the oracle's SDK and reference packs must be the surface's, byte for byte; the
+        # surface header is the only witness: dotnet is never run here
+        want = dotnet_binding(doc["surface"])
+        if want is None or dotnet != [want]:
+            print(f"error: {oracle_path}: #dotnet lines {dotnet!r}; want exactly {want!r} "
+                  f"from {doc['surface']}'s dotnet-ref header", file=sys.stderr)
+            sys.exit(4)
+        if shadows_sha is not None and shadow_lines != [shadows_sha]:
+            print(f"error: {oracle_path}: #shadows {shadow_lines!r} is not --shadows-sha256 {shadows_sha} "
+                  "(csharp-map C81)", file=sys.stderr)
+            sys.exit(2)
+        has_count = True                           # C67: every category in the TOTAL suffix
     counts = "; counted " + " ".join(f"{c}={counted[c]}" for c in categories)
-    n = (outside if js or php else counted)["not-in-surface"]
+    if cs and any(counted[c] for c in CS_FATAL):
+        # C45, C67: a file the parser, the Razor generator or the deadline lost fails the corpus
+        print(f"error: {oracle_path}: fatal counts " + " ".join(f"{c}={counted[c]}" for c in CS_FATAL)
+              + f" (csharp-map C45){counts}", file=sys.stderr)
+        sys.exit(3)
+    n = (outside if js or php or cs else counted)["not-in-surface"]
     if n:
         print(f"error: {oracle_path}: {n} uses resolve to ids "
               f"not in {doc['surface']}{counts}", file=sys.stderr)
         sys.exit(3)
-    if php and not any(oracle.values()):
+    if (php or cs) and not any(oracle.values()):
         # C130: with every site in a test file (or none at all) nothing is measured: refused,
         # never a TOTAL of 0 sites
         print(f"error: {oracle_path}: 0 sites outside test files ({test_sites} in test files)", file=sys.stderr)
@@ -631,11 +752,36 @@ def main():
                       file=sys.stderr)
                 sys.exit(3)
 
-    skipped = set()
+    shadows = feed.Shadows(shadows_path, shadows_sha, "recall") if shadows_path else None
+    skipped, views_read = set(), set()
     if scan:
         read = json.load(open(scan))["paths"]["scanned"]
+        if cs:
+            # C87, C88: a scanned shadow is its view, read; other paths normalised. A path in the
+            # shadows' directory the manifest does not list, or views with no manifest, exit 2
+            if shadows is None and any(f.endswith(CS_VIEWS) for f in checked):
+                print(f"error: {oracle_path}: the #file set holds views: give --shadows and --shadows-sha256 "
+                      "(csharp-map C87)", file=sys.stderr)
+                sys.exit(2)
+            kept = []
+            for p in read:
+                view = shadows.view_of(p) if shadows else None
+                if view:
+                    views_read.add(view)
+                elif shadows and shadows.inside(p):
+                    print(f"error: {scan}: {p!r} is in the shadows' directory but not in the manifest (C42)",
+                          file=sys.stderr)
+                    sys.exit(2)
+                else:
+                    kept.append(os.path.normpath(p))
+            read = kept
+
         def was_read(f):
-            return any(p == f or p.endswith("/" + f) for p in read)
+            # C116 (7): a _ViewImports.cshtml is a #file that by design gets no shadow; it is read
+            # as the views it imports into, never an unread view (review round 1, item 5)
+            if cs and f.rsplit("/", 1)[-1] == "_ViewImports.cshtml":
+                return True
+            return f in views_read or any(p == f or p.endswith("/" + f) for p in read)
         read_set = {f for f in checked if was_read(f)}
         skipped, checked = checked - read_set, read_set
 
@@ -645,7 +791,7 @@ def main():
     for line in open(poi_path):
         r = json.loads(line)
         w = r["where"]
-        if (js or php) and overlay is None and r["labels"].get("origin") == "overlay":
+        if (js or php or cs) and overlay is None and r["labels"].get("origin") == "overlay":
             # an overlay point is scored only against the TSV its overlay was built from (TJS29;
             # php-map C54); Go's +overlay recall scores its overlay records with no --overlay (H4)
             print(f"error: {poi_path}: an `origin: overlay` record ({shown(w['file'])}:{w['line']}): "
@@ -655,6 +801,11 @@ def main():
             continue                                # not comparable: no oracle for it
         if map_only and r["labels"].get("origin") == "overlay":
             continue
+        if cs and r["labels"].get("join_only"):
+            continue                                # C49 (b): a bound property's read, a join key only
+        if cs and any(w["line"] <= x <= (w.get("end_line") or w["line"])
+                      for x in extras.get((r["labels"]["api"], w["file"]), ())):
+            continue                                # C104 (2): neither a hit nor an over-match
         points[(r["labels"]["api"], r["labels"]["role"])].append(
             (w["file"], w["line"], w.get("end_line") or w["line"]))
         fpoints[(r["labels"]["api"], r["labels"]["role"], r["labels"].get("facet"))].append(
@@ -664,7 +815,7 @@ def main():
 
     # a point of any member of a name group covers a site of any other (common.py)
     alias = {(a, k[2]): set(g) for k, g in name_groups(doc, surface).items() for a in g}
-    if java or js:
+    if java or js or cs:
         # keyed by role AND facet: an entry with two facets of one role must not
         # pool both facets' members into one group (C27(1))
         alias = {(a, k[2], k[3]): set(g) for k, g in name_groups(doc, surface).items() for a in g}
@@ -675,6 +826,14 @@ def main():
         if java:
             from lang.java import Index, MEMBER_KINDS
             hierarchy = Index(surface).hierarchy
+        elif cs:
+            # csharp-map C24: an override's or implementation's site is its surface member's
+            from lang.csharp import Index as CsIndex, MEMBER_KINDS
+            cidx = CsIndex(surface)
+
+            def hierarchy(api):
+                t, _, m = api.rpartition(".")
+                return {f"{x}.{m}" for x in cidx.ancestors(t) + cidx.subtypes(t) if f"{x}.{m}" in surface} | {api}
         else:
             from lang.javascript import MEMBER_KINDS
             hierarchy = js_hierarchy(surface)
@@ -692,7 +851,7 @@ def main():
         if "match" in ent:
             continue
         sym = surface[ent["api"]]
-        skip = set(ent.get("skip_literal", ())) if js or php else set()
+        skip = set(ent.get("skip_literal", ())) if js or php or cs else set()
         for lab in labels_of(ent):
             forms = forms_for(sym, lab["role"], lang)
             want = set().union(*(oracle[(sym.id, fm)] for fm in forms))
@@ -709,7 +868,7 @@ def main():
             # a function value is a Go `ref`, a Python `value` (never both)
             values = (oracle[(sym.id, "ref")] | oracle[(sym.id, "value")]
                       if "ref" not in forms and sym.kind in ("func", "method", "function") else set())
-            akey = (sym.id, lab["role"], lab["facet"]) if java or js else (sym.id, lab["role"])
+            akey = (sym.id, lab["role"], lab["facet"]) if java or js or cs else (sym.id, lab["role"])
             group = alias.get(akey, {sym.id})
             pts = [p for a in group for p in points[(a, lab["role"])]]
             covered = {s for s in want if any(p[0] == s[0] and p[1] <= s[1] <= p[2] for p in pts)}
@@ -739,6 +898,11 @@ def main():
                 cl = {s for s in want if (node_site.get((inh[s], *s)) if s in inh else site_tag.get((sym.id, *s)))
                       in CLAIMED}
                 tot["claimed"] += len(cl); tot["claimed_found"] += len(cl & covered)
+            if cs:
+                # C25, C58, C77: the wanted sites whose shape tag is claimed
+                cl = {s for fm in forms for s in oracle[(sym.id, fm)]
+                      if s in want and cs_tag.get((sym.id, fm, *s)) in CS_CLAIMED}
+                tot["claimed"] += len(cl); tot["claimed_found"] += len(cl & covered)
 
     print(f"{'api':44} {'role':10} {'oracle':>6} {'found':>6} {'recall':>7} {'extra':>6} {'fnval':>6}")
     for api, role, n, c, x, v, _, _ in sorted(rows, key=lambda r: (r[2] and r[3] / r[2], -r[2])):
@@ -751,8 +915,16 @@ def main():
           f"function values (invisible to patterns) {tot['values']}"
           + (f"; {tot['unread']} sites in {len(skipped)} files the scan did not read" if skipped else "")
           + (f"; unresolved {unresolved}; skipped literal {tot['literal']}" if js else "")
-          + (f"; skipped literal {tot['literal']}; test-file sites {test_sites}" if php else "")
+          + (f"; skipped literal {tot['literal']}; test-file sites {test_sites}" if php or cs else "")
           + (counts if has_count else ""))
+    if cs:
+        # C104 (2): the #extra lines, whose map points left the base, the over-matches and `points`
+        print(f"component-extra {sum(len(v) for v in extras.values())}")
+        if map_only:
+            c, f = tot["claimed"], tot["claimed_found"]
+            print(f"claimed map-alone {f}/{c} ({100 * f / c if c else 0:.1f}%)")   # C94 (2)
+        for v in sorted(x for x in skipped if x.endswith(CS_VIEWS)):
+            print(f"unread view {shown(v)}")       # C87: its shadow was not scanned
     if js:
         # the C38 sites (a receiver typed by a dependency package) among the
         # wanted sites: missed over total (C42)

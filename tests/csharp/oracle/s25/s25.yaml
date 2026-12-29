@@ -1,0 +1,29 @@
+# csharp-map slice 4, S25 (C49 (d), C91, C92): one entry per site kind the fixture
+# tests/csharp/oracle/s25/App/Kinds.cs uses, over the real surface; the oracle's site lines must
+# equal this map's `ruleid` lines there
+lang: csharp
+surface: coverage/csharp-api-surface.txt
+entries:
+  - {api: System.IO.File.ReadAllText, role: sink, facet: file-read}
+  - {api: System.IO.Stream.ReadByte, role: sink, facet: file-read}
+  - {api: System.IO.Stream.Length, role: source, facet: file-read}
+  - {api: System.IO.Stream.Position, role: sink, facet: file-write}
+  - {api: 'System.Collections.Generic.Dictionary`2.Item', role: sink, facet: file-write}
+  - {api: System.IO.FileStream, role: sink, facet: file-read}
+  - {api: System.Diagnostics.ProcessStartInfo.FileName, role: sink, facet: process-exec}
+  - {api: System.AppDomain.UnhandledException, role: entrypoint, facet: event}
+  - {api: System.ObsoleteAttribute, role: guard, facet: authz}
+  - {api: System.ObsoleteAttribute.DiagnosticId, role: sink, facet: file-write}
+  - {api: System.IO.Path.DirectorySeparatorChar, role: source, facet: file-read}
+  - {api: System.Decimal.op_Addition, role: propagator, facet: format}
+  - {api: 'System.Collections.Generic.List`1.GetEnumerator', role: propagator, facet: collection}
+  - {api: System.Threading.Tasks.Task.GetAwaiter, role: propagator, facet: copy}
+  - {api: System.Runtime.CompilerServices.DefaultInterpolatedStringHandler.AppendFormatted, role: propagator, facet: format}
+  - {api: System.Diagnostics.Process.StartInfo, role: sink, facet: process-exec}
+  - {api: 'System.Collections.Generic.IDictionary`2.Item', role: sink, facet: file-write}
+  - {api: System.IO.Stream.ReadTimeout, role: source, facet: file-read}
+  - {api: System.IO.Stream.WriteTimeout, role: sink, facet: file-write}
+  - {api: System.Runtime.InteropServices.ComTypes.FILETIME.dwLowDateTime, role: source, facet: file-read}
+  - {api: System.Runtime.InteropServices.ComTypes.FILETIME.dwHighDateTime, role: sink, facet: file-write}
+  - {api: System.Timers.Timer.Elapsed, role: entrypoint, facet: event}
+  - {api: csharp.unsafe, role: sink, facet: code-eval}

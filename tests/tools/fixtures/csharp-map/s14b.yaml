@@ -1,0 +1,21 @@
+# csharp-map slice 2 (S14b; C121): one entry per form of build/lang/csharp.py's TABLE, so that
+# entry_forms over these entries names every form, and each form's text is in its rules
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: System.IO.File.ReadAllText, role: sink, facet: file-read}
+  - {api: System.Diagnostics.Process.Kill, role: sink, facet: process-exec}
+  - {api: System.Diagnostics.ProcessStartInfo, role: sink, facet: process-exec}
+  - {api: Microsoft.AspNetCore.Http.IHeaderDictionary.Item, role: config, facet: header}
+  - {api: Microsoft.AspNetCore.Mvc.ControllerBase.Request, role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Authorization.AuthorizeAttribute, role: guard, facet: authz}
+  - api: Microsoft.AspNetCore.Mvc.ControllerBase
+    roles:
+      - {role: entrypoint, facet: http-handler}
+      - {role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapGet, role: entrypoint, facet: http-handler}
+  - {api: Microsoft.AspNetCore.Mvc.FromQueryAttribute, role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Mvc.BindPropertyAttribute, role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Components.ParameterAttribute, role: source, facet: http-request}
+  - {api: System.MemoryExtensions.AsSpan, role: propagator, facet: copy}
+  - {api: csharp.unsafe, role: sink, facet: reflection}

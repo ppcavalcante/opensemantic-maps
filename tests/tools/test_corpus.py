@@ -419,6 +419,52 @@ class PhpCorpusPins(unittest.TestCase):
                     self.assertEqual(refused.read_text(), "")
 
 
+class CsharpCorpus(Tmp):
+    """csharp-map S64 (C33): a `csharp` corpus lists `.cs`, `.cshtml` and `.razor`, matched case-sensitively;
+    S65 (C22, C74): the BTCPay and Jackett pins"""
+
+    def test_CS_S64_csharp_corpus_lists_cs_cshtml_and_razor_only(self):
+        r, head = self.repo("demo", {"a.cs": "", "b.cshtml": "", "c.razor": "", "d.CS": "", "e.vb": "",
+                                     "f.csproj": "", "g.py": "", "sub/h.cs": ""})
+        entry = {"name": "demo", "repo": "https://example.invalid/demo", "commit": head, "langs": ["csharp"]}
+        self.write_config([entry])
+        refused = self.tmp / "refused.tsv"
+        res = self.corpus("files", "demo", "--refused", str(refused))
+        self.assertEqual(res.returncode, 0, res.stderr.decode())
+        self.assertEqual(res.stdout.decode().splitlines(), ["a.cs", "b.cshtml", "c.razor", "sub/h.cs"])
+        self.assertEqual(refused.read_text(), "")
+        self.write_config([dict(entry, paths=["docs/"])])
+        res = self.corpus("files", "demo", "--refused", str(refused))
+        self.assertEqual(res.returncode, 1)
+        self.assertIn("error: corpus demo: no in-scope .cs/.cshtml/.razor files", res.stderr.decode())
+        self.write_config([dict(entry, langs=["csharp", "python"])])
+        res = self.corpus("files", "demo", "--refused", str(refused))
+        self.assertEqual((res.returncode, res.stdout), (2, b""))
+        self.assertIn("error: corpus demo: files needs exactly one of python, java, javascript, php or csharp in langs",
+                      res.stderr.decode())
+
+    def test_CS_S65_btcpay_and_jackett_pinned_and_every_other_entry_unchanged(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import corpus
+        by_name = {c.name: c for c in corpus.load(ROOT / "corpus.yaml")}
+        # C22's pins and C33's scopes, copied from 02-architecture.md
+        self.assertEqual(by_name["btcpay"], corpus.Corpus(
+            "btcpay", "https://github.com/btcpayserver/btcpayserver", "2868deedd9d911b715fec7306ea9cada36d86bff",
+            ["csharp"], [], ["BTCPayServer.Tests/"]))
+        self.assertEqual(by_name["jackett"], corpus.Corpus(
+            "jackett", "https://github.com/Jackett/Jackett", "a575eecbf0fced7360dd113f28336342f3ab759e",
+            ["csharp"], ["src/"], ["src/Jackett.Test/", "src/Jackett.IntegrationTests/", "src/Jackett.Tray/",
+                                   "src/Jackett.Service/"]))
+        # every other entry is main's (8e7c833), field by field
+        main = subprocess.run(["git", "-C", str(ROOT), "show", "8e7c833:corpus.yaml"], env=ENV, check=True,
+                              capture_output=True).stdout
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "corpus.yaml"
+            p.write_bytes(main)
+            before = corpus.load(p)
+        self.assertEqual([c for c in by_name.values() if c.name not in ("btcpay", "jackett")], before)
+
+
 EXPRESS_INTEGRITY = "sha512-" + "A" * 86 + "=="
 
 

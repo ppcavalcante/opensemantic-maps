@@ -1,0 +1,253 @@
+# GENERATED from maps/csharp.yaml by build/generate.py — do not edit
+rules:
+- id: poi-csharp-guard-authz--Microsoft-AspNetCore-Authorization-AuthorizeAttribute
+  message: 'guard/authz: Microsoft.AspNetCore.Authorization.AuthorizeAttribute ($M)'
+  languages:
+  - csharp
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: guard
+    facet: authz
+    api: Microsoft.AspNetCore.Authorization.AuthorizeAttribute
+    pkg: Microsoft.AspNetCore.Authorization
+    symbol_kind: attribute
+    since: netcoreapp3.1
+    note: 'seed, provisional (C114): requires an authenticated user, and the policy or roles given, before
+      the action or the actions of the class it marks run: an access decision the framework enforces (the
+      class-level guard fans out per action, C55)'
+    map: maps/csharp.yaml
+  pattern-either:
+  - pattern: new AuthorizeAttribute(...)
+  - pattern: new AuthorizeAttribute { ... }
+  - pattern: new AuthorizeAttribute(...) { ... }
+  - pattern: AuthorizeAttribute $V = new(...) { ... };
+  - pattern: new Microsoft.AspNetCore.Authorization.AuthorizeAttribute(...)
+  - pattern: new Microsoft.AspNetCore.Authorization.AuthorizeAttribute { ... }
+  - pattern: new Microsoft.AspNetCore.Authorization.AuthorizeAttribute(...) { ... }
+  - pattern: Microsoft.AspNetCore.Authorization.AuthorizeAttribute $V = new(...) { ... };
+  - patterns:
+    - pattern-inside: |
+        class $C { ... }
+    - pattern-not-inside:
+        patterns:
+        - pattern-either:
+          - pattern-inside: |
+              class $C { ... }
+          - pattern-inside: |
+              interface $C { ... }
+        - pattern-either:
+          - pattern: |
+              class $NT { ... }
+          - pattern: |
+              interface $NT { ... }
+        - pattern-not: |
+            class $C { ... }
+        - pattern-not: |
+            interface $C { ... }
+    - pattern: |
+        [$A(...)]
+        $RET $M(...) { ... }
+    - metavariable-regex:
+        metavariable: $A
+        regex: ^(?:global::)?(?:Microsoft\.AspNetCore\.Authorization\.)?Authorize(?:Attribute)?$
+    - focus-metavariable: $A
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          class $C { ... }
+      - pattern-inside: |
+          interface $C { ... }
+    - pattern-not-inside:
+        patterns:
+        - pattern-either:
+          - pattern-inside: |
+              class $C { ... }
+          - pattern-inside: |
+              interface $C { ... }
+        - pattern-either:
+          - pattern: |
+              class $NT { ... }
+          - pattern: |
+              interface $NT { ... }
+        - pattern-not: |
+            class $C { ... }
+        - pattern-not: |
+            interface $C { ... }
+    - pattern: |
+        [$A(...)]
+        $RET $M(...);
+    - metavariable-regex:
+        metavariable: $A
+        regex: ^(?:global::)?(?:Microsoft\.AspNetCore\.Authorization\.)?Authorize(?:Attribute)?$
+    - focus-metavariable: $A
+  - patterns:
+    - pattern-either:
+      - pattern: |
+          class $C { ... [$A(...)] $T $P { get; set; } ... }
+      - pattern: |
+          class $C { ... [$A(...)] $T $P { get; } ... }
+      - pattern: |
+          class $C { ... [$A(...)] $T $P { get; init; } ... }
+      - pattern: |
+          class $C { ... [$A(...)] $T $P { set; } ... }
+      - pattern: |
+          class $C { ... [$A(...)] $T $P { get; set; } = $I; ... }
+      - pattern: |
+          class $C { ... [$A(...)] $T $P { get; } = $I; ... }
+      - pattern: |
+          class $C { ... [$A(...)] $T $P { get; init; } = $I; ... }
+      - pattern: |
+          class $C { ... [$A(...)] $T $P => $E; ... }
+      - pattern: |
+          class $C { ... [$A(...)] $T $P { get { ... } set { ... } } ... }
+      - pattern: |
+          class $C { ... [$A(...)] $T $P; ... }
+      - pattern: |
+          class $C { ... [$A(...)] $T $P = $E; ... }
+      - pattern: |
+          interface $C { ... [$A(...)] $T $P { get; set; } ... }
+      - pattern: |
+          interface $C { ... [$A(...)] $T $P { get; } ... }
+      - pattern: |
+          interface $C { ... [$A(...)] $T $P { get; init; } ... }
+      - pattern: |
+          interface $C { ... [$A(...)] $T $P { set; } ... }
+      - pattern: |
+          interface $C { ... [$A(...)] $T $P { get; set; } = $I; ... }
+      - pattern: |
+          interface $C { ... [$A(...)] $T $P { get; } = $I; ... }
+      - pattern: |
+          interface $C { ... [$A(...)] $T $P { get; init; } = $I; ... }
+      - pattern: |
+          interface $C { ... [$A(...)] $T $P => $E; ... }
+      - pattern: |
+          interface $C { ... [$A(...)] $T $P { get { ... } set { ... } } ... }
+      - pattern: |
+          interface $C { ... [$A(...)] $T $P; ... }
+      - pattern: |
+          interface $C { ... [$A(...)] $T $P = $E; ... }
+    - metavariable-regex:
+        metavariable: $A
+        regex: ^(?:global::)?(?:Microsoft\.AspNetCore\.Authorization\.)?Authorize(?:Attribute)?$
+    - focus-metavariable: $A
+  - patterns:
+    - pattern-either:
+      - pattern: $RET $M(..., [$A(...)] $T $P, ...) { ... }
+      - pattern: $RET $M(..., [$A(...)] $T $P, ...);
+    - metavariable-regex:
+        metavariable: $A
+        regex: ^(?:global::)?(?:Microsoft\.AspNetCore\.Authorization\.)?Authorize(?:Attribute)?$
+    - focus-metavariable: $A
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern: |
+            [$A(...)]
+            class $C : $B { ... }
+        - metavariable-regex:
+            metavariable: $B
+            regex: ^(?!(?:(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.)?ControllerBase)$|(?:(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.)?Controller)$|(?:(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.RazorPages\.)?PageModel)$|(?:(?:global::)?(?:Microsoft\.AspNetCore\.SignalR\.)?Hub)$|(?:(?:global::)?(?:Microsoft\.AspNetCore\.SignalR\.)?Hub<.*>)$)
+      - patterns:
+        - pattern: |
+            [$A(...)]
+            class $C { ... }
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... }
+    - metavariable-regex:
+        metavariable: $A
+        regex: ^(?:global::)?(?:Microsoft\.AspNetCore\.Authorization\.)?Authorize(?:Attribute)?$
+    - focus-metavariable: $A
+  - patterns:
+    - pattern-either:
+      - patterns:
+        - pattern: |
+            [$A(...)]
+            class $C : $B { ... public $RET $M(...) { ... } ... }
+        - metavariable-regex:
+            metavariable: $B
+            regex: ^(?:(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.)?ControllerBase|(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.)?Controller)$
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... public static $RET $M(...) { ... } ... }
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... [NonAction]
+            public $RET $M(...) { ... } ... }
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... [Microsoft.AspNetCore.Mvc.NonAction]
+            public $RET $M(...) { ... } ... }
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... [global::Microsoft.AspNetCore.Mvc.NonAction]
+            public $RET $M(...) { ... } ... }
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... [NonActionAttribute]
+            public $RET $M(...) { ... } ... }
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... [Microsoft.AspNetCore.Mvc.NonActionAttribute]
+            public $RET $M(...) { ... } ... }
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... [global::Microsoft.AspNetCore.Mvc.NonActionAttribute]
+            public $RET $M(...) { ... } ... }
+      - patterns:
+        - pattern: |
+            [$A(...)]
+            class $C : $B { ... public $RET $M(...) { ... } ... }
+        - metavariable-regex:
+            metavariable: $B
+            regex: ^(?:(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.RazorPages\.)?PageModel)$
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... public static $RET $M(...) { ... } ... }
+        - metavariable-regex:
+            metavariable: $M
+            regex: ^On[A-Z][A-Za-z0-9_]*$
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... [NonHandler]
+            public $RET $M(...) { ... } ... }
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... [Microsoft.AspNetCore.Mvc.RazorPages.NonHandler]
+            public $RET $M(...) { ... } ... }
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... [global::Microsoft.AspNetCore.Mvc.RazorPages.NonHandler]
+            public $RET $M(...) { ... } ... }
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... [NonHandlerAttribute]
+            public $RET $M(...) { ... } ... }
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... [Microsoft.AspNetCore.Mvc.RazorPages.NonHandlerAttribute]
+            public $RET $M(...) { ... } ... }
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... [global::Microsoft.AspNetCore.Mvc.RazorPages.NonHandlerAttribute]
+            public $RET $M(...) { ... } ... }
+      - patterns:
+        - pattern: |
+            [$A(...)]
+            class $C : $B { ... public $RET $M(...) { ... } ... }
+        - metavariable-regex:
+            metavariable: $B
+            regex: ^(?:(?:global::)?(?:Microsoft\.AspNetCore\.SignalR\.)?Hub|(?:global::)?(?:Microsoft\.AspNetCore\.SignalR\.)?Hub<.*>)$
+        - pattern-not: |
+            [$A(...)]
+            class $C : $B { ... public static $RET $M(...) { ... } ... }
+        - metavariable-regex:
+            metavariable: $M
+            regex: ^(?!(?:(?:OnConnectedAsync|OnDisconnectedAsync|Dispose))$)
+    - metavariable-regex:
+        metavariable: $A
+        regex: ^(?:global::)?(?:Microsoft\.AspNetCore\.Authorization\.)?Authorize(?:Attribute)?$
+    - focus-metavariable: $A

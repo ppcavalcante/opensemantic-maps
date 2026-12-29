@@ -453,5 +453,51 @@ class PhpEntries(unittest.TestCase):
                       "^[a-z][a-z0-9.+-]*://[A-Za-z0-9/._-]*$ (C36, C55 (3))", errs[0])
         self.assertNotIn("compress.zlib", p.stderr)
 
+
+CS_SURFACE = "tests/tools/fixtures/csharp-map/surface.txt"
+
+
+class CsharpSchema(unittest.TestCase):
+    """the schema's csharp branch (csharp-map 03 `schema/map.schema.json`; C26, C69, C76)"""
+
+    def test_CS_S3_the_csharp_branch_admits_arity_and_operator_ids_and_refuses_globs_versions_and_kinds(self):
+        import json, re
+        schema = json.loads((ROOT / "schema/map.schema.json").read_text())
+        self.assertEqual(schema["allOf"][-1]["if"]["properties"]["lang"]["const"], "csharp")
+        self.assertIn("csharp", schema["properties"]["lang"]["enum"])
+        branch = schema["allOf"][-1]
+        rx = re.compile(branch["then"]["properties"]["entries"]["items"]["properties"]["api"]["pattern"])
+        for api in ("System.Collections.Generic.List`1.Add", "System.Decimal.op_Addition", "csharp.function_pointer",
+                    "csharp.__arglist", "System.Collections.Generic.Dictionary`2.KeyCollection.Count"):
+            self.assertTrue(rx.search(api), api)
+        for api in ("System.*", "System.IO.File.Read?llText", "System.IO.[F]ile", "List<int>.Add", "System.List`0.Add",
+                    "System.Func`1,2", "Outer+Inner.M", "File", "System.IO.File.", "System..File"):
+            self.assertFalse(rx.search(api), api)
+        ok = ("  - {api: 'System.Collections.Generic.List`1.Add', role: sink, facet: file-write, "
+              "differs: a stated reason for the subclass}\n"
+              "  - {api: System.Decimal.op_Addition, role: sink, facet: file-write}\n")
+        excl = ("  - {match: System.IO.File.ReadAllText, as_of: netcoreapp3.1, kinds: [method], reason: one id by name}\n"
+                "  - {match: csharp.function_pointer, as_of: net11.0, kinds: [construct], reason: one construct id}\n")
+        path = php_map(self, "cs-ok", ok, excl, lang="csharp", surface=CS_SURFACE)
+        self.assertEqual(validate.validate(path), [])
+        for name, ents, ex, at in (
+                ("cs-glob", "  - {api: 'System.*', role: sink, facet: file-write}\n", "", "entries/0/api (System.*)"),
+                ("cs-generic", "  - {api: 'List<int>.Add', role: sink, facet: file-write}\n", "",
+                 "entries/0/api (List<int>.Add)"),
+                ("cs-skip", "  - {api: System.Decimal.op_Addition, role: sink, facet: file-write, skip_literal: [0]}\n", "",
+                 "entries/0 (System.Decimal.op_Addition)"),
+                ("cs-net12", ok, "  - {match: System.IO.*, as_of: net12, reason: a glob over one namespace}\n",
+                 "exclusions/0/as_of"),
+                ("cs-net5", ok, "  - {match: System.IO.*, as_of: net5, reason: a glob over one namespace}\n",
+                 "exclusions/0/as_of"),
+                ("cs-ctor", ok, "  - {match: System.IO.*, as_of: net11.0, kinds: [constructor], reason: a glob over one "
+                                "namespace}\n", "exclusions/0/kinds/0")):
+            path = php_map(self, name, ents, ex, lang="csharp", surface=CS_SURFACE)
+            self.assertEqual(where(validate.validate(path)), [at], name)
+        # every committed map is still valid
+        for m in sorted((ROOT / "maps").glob("*.yaml")):
+            self.assertEqual(validate.validate(m), [], m.name)
+
+
 if __name__ == "__main__":
     unittest.main()

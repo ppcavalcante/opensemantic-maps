@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!DOCTYPE Project [ <!ENTITY a "aaaaaaaaaa"> <!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;"> ]>
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Dtd.Pkg" Version="&b;" />
+  </ItemGroup>
+</Project>

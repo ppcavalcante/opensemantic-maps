@@ -1,0 +1,29 @@
+<!-- Our C# tool (csharp-map 03 `tools/oracle/csharp/CsMap/`). Built only by `launch.py build`,
+     offline and inside the profile (C64, C79): Roslyn and the SDK's Razor generator are referenced from the pinned SDK by path
+     and not copied, and loaded at run time by Program.cs's Resolving handler (C41). No
+     PackageReference: the restore resolves nothing. Source Link is off: its git query would read
+     the repository's .git above the run directory, which the profile denies. DebugType none keeps the DLL free of the
+     run directory's path, so the same sources give the same stamp. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>CsMap</AssemblyName>
+    <RootNamespace>CsMap</RootNamespace>
+    <UseAppHost>false</UseAppHost>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <SdkBin>$(MSBuildBinPath)/</SdkBin>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeAnalysis"><HintPath>$(SdkBin)Roslyn/bincore/Microsoft.CodeAnalysis.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.CodeAnalysis.CSharp"><HintPath>$(SdkBin)Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.CodeAnalysis.Razor.Compiler"><HintPath>$(SdkBin)Sdks/Microsoft.NET.Sdk.Razor/source-generators/Microsoft.CodeAnalysis.Razor.Compiler.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

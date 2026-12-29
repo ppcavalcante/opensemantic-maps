@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Lib.Pkg">
+      <Version>3.1.4</Version>
+    </PackageReference>
+  </ItemGroup>
+</Project>

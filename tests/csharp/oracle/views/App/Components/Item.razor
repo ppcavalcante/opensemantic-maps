@@ -1,0 +1,9 @@
+@page "/item/{Id}/{slug:int}"
+@using Microsoft.AspNetCore.Components
+<h3>@Title</h3>
+@code {
+    [Parameter] public string Id { get; set; }
+    [Parameter] public string Title { get; set; }
+    [Parameter] public int Slug { get; set; }
+    [Parameter] public string It { get; set; }
+}

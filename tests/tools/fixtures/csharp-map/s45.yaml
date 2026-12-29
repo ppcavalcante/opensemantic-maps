@@ -1,0 +1,11 @@
+# csharp-map slice 5 (S45; C48, C55, C93): one controller action's points, a handler's entrypoint,
+# its [FromQuery] parameter, a method and a class [Authorize], a sink in its body and one in a
+# local function of it, over tests/tools/fixtures/csharp-map/s45/Ctl.cs
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: Microsoft.AspNetCore.Mvc.ControllerBase, role: entrypoint, facet: http-handler}
+  - {api: Microsoft.AspNetCore.Mvc.FromQueryAttribute, role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Authorization.AuthorizeAttribute, role: guard, facet: authz}
+  - {api: System.IO.File.ReadAllText, role: sink, facet: file-read}
+  - {api: System.Diagnostics.Process.Start, role: sink, facet: process-exec}

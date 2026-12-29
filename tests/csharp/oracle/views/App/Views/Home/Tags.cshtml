@@ -1,0 +1,6 @@
+@using Microsoft.AspNetCore.Http
+<partial name="_X" model="@(Context.Request.Query, 1)" />
+<partial name="_Y"
+         model="@(new System.Collections.Generic.List<int>(
+    3))" />
+<input type="checkbox" checked="@true" />

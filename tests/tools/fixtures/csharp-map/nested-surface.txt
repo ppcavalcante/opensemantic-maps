@@ -1,0 +1,14 @@
+# C# fixture surface for the nested-initializer holders (csharp-map slice 2 review round 2 item 4):
+# a property of a class type, an indexer, a struct-typed property and a struct-typed field. Made-up
+# names in the surface's row shape.
+# split: module
+# package N N
+N.Psi	class	netcoreapp3.1	-	-
+N.Psi.FileName	property	netcoreapp3.1	-	-
+N.Pt	struct	netcoreapp3.1	-	-
+N.Pt.X	field	netcoreapp3.1	-	-
+N.Holder	class	netcoreapp3.1	-	-
+N.Holder.Item	property	netcoreapp3.1	-	type=N.Psi
+N.Holder.Start	property	netcoreapp3.1	-	type=N.Psi
+N.Holder.PtProp	property	netcoreapp3.1	-	type=N.Pt
+N.Holder.PtField	field	netcoreapp3.1	-	type=N.Pt

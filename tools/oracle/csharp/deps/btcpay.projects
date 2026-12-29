@@ -1,0 +1,83 @@
+#evaluated	TargetFramework=net10.0	Configuration=Debug
+project	BTCPayServer.Abstractions/BTCPayServer.Abstractions.csproj	Microsoft.NET.Sdk
+package	BTCPayServer.Abstractions/BTCPayServer.Abstractions.csproj	HtmlSanitizer	9.2.1039
+package	BTCPayServer.Abstractions/BTCPayServer.Abstractions.csproj	Microsoft.AspNetCore.SignalR.Protocols.NewtonsoftJson	10.0.14
+package	BTCPayServer.Abstractions/BTCPayServer.Abstractions.csproj	Microsoft.EntityFrameworkCore	10.0.14
+package	BTCPayServer.Abstractions/BTCPayServer.Abstractions.csproj	Npgsql.EntityFrameworkCore.PostgreSQL	10.0.3
+reference	BTCPayServer.Abstractions/BTCPayServer.Abstractions.csproj	BTCPayServer.Client/BTCPayServer.Client.csproj
+import	BTCPayServer.Abstractions/BTCPayServer.Abstractions.csproj	Build/Common.csproj
+project	BTCPayServer.Client/BTCPayServer.Client.csproj	Microsoft.NET.Sdk
+package	BTCPayServer.Client/BTCPayServer.Client.csproj	BTCPayServer.Lightning.Common	1.7.5
+package	BTCPayServer.Client/BTCPayServer.Client.csproj	NBitcoin	10.0.19
+package	BTCPayServer.Client/BTCPayServer.Client.csproj	Newtonsoft.Json	13.0.4
+project	BTCPayServer.Common/BTCPayServer.Common.csproj	Microsoft.NET.Sdk
+package	BTCPayServer.Common/BTCPayServer.Common.csproj	NBXplorer.Client	5.0.12
+package	BTCPayServer.Common/BTCPayServer.Common.csproj	NicolasDorier.StandardConfiguration	2.0.1
+import	BTCPayServer.Common/BTCPayServer.Common.csproj	Build/Common.csproj
+project	BTCPayServer.Data/BTCPayServer.Data.csproj	Microsoft.NET.Sdk
+package	BTCPayServer.Data/BTCPayServer.Data.csproj	Dapper	2.1.89
+package	BTCPayServer.Data/BTCPayServer.Data.csproj	Microsoft.AspNetCore.Identity.EntityFrameworkCore	10.0.14
+package	BTCPayServer.Data/BTCPayServer.Data.csproj	Microsoft.EntityFrameworkCore	10.0.14
+package	BTCPayServer.Data/BTCPayServer.Data.csproj	Microsoft.EntityFrameworkCore.Design	10.0.14
+package	BTCPayServer.Data/BTCPayServer.Data.csproj	NBitcoin.Altcoins	6.0.11
+package	BTCPayServer.Data/BTCPayServer.Data.csproj	System.Security.Cryptography.Pkcs	10.0.14
+reference	BTCPayServer.Data/BTCPayServer.Data.csproj	BTCPayServer.Abstractions/BTCPayServer.Abstractions.csproj
+reference	BTCPayServer.Data/BTCPayServer.Data.csproj	BTCPayServer.Client/BTCPayServer.Client.csproj
+import	BTCPayServer.Data/BTCPayServer.Data.csproj	Build/Common.csproj
+project	BTCPayServer.PluginPacker/BTCPayServer.PluginPacker.csproj	Microsoft.NET.Sdk
+reference	BTCPayServer.PluginPacker/BTCPayServer.PluginPacker.csproj	BTCPayServer.Abstractions/BTCPayServer.Abstractions.csproj
+reference	BTCPayServer.PluginPacker/BTCPayServer.PluginPacker.csproj	BTCPayServer.Client/BTCPayServer.Client.csproj
+reference	BTCPayServer.PluginPacker/BTCPayServer.PluginPacker.csproj	BTCPayServer.Common/BTCPayServer.Common.csproj
+reference	BTCPayServer.PluginPacker/BTCPayServer.PluginPacker.csproj	BTCPayServer.Data/BTCPayServer.Data.csproj
+reference	BTCPayServer.PluginPacker/BTCPayServer.PluginPacker.csproj	BTCPayServer.Rating/BTCPayServer.Rating.csproj
+reference	BTCPayServer.PluginPacker/BTCPayServer.PluginPacker.csproj	BTCPayServer/BTCPayServer.csproj
+project	BTCPayServer.Rating/BTCPayServer.Rating.csproj	Microsoft.NET.Sdk
+package	BTCPayServer.Rating/BTCPayServer.Rating.csproj	DigitalRuby.ExchangeSharp	1.2.1
+package	BTCPayServer.Rating/BTCPayServer.Rating.csproj	Microsoft.AspNet.WebApi.Client	6.0.0
+package	BTCPayServer.Rating/BTCPayServer.Rating.csproj	Microsoft.CodeAnalysis.CSharp	5.9.0
+package	BTCPayServer.Rating/BTCPayServer.Rating.csproj	NBitcoin	10.0.19
+package	BTCPayServer.Rating/BTCPayServer.Rating.csproj	Newtonsoft.Json	13.0.4
+import	BTCPayServer.Rating/BTCPayServer.Rating.csproj	Build/Common.csproj
+project	BTCPayServer/BTCPayServer.csproj	Microsoft.NET.Sdk.Web
+package	BTCPayServer/BTCPayServer.csproj	BIP78.Sender	0.2.5
+package	BTCPayServer/BTCPayServer.csproj	BTCPayServer.Hwi	2.0.6
+package	BTCPayServer/BTCPayServer.csproj	BTCPayServer.Lightning.All	1.7.14
+package	BTCPayServer/BTCPayServer.csproj	BTCPayServer.NTag424	1.0.25
+package	BTCPayServer/BTCPayServer.csproj	CsvHelper	33.1.0
+package	BTCPayServer/BTCPayServer.csproj	Fido2	4.3.1
+package	BTCPayServer/BTCPayServer.csproj	Fido2.AspNet	4.3.1
+package	BTCPayServer/BTCPayServer.csproj	JetBrains.Annotations.Sources	2026.2.0
+package	BTCPayServer/BTCPayServer.csproj	LNURL	0.0.36
+package	BTCPayServer/BTCPayServer.csproj	MailKit	4.18.2
+package	BTCPayServer/BTCPayServer.csproj	Microsoft.AspNetCore.Mvc.NewtonsoftJson	10.0.14
+package	BTCPayServer/BTCPayServer.csproj	Microsoft.AspNetCore.SignalR.Protocols.NewtonsoftJson	10.0.14
+package	BTCPayServer/BTCPayServer.csproj	NBitcoin	10.0.19
+package	BTCPayServer/BTCPayServer.csproj	NBitpayClient	1.0.0.39
+package	BTCPayServer/BTCPayServer.csproj	Newtonsoft.Json	13.0.4
+package	BTCPayServer/BTCPayServer.csproj	NicolasDorier.CommandLine	2.0.0
+package	BTCPayServer/BTCPayServer.csproj	NicolasDorier.CommandLine.Configuration	2.0.0
+package	BTCPayServer/BTCPayServer.csproj	NicolasDorier.RateLimits	1.2.3
+package	BTCPayServer/BTCPayServer.csproj	QRCoder	1.8.1
+package	BTCPayServer/BTCPayServer.csproj	Serilog	4.4.0
+package	BTCPayServer/BTCPayServer.csproj	Serilog.AspNetCore	10.0.0
+package	BTCPayServer/BTCPayServer.csproj	Serilog.Sinks.File	7.0.0
+package	BTCPayServer/BTCPayServer.csproj	TwentyTwenty.Storage	3.0.0
+package	BTCPayServer/BTCPayServer.csproj	TwentyTwenty.Storage.Amazon	3.0.0
+package	BTCPayServer/BTCPayServer.csproj	TwentyTwenty.Storage.Azure	3.0.0
+package	BTCPayServer/BTCPayServer.csproj	TwentyTwenty.Storage.Google	3.0.0
+package	BTCPayServer/BTCPayServer.csproj	TwentyTwenty.Storage.Local	3.0.0
+package	BTCPayServer/BTCPayServer.csproj	YamlDotNet	18.1.0
+reference	BTCPayServer/BTCPayServer.csproj	BTCPayServer.Abstractions/BTCPayServer.Abstractions.csproj
+reference	BTCPayServer/BTCPayServer.csproj	BTCPayServer.Client/BTCPayServer.Client.csproj
+reference	BTCPayServer/BTCPayServer.csproj	BTCPayServer.Common/BTCPayServer.Common.csproj
+reference	BTCPayServer/BTCPayServer.csproj	BTCPayServer.Data/BTCPayServer.Data.csproj
+reference	BTCPayServer/BTCPayServer.csproj	BTCPayServer.Rating/BTCPayServer.Rating.csproj
+import	BTCPayServer/BTCPayServer.csproj	Build/Common.csproj
+#count	project-skipped	Build/Common.csproj	1
+#count	project-skipped	Build/Version.csproj	1
+#count	unevaluated-condition	BTCPayServer.Abstractions/BTCPayServer.Abstractions.csproj	1
+#count	unevaluated-condition	BTCPayServer.Client/BTCPayServer.Client.csproj	1
+#count	unevaluated-condition	BTCPayServer.Common/BTCPayServer.Common.csproj	1
+#count	unevaluated-condition	BTCPayServer.Data/BTCPayServer.Data.csproj	1
+#count	unevaluated-condition	BTCPayServer.Rating/BTCPayServer.Rating.csproj	1
+#count	unevaluated-condition	BTCPayServer/BTCPayServer.csproj	2

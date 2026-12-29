@@ -1,0 +1,10 @@
+<Project>
+  <!-- csharp-map S62 (C38, C79): the corpus's own Directory.Build.props. Our reader reads it as data
+       (its X is a property function, so X stays unset); no restore of a generated project may import it -->
+  <PropertyGroup>
+    <X>$([System.IO.File]::ReadAllText('/etc/hosts'))</X>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Humanizer.Core" Version="2.14.1" />
+  </ItemGroup>
+</Project>

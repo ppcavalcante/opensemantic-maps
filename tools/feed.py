@@ -18,7 +18,7 @@ One record per finding: where it is, what fired, what the rule says, the code,
 and whatever structural evidence Opengrep could produce. It asserts nothing
 about exploitability and reaches no verdict — it marks a place worth looking.
 """
-import argparse, json, pathlib, re, sys, collections, unicodedata
+import argparse, bisect, collections, hashlib, json, os, pathlib, re, sys, unicodedata
 
 CWE_RE = re.compile(r"CWE-(\d+)")
 
@@ -99,6 +99,9 @@ _JS_TEST_NAME = re.compile(r"\.(?:test|spec)\.[^/]*$")
 # tools/corpus.py's php; its own tuple, never JS_EXT's: a PHP point needs no --anchors,
 # takes its own test rule and anchors, and has no function_column (php-map C59, impact-2 H5)
 PHP_EXT = (".php", ".phtml")
+# tools/corpus.py's csharp: a view's points carry its own path once mapped from its shadow (C29, C42)
+CS_EXT = (".cs", ".cshtml", ".razor")
+CS_TEST_DIRS = (".Tests", ".Test", ".IntegrationTests")          # csharp-map C32
 
 
 def is_test(path):
@@ -106,7 +109,11 @@ def is_test(path):
     and a tests/ or testing/ directory; Java by a src/test/ directory (Maven's
     and Gradle's layout); JavaScript/TypeScript by a __tests__/, test/ or tests/
     directory and *.test.* / *.spec.* names (jest's and mocha's layouts); PHP by a
-    tests/ or test/ directory and a *Test.php name (PHPUnit's layout, php-map C27)."""
+    tests/ or test/ directory and a *Test.php name (PHPUnit's layout, php-map C27); C# (views
+    included) by a directory whose name ends in .Tests, .Test or .IntegrationTests, a test
+    project's (csharp-map C32), never by Go's testdata/."""
+    if path.endswith(CS_EXT):
+        return any(d.endswith(CS_TEST_DIRS) for d in path.split("/")[:-1])
     if path.endswith(PHP_EXT):
         return path.endswith("Test.php") or any(d in f"/{path}" for d in ("/test/", "/tests/"))
     if path.endswith(JS_EXT):
@@ -237,6 +244,446 @@ def _utf16(c):
     return [0xD800 + (n >> 10), 0xDC00 + (n & 0x3FF)]
 
 
+# ── C#: C80's lexer pass, for the name token's line of a body point's function ──────────
+# A token is (line, col, text, depth): an identifier or keyword (`@` and `\uXXXX` escapes kept
+# as written, any non-ASCII character a part of one) or one punctuation character (`=>` one
+# token), its depth the number of (), [] and {} open around it (an unmatched closer is ignored).
+# Comments, strings of every form, char literals, numbers, preprocessor lines and the lines of
+# a `#if false` block give no token. Lines are numbered as the engine numbers them: by LF only.
+CS_NAME_LINES = 64                                     # C70 (2), C80: the search's reach
+CS_ACCESSORS = ("get_", "set_", "init_", "add_", "remove_")
+CS_FOLLOW = ("(", "<", "{", "=>")
+_CS_IDENT = re.compile(r"@?(?:[A-Za-z_0-9]|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8}|[^\x00-\x7f])+")
+_CS_NUMBER = re.compile(r"[0-9](?:[A-Za-z0-9_]|\.[0-9])*")
+_CS_CHAR = re.compile(r"'(?:\\[^\n]|[^'\\\n])[^'\n]{0,9}'")
+_CS_DIRECTIVE = re.compile(r"[ \t]*#[ \t]*([a-z]*)(.*)")
+_CS_STRING_PREFIX = re.compile(r"[$@]{1,12}\"")
+_CS_TYPE_WORDS = ("class", "struct", "interface", "record", "enum")
+
+
+def _cs_string(text, i):
+    """the index just past the string literal starting at text[i] (a `"`, after any `$` and `@`
+    prefix the caller skipped), or None when text[i] starts none. `prefix` is read back from the
+    text: `$`s give interpolation holes, `@` a verbatim body."""
+    j = i
+    while j > 0 and text[j - 1] in "$@":
+        j -= 1
+    prefix = text[j:i]
+    n = len(text)
+    quotes = 0
+    while i + quotes < n and text[i + quotes] == '"':
+        quotes += 1
+    dollars, verbatim = prefix.count("$"), "@" in prefix
+    if quotes >= 3 and not verbatim:
+        # a raw string ends at the same run of quotes; after an `@`, `"""` opens a verbatim
+        # string whose body starts with an escaped quote (`@"""C:\Users…"`, review round 1)
+        end = text.find('"' * quotes, i + quotes)
+        return n if end < 0 else end + quotes
+    k = i + 1
+    while k < n:
+        c = text[k]
+        if c == '"':
+            if verbatim and text.startswith('""', k):
+                k += 2
+                continue
+            return k + 1
+        if c == "\\" and not verbatim:
+            k += 2
+            continue
+        if c == "\n" and not verbatim:
+            return k                                   # an unterminated regular string ends its line
+        if dollars and c == "{":
+            if text.startswith("{{", k):
+                k += 2
+                continue
+            k = _cs_hole(text, k + 1)
+            continue
+        k += 1
+    return n
+
+
+def _cs_hole(text, k):
+    """the index just past an interpolation hole's closing `}`, nested strings and braces skipped"""
+    depth, n = 0, len(text)
+    while k < n:
+        c = text[k]
+        if c == '"':
+            k = _cs_string(text, k)
+            continue
+        if c == "'" and (m := _CS_CHAR.match(text, k)):
+            k = m.end()
+            continue
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            if depth == 0:
+                return k + 1
+            depth -= 1
+        k += 1
+    return n
+
+
+def cs_tokens(text, directives=None):
+    """C80's lexer over one file's text -> [(line, col, text, depth)]; each live preprocessor line
+    (none inside a comment, a string or a `#if false` block) is appended to `directives`, a list,
+    as (line, its text from the `#`)"""
+    out, depth, line, bol, i, n = [], 0, 1, 0, 0, len(text)
+    skipping = 0                                       # #if nesting inside a `#if false` block
+
+    def eol(k):
+        e = text.find("\n", k)
+        return n if e < 0 else e
+
+    while i < n:
+        c = text[i]
+        if c == "\n":
+            line, bol, i = line + 1, i + 1, i + 1
+            continue
+        if skipping:                                   # a `#if false` block: whole lines, directives read
+            end = eol(i)
+            m = _CS_DIRECTIVE.match(text[i:end])
+            if m and m.group(1) == "if":
+                skipping += 1
+            elif m and (m.group(1) == "endif" or m.group(1) in ("else", "elif") and skipping == 1):
+                skipping -= 1
+            i = end
+            continue
+        if c == "#" and not text[bol:i].strip():       # a preprocessor line
+            end = eol(i)
+            m = _CS_DIRECTIVE.match(text[i:end])
+            if m and m.group(1) == "if" and m.group(2).split("//", 1)[0].strip() == "false":
+                skipping = 1
+            if directives is not None:
+                directives.append((line, text[i:end]))
+            i = end
+            continue
+        if c in " \t\r\f\v":
+            i += 1
+            continue
+        if text.startswith("//", i):
+            i = eol(i)
+            continue
+        if text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            end = n if end < 0 else end + 2
+        elif c == '"' or c in "$@" and (m := _CS_STRING_PREFIX.match(text, i)):
+            end = _cs_string(text, i if c == '"' else m.end() - 1)
+        elif c == "'" and (m := _CS_CHAR.match(text, i)):
+            end = m.end()
+        elif c.isdigit():
+            end = _CS_NUMBER.match(text, i).end()
+        else:
+            end = None
+        if end is not None:                            # no token; a multi-line one moves the line
+            if "\n" in text[i:end]:
+                line += text.count("\n", i, end)
+                bol = text.rfind("\n", i, end) + 1
+            i = end
+            continue
+        m = _CS_IDENT.match(text, i)
+        if m:
+            out.append((line, i - bol + 1, m.group(0), depth))
+            i = m.end()
+        elif text.startswith("=>", i):
+            out.append((line, i - bol + 1, "=>", depth))
+            i += 2
+        else:
+            if c in ")]}":
+                depth = max(depth - 1, 0)
+            out.append((line, i - bol + 1, c, depth))
+            if c in "([{":
+                depth += 1
+            i += 1
+    return out
+
+
+def _cs_spelled(token, name):
+    """does a token spell `name` as the engine names it: the same text, or, for a name with a
+    `\\u` escape, the text before it (the engine stops a name at the escape, as measured)"""
+    return token == name or ("\\" in token and token.split("\\", 1)[0] == name)
+
+
+class CsSource:
+    """one C# file's text and tokens, read once (C80's per-file source cache)"""
+    _cache: dict = {}
+
+    def __init__(self, path):
+        try:
+            with open(path, encoding="utf-8", errors="replace", newline="") as f:
+                self.text = f.read()
+        except OSError:
+            self.text = None
+        self._tokens = None
+
+    @classmethod
+    def of(cls, path):
+        if path not in cls._cache:
+            cls._cache[path] = cls(path)
+        return cls._cache[path]
+
+    @property
+    def tokens(self):
+        if self._tokens is None:
+            self._tokens = cs_tokens(self.text) if self.text is not None else []
+        return self._tokens
+
+    def _start(self, line, col):
+        """the index of the first token at or after (line, col), backed over an opening `[`
+        (the engine starts an attributed declaration at its first attribute's name)"""
+        toks = self.tokens
+        k = bisect.bisect_left(toks, (line, col))
+        if k > 0 and toks[k - 1][2] == "[" and toks[k - 1][0] == line:
+            k -= 1
+        return k
+
+    def _follows(self, k):
+        """is token k followed by `(`, `<`, `{`, `=>` or the end of its line (C70 (2))"""
+        toks = self.tokens
+        return k + 1 >= len(toks) or toks[k + 1][0] > toks[k][0] or toks[k + 1][2] in CS_FOLLOW
+
+    def name_line(self, name, line, col):
+        """(the function's name, (line, col) of its name token) for a function the engine starts
+        at (line, col), else (name, None): the first token spelling one of the names at the
+        start's depth and followed by `(`, `<`, `{`, `=>` or the end of its line, within
+        CS_NAME_LINES lines (C80). An accessor (the engine's `get_P`) is named `P`, at the
+        property's or event's name token, found back from the accessor at one depth less; an
+        indexer's is `this` before `[`; an operator's (the engine's `+` or `op_Implicit`) the
+        `operator` keyword; a finalizer's (`Finalize`) the class name after `~`."""
+        toks = self.tokens
+        k = self._start(line, col)
+        if k >= len(toks):
+            return name, None
+        base = toks[k][3]
+        prefix = next((p for p in CS_ACCESSORS if name.startswith(p) and len(name) > len(p)), None)
+        short = name[len(prefix):] if prefix else name
+        # an accessor's context starts at its keyword (after its attributes and modifiers)
+        j = k
+        while j < len(toks) and (toks[j][2] in ("private", "protected", "internal", "public", "readonly")
+                                 or toks[j][2] == "[" and toks[j][3] == base):
+            if toks[j][2] == "[":
+                while j + 1 < len(toks) and toks[j + 1][3] > base:
+                    j += 1
+            j += 1
+        if prefix and j < len(toks) and toks[j][2] == prefix[:-1]:
+            for b in range(j - 1, -1, -1):
+                if toks[b][0] < toks[j][0] - CS_NAME_LINES:
+                    break
+                if toks[b][3] == base - 1 and (
+                        (short == "Item" and toks[b][2] == "this" and b + 1 < len(toks) and toks[b + 1][2] == "[")
+                        or _cs_spelled(toks[b][2], short) and self._follows(b)):
+                    return short, toks[b][:2]
+            return short, None
+        operator = not re.fullmatch(r"@?[A-Za-z_][A-Za-z0-9_]*", name) or name.startswith("op_")
+        for i in range(k, len(toks)):
+            t = toks[i]
+            if t[0] >= toks[k][0] + CS_NAME_LINES:
+                break
+            if t[3] != base:
+                continue
+            if _cs_spelled(t[2], name) and self._follows(i):
+                return name, t[:2]
+            if prefix and _cs_spelled(t[2], short) and self._follows(i):
+                return short, t[:2]
+            if short == "Item" and prefix and t[2] == "this" and i + 1 < len(toks) and toks[i + 1][2] == "[":
+                return short, t[:2]
+            if operator and t[2] == "operator":
+                return name, t[:2]
+            if name == "Finalize" and t[2] == "~" and i + 1 < len(toks) and self._follows(i + 1):
+                return name, toks[i + 1][:2]
+        return (short if prefix else name), None
+
+    def class_line(self, name, line, col):
+        """(line, col) of a class, struct, interface or record's name token, for a class context
+        the engine starts at (line, col) (its first attribute's, C80), or None"""
+        toks = self.tokens
+        k = self._start(line, col)
+        for i in range(k, len(toks)):
+            t = toks[i]
+            if k < len(toks) and t[0] >= toks[k][0] + CS_NAME_LINES:
+                break
+            if i > 0 and toks[i - 1][2] in _CS_TYPE_WORDS and _cs_spelled(t[2], name):
+                return t[:2]
+        return None
+
+
+# csharp-map C49 (b): a bound property's read, inside a function of its class, is join-only
+CS_BOUND_PROPERTY = ("Microsoft.AspNetCore.Mvc.BindPropertyAttribute",
+                     "Microsoft.AspNetCore.Components.SupplyParameterFromQueryAttribute",
+                     "Microsoft.AspNetCore.Components.SupplyParameterFromFormAttribute")
+
+
+def cs_join_only(meta, contexts):
+    """is a C# point a bound property's read (C49 (b)): a source point of a bound-property
+    entry whose innermost context is a function; the declaration's context is the class or empty"""
+    return ((meta.get("role") or meta.get("poi")) == "source" and meta.get("api") in CS_BOUND_PROPERTY
+            and bool(contexts) and contexts[0].get("kind") == "function")
+
+
+class Shadows:
+    """C42's manifest (`shadows/manifest.tsv`): per shadow `view <n>.cs <view path> <line count>`,
+    then `span <n>.cs <line> <col> <end line> <end col> <kind>`, columns 1-based, the end
+    exclusive. Its sha256 must be `sha256`, the TSV's #shadows line (C81); a malformed line or
+    a mismatch exits 2. A shadow keeps its view's text at its own lines (C29), so a view line is
+    its shadow's line; a position maps only inside a recorded span and the view's line count."""
+
+    def __init__(self, manifest, sha256, who):
+        def bad(why):
+            print(f"{who}: --shadows {manifest}: {why}", file=sys.stderr)
+            sys.exit(2)
+        try:
+            data = pathlib.Path(manifest).read_bytes()
+        except OSError as e:
+            bad(f"unreadable ({type(e).__name__})")
+        have = hashlib.sha256(data).hexdigest()
+        if have != sha256:
+            bad(f"sha256 {have} is not --shadows-sha256 {sha256}: the manifest is not the oracle run's (C81)")
+        self.dir = os.path.abspath(os.path.dirname(manifest))
+        self.views, spans = {}, collections.defaultdict(list)
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            bad("not UTF-8")
+        lines = text.split("\n")
+        if lines[-1] == "":
+            lines.pop()
+        for n, line in enumerate(lines, 1):
+            row = line.split("\t")
+            if (len(row) == 4 and row[0] == "view" and re.fullmatch(r"[0-9]+\.cs", row[1]) and _view_path(row[2])
+                    and _POSITION.fullmatch(row[3]) and row[1] not in self.views):
+                self.views[row[1]] = (row[2], int(row[3]))
+            elif (len(row) == 7 and row[0] == "span" and row[1] in self.views and row[6]
+                  and all(_POSITION.fullmatch(x) for x in row[2:6])):
+                spans[row[1]].append((*(int(x) for x in row[2:6]), row[6]))
+            else:
+                bad(f"line {n}: neither a view nor a span line of a listed shadow")
+        self.spans = dict(spans)
+
+    def _key(self, path):
+        """a scanned path, normalised (C88), -> its shadow's name, or None"""
+        p = os.path.abspath(path)
+        return os.path.basename(p) if os.path.dirname(p) == self.dir and os.path.basename(p) in self.views else None
+
+    def inside(self, path):
+        """is a normalised path in the shadows' directory (C88)"""
+        p = os.path.abspath(path)
+        return p == self.dir or p.startswith(self.dir + os.sep)
+
+    def view_of(self, path):
+        """the view path a shadow stands for, or None"""
+        k = self._key(path)
+        return self.views[k][0] if k else None
+
+    def covers(self, path, line, col, end=None):
+        """is (line, col) of a shadow inside one of its recorded spans and its view's lines; and
+        `end`, a point's exclusive end (line, col or None) when given, in that same span or in
+        any `code` span of the shadow. The writer (Razor.cs) records one span per
+        painted run on each line, so a point over two lines ends in another span; an end in
+        header or directive text, past every span or past the view's lines is refused"""
+        k = self._key(path)
+        if k is None or not isinstance(line, int) or not 1 <= line <= self.views[k][1]:
+            return False
+        spans = self.spans.get(k, ())
+        starts = [s for s in spans if (s[0], s[1]) <= (line, col) < (s[2], s[3])]
+        if not starts or end is None:
+            return bool(starts)
+        el, ec = end
+        if not isinstance(el, int) or not (ec is None or isinstance(ec, int)) or not line <= el <= self.views[k][1]:
+            return False
+
+        def holds(s):                                  # the end exclusive: its last character in s
+            return s[0] <= el <= s[2] if ec is None else (s[0], s[1]) < (el, ec) <= (s[2], s[3])
+        return any(holds(s) for s in starts) or any(s[4] == "code" and holds(s) for s in spans)
+
+
+def _view_path(view):
+    """is a manifest's view path a normalised relative .cshtml or .razor path, with no character
+    C44's writer refuses (Cc, Cf, Zl, Zp, Zs other than U+0020, Co, Cn, Cs: str.isprintable()'s set,
+    which Tsv.Clean mirrors) (review round 1, item 6)"""
+    return (bool(view) and view.isprintable() and os.path.normpath(view) == view and not view.startswith("/")
+            and ".." not in view.split("/") and view.endswith((".cshtml", ".razor")))
+
+
+def cs_place(path, root, shadows):
+    """(the shadow's path or None, the record's file) of a C# path as the engine reports it
+    (C88): normalised (`..` included, as tools/scan.sh lists a shadow); a shadow is its view,
+    any other path is relative to the corpus root. A path in the shadows' directory with no
+    manifest entry, or outside both the root and that directory, exits 2"""
+    if shadows and (view := shadows.view_of(path)):
+        return os.path.abspath(path), view
+    if shadows and shadows.inside(path):
+        print(f"feed: {path!r} is in the shadows' directory but not in the manifest (C42)", file=sys.stderr)
+        sys.exit(2)
+    p, r = os.path.abspath(path), os.path.abspath(root)
+    if not p.startswith(r + os.sep):
+        print(f"feed: {path!r} normalises outside the corpus root {root!r}"
+              + (" and the shadows' directory (C88)" if shadows else " (C88)"), file=sys.stderr)
+        sys.exit(2)
+    return None, os.path.relpath(p, r)
+
+
+def cs_chain(contexts, binds):
+    """the class chain of a C# point, outer to inner: the engine's class contexts, or `$C`
+    alone when it gives none (C70; C93 (iii)). A class attribute of a nested class lies
+    outside it: the engine's innermost class is the enclosing one (measured, slice 5), so a
+    bound `$C` declared inside that class, under another name, is appended"""
+    classes = [c for c in contexts if c.get("kind") == "class"]
+    types = [c.get("name") or "" for c in reversed(classes)]
+    if "$C" not in binds:
+        return types
+    c = binds["$C"]
+    name, line = c.get("abstract_content") or "", (c.get("start") or {}).get("line") or 0
+    if not classes or (name != types[-1] and line >= ((classes[0].get("start") or {}).get("line") or 0)):
+        types.append(name)
+    return types
+
+
+def cs_anchor(contexts, binds, src, stats):
+    """(function, function_line, scope, name position or None) of a C# point (csharp-map C48,
+    C70, C80, C93): `contexts` the engine's enclosing contexts, innermost first; `binds` its
+    metavariables; `src` the file's CsSource (a shadow's own text for a view's point). The
+    position is where the anchor's name token is, for a shadow's manifest check (C80); None for
+    <top-level>, which is no token.
+      - inside a function: the outermost function below the innermost class (C93 (i)), named
+        as the engine names it (an accessor's prefix dropped, C93 (iv)), at its name token's
+        line, which C80's lexer pass finds (CsSource.name_line);
+      - else, with `$M` bound: `$M`'s name and line (C48);
+      - else with `$C` bound: <chain>.<type> at `$C`'s line (C93 (ii));
+      - else in a class: <chain>.<type> at the class name's line (C80);
+      - else: <top-level> at line 1 (C32)."""
+    chain = [php_name(t) for t in cs_chain(contexts, binds)]
+    fns = []
+    for c in contexts:
+        if c.get("kind") == "class":
+            break
+        if c.get("kind") == "function":
+            fns.append(c)
+    if fns:
+        fn = fns[-1]
+        start = fn.get("start") or {}
+        name, pos = src.name_line(fn.get("name") or "", start.get("line") or 1, start.get("col") or 1)
+        if pos is None:
+            stats["csharp_name_line_fallback"] += 1
+            pos = (start.get("line") or 1, start.get("col") or 1)
+        return ".".join([*chain, php_name(name)]), pos[0], "function", pos
+    if "$M" in binds:
+        m = binds["$M"]
+        pos = ((m.get("start") or {}).get("line"), (m.get("start") or {}).get("col") or 1)
+        return ".".join([*chain, php_name(m.get("abstract_content") or "")]), pos[0], "function", pos
+    if "$C" in binds:
+        c = binds["$C"]
+        pos = ((c.get("start") or {}).get("line"), (c.get("start") or {}).get("col") or 1)
+        return ".".join([*chain, "<type>"]), pos[0], "class", pos
+    if chain:
+        cls = next(c for c in contexts if c.get("kind") == "class")
+        start = cls.get("start") or {}
+        pos = src.class_line(cls.get("name") or "", start.get("line") or 1, start.get("col") or 1)
+        if pos is None:
+            stats["csharp_name_line_fallback"] += 1
+            pos = (start.get("line") or 1, start.get("col") or 1)
+        return ".".join([*chain, "<type>"]), pos[0], "class", pos
+    return "<top-level>", 1, "top-level", None
+
+
 def js_anchor(spans, line, col):
     """(function, function_line, function_column, scope) of the innermost span holding
     (line, col), the end exclusive (js-map C35, C47), else <module> at 1:1 (C56)"""
@@ -255,8 +702,13 @@ def main():
                     help="audit = places to review (high recall); vuln = asserted defects")
     ap.add_argument("--min-severity", choices=["INFO", "WARNING", "ERROR"])
     ap.add_argument("--anchors", help="jsmap.js anchors output: decides every .js/.ts point's anchor (js-map C47)")
+    ap.add_argument("--shadows", help="C#: the oracle's shadows/manifest.tsv, mapping each shadow to its view (C42)")
+    ap.add_argument("--shadows-sha256", help="C#: the manifest's sha256, the TSV's #shadows line (C81)")
     a = ap.parse_args()
     anchors = load_anchors(a.anchors) if a.anchors else None
+    if bool(a.shadows) != bool(a.shadows_sha256):
+        ap.error("--shadows and --shadows-sha256 go together")
+    shadows = Shadows(a.shadows, a.shadows_sha256, "feed") if a.shadows else None
 
     SEV = {"INFO": 0, "WARNING": 1, "ERROR": 2}
     data = json.loads(pathlib.Path(a.scan_json).read_text())
@@ -281,10 +733,20 @@ def main():
                   and isinstance(e.get("path"), str) and e["path"].endswith(PHP_EXT)]
     partial = sum(1 for e in php_errors if e.get("type") == "PartialParsing"
                   or isinstance(e.get("type"), list) and e["type"][:1] == ["PartialParsing"])
-    if php_errors:
-        stats["engine_errors"] = len(php_errors)
+    # ... and on C# files and shadows (csharp-map C45, C113): a shadow's apart, as
+    # shadow_engine_errors; each key written only when non-zero
+    cs_errors = [e for e in data.get("errors") or [] if isinstance(e, dict)
+                 and isinstance(e.get("path"), str) and e["path"].endswith(".cs")]
+    in_shadow = [e for e in cs_errors if shadows and shadows.view_of(e["path"])]
+    cs_errors = [e for e in cs_errors if e not in in_shadow]
+    partial += sum(1 for e in cs_errors if e.get("type") == "PartialParsing"
+                   or isinstance(e.get("type"), list) and e["type"][:1] == ["PartialParsing"])
+    if php_errors or cs_errors:
+        stats["engine_errors"] = len(php_errors) + len(cs_errors)
     if partial:
         stats["partial_parse"] = partial
+    if in_shadow:
+        stats["shadow_engine_errors"] = len(in_shadow)
 
     records = []
     for r in data.get("results", []):
@@ -317,7 +779,19 @@ def main():
             flatten_trace(t.get("taint_sink"), hops)
 
         path = r["path"]
-        if path.startswith(a.root):
+        cs = path.endswith(CS_EXT)
+        if cs:
+            # C42, C88: a C# path normalised, a shadow mapped to its view before the root-relative
+            # step and the overlay-scope check (C78); a point outside the shadow's recorded spans
+            # is dropped and counted
+            shadow, path = cs_place(path, a.root, shadows)
+            src = CsSource.of(shadow or r["path"])
+            end = r.get("end") or {}
+            if shadow and not shadows.covers(shadow, r["start"]["line"], r["start"].get("col") or 1,
+                                             (end.get("line", r["start"]["line"]), end.get("col"))):
+                stats["shadow_unmapped"] += 1
+                continue
+        elif path.startswith(a.root):
             path = path[len(a.root):].lstrip("/")
         if "overlay_file" in meta and path != meta["overlay_file"]:
             # an overlay rule describes one file, but its `paths:` include matches
@@ -348,6 +822,12 @@ def main():
             start = enc.get("start") or {}
             if enc and (scope == "module" or (start.get("line"), start.get("col")) != (fline, fcol)):
                 stats["js_anchor_mismatch"] += 1
+        elif cs:
+            contexts = extra.get("enclosing_context") or []
+            fname, fline, scope, pos = cs_anchor(contexts, binds, src, stats)
+            if shadow and pos is not None and not shadows.covers(shadow, *pos):
+                stats["shadow_header_unmapped"] += 1     # C80: a header with no span
+                continue
         elif not fname and r["path"].endswith(".go") and "$F" in binds and extra.get("lines", "").lstrip().startswith("func"):
             fname, fline, scope = binds["$F"].get("abstract_content"), r["start"]["line"], "function"
         elif not fname and r["path"].endswith(".go") and (decl := go_package_decl(r["path"], r["start"]["line"])):
@@ -424,6 +904,8 @@ def main():
             },
             "fix": extra.get("fix"),
         })
+        if cs and cs_join_only(meta, extra.get("enclosing_context") or []):
+            records[-1]["labels"]["join_only"] = True   # C49 (b): a bound property's read
 
     # A per-project overlay rule re-finds many sites a map rule already found
     # (a typed parameter also has a uniform name). One site is one point: keep

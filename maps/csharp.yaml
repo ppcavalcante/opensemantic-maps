@@ -1,0 +1,35 @@
+# Semantic map for C#: the public API of .NET's two reference packs, Microsoft.NETCore.App.Ref
+# and Microsoft.AspNetCore.App.Ref, netcoreapp3.1 and net5.0-net11.0, plus the language
+# constructs (coverage/csharp-api-surface.txt; csharp-map, design C19, C26, C53, C76).
+# rules/csharp/ is generated from this file by build/generate.py; never edit rules/.
+#
+# This is the SEED (csharp-map C114): one entry per form (a static method, an instance method,
+# a construction, a property, an attribute guard, a handler base, a bound source, a component
+# source and a construct), so that `make regress-csharp` runs the generator, the oracle, the
+# overlay, recall, the floor and compose end to end on BTCPay and Jackett before any
+# classification. Two of C114's ids are swapped for another of their form, since neither corpus
+# uses them (evidence/slice-6.md): DbCommand.ExecuteReaderAsync for DbCommand.ExecuteReader,
+# and csharp.dynamic for csharp.unsafe. Every entry's note holds the seed marker; each is
+# re-decided in its classification slice (9-18), whose witness requires none of its own ids to
+# keep it. Every other surface id is unreviewed. Labels follow schema/roles.yaml and the
+# earlier maps' precedent.
+lang: csharp
+surface: coverage/csharp-api-surface.txt
+
+entries:
+  # ── Microsoft.AspNetCore.Authorization ──────────────────────────
+  - {api: Microsoft.AspNetCore.Authorization.AuthorizeAttribute, role: guard, facet: authz, note: 'seed, provisional (C114): requires an authenticated user, and the policy or roles given, before the action or the actions of the class it marks run: an access decision the framework enforces (the class-level guard fans out per action, C55)'}
+  # ── Microsoft.AspNetCore.Components ─────────────────────────────
+  - {api: Microsoft.AspNetCore.Components.ParameterAttribute, role: source, facet: http-request, note: 'seed, provisional (C114): a routable component''s [Parameter] property, filled from the route''s segments (C56, C103: the map takes every [Parameter] of a component with a route)'}
+  # ── Microsoft.AspNetCore.Http ───────────────────────────────────
+  - {api: Microsoft.AspNetCore.Http.HttpRequest.Query, role: source, facet: http-request, note: 'seed, provisional (C114): the parsed query string of the inbound request (net/http.Request.URL, go.yaml L767; express.Request.query, javascript-ext-express.yaml L114)'}
+  # ── Microsoft.AspNetCore.Mvc ────────────────────────────────────
+  - {api: Microsoft.AspNetCore.Mvc.ControllerBase, roles: [{role: entrypoint, facet: http-handler, note: 'a public action of a class whose direct base is ControllerBase, matched as a declaration (C25, C89; net/http.HandlerFunc, go.yaml L728)'}, {role: source, facet: http-request, note: 'its parameters with no binding or service attribute, which model binding fills from the request (C62)'}], note: 'seed, provisional (C114): the MVC controller base: its subclasses'' actions handle inbound requests'}
+  - {api: Microsoft.AspNetCore.Mvc.FromQueryAttribute, role: source, facet: http-request, note: 'seed, provisional (C114): a parameter bound from the query string (C104: its param sites only; net/http.Request.FormValue, go.yaml L751)'}
+  # ── System.Data.Common ──────────────────────────────────────────
+  - {api: System.Data.Common.DbCommand.ExecuteReaderAsync, role: sink, facet: sql, note: 'seed, provisional (C114): executes the command''s SQL text (CommandText) and returns a reader over its rows: the statement runs here (database/sql.DB.Query, go.yaml L278). Swapped for ExecuteReader, which neither corpus calls; BTCPay''s WalletRepository.cs calls this one (C54 (1))'}
+  # ── System.IO ───────────────────────────────────────────────────
+  - {api: System.IO.File.ReadAllText, roles: [{role: sink, facet: file-read, args: [0], note: the path — traversal}, {role: source, facet: file-read, returns: [0], note: the text — untrusted content}], note: 'seed, provisional (C114): opens the file at the path given and returns its whole text (os.ReadFile, go.yaml L942)'}
+  - {api: System.IO.FileStream, role: sink, facet: file-write, args: [0, 1], note: 'seed, provisional (C114): constructing a FileStream opens the file at the path given, the FileMode deciding read, create or truncate: mapped as write, the consequential case (os.OpenFile, go.yaml L938)'}
+  # ── csharp ──────────────────────────────────────────────────────
+  - {api: csharp.dynamic, role: sink, facet: reflection, note: 'seed, provisional (C114): a dynamic-typed value''s members are bound at run time by name, outside the type system (reflect.Value.MethodByName, go.yaml L1020). Swapped for csharp.unsafe, which neither corpus uses'}

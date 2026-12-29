@@ -1,0 +1,8 @@
+# csharp-map slice 2 (S17; C49 (d) "attribute uses"; review item 8): an attribute on a method with
+# no body (extern, abstract, an interface's), on a property, a field and a parameter, and on a class
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: System.Runtime.InteropServices.DllImportAttribute, role: sink, facet: process-exec}
+  - {api: System.ComponentModel.DataAnnotations.RequiredAttribute, role: sanitizer, facet: allowlist}
+  - {api: Microsoft.AspNetCore.Authorization.AuthorizeAttribute, role: guard, facet: authz}

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- csharp-map S39b (C40, C50): the same file imported twice -->
+  <Import Project="../props/d.props" />
+  <Import Project="../props/d.props" />
+</Project>

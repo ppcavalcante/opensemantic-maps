@@ -1,0 +1,8 @@
+# csharp-map slice 2 (C49 (d); review item 10): a member named inside `nameof(...)` is a name, not
+# a use: no point for a static or instance property, a field-like event or the class
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: System.Environment.CurrentDirectory, role: source, facet: env}
+  - {api: System.Diagnostics.Process.HasExited, role: source, facet: ipc}
+  - {api: System.Diagnostics.Process.Exited, role: entrypoint, facet: event-handler}

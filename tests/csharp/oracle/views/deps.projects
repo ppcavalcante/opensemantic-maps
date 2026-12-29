@@ -1,0 +1,2 @@
+#evaluated	TargetFramework=net10.0	Configuration=Debug
+project	App/App.csproj	Microsoft.NET.Sdk.Web

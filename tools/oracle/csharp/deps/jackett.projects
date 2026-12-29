@@ -1,0 +1,47 @@
+#evaluated	TargetFramework=net10.0	Configuration=Debug
+project	src/DateTimeRoutines/DateTimeRoutines.csproj	Microsoft.NET.Sdk
+import	src/DateTimeRoutines/DateTimeRoutines.csproj	src/Directory.Build.props
+project	src/Jackett.Common/Jackett.Common.csproj	Microsoft.NET.Sdk
+package	src/Jackett.Common/Jackett.Common.csproj	AngleSharp	1.10.2
+package	src/Jackett.Common/Jackett.Common.csproj	AngleSharp.Xml	1.3.0
+package	src/Jackett.Common/Jackett.Common.csproj	Autofac	8.0.0
+package	src/Jackett.Common/Jackett.Common.csproj	BencodeNET	4.0.0
+package	src/Jackett.Common/Jackett.Common.csproj	CommandLineParser	2.9.1
+package	src/Jackett.Common/Jackett.Common.csproj	DotNet4.SocksProxy	1.4.0.1
+package	src/Jackett.Common/Jackett.Common.csproj	FlareSolverrSharp	4.0.0
+package	src/Jackett.Common/Jackett.Common.csproj	Microsoft.AspNetCore.Http	2.3.14
+package	src/Jackett.Common/Jackett.Common.csproj	Microsoft.AspNetCore.WebUtilities	2.3.14
+package	src/Jackett.Common/Jackett.Common.csproj	Microsoft.CSharp	4.7.0
+package	src/Jackett.Common/Jackett.Common.csproj	MimeMapping	1.0.1.50
+package	src/Jackett.Common/Jackett.Common.csproj	Newtonsoft.Json	13.0.4
+package	src/Jackett.Common/Jackett.Common.csproj	NLog	5.5.1
+package	src/Jackett.Common/Jackett.Common.csproj	Polly	8.9.1
+package	src/Jackett.Common/Jackett.Common.csproj	SharpZipLib	1.4.2
+package	src/Jackett.Common/Jackett.Common.csproj	System.IO.FileSystem.AccessControl	5.0.0
+package	src/Jackett.Common/Jackett.Common.csproj	System.ServiceProcess.ServiceController	10.0.15
+package	src/Jackett.Common/Jackett.Common.csproj	System.Text.Encoding.CodePages	10.0.15
+package	src/Jackett.Common/Jackett.Common.csproj	System.Text.Json	10.0.15
+package	src/Jackett.Common/Jackett.Common.csproj	YamlDotNet	18.1.0
+reference	src/Jackett.Common/Jackett.Common.csproj	src/DateTimeRoutines/DateTimeRoutines.csproj
+import	src/Jackett.Common/Jackett.Common.csproj	src/Directory.Build.props
+project	src/Jackett.Server/Jackett.Server.csproj	Microsoft.NET.Sdk.Web
+package	src/Jackett.Server/Jackett.Server.csproj	Autofac	8.0.0
+package	src/Jackett.Server/Jackett.Server.csproj	Autofac.Extensions.DependencyInjection	9.0.0
+package	src/Jackett.Server/Jackett.Server.csproj	CommandLineParser	2.9.1
+package	src/Jackett.Server/Jackett.Server.csproj	Microsoft.AspNetCore.Mvc.NewtonsoftJson	10.0.15
+package	src/Jackett.Server/Jackett.Server.csproj	Mono.Posix	7.1.0-final.1.21458.1
+package	src/Jackett.Server/Jackett.Server.csproj	NLog	5.5.1
+package	src/Jackett.Server/Jackett.Server.csproj	NLog.Web.AspNetCore	5.5.0
+package	src/Jackett.Server/Jackett.Server.csproj	System.Security.Cryptography.ProtectedData	10.0.15
+package	src/Jackett.Server/Jackett.Server.csproj	System.ServiceProcess.ServiceController	10.0.15
+package	src/Jackett.Server/Jackett.Server.csproj	System.Text.Encoding.CodePages	10.0.15
+reference	src/Jackett.Server/Jackett.Server.csproj	src/DateTimeRoutines/DateTimeRoutines.csproj
+reference	src/Jackett.Server/Jackett.Server.csproj	src/Jackett.Common/Jackett.Common.csproj
+import	src/Jackett.Server/Jackett.Server.csproj	src/Directory.Build.props
+project	src/Jackett.Updater/Jackett.Updater.csproj	Microsoft.NET.Sdk
+reference	src/Jackett.Updater/Jackett.Updater.csproj	src/DateTimeRoutines/DateTimeRoutines.csproj
+reference	src/Jackett.Updater/Jackett.Updater.csproj	src/Jackett.Common/Jackett.Common.csproj
+import	src/Jackett.Updater/Jackett.Updater.csproj	src/Directory.Build.props
+#count	unevaluated-condition	src/Directory.Build.props	8
+#count	unevaluated-condition	src/Jackett.Server/Jackett.Server.csproj	4
+#count	unevaluated-condition	src/Jackett.Updater/Jackett.Updater.csproj	1

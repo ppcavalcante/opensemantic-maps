@@ -1,0 +1,12 @@
+# csharp-map slice 2 (S6; C26; review item 12): Chk.Tie, Chk.Tie2 and Chk.Tie3 have two equally
+# near mapped bases= ancestors, Chk.B1 and Chk.B2, whose Run members have other labels. A member
+# needs `differs:` when any equally near ancestor's same-named member has other labels: Tie.Run
+# agrees with B2 and not B1, Tie2.Run with B1 and not B2; Tie3.Run, with a `differs:`, passes.
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/check-surface.txt
+entries:
+  - {api: Chk.B1.Run, role: sink, facet: process-exec}
+  - {api: Chk.B2.Run, role: sink, facet: file-write}
+  - {api: Chk.Tie.Run, role: sink, facet: file-write}
+  - {api: Chk.Tie2.Run, role: sink, facet: process-exec}
+  - {api: Chk.Tie3.Run, role: sink, facet: process-exec, differs: the third class runs what the first base runs}

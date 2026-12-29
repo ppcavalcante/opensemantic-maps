@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- csharp-map S85 (C84): a ProjectReference cycle with B, an unknown Condition, an id holding U+202E, one holding U+00A0 -->
+  <ItemGroup>
+    <PackageReference Include="Pkg.A" Version="1.0.0" />
+    <PackageReference Include="Evil‮Name" Version="1.0.0" />
+    <PackageReference Include="Foo Bar" Version="1.0.0" />
+    <ProjectReference Include="../B/B.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="Exists('../secret')">
+    <PackageReference Include="Hidden.Pkg" Version="1.0.0" />
+  </ItemGroup>
+</Project>

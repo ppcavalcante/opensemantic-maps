@@ -1,0 +1,6 @@
+# csharp-map slice 2 (S17; C28 (5), C55; review item 5): a guard attribute over a surface with no
+# handler base: every class it is on gets a class point, with a base or without one
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/nobase-surface.txt
+entries:
+  - {api: Microsoft.AspNetCore.Authorization.AuthorizeAttribute, role: guard, facet: authz}

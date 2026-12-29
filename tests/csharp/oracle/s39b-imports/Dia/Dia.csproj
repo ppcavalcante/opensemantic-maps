@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- csharp-map S39b (C40, C50): a diamond, a.props and b.props both import c.props -->
+  <Import Project="../props/a.props" />
+  <Import Project="../props/b.props" />
+</Project>

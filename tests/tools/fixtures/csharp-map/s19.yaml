@@ -1,0 +1,8 @@
+# csharp-map slice 2 (S19; C49 (e), C89, C94 (1), C104): request-bound parameters; a binding
+# attribute's parameter is under the attribute's id, any other under its handler's
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: Microsoft.AspNetCore.Mvc.FromQueryAttribute, role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Mvc.ControllerBase, role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapGet, role: source, facet: http-request}

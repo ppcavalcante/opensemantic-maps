@@ -237,5 +237,72 @@ class ExpressCallback(unittest.TestCase):
         self.assertGreater(seen, 50)
 
 
+class CsharpVersionsAndNames(unittest.TestCase):
+    """csharp-map 03 `build/common.py` (S1, S2; C69)"""
+
+    def committed_versions(self):
+        """every version string of the committed surfaces' since/deprecated columns and maps' as_of"""
+        out = set()
+        for s in sorted((ROOT / "coverage").glob("*-api-surface.txt")):
+            for line in s.read_text().splitlines():
+                if line and not line.startswith("#"):
+                    f = line.split("\t")
+                    out.update(v for v in f[2:4] if v != "-")
+        for m in sorted((ROOT / "maps").glob("*.yaml")):
+            out.update(ex["as_of"] for ex in (yaml.safe_load(m.read_text()).get("exclusions") or []))
+        return out
+
+    def test_CS_S1_net_versions_order_and_refuse_every_other_net_text(self):
+        import json, subprocess, types
+        self.assertLess(common.vkey("netcoreapp3.1"), common.vkey("net5.0"))
+        self.assertLess(common.vkey("net5.0"), common.vkey("net10.0"))
+        self.assertLess(common.vkey("net10.0"), common.vkey("net11.0"))
+        self.assertEqual(common.vkey("netcoreapp3.1"), ("net", (3, 1)))
+        self.assertEqual([common.vkey(f"net{n}.0") for n in range(5, 12)], [("net", (n, 0)) for n in range(5, 12)])
+        bad = ("net5", "net5.0.1", "net5.1", "net4.8", "net12.0", "net0.0", "net05.0", "netcoreapp3.0", "netcoreapp3.1.0",
+               "netcoreapp2.1", "netstandard2.0", "net10.0-windows", "net", "net11.0 ")
+        for v in bad:
+            with self.assertRaisesRegex(ValueError, "bad version", msg=v):
+                common.vkey(v)
+        # an exclusion's net as_of never compares with another format's since
+        sym = common.Sym("System.IO.File.ReadAllText", "method", "node22", "-", "-", frozenset({"System.IO"}))
+        ex = {"match": "System.IO.File.*", "reason": "r" * 10, "as_of": "net11.0"}
+        with self.assertRaisesRegex(ValueError, r"^System\.IO\.File\.ReadAllText: since node22 and as_of net11\.0 "
+                                                r"are different version formats$"):
+            common.excluded_by(sym, [ex], frozenset({"System.IO"}))
+        sym = common.Sym("System.IO.File.ReadAllText", "method", "netcoreapp3.1", "-", "-", frozenset({"System.IO"}))
+        self.assertIs(common.excluded_by(sym, [ex], frozenset({"System.IO"})), ex)
+        # every committed version string keeps the key the code at 8e7c833 gave it
+        old = types.ModuleType("common_8e7c833")
+        old.__file__ = str(ROOT / "build" / "common.py")
+        src = subprocess.run(["git", "show", "8e7c833:build/common.py"], cwd=ROOT, capture_output=True, text=True,
+                             check=True).stdout
+        exec(compile(src, "common_8e7c833", "exec"), old.__dict__)
+        committed = self.committed_versions()
+        self.assertGreater(len(committed), 50)
+        def key(f, v):
+            try:
+                return f(v)
+            except ValueError as e:
+                return str(e)
+        for v in sorted(committed - {"netcoreapp3.1"} - {f"net{n}.0" for n in range(5, 12)}):
+            self.assertEqual(key(common.vkey, v), key(old.vkey, v), v)
+        # the schema's csharp as_of accepts exactly the strings vkey reads as `net`
+        schema = json.loads((ROOT / "schema/map.schema.json").read_text())
+        branch = next(b for b in schema["allOf"] if b["if"]["properties"]["lang"]["const"] == "csharp")
+        rx = re.compile(branch["then"]["properties"]["exclusions"]["items"]["properties"]["as_of"]["pattern"])
+        candidates = {f"net{a}.{b}" for a in range(0, 14) for b in range(0, 3)} | {
+            f"netcoreapp{a}.{b}" for a in range(1, 6) for b in range(0, 3)} | set(bad) | committed
+        for v in sorted(candidates):
+            try:
+                is_net = common.vkey(v)[0] == "net"
+            except ValueError:
+                is_net = False
+            self.assertEqual(bool(rx.search(v)), is_net, v)
+
+    def test_CS_S2_name_kinds_for_csharp_are_the_four_member_kinds(self):
+        self.assertEqual(common.NAME_KINDS["csharp"], ("method", "property", "field", "event"))
+
+
 if __name__ == "__main__":
     unittest.main()

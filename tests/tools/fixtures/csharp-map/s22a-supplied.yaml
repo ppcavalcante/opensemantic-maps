@@ -1,0 +1,9 @@
+# csharp-map slice 2 (S22a; C25, C49 (b); review item 7): Blazor's supplied properties bind at any
+# visibility (the .NET 8 Identity template's private ones); MVC's [BindProperty] binds public
+# properties only, so a private one is no source
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: Microsoft.AspNetCore.Components.SupplyParameterFromQueryAttribute, role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Components.SupplyParameterFromFormAttribute, role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Mvc.BindPropertyAttribute, role: source, facet: http-request}

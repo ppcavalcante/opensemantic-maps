@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- csharp-map S39b (C40): beside it only a wrong-case directory.build.props, which a
+       case-sensitive host does not open and MSBuild does not import -->
+</Project>

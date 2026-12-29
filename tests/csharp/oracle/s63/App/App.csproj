@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- csharp-map S63 (C45): Fixture.Approx 1.0.0 is not on the fixture feed, 1.0.1 is, so the
+       restore resolves 1.0.1 with NU1603 -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Fixture.Approx" Version="1.0.0" />
+  </ItemGroup>
+</Project>

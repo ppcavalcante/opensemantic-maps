@@ -1,0 +1,6 @@
+<Project>
+  <!-- csharp-map S39b: the root Directory.Build.props, read for every project below it (C40) -->
+  <PropertyGroup>
+    <RootPkgVersion>1.2.3</RootPkgVersion>
+  </PropertyGroup>
+</Project>

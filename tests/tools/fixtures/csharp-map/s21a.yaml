@@ -1,0 +1,6 @@
+# csharp-map slice 2 (S21a, the map half; C56, C103, C104): every [Parameter] property of a
+# component with a route template is a source, with no name comparison; none with no route
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: Microsoft.AspNetCore.Components.ParameterAttribute, role: source, facet: http-request}

@@ -1,0 +1,7 @@
+# csharp-map slice 2 (S20; C48, C55; red-team-1 t9): a guard attribute on a handler class fans out
+# to one point per handler at the attribute's line; an action's own attribute keeps its point
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: Microsoft.AspNetCore.Authorization.AuthorizeAttribute, role: guard, facet: authz}
+  - {api: Microsoft.AspNetCore.Authorization.AllowAnonymousAttribute, role: guard, facet: authz}

@@ -1,0 +1,72 @@
+# GENERATED from maps/csharp.yaml by build/generate.py — do not edit
+rules:
+- id: poi-csharp-entrypoint-http-handler--Microsoft-AspNetCore-Mvc-ControllerBase
+  message: 'entrypoint/http-handler: Microsoft.AspNetCore.Mvc.ControllerBase'
+  languages:
+  - csharp
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: entrypoint
+    facet: http-handler
+    api: Microsoft.AspNetCore.Mvc.ControllerBase
+    pkg: Microsoft.AspNetCore.Mvc
+    symbol_kind: class
+    since: netcoreapp3.1
+    note: a public action of a class whose direct base is ControllerBase, matched as a declaration (C25,
+      C89; net/http.HandlerFunc, go.yaml L728)
+    map: maps/csharp.yaml
+  pattern-either:
+  - pattern: new ControllerBase(...)
+  - pattern: new ControllerBase { ... }
+  - pattern: new ControllerBase(...) { ... }
+  - pattern: ControllerBase $V = new(...) { ... };
+  - pattern: new Microsoft.AspNetCore.Mvc.ControllerBase(...)
+  - pattern: new Microsoft.AspNetCore.Mvc.ControllerBase { ... }
+  - pattern: new Microsoft.AspNetCore.Mvc.ControllerBase(...) { ... }
+  - pattern: Microsoft.AspNetCore.Mvc.ControllerBase $V = new(...) { ... };
+  - patterns:
+    - pattern-inside: |
+        class $C : $B { ... }
+    - metavariable-regex:
+        metavariable: $B
+        regex: ^(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.)?ControllerBase$
+    - pattern-not-inside:
+        patterns:
+        - pattern-either:
+          - pattern-inside: |
+              class $C { ... }
+          - pattern-inside: |
+              interface $C { ... }
+        - pattern-either:
+          - pattern: |
+              class $NT { ... }
+          - pattern: |
+              interface $NT { ... }
+        - pattern-not: |
+            class $C { ... }
+        - pattern-not: |
+            interface $C { ... }
+    - pattern: public $RET $M(...) { ... }
+    - pattern-not: public static $RET $M(...) { ... }
+    - pattern-not: |
+        [NonAction]
+        public $RET $M(...) { ... }
+    - pattern-not: |
+        [Microsoft.AspNetCore.Mvc.NonAction]
+        public $RET $M(...) { ... }
+    - pattern-not: |
+        [global::Microsoft.AspNetCore.Mvc.NonAction]
+        public $RET $M(...) { ... }
+    - pattern-not: |
+        [NonActionAttribute]
+        public $RET $M(...) { ... }
+    - pattern-not: |
+        [Microsoft.AspNetCore.Mvc.NonActionAttribute]
+        public $RET $M(...) { ... }
+    - pattern-not: |
+        [global::Microsoft.AspNetCore.Mvc.NonActionAttribute]
+        public $RET $M(...) { ... }
+    - focus-metavariable: $M

@@ -1,0 +1,10 @@
+# csharp-map slice 2 (S14, S15, S91; C49 (d); review round 3 cause C): a field, a property and an
+# indexer labelled outside WRITE_ROLES get no point where they are written: a nested
+# deconstruction's element, an `out` argument, an object or index initializer's member, nested
+# or not; the reads beside them keep theirs
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/writes-surface.txt
+entries:
+  - {api: Demo.Holder.Num, role: source, facet: env}
+  - {api: 'System.Collections.Generic.Dictionary`2.Item', role: source, facet: env}
+  - {api: System.Diagnostics.ProcessStartInfo.WorkingDirectory, role: source, facet: env}

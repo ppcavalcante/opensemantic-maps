@@ -1,0 +1,13 @@
+# C# fixture surface (csharp-map slice 1: S3, S14a), in the shape build/surface_csharp.py writes
+# split: module
+# package System System.Runtime
+# package System.Collections.Generic System.Collections
+# package System.IO System.Runtime
+# package csharp -
+System.Collections.Generic.List`1	class	netcoreapp3.1	-	-
+System.Collections.Generic.List`1.Add	method	netcoreapp3.1	-	-
+System.Decimal	struct	netcoreapp3.1	-	-
+System.Decimal.op_Addition	method	netcoreapp3.1	-	returns=System.Decimal;static
+System.IO.File	class	netcoreapp3.1	-	-
+System.IO.File.ReadAllText	method	netcoreapp3.1	-	returns=System.String;static
+csharp.function_pointer	construct	net5.0	-	added=net5.0

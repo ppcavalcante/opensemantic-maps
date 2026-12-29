@@ -1,0 +1,7 @@
+# csharp-map slice 2 (S6; C26): Chk.Leaf.Run's nearest mapped bases= ancestor's member,
+# Chk.Base.Run (through Chk.Mid), has other labels and the entry gives no `differs:`
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/check-surface.txt
+entries:
+  - {api: Chk.Base.Run, role: sink, facet: process-exec}
+  - {api: Chk.Leaf.Run, role: sink, facet: file-write}

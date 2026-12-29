@@ -4,7 +4,7 @@ categories in the TOTAL suffix (C36, C63(5)), and the fail-closed exits.
 java-map T27-T29: the Java branch (C32 forms, COUNTED_JAVA, not-in-surface,
 C27(1) hierarchy groups), the `#jdk` fingerprint check (C42) and Java tags.
 """
-import hashlib, json, os, pathlib, re, subprocess, sys, tempfile, unittest
+import hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 try:
@@ -1443,6 +1443,397 @@ class Php(unittest.TestCase):
         p = subprocess.run([PY, "-c", blocked], cwd=ROOT, capture_output=True, text=True, timeout=60)
         self.assertEqual((p.returncode, p.stdout), (0, "ok\n"), p.stderr)
         self.assertNotRegex(RECALL.read_text(), r"(?m)^(from lang\.php|import lang\.php|from lang import php)")
+
+
+# csharp-map slice 5: the `csharp` branch (C24, C30, C45, C49, C58, C67, C68, C77, C81, C87-C89,
+# C94 (2), C104, C116). The surface is the generator's forms fixture with a `# dotnet-ref:` header
+# (C68) and two rows of kinds it lacks; the TSV's lines are the oracle's (Oracle.cs Write)
+CS_REF = ("c" * 64, "11.0.101")
+CS_DOTNET = f"#dotnet\t{CS_REF[0]}\t{CS_REF[1]}\t0"
+CS_ROWS = ("System.IO.FileMode\tenum\tnetcoreapp3.1\t-\t-\n"
+           "System.IO.Path.DirectorySeparatorChar\tfield\tnetcoreapp3.1\t-\ttype=System.Char;static\n")
+COUNTED_CSHARP = ("not-in-surface", "refused-path", "syntax-error-file", "razor-error-file", "timeout-file",
+                  "semantic-error", "unbound", "unbound-surface-name", "expression-too-complex", "shadowed",
+                  "package-overridden", "escaped-spelling", "fact-name-skipped", "line-remap", "viewimports-skipped",
+                  "import-skipped", "unevaluated-property", "unevaluated-condition", "shadow-unreached")
+MVC = "Microsoft.AspNetCore.Mvc"
+CS_ENTRIES = [("System.IO.File.ReadAllText", "sink", "file-read"), ("System.IO.Stream.Read", "source", "file-read"),
+              ("System.IO.MemoryStream.Read", "source", "file-read"),
+              (f"{MVC}.ControllerBase", "entrypoint", "http-handler"), (f"{MVC}.FromQueryAttribute", "source", "http-request"),
+              (f"{MVC}.BindPropertyAttribute", "source", "http-request"),
+              ("Microsoft.AspNetCore.Components.ParameterAttribute", "source", "http-request"),
+              ("Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapGet", "entrypoint", "http-handler"),
+              ("System.Diagnostics.ProcessStartInfo.FileName", "sink", "process-exec")]
+
+
+def cs_surface():
+    text = (ROOT / "tests/tools/fixtures/csharp-map/forms-surface.txt").read_text()
+    head, sep, rest = text.partition("# split: module\n")
+    return f"{head}# dotnet-ref: {CS_REF[0]} {CS_REF[1]}\n{sep}{rest}{CS_ROWS}"
+
+
+class CSharp(unittest.TestCase):
+    """csharp-map slice 5: the `csharp` branch of recall.py over a C# map, surface and TSV"""
+
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+        self.addCleanup(subprocess.run, ["rm", "-rf", str(self.tmp)])
+        (self.tmp / "surface.txt").write_text(cs_surface())
+        self.entries(CS_ENTRIES)
+        self.head, self.tsv, self.poi = [CS_DOTNET, f"#shadows\t{'d' * 64}", "#file\t-\tA.cs\t1"], [], []
+
+    def entries(self, entries, roles=()):
+        """`entries` [(api, role, facet)]; `roles` [(api, [(role, facet)])] for a two-label entry"""
+        (self.tmp / "map.yaml").write_text(
+            f"lang: csharp\nsurface: {self.tmp / 'surface.txt'}\nentries:\n" + "".join(
+                f"  - {{api: '{a}', role: {r}, facet: {f}}}\n" for a, r, f in entries) + "".join(
+                f"  - {{api: '{a}', roles: [{', '.join(f'{{role: {r}, facet: {f}}}' for r, f in labs)}]}}\n"
+                for a, labs in roles))
+        self.labels = {a: (r, f) for a, r, f in entries}
+
+    def site(self, api, form, line, point=None, file="A.cs", shape=None):
+        """an oracle site; a point on it labelled `point` (default `api`; False: none)"""
+        self.tsv.append(f"{api}\t{form}\t{file}\t{line}" + (f"\tshape={shape}" if shape else ""))
+        if point is not False:
+            self.point(point or api, line, file=file)
+
+    def point(self, api, line, origin="map", file="A.cs", label=None, **labels):
+        role, facet = label or self.labels[api]
+        self.poi.append({"where": {"file": file, "line": line, "end_line": line, "test": False},
+                         "labels": {"api": api, "role": role, "facet": facet, "origin": origin, **labels}})
+
+    run_recall, row, total, syms = JavaScript.run_recall, JavaScript.row, JavaScript.total, JavaScript.syms
+    overlay = JavaScript.overlay
+
+    def refused(self, r, code, text):
+        self.assertEqual(r.returncode, code, r.stdout + r.stderr)
+        self.assertNotIn("TOTAL", r.stdout)
+        self.assertIn(text, r.stderr)
+
+    def test_CS_S47_the_csharp_branch_is_closed_bound_to_its_sdk_and_guards_its_categories(self):
+        # C30, C67, C68: a site id outside the surface exits 3; no #dotnet, two, or one differing
+        # exits 4; a Go or PHP category exits 2; a C# category on a PHP map exits 2 naming the
+        # C# map guard (red-team-2 F13)
+        self.site("System.IO.File.ReadAllText", "call", 10)
+        self.assertEqual(self.row(self.run_recall(), "System.IO.File.ReadAllText"), (1, 1, 0))
+        self.tsv.append("System.IO.File.Nope\tcall\tA.cs\t11")
+        self.refused(self.run_recall(), 3, "1 uses resolve to ids not in")
+        self.tsv.pop()
+        good = self.head[0]
+        for what, head in {"none": [], "two": [good, good], "sha differs": [good.replace("c" * 64, "e" * 64)],
+                           "sdk differs": [good.replace("11.0.101", "11.0.100")]}.items():
+            with self.subTest(what):
+                self.head = [*head, "#file\t-\tA.cs\t1"]
+                self.refused(self.run_recall(), 4, "#dotnet")
+        self.head = [good, "#file\t-\tA.cs\t1"]
+        for foreign in ("any", "error-file", "stream-wider"):
+            with self.subTest(foreign):
+                r = self.run_recall(tsv="".join(l + "\n" for l in [*self.head, f"#count\t{foreign}\tA.cs\t1", *self.tsv]))
+                self.refused(r, 2, "malformed oracle line")
+        # a C# category, a #dotnet, #shadows or #extra line on a PHP map
+        php = self.tmp / "php"
+        php.mkdir()
+        (php / "surface.txt").write_text(PHP_SURFACE)
+        (php / "map.yaml").write_text(f"lang: php\nsurface: {php / 'surface.txt'}\nentries:\n"
+                                      "  - {api: 'standard.exec', role: sink, facet: process-exec}\n")
+        (php / "poi.jsonl").write_text("")
+        for line in ("#count\tsyntax-error-file\ta.php\t1", "#count\tunbound\ta.php\t2", CS_DOTNET,
+                     f"#shadows\t{'d' * 64}", "#extra\tstandard.exec\ta.php\t10"):
+            with self.subTest(line):
+                (php / "oracle.tsv").write_text("".join(l + "\n" for l in [*PHP_HEAD, "standard.exec\tcall\ta.php\t10", line]))
+                r = subprocess.run([PY, str(RECALL), str(php / "map.yaml"), str(php / "oracle.tsv"), str(php / "poi.jsonl")],
+                                   capture_output=True, text=True, timeout=60)
+                self.refused(r, 2, "C# map guard")
+
+    @needs_yaml
+    def test_CS_S98b_forms_per_csharp_kind_and_role_and_none_for_an_interface_or_an_enum(self):
+        # 03 `tools/recall.py`, C89, C102, C104, C116 (4)
+        rc, sy = load_recall(), self.syms()
+        want = {  # id: {role: forms}
+            "System.IO.File.ReadAllText": {"sink": {"call"}, "source": {"call", "param"},
+                                           "entrypoint": {"call", "handler"}},
+            "System.Diagnostics.ProcessStartInfo.FileName": {"sink": {"ref", "write"}, "config": {"ref", "write"},
+                                                             "source": {"ref"}},
+            "System.IO.Path.DirectorySeparatorChar": {"sink": {"ref", "write"}, "source": {"ref"}},
+            "System.Diagnostics.Process.Exited": {"sink": {"ref", "write"}, "entrypoint": {"ref", "write"}},
+            f"{MVC}.ControllerBase": {"entrypoint": {"call", "attr", "handler"}, "source": {"call", "attr", "param"},
+                                      "sink": {"call", "attr"}},
+            "Microsoft.Extensions.Primitives.StringValues": {"source": {"call", "attr"}, "sink": {"call", "attr"}},
+            "System.EventHandler": {"sink": {"call", "attr"}},
+            f"{MVC}.FromQueryAttribute": {"source": {"param"}, "guard": {"call", "attr"}},
+            f"{MVC}.BindPropertyAttribute": {"source": {"param"}},
+            "Microsoft.AspNetCore.Components.ParameterAttribute": {"source": {"param"}},
+            "Microsoft.AspNetCore.Authorization.AuthorizeAttribute": {"guard": {"call", "attr"},
+                                                                      "source": {"call", "attr", "param"}},
+            "csharp.__arglist": {"reflection": {"call", "attr"}},
+            "Microsoft.AspNetCore.Http.IQueryCollection": {"source": set(), "entrypoint": set()},
+            "System.IO.FileMode": {"config": set(), "source": set()}}
+        got = {a: {role: rc.forms_for(sy[a], role, "csharp") for role in roles} for a, roles in want.items()}
+        self.assertEqual(got, want)
+        self.assertEqual([sy[a].kind for a in ("System.Diagnostics.Process.Exited", "System.EventHandler",
+                                               "csharp.__arglist", "System.IO.FileMode")],
+                         ["event", "delegate", "construct", "enum"])
+        # without lang="csharp" a method keeps the Go/Python cascade
+        self.assertEqual(rc.forms_for(sy["System.Diagnostics.ProcessStartInfo.FileName"], "sink"), {"ref", "write"})
+
+    def test_CS_S48_each_site_kind_is_scored_an_override_credited_and_a_join_only_record_ignored(self):
+        # C24, C49 (b), C89, C104 (1)
+        rd, fn = "System.IO.File.ReadAllText", "System.Diagnostics.ProcessStartInfo.FileName"
+        ctl, fq, bp, par = (f"{MVC}.ControllerBase", f"{MVC}.FromQueryAttribute", f"{MVC}.BindPropertyAttribute",
+                            "Microsoft.AspNetCore.Components.ParameterAttribute")
+        self.site(rd, "call", 10)
+        self.site(fn, "ref", 11)
+        self.site(fn, "write", 12, point=False)                         # a write no point found
+        self.site(ctl, "handler", 13, shape="direct-base")
+        self.site(ctl, "param", 13, point=False, shape="direct-base")   # an entrypoint does not count it
+        self.site(fq, "param", 14, shape="direct-base")
+        self.tsv.append(f"{fq}\tattr\tA.cs\t17")                       # not a source attribute's kind
+        self.site("System.IO.MemoryStream.Read", "call", 15, point="System.IO.Stream.Read")   # an override
+        self.site(bp, "param", 16, shape="property")
+        self.point(bp, 20, join_only=True)                              # a read: no over-match
+        self.site(bp, "param", 21, point=False, shape="property")
+        self.point(bp, 21, join_only=True)                              # a read on a site: no credit
+        r = self.run_recall()
+        self.assertEqual({a: self.row(r, a) for a in (rd, fn, ctl, fq, "System.IO.MemoryStream.Read",
+                                                       "System.IO.Stream.Read", bp, par)},
+                         {rd: (1, 1, 0), fn: (2, 1, 0), ctl: (1, 1, 0), fq: (1, 1, 0),
+                          "System.IO.MemoryStream.Read": (1, 1, 0), "System.IO.Stream.Read": (0, 0, 0),
+                          bp: (2, 1, 0), par: (0, 0, 0)})
+        self.assertIn("points 6, over-match 0 -> precision 100.0%", self.total(r))
+
+    def rows(self, r, api):
+        """[(role, oracle, found, extra)] of every row of `api`"""
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return sorted((x[1], int(x[2]), int(x[3]), int(x[5])) for x in map(str.split, r.stdout.splitlines())
+                      if x[:1] == [api] and len(x) == 7)
+
+    def test_CS_S49_three_bars_and_each_label_counts_only_its_own_sites(self):
+        # C25, C58, C77, C89, C94 (2), C116 (4): +overlay, map alone and the claimed map-alone
+        # line; an entrypoint and a source on one handler; a multi-line MapGet whose call site and
+        # point share a line, its lambda the next line; Express's SHAPES and CLAIMED unchanged
+        ctl, mg = f"{MVC}.ControllerBase", "Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapGet"
+        bp, par = f"{MVC}.BindPropertyAttribute", "Microsoft.AspNetCore.Components.ParameterAttribute"
+        self.entries([e for e in CS_ENTRIES if e[0] != ctl], roles=[(ctl, [("entrypoint", "http-handler"),
+                                                                            ("source", "http-request")])])
+        ep, src = ("entrypoint", "http-handler"), ("source", "http-request")
+        self.site(ctl, "handler", 20, point=False, shape="direct-base")
+        self.point(ctl, 20, label=ep)
+        self.site(ctl, "param", 20, point=False, shape="direct-base")
+        self.point(ctl, 20, label=src)
+        for ln, tag in ((22, "partial-part"), (24, "indirect-base")):
+            self.site(ctl, "handler", ln, point=False, shape=tag)
+            self.point(ctl, ln, origin="overlay", label=ep)
+        self.site(mg, "handler", 26, point=False, shape="method-group")
+        self.point(mg, 26, origin="overlay")
+        self.site(mg, "call", 30, point=False)                          # app.MapGet(
+        self.site(mg, "handler", 31, point=False, shape="lambda")      #     "/x", (string q) => …
+        self.poi.append({"where": {"file": "A.cs", "line": 30, "end_line": 32, "test": False},
+                         "labels": {"api": mg, "role": "entrypoint", "facet": "http-handler", "origin": "map"}})
+        self.site(ctl, "handler", 34, point=False, shape="other")
+        self.site(bp, "param", 36, shape="property")
+        self.site(par, "param", 38, point=False, shape="component")
+        ov = self.overlay()
+        plus, alone = self.run_recall("--overlay", ov), self.run_recall("--map-only", "--overlay", ov)
+        self.assertTrue(self.total(plus).startswith("TOTAL oracle sites 10, found 8 -> recall 80.0%;"), self.total(plus))
+        self.assertTrue(self.total(alone).startswith("TOTAL oracle sites 10, found 5 -> recall 50.0%;"), self.total(alone))
+        self.assertIn("claimed map-alone 4/5 (80.0%)", alone.stdout.splitlines())
+        self.assertNotIn("claimed", plus.stdout)
+        self.assertEqual(self.rows(plus, ctl), [("entrypoint", 4, 3, 0), ("source", 1, 1, 0)])
+        self.assertEqual(self.rows(alone, ctl), [("entrypoint", 4, 1, 0), ("source", 1, 1, 0)])
+        self.assertEqual(self.rows(alone, mg), [("entrypoint", 3, 2, 0)])
+        self.assertEqual(self.refused(self.run_recall(), 2, "give --overlay"), None)
+        rc = load_recall()
+        self.assertEqual((rc.SHAPES, rc.CLAIMED), (("inline-route", "typed", "chain", "module", "maker", "alias",
+                                                    "wrapper", "destructured", "untyped-receiver", "other"),
+                                                   ("inline-route", "typed", "chain", "module", "maker")))
+
+    def test_CS_S50_a_fatal_count_or_an_empty_base_fails_with_no_total(self):
+        # C45, C67, C77, C117: syntax-error-file, razor-error-file and timeout-file fail the corpus;
+        # recall takes no cap (the recipe compares unbound and semantic-error with theirs)
+        self.site("System.IO.File.ReadAllText", "call", 10)
+        for cat in ("syntax-error-file", "razor-error-file", "timeout-file"):
+            with self.subTest(cat):
+                r = self.run_recall(tsv="".join(l + "\n" for l in [*self.head, *self.tsv, f"#count\t{cat}\tB.cs\t1"]))
+                self.refused(r, 3, f"{cat}=1")
+        r = self.run_recall(tsv="".join(l + "\n" for l in [*self.head, *self.tsv, "#count\tunbound\tA.cs\t500",
+                                                                "#count\tunbound\tB.cs\t7", "#count\tshadow-unreached\tV.cshtml\t2"]))
+        self.assertTrue(self.total(r).endswith("; counted " + " ".join(
+            f"{c}={ {'unbound': 507, 'shadow-unreached': 2}.get(c, 0)}" for c in COUNTED_CSHARP)), self.total(r))
+        self.assertIn("test-file sites 0", self.total(r))
+        self.tsv = ["System.IO.File.ReadAllText\tcall\tsrc/Foo.Tests/A.cs\t10"]
+        self.head[-1] = "#file\t-\tsrc/Foo.Tests/A.cs\t1"
+        self.refused(self.run_recall(), 3, "0 sites outside test files (1 in test files)")
+
+    def test_CS_S21c_component_extras_are_neither_hits_nor_over_matches_nor_points(self):
+        # C103, C104 (2), C116 (1): `@page "/item/{Id}/{slug:int}"` with [Parameter] Id, Title, Slug,
+        # It; the oracle's sites are Id and Slug, its #extra lines Title and It
+        par = "Microsoft.AspNetCore.Components.ParameterAttribute"
+        self.head[-1] = "#file\t-\tPages/Item.razor\t1"
+        for ln in (5, 7):
+            self.site(par, "param", ln, file="Pages/Item.razor", shape="component")
+        self.tsv += [f"#extra\t{par}\tPages/Item.razor\t6", f"#extra\t{par}\tPages/Item.razor\t8"]
+        for ln in (6, 8):
+            self.point(par, ln, file="Pages/Item.razor")
+        r = self.run_recall("--map-only")
+        self.assertEqual(self.row(r, par), (2, 2, 0))
+        self.assertTrue(self.total(r).startswith("TOTAL oracle sites 2, found 2 -> recall 100.0%; points 2, "
+                                                 "over-match 0 -> precision 100.0%;"), self.total(r))
+        self.assertIn("component-extra 2", r.stdout.splitlines())
+        self.assertIn("claimed map-alone 2/2 (100.0%)", r.stdout.splitlines())
+        # without the #extra lines the same points are over-matches
+        self.tsv = self.tsv[:-2]
+        self.assertEqual(self.row(self.run_recall(), par), (2, 2, 2))
+        self.tsv.append("#extra\tSystem.IO.Nope\tPages/Item.razor\t6")
+        self.refused(self.run_recall(), 3, "#extra")
+
+    def test_CS_S88_a_view_is_read_when_its_shadow_was_scanned_and_listed_by_name_when_not(self):
+        # C81, C87, C88: the shadows are mapped to their views before the read-set test
+        rd = "System.IO.File.ReadAllText"
+        run = self.tmp / "run" / "shadows"
+        run.mkdir(parents=True)
+        manifest = run / "manifest.tsv"
+        manifest.write_text("view\t0.cs\tViews/Home/Index.cshtml\t9\nspan\t0.cs\t3\t1\t3\t20\tcode\n"
+                            "view\t1.cs\tPages/C.razor\t9\nspan\t1.cs\t4\t1\t4\t20\tcode\n")
+        sha = hashlib.sha256(manifest.read_bytes()).hexdigest()
+        # Views/_ViewImports.cshtml is a #file with no shadow and no site, by design (C116 (7))
+        self.head = [CS_DOTNET, f"#shadows\t{sha}", "#file\t-\tA.cs\t1", "#file\t-\tViews/Home/Index.cshtml\t1",
+                     "#file\t-\tPages/C.razor\t1", "#file\t-\tViews/_ViewImports.cshtml\t1"]
+        self.site(rd, "call", 10)
+        self.site(rd, "call", 3, file="Views/Home/Index.cshtml")
+        self.site(rd, "call", 4, file="Pages/C.razor")
+        scan = self.tmp / "scan.json"
+        arg = ["--scan", str(scan), "--shadows", str(manifest), "--shadows-sha256", sha]
+
+        def scanned(*paths):
+            scan.write_text(json.dumps({"paths": {"scanned": list(paths)}}))
+        scanned("corpus/p/A.cs", str(run / "0.cs"), f"{self.tmp}/run/x/../shadows/1.cs")
+        r = self.run_recall(*arg)
+        self.assertEqual(self.row(r, rd), (3, 3, 0))
+        self.assertNotIn("unread", r.stdout)
+        scanned("corpus/p/A.cs", str(run / "0.cs"))
+        r = self.run_recall(*arg)
+        self.assertEqual(self.row(r, rd), (2, 2, 0))
+        self.assertIn("; 1 sites in 1 files the scan did not read", self.total(r))
+        self.assertEqual([l for l in r.stdout.splitlines() if l.startswith("unread")], ["unread view Pages/C.razor"])
+        for what, args, code, text in (
+                ("no --shadows", ["--scan", str(scan)], 2, "give --shadows"),
+                ("another manifest", [*arg[:-1], "0" * 64], 2, "--shadows-sha256"),
+                ("half the pair", arg[:-2], 2, "go together")):
+            with self.subTest(what):
+                self.refused(self.run_recall(*args), code, text)
+        scanned(str(run / "2.cs"))
+        self.refused(self.run_recall(*arg), 2, "not in the manifest")
+        manifest.write_text(manifest.read_text() + "span\t0.cs\t4\t1\t4\t9\tcode\n")      # its sha256 moves
+        self.refused(self.run_recall(*arg), 2, "--shadows-sha256")
+
+    def cs_map(self, entries):
+        """a map over the test surface (its `# dotnet-ref:` header) with a fixture map's entries"""
+        (self.tmp / "map.yaml").write_text(f"lang: csharp\nsurface: {self.tmp / 'surface.txt'}\nentries:\n" + "".join(
+            f"  - {{api: '{a}', role: {r}, facet: {f}}}\n" for a, r, f in entries))
+
+    def feed(self, scan, root, *args, cwd=None):
+        r = subprocess.run([PY, str(ROOT / "tools/feed.py"), str(scan), "--root", str(root), *map(str, args)],
+                           capture_output=True, text=True, timeout=120, cwd=cwd)
+        return r, [json.loads(l) for l in r.stdout.splitlines()]
+
+    def test_CS_S22b_bound_property_reads_are_join_only_anchored_and_neither_credited_nor_counted(self):
+        # C32, C49 (b), C93 (iv): red-team-1 t4's p.cs through the real generator, engine and feed;
+        # the declarations are the sites, the reads join-only records recall leaves out
+        from tests.tools.test_feed import cs_engine_scan
+        forms = ROOT / "tests/csharp/forms"
+        scan = cs_engine_scan(self, ROOT / "tests/tools/fixtures/csharp-map/s22a.yaml", [forms / "s22a-source.cs"], ROOT)
+        r, recs = self.feed(scan, forms)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        bp = f"{MVC}.BindPropertyAttribute"
+        got = [(x["where"]["line"], x["where"]["function"], x["where"]["function_line"], x["labels"].get("join_only", False))
+               for x in recs if x["labels"]["api"] == bp]
+        self.assertEqual(got, [(9, "EditModel.<type>", 5, False), (12, "EditModel.<type>", 5, False),
+                               (16, "EditModel.OnPost", 13, True), (18, "EditModel.OnPost", 13, True),
+                               (26, "EditModel.Path2", 26, True)])
+        self.assertNotIn("csharp_name_line_fallback", json.loads(r.stderr))
+        self.poi = recs
+        self.cs_map([(bp, "source", "http-request"), ("System.IO.File.ReadAllText", "sink", "file-read")])
+        self.head = [CS_DOTNET, "#file\t-\ts22a-source.cs\t1"]
+        self.tsv = [f"{bp}\tparam\ts22a-source.cs\t9\tshape=property", f"{bp}\tparam\ts22a-source.cs\t12\tshape=property",
+                    "System.IO.File.ReadAllText\tcall\ts22a-source.cs\t16"]
+        r = self.run_recall("--map-only")
+        self.assertEqual(self.row(r, bp), (2, 2, 0))
+        self.assertTrue(self.total(r).startswith("TOTAL oracle sites 3, found 3 -> recall 100.0%; points 3, "
+                                                 "over-match 0 -> precision 100.0%;"), self.total(r))
+        self.assertIn("claimed map-alone 2/2 (100.0%)", r.stdout.splitlines())
+
+    def test_CS_S89a_the_real_scan_maps_a_shadow_beside_the_root_to_its_view_for_map_and_overlay(self):
+        # C42, C78, C81, C88: tools/scan.sh with SCAN_FILES lists the shadow as ../run/shadows/0.cs;
+        # feed and recall map the map's and a hand-written overlay's points to the view, an overlay
+        # point outside its file is dropped, and a path outside both roots exits 2
+        from tests.tools.test_feed import cs_rules
+        fx = ROOT / "tests/tools/fixtures/csharp-map/s89"
+        og, rules = cs_rules(self, ROOT / "tests/tools/fixtures/csharp-map/s89.yaml")
+        manifest = fx / "run/shadows/manifest.tsv"
+        sha = hashlib.sha256(manifest.read_bytes()).hexdigest()
+        self.head = [CS_DOTNET, f"#shadows\t{sha}", "#file\t-\tControllers/A.cs\t1", "#file\t-\tViews/Home/Index.cshtml\t1"]
+        self.tsv = ["System.IO.File.ReadAllText\tcall\tControllers/A.cs\t6",
+                    "System.IO.File.ReadAllText\tcall\tViews/Home/Index.cshtml\t3",
+                    "System.Diagnostics.Process.Start\tcall\tViews/Home/Index.cshtml\t4"]
+        ov = pathlib.Path(self.overlay())
+        rid = "overlay-poi-csharp-sink-process-exec--System-Diagnostics-Process-Start--Views-sHome-sIndex-cshtml"
+        ov.write_text(ov.read_text().replace("rules: []\n", "") + "rules:\n" + "".join(f"  {l}\n" for l in (
+            f"- id: {rid}", "  languages: [csharp]", "  severity: INFO", "  message: overlay", "  pattern: System.Diagnostics.Process.Start(...)",
+            "  metadata: {role: sink, facet: process-exec, api: System.Diagnostics.Process.Start, overlay: true, "
+            "overlay_file: Views/Home/Index.cshtml}")))
+        repo = self.tmp / "repo"
+        (repo / "tools").mkdir(parents=True)
+        for f in ("scan.sh", "_common.sh"):
+            shutil.copy2(ROOT / "tools" / f, repo / "tools" / f)
+
+        def scan(*listed):
+            (self.tmp / "files").write_text("".join(f + "\n" for f in listed))
+            r = subprocess.run(["bash", str(repo / "tools/scan.sh"), str(fx / "app"), str(rules), str(ov)],
+                               capture_output=True, text=True, timeout=900,
+                               env=dict(os.environ, OPENGREP_BIN=og, SCAN_FILES=str(self.tmp / "files")))
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            return repo / "scan-results" / "app.json"
+        out = scan("Controllers/A.cs", "../run/shadows/0.cs")
+        self.assertIn(f"{fx}/app/../run/shadows/0.cs", json.loads(out.read_text())["paths"]["scanned"])
+        shadows = ["--shadows", manifest, "--shadows-sha256", sha]
+        r, recs = self.feed(out, fx / "app", *shadows)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(sorted((x["where"]["file"], x["where"]["line"], x["where"]["function"], x["labels"]["origin"])
+                                for x in recs),
+                         [("Controllers/A.cs", 6, "A.Run", "map"),
+                          ("Views/Home/Index.cshtml", 3, "Views_Home_Index.ExecuteAsync", "map"),
+                          ("Views/Home/Index.cshtml", 4, "Views_Home_Index.ExecuteAsync", "overlay")])
+        self.assertEqual(json.loads(r.stderr).get("overlay_out_of_scope"), 1, r.stderr)
+        self.assertNotIn("csharp_name_line_fallback", json.loads(r.stderr))     # the shadow's text was read
+        self.assertEqual({x["where"]["function_line"] for x in recs if x["where"]["file"].endswith(".cshtml")}, {1})
+        self.poi = recs
+        self.cs_map([("System.IO.File.ReadAllText", "sink", "file-read"),
+                     ("System.Diagnostics.Process.Start", "sink", "process-exec")])
+        args = ("--scan", out, *shadows)
+        r = self.run_recall("--overlay", str(ov), *args)
+        self.assertTrue(self.total(r).startswith("TOTAL oracle sites 3, found 3 -> recall 100.0%;"), self.total(r))
+        r = self.run_recall("--map-only", "--overlay", str(ov), *args)
+        self.assertTrue(self.total(r).startswith("TOTAL oracle sites 3, found 2 -> recall 66.7%;"), self.total(r))
+        self.assertNotIn("unread", r.stdout)
+        # a listed path that normalises outside both the corpus root and the run directory
+        out = scan("Controllers/A.cs", "../other/B.cs")
+        r, recs = self.feed(out, fx / "app", *shadows)
+        self.assertEqual((r.returncode, recs), (2, []), r.stderr)
+        self.assertIn("normalises outside the corpus root", r.stderr)
+
+    def test_CS_S83b_a_surface_built_from_another_pack_set_is_refused_with_exit_4(self):
+        # C82, C68: the surface's `# dotnet-ref:` stands for its packs; a surface made from another
+        # packs.lock carries another sha256, so the oracle's #dotnet line no longer equals it
+        self.site("System.IO.File.ReadAllText", "call", 10)
+        self.assertEqual(self.row(self.run_recall(), "System.IO.File.ReadAllText"), (1, 1, 0))
+        other = cs_surface().replace(f"# dotnet-ref: {CS_REF[0]} ", f"# dotnet-ref: {'f' * 64} ")
+        for what, text in {"another pack set": other,
+                           "no header": other.replace(f"# dotnet-ref: {'f' * 64} {CS_REF[1]}\n", ""),
+                           "two headers": cs_surface().replace("# split: module\n",
+                                                               f"# dotnet-ref: {CS_REF[0]} {CS_REF[1]}\n# split: module\n")}.items():
+            with self.subTest(what):
+                (self.tmp / "surface.txt").write_text(text)
+                self.refused(self.run_recall(), 4, "dotnet-ref")
 
 
 if __name__ == "__main__":

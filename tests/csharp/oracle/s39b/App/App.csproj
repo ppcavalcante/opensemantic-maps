@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- csharp-map S39b (C40, C50): an in-root literal import, two imports outside the root, a
+       property function, an unknown Condition, and conditions over TargetFramework -->
+  <Import Project="../Build/Common.csproj" />
+  <Import Project="/etc/hosts" />
+  <Import Project="../../../outside.props" />
+  <PropertyGroup>
+    <Leak>$([System.IO.File]::ReadAllText('/etc/passwd'))</Leak>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Leak)' != ''">
+    <PackageReference Include="Hidden.ByCondition" Version="1.0.0" />
+  </ItemGroup>
+  <ItemGroup Condition=" '$(TargetFramework)' == 'net471' ">
+    <PackageReference Include="Net471.Only" Version="1.0.0" />
+  </ItemGroup>
+  <ItemGroup Condition=" '$(TargetFramework)' == 'net10.0' or '$(TargetFramework)' == 'net471' ">
+    <PackageReference Include="Net10.Too" Version="1.0.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="From.Import" Version="$(CommonPkgVersion)" />
+    <PackageReference Include="From.Root" Version="$(RootPkgVersion)" />
+    <PackageReference Include="Read.File" Version="$([System.IO.File]::ReadAllText('/etc/hosts'))" />
+    <ProjectReference Include="..\Lib\Lib.csproj" />
+  </ItemGroup>
+</Project>

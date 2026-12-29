@@ -1,0 +1,16 @@
+# csharp-map slice 2 (S18, S19, S22a; C25, C89; review round 3 cause B): the handler class is the
+# innermost enclosing type: a type nested in a handler class is not one, and a handler class
+# nested at any depth binds `$C` to itself, in forms 5 and 6
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - api: Microsoft.AspNetCore.Mvc.ControllerBase
+    roles: [{role: entrypoint, facet: http-handler}, {role: source, facet: http-request}]
+  - {api: Microsoft.AspNetCore.Mvc.Controller, role: entrypoint, facet: http-handler}
+  - api: Microsoft.AspNetCore.Mvc.RazorPages.PageModel
+    roles: [{role: entrypoint, facet: http-handler}, {role: source, facet: http-request}]
+  - api: Microsoft.AspNetCore.SignalR.Hub
+    roles: [{role: entrypoint, facet: rpc}, {role: source, facet: network}]
+  - {api: Microsoft.AspNetCore.Mvc.FromQueryAttribute, role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Mvc.BindPropertyAttribute, role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Authorization.AuthorizeAttribute, role: guard, facet: authz}

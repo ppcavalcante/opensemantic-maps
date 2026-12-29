@@ -1,0 +1,27 @@
+# C# fixture surface for csharp.check_entries (csharp-map slice 2: S6, S98a; C26, C102), in the
+# shape build/surface_csharp.py writes. Holds a bases= target outside the surface and a cycle, and two
+# classes with two equally near bases (slice 2 review item 12).
+# split: module
+# package Chk Chk
+# package System System.Runtime
+# package System.IO System.Runtime
+Chk.Base	class	netcoreapp3.1	-	-
+Chk.Base.Run	method	netcoreapp3.1	-	-
+Chk.B1	class	netcoreapp3.1	-	-
+Chk.B1.Run	method	netcoreapp3.1	-	-
+Chk.B2	interface	netcoreapp3.1	-	-
+Chk.B2.Run	method	netcoreapp3.1	-	-
+Chk.Tie	class	netcoreapp3.1	-	bases=Chk.B1,Chk.B2
+Chk.Tie.Run	method	netcoreapp3.1	-	-
+Chk.Tie2	class	netcoreapp3.1	-	bases=Chk.B1,Chk.B2
+Chk.Tie2.Run	method	netcoreapp3.1	-	-
+Chk.Tie3	class	netcoreapp3.1	-	bases=Chk.B1,Chk.B2
+Chk.Tie3.Run	method	netcoreapp3.1	-	-
+Chk.Mid	class	netcoreapp3.1	-	bases=Chk.Base
+Chk.Leaf	class	netcoreapp3.1	-	bases=Chk.Mid
+Chk.Leaf.Run	method	netcoreapp3.1	-	-
+Chk.Orphan	class	netcoreapp3.1	-	bases=Chk.NoSuchBase_q7
+Chk.CycA	class	netcoreapp3.1	-	bases=Chk.CycB
+Chk.CycB	class	netcoreapp3.1	-	bases=Chk.CycA
+System.IDisposable	interface	netcoreapp3.1	-	-
+System.IO.FileMode	enum	netcoreapp3.1	-	-

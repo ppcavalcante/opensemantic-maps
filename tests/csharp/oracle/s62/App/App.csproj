@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- csharp-map S62 (C38, C66): a PackageReference with $(X), one with a range, and a valid one -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Polly" Version="$(X)" />
+    <PackageReference Include="Serilog" Version="[4.0.0,5.0.0)" />
+  </ItemGroup>
+</Project>

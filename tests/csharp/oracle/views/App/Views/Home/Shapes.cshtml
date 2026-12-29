@@ -1,0 +1,23 @@
+@model App.Shapes
+@{ var i = 1; }
+<input asp-for="Credit.Amount" />
+<p>@Model.Name.Length @i</p>
+<a id="@(i > 0 ? "x" : null)"></a>
+@functions {
+    string F() => "a";
+}
+<form id="app" method="post" class="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" data-x="@Model.Name">
+</form>
+@functions {
+    void Part(bool primary)
+    {
+        <a id="@(primary ? "p" : null)" data-y="@Html.Id("x")"></a>
+    }
+}
+<p>@Model.Name @Context.Request.Query["x"]</p>
+<p>@(Model.Name // c
+)</p>
+<p>@Context.Request.Query["y"]</p>
+<input asp-for="Credit.Amount // c
+" />
+<p>@Context.Request.Query["z"]</p>

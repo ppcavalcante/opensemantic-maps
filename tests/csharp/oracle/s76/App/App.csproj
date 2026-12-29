@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- csharp-map S76 (C79): Fixture.Marker's build/Fixture.Marker.props writes a marker file when
+       an evaluation imports it, which only a re-evaluation with the restore's obj/ would do -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Fixture.Marker" Version="1.0.0" />
+  </ItemGroup>
+</Project>

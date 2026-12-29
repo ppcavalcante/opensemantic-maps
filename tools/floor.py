@@ -50,6 +50,22 @@ next line when it stands alone after `//`, `#` (not `#[`), `/*` or `*`; a `phpcs
 site is covered when a point STARTS on one of its lines. A bare marker, one naming no
 covered code, a code over 8 segments or 256 bytes (C36's bound), `phpcs:ignoreFile`, the legacy `@codingStandardsIgnore*` and `NOSONAR` are
 not sites, and are counted apart. `--misses` gives file:line and the keys file's keys only.
+
+C#'s floor is its own mode (csharp-map C23, C44):
+
+    python3 tools/floor.py corpus/btcpay poi.jsonl --csharp tools/oracle/csharp/floor-keys.txt \
+        --files scan-results/btcpay.files
+
+A key line is `<id>\t<surface id>[,<surface id>...]` or `<id>\t-`: a CA or SCS analyzer id and
+the surface names it fires on (documentation only). Each listed .cs, .cshtml and .razor file is
+read as bytes, decoded with errors="replace" and lexed as feed.py lexes C# (comments and strings
+skipped). A `#pragma warning disable <ids>` naming a key is a region from its line to the
+`#pragma warning restore` naming that id (a bare restore restores all) or to EOF; a
+`[SuppressMessage("<category>", "<id>[:<title>]", …)]` naming a key, on a member or a type, is a
+span from its line to the end of the declaration it attributes (its closing `}` or `;`). A site is
+covered when a point STARTS on one of its lines. A bare `disable`, one naming no key, a
+SuppressMessage naming none, and an `assembly:` or `module:` SuppressMessage are not sites and are
+counted apart. `--misses` gives file:line and the keys only.
 """
 import argparse, bisect, collections, json, re, subprocess, sys, unicodedata
 
@@ -303,6 +319,223 @@ def phpcs_floor(a, starts):
                 print(f"  miss {printable(f)}:{n} {','.join(rest[-2])}")
 
 
+CS_KEY = re.compile(r"(?:CA|SCS)[0-9]{4}")           # C23: a Microsoft CA or a Security Code Scan id
+CS_SURFACE_ID = re.compile(r"[A-Za-z_][A-Za-z0-9_`.]*")
+CS_EXT = (".cs", ".cshtml", ".razor")                  # tools/corpus.py's csharp
+CS_PRAGMA = re.compile(r"[ \t]*#[ \t]*pragma[ \t]+warning[ \t]+(disable|restore)\b([^\n]*)")
+CS_SUPPRESS = ("SuppressMessage", "SuppressMessageAttribute")
+
+
+def read_csharp_keys(path):
+    """{id: (surface id, ...) or ()} of a C23 keys file; exits 2 naming the file on a missing or
+    empty file, or a line that is neither blank, a column-1 comment nor `<id>\t<ids or ->`"""
+    def bad(why):
+        print(f"error: {path}: {why}", file=sys.stderr)
+        sys.exit(2)
+    try:
+        lines = open(path, encoding="utf-8", newline="\n").read().split("\n")
+    except (OSError, UnicodeDecodeError) as e:
+        bad(f"unreadable keys file ({type(e).__name__})")
+    keys = {}
+    for n, line in enumerate(lines, 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        row = line.split("\t")
+        if (len(row) != 2 or not CS_KEY.fullmatch(row[0]) or row[0] in keys
+                or row[1] != "-" and not all(CS_SURFACE_ID.fullmatch(i) for i in row[1].split(","))):
+            bad(f"line {n}: not `<CA or SCS id>\\t<surface id>[,<surface id>...]` or `<id>\\t-`, or an id twice")
+        keys[row[0]] = () if row[1] == "-" else tuple(row[1].split(","))
+    if not keys:
+        bad("no key — nothing to measure")
+    return keys
+
+
+def _feed():
+    """tools/feed.py beside this file, for its C# lexer (never from sys.path: `python -I` too)"""
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("feed", pathlib.Path(__file__).resolve().parent / "feed.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _cs_string_value(tok_text):
+    """a regular or verbatim string literal's text between its quotes, or None"""
+    m = re.fullmatch(r'@?"((?:[^"\\]|\\.|"")*)"', tok_text)
+    return m.group(1) if m else None
+
+
+CS_STRING_BODY = re.compile(r'(?:[^"\\\n]|\\.)*+')       # a regular string's body, possessive: no backtracking
+CS_VERBATIM_BODY = re.compile(r'(?:[^"]|"")*+')
+
+
+def _cs_strings(args, limit):
+    """the first `limit` string literals (regular or verbatim) in `args`, one forward pass: an
+    unterminated one is skipped from its end, never rescanned (review round 1, item 7)"""
+    out, i, n = [], 0, len(args)
+    while len(out) < limit:
+        q = args.find('"', i)
+        if q < 0:
+            break
+        verbatim = q > 0 and args[q - 1] == "@"
+        e = (CS_VERBATIM_BODY if verbatim else CS_STRING_BODY).match(args, q + 1).end()
+        if e < n and args[e] == '"':
+            out.append(args[q - verbatim:e + 1])
+            i = e + 1
+        else:
+            i = e + 1                                  # past its newline or the end
+    return out
+
+
+def _cs_match(toks):
+    """{an opener's index: the first later `)`, `]` or `}` closing it at its depth}, one pass"""
+    pending, match = collections.defaultdict(list), {}
+    for i, t in enumerate(toks):
+        if t[2] in ")]}":
+            for o in pending.pop((t[2], t[3]), ()):
+                match[o] = i
+        elif t[2] in "([{":
+            pending[(")]}"["([{".index(t[2])], t[3])].append(i)
+    return match
+
+
+def csharp_sites(text, keys, lex):
+    """-> ([(start, end, keys)] pragma regions, [(start, end, keys)] SuppressMessage spans, markers
+    naming no key) of one file's text; `lex` is feed.cs_tokens. Every pass is linear: brackets
+    are matched once, strings scanned forward, and one declaration's end found once for all its
+    attribute lists (review round 1, item 7)"""
+    lines = text.split("\n")
+    if lines[-1] == "":
+        lines.pop()
+    directives = []
+    toks = lex(text, directives)                       # the live `#` lines only (item 8)
+    regions, other, open_ = [], 0, {}                  # open_: id -> the line its region starts
+    for n, line in directives:
+        m = CS_PRAGMA.match(line)
+        if not m:
+            continue
+        ids = [x.strip() for x in m.group(2).split("//", 1)[0].split(",") if x.strip()]
+        if m.group(1) == "restore":
+            for x in ids or list(open_):
+                if x in open_:
+                    regions.append((open_.pop(x), n, [x]))
+            continue
+        listed = [x for x in ids if x in keys]
+        if not listed:
+            other += 1                                 # bare, or naming no key
+        for x in listed:
+            open_.setdefault(x, n)
+    regions += [(s, max(len(lines), s), [x]) for x, s in open_.items()]
+    # merge the regions one disable opened for several ids, each restored on its own line
+    by_start = collections.defaultdict(list)
+    for s, e, ks in regions:
+        by_start[s].append((e, ks))
+    regions = sorted((s, max(e for e, _ in v), sorted({k for _, ks in v for k in ks})) for s, v in by_start.items())
+    spans = []
+    match = _cs_match(toks)
+    # the strings the lexer skips are absent from its tokens: read the attribute's arguments
+    # from the text between its `(` and `)`, whose positions the tokens give
+    offsets = [0]
+    for ln in lines:
+        offsets.append(offsets[-1] + len(ln) + 1)
+
+    def at(t):
+        return offsets[t[0] - 1] + t[1] - 1
+    decl_end = {}                                      # an attribute list's `[` -> its declaration's end line
+
+    def declaration_end(i):
+        # past this and any further attribute lists at the `[`'s depth, to the `}` closing its
+        # first `{`, or its `;` when one comes first; groups at that depth are jumped over
+        depth, k, seen, end = toks[i][3], match[i] + 1, [i], None
+        while k < len(toks):
+            x = toks[k]
+            if x[3] < depth or x[3] == depth and x[2] == "}":
+                break
+            if x[3] == depth and x[2] == ";":
+                end = x[0]
+                break
+            if x[3] == depth and x[2] == "{":
+                end = toks[match[k]][0] if k in match else len(lines)
+                break
+            if x[3] == depth and x[2] in "([":
+                if x[2] == "[" and k in decl_end:
+                    end = decl_end[k]
+                    break
+                if k not in match:
+                    break
+                if x[2] == "[":
+                    seen.append(k)
+                k = match[k] + 1
+                continue
+            k += 1
+        for s in seen:
+            decl_end[s] = end
+        return end
+    for i, t in enumerate(toks):
+        if t[2] != "[" or i not in match:
+            continue
+        j, target, close = i + 1, None, match[i]
+        if j + 1 < close and toks[j][2] in ("assembly", "module") and toks[j + 1][2] == ":":
+            target, j = toks[j][2], j + 2
+        while j < close:                               # each attribute of the list (item 8)
+            # the attribute's name: a dotted name whose last part is SuppressMessage[Attribute]
+            while j + 2 < close and toks[j + 1][2] == "." and toks[j][3] == t[3] + 1:
+                j += 2
+            name, j = toks[j][2], j + 1
+            args = None
+            if j < close and toks[j][2] == "(":
+                if j not in match or match[j] > close:
+                    break
+                args, j = (j, match[j]), match[j] + 1
+            if name in CS_SUPPRESS and args:
+                strings = _cs_strings(text[at(toks[args[0]]) + 1:at(toks[args[1]])], 2)
+                sid = (_cs_string_value(strings[1]) or "").split(":", 1)[0].strip() if len(strings) > 1 else ""
+                if target or sid not in keys:
+                    other += 1                         # global, or naming no key
+                else:
+                    end = decl_end[i] if i in decl_end else declaration_end(i)
+                    spans.append((t[0], end or t[0], [sid]))
+            if j < close and toks[j][2] == ",":
+                j += 1
+            else:
+                break
+    return regions, spans, other
+
+
+def csharp_floor(a, starts):
+    keys = read_csharp_keys(a.csharp)
+    lex = _feed().cs_tokens
+    root = a.root.rstrip("/")
+    try:
+        listed = [f for f in open(a.files, encoding="utf-8").read().splitlines() if f.endswith(CS_EXT)]
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"error: {a.files}: unreadable --files list ({type(e).__name__})", file=sys.stderr)
+        sys.exit(2)
+    at = collections.defaultdict(list)                  # file -> its points' start lines, sorted
+    for g, ln in sorted(starts):
+        at[g].append(ln)
+    regions, spans, other = [], [], 0
+    for f in listed:
+        with open(f"{root}/{f}", "rb") as fh:
+            r, sp, o = csharp_sites(fh.read().decode("utf-8", errors="replace"), keys, lex)
+        regions += [(f, s, ks, bisect.bisect_left(at[f], s) < bisect.bisect_right(at[f], e)) for s, e, ks in r]
+        spans += [(f, s, ks, bisect.bisect_left(at[f], s) < bisect.bisect_right(at[f], e)) for s, e, ks in sp]
+        other += o
+    if not regions and not spans and not a.allow_empty:
+        raise SystemExit(f"error: no #pragma or SuppressMessage naming a listed id in {a.files} — nothing measured")
+    for rows, what, empty in ((regions, "pragma regions", "regions"), (spans, "SuppressMessage spans", "spans")):
+        if rows:
+            h = sum(1 for r in rows if r[-1])
+            print(f"csharp-reviewed {what} covered: {h}/{len(rows)} ({100 * h / len(rows):.0f}%)")
+        else:
+            print(f"csharp-reviewed {what} covered: 0/0 (no {empty} in scope)")
+    print(f"csharp markers with no listed id: {other}")
+    if a.misses:
+        for f, n, ks, hit in regions + spans:
+            if not hit:
+                print(f"  miss {printable(f)}:{n} {','.join(ks)}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
@@ -324,13 +557,22 @@ def main():
     ap.add_argument("--spans", help="Java: the oracle's @SuppressFBWarnings spans file (C51)")
     ap.add_argument("--keys", help="Java: the security keys a span must name (one per line)")
     ap.add_argument("--phpcs", metavar="KEYS", help="PHP: the phpcs codes and the built-ins they fire on (C58)")
+    ap.add_argument("--csharp", metavar="KEYS", help="C#: the CA and SCS ids and the surface names they fire on (C23)")
     a = ap.parse_args()
+    if a.csharp:
+        if a.files is None:
+            ap.error("--csharp needs --files")
+        if (a.spans or a.keys or a.phpcs
+                or any(v is not None for v in (a.marker, a.ext, a.comment, a.same_line, a.label))):
+            ap.error("--csharp excludes --phpcs, --spans, --keys, --marker, --ext, --comment, --next-line, "
+                     "--same-line and --label")
     if a.phpcs:
         if a.files is None:
             ap.error("--phpcs needs --files")
-        if a.spans or a.keys or any(v is not None for v in (a.marker, a.ext, a.comment, a.same_line, a.label)):
-            ap.error("--phpcs excludes --spans, --keys, --marker, --ext, --comment, --next-line, --same-line "
-                     "and --label")
+        if (a.spans or a.keys or a.csharp
+                or any(v is not None for v in (a.marker, a.ext, a.comment, a.same_line, a.label))):
+            ap.error("--phpcs excludes --csharp, --spans, --keys, --marker, --ext, --comment, --next-line, "
+                     "--same-line and --label")
     if a.spans or a.keys:
         if not (a.spans and a.keys):
             ap.error("--spans and --keys go together")
@@ -352,6 +594,9 @@ def main():
         return
     if a.phpcs:
         phpcs_floor(a, starts)
+        return
+    if a.csharp:
+        csharp_floor(a, starts)
         return
     a.label = a.label or "gosec-reviewed"
 

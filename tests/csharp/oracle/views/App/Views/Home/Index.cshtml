@@ -1,0 +1,5 @@
+@using Microsoft.AspNetCore.Http
+<p>@Context.Request.Query["q"]</p>
+@{
+    var all = Context.Request.Query;
+}

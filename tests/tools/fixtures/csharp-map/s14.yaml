@@ -1,0 +1,12 @@
+# csharp-map slice 2 (S14; C28 (1), (2), C51, C71): a static member, an instance member reached
+# through typed receivers and the recovery forms, generic owners of arity 1 and 2, a member whose
+# owner has a subtype and an overriding subtype, and a source property whose writes get no point
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: System.IO.File.ReadAllText, role: sink, facet: file-read}
+  - {api: System.Diagnostics.Process.Kill, role: sink, facet: process-exec}
+  - {api: 'System.Collections.Generic.List`1.Add', role: sink, facet: file-write}
+  - {api: 'System.Collections.Generic.Dictionary`2.Add', role: sink, facet: file-write}
+  - {api: System.IO.Stream.Read, role: sink, facet: file-read}
+  - {api: System.Diagnostics.Process.HasExited, role: source, facet: ipc}

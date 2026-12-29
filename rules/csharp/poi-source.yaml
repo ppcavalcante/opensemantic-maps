@@ -1,0 +1,465 @@
+# GENERATED from maps/csharp.yaml by build/generate.py — do not edit
+rules:
+- id: poi-csharp-source-http-request--Microsoft-AspNetCore-Components-ParameterAttribute
+  message: 'source/http-request: Microsoft.AspNetCore.Components.ParameterAttribute'
+  languages:
+  - csharp
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: Microsoft.AspNetCore.Components.ParameterAttribute
+    pkg: Microsoft.AspNetCore.Components
+    symbol_kind: attribute
+    since: netcoreapp3.1
+    note: 'seed, provisional (C114): a routable component''s [Parameter] property, filled from the route''s
+      segments (C56, C103: the map takes every [Parameter] of a component with a route)'
+    map: maps/csharp.yaml
+  pattern-either:
+  - patterns:
+    - pattern-either:
+      - pattern: |
+          [$R(...)]
+          class $C { ... [$A(...)] public $T $P { get; set; } ... }
+      - pattern: |
+          [$R(...)]
+          class $C { ... [$A(...)] public $T $P { get; set; } = $I; ... }
+      - pattern: |
+          [$R(...)]
+          class $C { ... [$A(...)] public $T $P { get; init; } ... }
+      - pattern: |
+          [$R(...)]
+          class $C { ... [$A(...)] public $T $P { get; init; } = $I; ... }
+      - pattern: |
+          [$R(...)]
+          class $C { ... [$A(...)] public $T $P; ... }
+    - metavariable-regex:
+        metavariable: $R
+        regex: ^(?:global::)?(?:Microsoft\.AspNetCore\.Components\.)?Route(?:Attribute)?$
+    - metavariable-regex:
+        metavariable: $A
+        regex: ^(?:global::)?(?:Microsoft\.AspNetCore\.Components\.)?Parameter(?:Attribute)?$
+    - focus-metavariable: $P
+- id: poi-csharp-source-http-request--Microsoft-AspNetCore-Http-HttpRequest-Query
+  message: 'source/http-request: Microsoft.AspNetCore.Http.HttpRequest.Query'
+  languages:
+  - csharp
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: Microsoft.AspNetCore.Http.HttpRequest.Query
+    pkg: Microsoft.AspNetCore.Http
+    symbol_kind: property
+    since: netcoreapp3.1
+    note: 'seed, provisional (C114): the parsed query string of the inbound request (net/http.Request.URL,
+      go.yaml L767; express.Request.query, javascript-ext-express.yaml L114)'
+    map: maps/csharp.yaml
+  patterns:
+  - pattern-either:
+    - pattern: (HttpRequest $X).Query
+    - pattern: (HttpRequest $X)?.Query
+    - pattern: (HttpRequest? $X).Query
+    - pattern: (HttpRequest? $X)?.Query
+    - pattern: (Microsoft.AspNetCore.Http.HttpRequest $X).Query
+    - pattern: (Microsoft.AspNetCore.Http.HttpRequest $X)?.Query
+    - pattern: (Microsoft.AspNetCore.Http.HttpRequest? $X).Query
+    - pattern: (Microsoft.AspNetCore.Http.HttpRequest? $X)?.Query
+    - patterns:
+      - pattern-either:
+        - pattern-inside: |
+            foreach (var $E in (List<HttpRequest> $L)) { ... }
+        - pattern-inside: |
+            foreach (var $E in (IEnumerable<HttpRequest> $L)) { ... }
+        - pattern-inside: |
+            foreach (var $E in (HttpRequest[] $L)) { ... }
+        - pattern-inside: |
+            foreach (var $E in (List<Microsoft.AspNetCore.Http.HttpRequest> $L)) { ... }
+        - pattern-inside: |
+            foreach (var $E in (IEnumerable<Microsoft.AspNetCore.Http.HttpRequest> $L)) { ... }
+        - pattern-inside: |
+            foreach (var $E in (Microsoft.AspNetCore.Http.HttpRequest[] $L)) { ... }
+      - pattern-either:
+        - pattern: $E.Query
+        - pattern: $E?.Query
+    - patterns:
+      - pattern-inside: |
+          class $HC : $HB { ... }
+      - metavariable-regex:
+          metavariable: $HB
+          regex: ^(?:(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.)?ControllerBase|(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.)?Controller|(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.RazorPages\.)?PageModel)$
+      - pattern-not-inside:
+          patterns:
+          - pattern-either:
+            - pattern-inside: |
+                class $HC { ... }
+            - pattern-inside: |
+                interface $HC { ... }
+          - pattern-either:
+            - pattern: |
+                class $NT { ... }
+            - pattern: |
+                interface $NT { ... }
+          - pattern-not: |
+              class $HC { ... }
+          - pattern-not: |
+              interface $HC { ... }
+      - pattern-either:
+        - pattern: HttpContext.Request.Query
+        - pattern: HttpContext.Request?.Query
+        - pattern: this.HttpContext.Request.Query
+        - pattern: this.HttpContext.Request?.Query
+        - pattern: Request.Query
+        - pattern: Request?.Query
+        - pattern: this.Request.Query
+        - pattern: this.Request?.Query
+    - patterns:
+      - pattern-inside: |
+          class $HC : $HB { ... }
+      - metavariable-regex:
+          metavariable: $HB
+          regex: ^(?:(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.Razor\.)?RazorPage|(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.Razor\.)?RazorPage<.*>)$
+      - pattern-not-inside:
+          patterns:
+          - pattern-either:
+            - pattern-inside: |
+                class $HC { ... }
+            - pattern-inside: |
+                interface $HC { ... }
+          - pattern-either:
+            - pattern: |
+                class $NT { ... }
+            - pattern: |
+                interface $NT { ... }
+          - pattern-not: |
+              class $HC { ... }
+          - pattern-not: |
+              interface $HC { ... }
+      - pattern-either:
+        - pattern: Context.Request.Query
+        - pattern: Context.Request?.Query
+        - pattern: this.Context.Request.Query
+        - pattern: this.Context.Request?.Query
+  - pattern-not:
+      patterns:
+      - pattern-either:
+        - pattern: $GL = $GV
+        - pattern-inside: (..., $GL, ...) = $GV
+        - pattern-inside: (..., (..., $GL, ...), ...) = $GV
+        - pattern-inside: (..., (..., (..., $GL, ...), ...), ...) = $GV
+        - patterns:
+          - pattern-inside: $GF(...)
+          - pattern-regex: \bout\s+(?P<GL>[A-Za-z_]\w*(?:\s*\.\s*[A-Za-z_]\w*|\s*\[[^\[\]]*\])*)
+      - focus-metavariable: $GL
+  - pattern-not-inside: nameof(...)
+- id: poi-csharp-source-http-request--Microsoft-AspNetCore-Mvc-ControllerBase
+  message: 'source/http-request: Microsoft.AspNetCore.Mvc.ControllerBase'
+  languages:
+  - csharp
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: Microsoft.AspNetCore.Mvc.ControllerBase
+    pkg: Microsoft.AspNetCore.Mvc
+    symbol_kind: class
+    since: netcoreapp3.1
+    note: its parameters with no binding or service attribute, which model binding fills from the request
+      (C62)
+    map: maps/csharp.yaml
+  pattern-either:
+  - pattern: new ControllerBase(...)
+  - pattern: new ControllerBase { ... }
+  - pattern: new ControllerBase(...) { ... }
+  - pattern: ControllerBase $V = new(...) { ... };
+  - pattern: new Microsoft.AspNetCore.Mvc.ControllerBase(...)
+  - pattern: new Microsoft.AspNetCore.Mvc.ControllerBase { ... }
+  - pattern: new Microsoft.AspNetCore.Mvc.ControllerBase(...) { ... }
+  - pattern: Microsoft.AspNetCore.Mvc.ControllerBase $V = new(...) { ... };
+  - patterns:
+    - pattern-inside: |
+        class $C : $B { ... }
+    - metavariable-regex:
+        metavariable: $B
+        regex: ^(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.)?ControllerBase$
+    - pattern-not-inside:
+        patterns:
+        - pattern-either:
+          - pattern-inside: |
+              class $C { ... }
+          - pattern-inside: |
+              interface $C { ... }
+        - pattern-either:
+          - pattern: |
+              class $NT { ... }
+          - pattern: |
+              interface $NT { ... }
+        - pattern-not: |
+            class $C { ... }
+        - pattern-not: |
+            interface $C { ... }
+    - pattern-either:
+      - patterns:
+        - pattern: public $RET $M(..., $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromQuery(...)] $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromQuery(...)] $T $P, ...) { ...
+            }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromQuery(...)] $T $P, ...)
+            { ... }
+        - pattern-not: public $RET $M(..., [FromQueryAttribute(...)] $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromQueryAttribute(...)] $T $P, ...)
+            { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromQueryAttribute(...)]
+            $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromRoute(...)] $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromRoute(...)] $T $P, ...) { ...
+            }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromRoute(...)] $T $P, ...)
+            { ... }
+        - pattern-not: public $RET $M(..., [FromRouteAttribute(...)] $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromRouteAttribute(...)] $T $P, ...)
+            { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromRouteAttribute(...)]
+            $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromForm(...)] $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromForm(...)] $T $P, ...) { ...
+            }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromForm(...)] $T $P, ...)
+            { ... }
+        - pattern-not: public $RET $M(..., [FromFormAttribute(...)] $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromFormAttribute(...)] $T $P, ...)
+            { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromFormAttribute(...)] $T
+            $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromBody(...)] $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromBody(...)] $T $P, ...) { ...
+            }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromBody(...)] $T $P, ...)
+            { ... }
+        - pattern-not: public $RET $M(..., [FromBodyAttribute(...)] $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromBodyAttribute(...)] $T $P, ...)
+            { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromBodyAttribute(...)] $T
+            $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromHeader(...)] $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromHeader(...)] $T $P, ...) { ...
+            }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromHeader(...)] $T $P, ...)
+            { ... }
+        - pattern-not: public $RET $M(..., [FromHeaderAttribute(...)] $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromHeaderAttribute(...)] $T $P,
+            ...) { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromHeaderAttribute(...)]
+            $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromServices(...)] $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromServices(...)] $T $P, ...) {
+            ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromServices(...)] $T $P,
+            ...) { ... }
+        - pattern-not: public $RET $M(..., [FromServicesAttribute(...)] $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromServicesAttribute(...)] $T $P,
+            ...) { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromServicesAttribute(...)]
+            $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromKeyedServices(...)] $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.Extensions.DependencyInjection.FromKeyedServices(...)]
+            $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.Extensions.DependencyInjection.FromKeyedServices(...)]
+            $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromKeyedServicesAttribute(...)] $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.Extensions.DependencyInjection.FromKeyedServicesAttribute(...)]
+            $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.Extensions.DependencyInjection.FromKeyedServicesAttribute(...)]
+            $T $P, ...) { ... }
+      - patterns:
+        - pattern: public $RET $M(..., params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromQuery(...)] params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromQuery(...)] params $T $P, ...)
+            { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromQuery(...)] params $T
+            $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromQueryAttribute(...)] params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromQueryAttribute(...)] params $T
+            $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromQueryAttribute(...)]
+            params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromRoute(...)] params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromRoute(...)] params $T $P, ...)
+            { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromRoute(...)] params $T
+            $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromRouteAttribute(...)] params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromRouteAttribute(...)] params $T
+            $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromRouteAttribute(...)]
+            params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromForm(...)] params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromForm(...)] params $T $P, ...)
+            { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromForm(...)] params $T
+            $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromFormAttribute(...)] params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromFormAttribute(...)] params $T
+            $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromFormAttribute(...)] params
+            $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromBody(...)] params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromBody(...)] params $T $P, ...)
+            { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromBody(...)] params $T
+            $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromBodyAttribute(...)] params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromBodyAttribute(...)] params $T
+            $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromBodyAttribute(...)] params
+            $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromHeader(...)] params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromHeader(...)] params $T $P, ...)
+            { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromHeader(...)] params $T
+            $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromHeaderAttribute(...)] params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromHeaderAttribute(...)] params
+            $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromHeaderAttribute(...)]
+            params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromServices(...)] params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromServices(...)] params $T $P,
+            ...) { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromServices(...)] params
+            $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromServicesAttribute(...)] params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.AspNetCore.Mvc.FromServicesAttribute(...)] params
+            $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.AspNetCore.Mvc.FromServicesAttribute(...)]
+            params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromKeyedServices(...)] params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [Microsoft.Extensions.DependencyInjection.FromKeyedServices(...)]
+            params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.Extensions.DependencyInjection.FromKeyedServices(...)]
+            params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [FromKeyedServicesAttribute(...)] params $T $P, ...) { ...
+            }
+        - pattern-not: public $RET $M(..., [Microsoft.Extensions.DependencyInjection.FromKeyedServicesAttribute(...)]
+            params $T $P, ...) { ... }
+        - pattern-not: public $RET $M(..., [global::Microsoft.Extensions.DependencyInjection.FromKeyedServicesAttribute(...)]
+            params $T $P, ...) { ... }
+    - pattern-not: public static $RET $M(...) { ... }
+    - pattern-not: |
+        [NonAction]
+        public $RET $M(...) { ... }
+    - pattern-not: |
+        [Microsoft.AspNetCore.Mvc.NonAction]
+        public $RET $M(...) { ... }
+    - pattern-not: |
+        [global::Microsoft.AspNetCore.Mvc.NonAction]
+        public $RET $M(...) { ... }
+    - pattern-not: |
+        [NonActionAttribute]
+        public $RET $M(...) { ... }
+    - pattern-not: |
+        [Microsoft.AspNetCore.Mvc.NonActionAttribute]
+        public $RET $M(...) { ... }
+    - pattern-not: |
+        [global::Microsoft.AspNetCore.Mvc.NonActionAttribute]
+        public $RET $M(...) { ... }
+    - metavariable-regex:
+        metavariable: $T
+        regex: ^(?!(?:(?:global::)?(?:System\.Threading\.)?CancellationToken\??)$|(?:(?:global::)?(?:Microsoft\.AspNetCore\.Http\.)?HttpResponse\??)$)
+    - focus-metavariable: $P
+- id: poi-csharp-source-http-request--Microsoft-AspNetCore-Mvc-FromQueryAttribute
+  message: 'source/http-request: Microsoft.AspNetCore.Mvc.FromQueryAttribute'
+  languages:
+  - csharp
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: http-request
+    api: Microsoft.AspNetCore.Mvc.FromQueryAttribute
+    pkg: Microsoft.AspNetCore.Mvc
+    symbol_kind: attribute
+    since: netcoreapp3.1
+    note: 'seed, provisional (C114): a parameter bound from the query string (C104: its param sites only;
+      net/http.Request.FormValue, go.yaml L751)'
+    map: maps/csharp.yaml
+  pattern-either:
+  - patterns:
+    - pattern-inside: |
+        class $C { ... }
+    - pattern-not-inside:
+        patterns:
+        - pattern-either:
+          - pattern-inside: |
+              class $C { ... }
+          - pattern-inside: |
+              interface $C { ... }
+        - pattern-either:
+          - pattern: |
+              class $NT { ... }
+          - pattern: |
+              interface $NT { ... }
+        - pattern-not: |
+            class $C { ... }
+        - pattern-not: |
+            interface $C { ... }
+    - pattern-either:
+      - pattern: $RET $M(..., [$A(...)] $T $P, ...) { ... }
+      - pattern: $RET $M(..., [$A(...)] params $T $P, ...) { ... }
+    - metavariable-regex:
+        metavariable: $A
+        regex: ^(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.)?FromQuery(?:Attribute)?$
+    - focus-metavariable: $P
+  - patterns:
+    - pattern-either:
+      - pattern: $APP.$MAP(..., (..., [$A(...)] $T $P, ...) => $BODY)
+      - pattern: $APP.$MAP(..., (..., [$A(...)] $T $P, ...) => { ... })
+      - pattern: $APP.$MAP(..., async (..., [$A(...)] $T $P, ...) => $BODY)
+      - pattern: $APP.$MAP(..., async (..., [$A(...)] $T $P, ...) => { ... })
+    - metavariable-regex:
+        metavariable: $MAP
+        regex: ^(?:Map|MapGet|MapPost|MapPut|MapDelete|MapPatch|MapMethods|MapFallback)$
+    - metavariable-regex:
+        metavariable: $A
+        regex: ^(?:global::)?(?:Microsoft\.AspNetCore\.Mvc\.)?FromQuery(?:Attribute)?$
+    - focus-metavariable: $P
+- id: poi-csharp-source-file-read--System-IO-File-ReadAllText
+  message: 'source/file-read: System.IO.File.ReadAllText'
+  languages:
+  - csharp
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: source
+    facet: file-read
+    api: System.IO.File.ReadAllText
+    pkg: System.IO
+    symbol_kind: method
+    since: netcoreapp3.1
+    returns:
+    - 0
+    note: the text — untrusted content
+    map: maps/csharp.yaml
+  pattern-either:
+  - pattern: File.ReadAllText(...)
+  - pattern: File.ReadAllText<$MA1>(...)
+  - pattern: File.ReadAllText<$MA1, $MA2>(...)
+  - pattern: System.IO.File.ReadAllText(...)
+  - pattern: System.IO.File.ReadAllText<$MA1>(...)
+  - pattern: System.IO.File.ReadAllText<$MA1, $MA2>(...)
+  - pattern: global::System.IO.File.ReadAllText(...)
+  - pattern: global::System.IO.File.ReadAllText<$MA1>(...)
+  - pattern: global::System.IO.File.ReadAllText<$MA1, $MA2>(...)

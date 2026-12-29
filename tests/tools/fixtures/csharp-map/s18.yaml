@@ -1,0 +1,12 @@
+# csharp-map slice 2 (S18; C25, C48, C49 (a), C89, C116 (4)): handlers, each under its base type's
+# id, and a Map* method labelled entrypoint, whose call forms stay beside its lambda's handler form
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: Microsoft.AspNetCore.Mvc.ControllerBase, role: entrypoint, facet: http-handler}
+  - {api: Microsoft.AspNetCore.Mvc.Controller, role: entrypoint, facet: http-handler}
+  - {api: Microsoft.AspNetCore.Mvc.RazorPages.PageModel, role: entrypoint, facet: http-handler}
+  - {api: Microsoft.AspNetCore.SignalR.Hub, role: entrypoint, facet: rpc}
+  - {api: Microsoft.AspNetCore.SignalR.Hub`1, role: entrypoint, facet: rpc}
+  - {api: Microsoft.AspNetCore.Components.ComponentBase, role: entrypoint, facet: http-handler}
+  - {api: Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions.MapGet, role: entrypoint, facet: http-handler}

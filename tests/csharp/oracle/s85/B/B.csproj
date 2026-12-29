@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- csharp-map S85 (C84): the other half of the cycle -->
+  <ItemGroup>
+    <PackageReference Include="Pkg.B" Version="2.0.0" />
+    <PackageReference Include="Pkg.A" Version="1.5.0" />
+    <ProjectReference Include="..\A\A.csproj" />
+  </ItemGroup>
+</Project>

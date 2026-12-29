@@ -1,0 +1,2914 @@
+{
+ "_generated": "by build/coverage.py from coverage/csharp-api-surface.txt \u2014 do not edit",
+ "lang": "csharp",
+ "surface": "coverage/csharp-api-surface.txt",
+ "summary": {
+  "symbols": 49650,
+  "mapped": 9,
+  "excluded": 0,
+  "unreviewed": 49641,
+  "reviewed_pct": 0.02,
+  "packages": 355,
+  "packages_done": 0,
+  "packages_partial": 7,
+  "packages_untouched": 348
+ },
+ "by_kind": {
+  "attribute": {
+   "mapped": 3,
+   "unreviewed": 634
+  },
+  "class": {
+   "mapped": 2,
+   "unreviewed": 4307
+  },
+  "construct": {
+   "mapped": 1,
+   "unreviewed": 9
+  },
+  "delegate": {
+   "unreviewed": 171
+  },
+  "enum": {
+   "unreviewed": 697
+  },
+  "event": {
+   "unreviewed": 150
+  },
+  "field": {
+   "unreviewed": 1300
+  },
+  "interface": {
+   "unreviewed": 960
+  },
+  "method": {
+   "mapped": 2,
+   "unreviewed": 26316
+  },
+  "property": {
+   "mapped": 1,
+   "unreviewed": 14449
+  },
+  "struct": {
+   "unreviewed": 648
+  }
+ },
+ "packages": {
+  "Microsoft.AspNetCore": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 4,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Antiforgery": {
+   "symbols": 35,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 35,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Authentication": {
+   "symbols": 332,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 332,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Authentication.BearerToken": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 17,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Authentication.Cookies": {
+   "symbols": 78,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 78,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Authentication.OAuth": {
+   "symbols": 63,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 63,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Authentication.OAuth.Claims": {
+   "symbols": 22,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 22,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Authorization": {
+   "symbols": 110,
+   "mapped": 1,
+   "excluded": 0,
+   "unreviewed": 109,
+   "status": "partial",
+   "entries_by_role": {
+    "guard": 1
+   }
+  },
+  "Microsoft.AspNetCore.Authorization.Infrastructure": {
+   "symbols": 25,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 25,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Authorization.Policy": {
+   "symbols": 16,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 16,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Builder": {
+   "symbols": 372,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 372,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Builder.Extensions": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 13,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components": {
+   "symbols": 359,
+   "mapped": 1,
+   "excluded": 0,
+   "unreviewed": 358,
+   "status": "partial",
+   "entries_by_role": {
+    "source": 1
+   }
+  },
+  "Microsoft.AspNetCore.Components.Authorization": {
+   "symbols": 41,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 41,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.CompilerServices": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 6,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Endpoints": {
+   "symbols": 23,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 23,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Endpoints.Infrastructure": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 6,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Forms": {
+   "symbols": 201,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 201,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Forms.Mapping": {
+   "symbols": 20,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 20,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.HtmlRendering.Infrastructure": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 9,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Infrastructure": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 12,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.RenderTree": {
+   "symbols": 99,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 99,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Rendering": {
+   "symbols": 30,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 30,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Routing": {
+   "symbols": 59,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 59,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Sections": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 9,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Server": {
+   "symbols": 27,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 27,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Server.Circuits": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 12,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 9,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Web": {
+   "symbols": 140,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 140,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Web.HtmlRendering": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 4,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Web.Infrastructure": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 4,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Web.Internal": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 2,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Components.Web.Virtualization": {
+   "symbols": 35,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 35,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Connections": {
+   "symbols": 113,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 113,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Connections.Abstractions": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 3,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Connections.Features": {
+   "symbols": 71,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 71,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.CookiePolicy": {
+   "symbols": 19,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 19,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Cors": {
+   "symbols": 7,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 7,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Cors.Infrastructure": {
+   "symbols": 76,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 76,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Cryptography.KeyDerivation": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 3,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.DataProtection": {
+   "symbols": 57,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 57,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.DataProtection.AuthenticatedEncryption": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 18,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.DataProtection.AuthenticatedEncryption.ConfigurationModel": {
+   "symbols": 48,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 48,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.DataProtection.Infrastructure": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 2,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.DataProtection.Internal": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 2,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.DataProtection.KeyManagement": {
+   "symbols": 35,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 35,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.DataProtection.KeyManagement.Internal": {
+   "symbols": 19,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 19,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.DataProtection.Repositories": {
+   "symbols": 20,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 20,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.DataProtection.XmlEncryption": {
+   "symbols": 28,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 28,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Diagnostics": {
+   "symbols": 70,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 70,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Diagnostics.HealthChecks": {
+   "symbols": 7,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 7,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.HostFiltering": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 6,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Hosting": {
+   "symbols": 134,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 134,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Hosting.Builder": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 4,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Hosting.Infrastructure": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 5,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Hosting.Server": {
+   "symbols": 14,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 14,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Hosting.Server.Abstractions": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 2,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Hosting.Server.Features": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 6,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Hosting.StaticWebAssets": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 2,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Html": {
+   "symbols": 33,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 33,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Http": {
+   "symbols": 674,
+   "mapped": 1,
+   "excluded": 0,
+   "unreviewed": 673,
+   "status": "partial",
+   "entries_by_role": {
+    "source": 1
+   }
+  },
+  "Microsoft.AspNetCore.Http.Connections": {
+   "symbols": 50,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 50,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Http.Connections.Features": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 4,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Http.Extensions": {
+   "symbols": 19,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 19,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Http.Features": {
+   "symbols": 215,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 215,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Http.Features.Authentication": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 4,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Http.Headers": {
+   "symbols": 48,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 48,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Http.HttpResults": {
+   "symbols": 226,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 226,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Http.Json": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 2,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Http.Metadata": {
+   "symbols": 65,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 65,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Http.Timeouts": {
+   "symbols": 16,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 16,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.HttpLogging": {
+   "symbols": 42,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 42,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.HttpOverrides": {
+   "symbols": 26,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 26,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.HttpsPolicy": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 12,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Identity": {
+   "symbols": 802,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 802,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Identity.Data": {
+   "symbols": 37,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 37,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Identity.UI.Services": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 4,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Localization": {
+   "symbols": 35,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 35,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Localization.Routing": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 4,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc": {
+   "symbols": 571,
+   "mapped": 2,
+   "excluded": 0,
+   "unreviewed": 569,
+   "status": "partial",
+   "entries_by_role": {
+    "entrypoint": 1,
+    "source": 2
+   }
+  },
+  "Microsoft.AspNetCore.Mvc.Abstractions": {
+   "symbols": 33,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 33,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.ActionConstraints": {
+   "symbols": 35,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 35,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.ApiExplorer": {
+   "symbols": 85,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 85,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.ApplicationModels": {
+   "symbols": 203,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 203,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.ApplicationParts": {
+   "symbols": 43,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 43,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Authorization": {
+   "symbols": 7,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 7,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Controllers": {
+   "symbols": 38,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 38,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Core.Infrastructure": {
+   "symbols": 1,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 1,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Cors": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 4,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.DataAnnotations": {
+   "symbols": 20,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 20,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Diagnostics": {
+   "symbols": 314,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 314,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Filters": {
+   "symbols": 158,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 158,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Formatters": {
+   "symbols": 158,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 158,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Formatters.Xml": {
+   "symbols": 46,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 46,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Infrastructure": {
+   "symbols": 115,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 115,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Localization": {
+   "symbols": 36,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 36,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.ModelBinding": {
+   "symbols": 389,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 389,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.ModelBinding.Binders": {
+   "symbols": 97,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 97,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.ModelBinding.Metadata": {
+   "symbols": 206,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 206,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.ModelBinding.Validation": {
+   "symbols": 107,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 107,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Razor": {
+   "symbols": 131,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 131,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Razor.Compilation": {
+   "symbols": 15,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 15,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Razor.Infrastructure": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 2,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Razor.Internal": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 2,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Razor.TagHelpers": {
+   "symbols": 25,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 25,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.RazorPages": {
+   "symbols": 147,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 147,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.RazorPages.Infrastructure": {
+   "symbols": 45,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 45,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Rendering": {
+   "symbols": 182,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 182,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.Routing": {
+   "symbols": 63,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 63,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.TagHelpers": {
+   "symbols": 212,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 212,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.TagHelpers.Cache": {
+   "symbols": 23,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 23,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.ViewComponents": {
+   "symbols": 79,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 79,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.ViewEngines": {
+   "symbols": 20,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 20,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.ViewFeatures": {
+   "symbols": 333,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 333,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.ViewFeatures.Buffers": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 6,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Mvc.ViewFeatures.Infrastructure": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 4,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.OutputCaching": {
+   "symbols": 63,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 63,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.RateLimiting": {
+   "symbols": 19,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 19,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Razor.Hosting": {
+   "symbols": 33,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 33,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Razor.Runtime.TagHelpers": {
+   "symbols": 16,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 16,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Razor.TagHelpers": {
+   "symbols": 109,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 109,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.RequestDecompression": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 6,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.ResponseCaching": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 10,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.ResponseCompression": {
+   "symbols": 41,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 41,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Rewrite": {
+   "symbols": 27,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 27,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Routing": {
+   "symbols": 269,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 269,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Routing.Constraints": {
+   "symbols": 58,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 58,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Routing.Internal": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 2,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Routing.Matching": {
+   "symbols": 50,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 50,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Routing.Patterns": {
+   "symbols": 51,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 51,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Routing.Template": {
+   "symbols": 45,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 45,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Routing.Tree": {
+   "symbols": 48,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 48,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Server.HttpSys": {
+   "symbols": 82,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 82,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Server.IIS": {
+   "symbols": 15,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 15,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Server.IIS.Core": {
+   "symbols": 22,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 22,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Server.IISIntegration": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 5,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Server.Kestrel": {
+   "symbols": 15,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 15,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Server.Kestrel.Core": {
+   "symbols": 76,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 76,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Server.Kestrel.Core.Features": {
+   "symbols": 16,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 16,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http": {
+   "symbols": 23,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 23,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Server.Kestrel.Https": {
+   "symbols": 26,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 26,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 12,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Server.Kestrel.Transport.Quic": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 9,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets": {
+   "symbols": 22,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 22,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.Session": {
+   "symbols": 21,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 21,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.SignalR": {
+   "symbols": 210,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 210,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.SignalR.Protocol": {
+   "symbols": 73,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 73,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.StaticAssets": {
+   "symbols": 20,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 20,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.StaticAssets.Infrastructure": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 3,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.StaticFiles": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 18,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.StaticFiles.Infrastructure": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 9,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.WebSockets": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 8,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.AspNetCore.WebUtilities": {
+   "symbols": 148,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 148,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.CSharp.RuntimeBinder": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 18,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Caching.Distributed": {
+   "symbols": 37,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 37,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Caching.Hybrid": {
+   "symbols": 22,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 22,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Caching.Memory": {
+   "symbols": 80,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 80,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Configuration": {
+   "symbols": 163,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 163,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Configuration.CommandLine": {
+   "symbols": 7,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 7,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Configuration.EnvironmentVariables": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 9,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Configuration.Ini": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 9,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Configuration.Json": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 8,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Configuration.KeyPerFile": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 13,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Configuration.Memory": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 6,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Configuration.UserSecrets": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 4,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Configuration.Xml": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 13,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.DependencyInjection": {
+   "symbols": 374,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 374,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.DependencyInjection.Extensions": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 13,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Diagnostics.HealthChecks": {
+   "symbols": 43,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 43,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Diagnostics.Metrics": {
+   "symbols": 38,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 38,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Diagnostics.Metrics.Configuration": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 2,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Diagnostics.Tracing": {
+   "symbols": 27,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 27,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.FileProviders": {
+   "symbols": 57,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 57,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.FileProviders.Composite": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 3,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.FileProviders.Embedded": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 8,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.FileProviders.Internal": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 3,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.FileProviders.Physical": {
+   "symbols": 29,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 29,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.FileSystemGlobbing": {
+   "symbols": 24,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 24,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.FileSystemGlobbing.Abstractions": {
+   "symbols": 20,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 20,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.FileSystemGlobbing.Internal": {
+   "symbols": 25,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 25,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.FileSystemGlobbing.Internal.PathSegments": {
+   "symbols": 22,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 22,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.FileSystemGlobbing.Internal.PatternContexts": {
+   "symbols": 50,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 50,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.FileSystemGlobbing.Internal.Patterns": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 3,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Hosting": {
+   "symbols": 150,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 150,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Hosting.Internal": {
+   "symbols": 16,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 16,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Http": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 17,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Http.Logging": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 12,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Internal": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 4,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Localization": {
+   "symbols": 45,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 45,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Localization.Internal": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 8,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Logging": {
+   "symbols": 96,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 96,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Logging.Abstractions": {
+   "symbols": 39,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 39,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Logging.Abstractions.Internal": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 5,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Logging.Configuration": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 9,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Logging.Console": {
+   "symbols": 47,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 47,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Logging.Debug": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 3,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Logging.EventLog": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 9,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Logging.EventSource": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 6,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Logging.Internal": {
+   "symbols": 11,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 11,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Logging.TraceSource": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 3,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.ObjectPool": {
+   "symbols": 36,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 36,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Options": {
+   "symbols": 272,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 272,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Primitives": {
+   "symbols": 81,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 81,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.Validation": {
+   "symbols": 51,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 51,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.WebEncoders": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 2,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Extensions.WebEncoders.Testing": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 18,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.JSInterop": {
+   "symbols": 77,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 77,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.JSInterop.Implementation": {
+   "symbols": 19,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 19,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.JSInterop.Infrastructure": {
+   "symbols": 25,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 25,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Net.Http.Headers": {
+   "symbols": 311,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 311,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.VisualBasic": {
+   "symbols": 216,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 216,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.VisualBasic.CompilerServices": {
+   "symbols": 186,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 186,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.VisualBasic.FileIO": {
+   "symbols": 70,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 70,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Win32": {
+   "symbols": 40,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 40,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "Microsoft.Win32.SafeHandles": {
+   "symbols": 59,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 59,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System": {
+   "symbols": 3083,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 3083,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Buffers": {
+   "symbols": 140,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 140,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Buffers.Binary": {
+   "symbols": 114,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 114,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Buffers.Text": {
+   "symbols": 37,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 37,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.CodeDom.Compiler": {
+   "symbols": 20,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 20,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Collections": {
+   "symbols": 247,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 247,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Collections.Concurrent": {
+   "symbols": 96,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 96,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Collections.Frozen": {
+   "symbols": 52,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 52,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Collections.Generic": {
+   "symbols": 445,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 445,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Collections.Immutable": {
+   "symbols": 485,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 485,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Collections.ObjectModel": {
+   "symbols": 92,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 92,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Collections.Specialized": {
+   "symbols": 153,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 153,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.ComponentModel": {
+   "symbols": 1076,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 1076,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.ComponentModel.DataAnnotations": {
+   "symbols": 196,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 196,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.ComponentModel.DataAnnotations.Schema": {
+   "symbols": 16,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 16,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.ComponentModel.Design": {
+   "symbols": 340,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 340,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.ComponentModel.Design.Serialization": {
+   "symbols": 95,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 95,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Configuration": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 10,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Configuration.Assemblies": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 2,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Data": {
+   "symbols": 692,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 692,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Data.Common": {
+   "symbols": 564,
+   "mapped": 1,
+   "excluded": 0,
+   "unreviewed": 563,
+   "status": "partial",
+   "entries_by_role": {
+    "sink": 1
+   }
+  },
+  "System.Data.Odbc": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 5,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Data.OleDb": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 6,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Data.OracleClient": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 18,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Data.SqlClient": {
+   "symbols": 5,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 5,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Data.SqlTypes": {
+   "symbols": 656,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 656,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Diagnostics": {
+   "symbols": 845,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 845,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Diagnostics.CodeAnalysis": {
+   "symbols": 72,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 72,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Diagnostics.Contracts": {
+   "symbols": 43,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 43,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Diagnostics.Eventing.Reader": {
+   "symbols": 188,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 188,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Diagnostics.Metrics": {
+   "symbols": 71,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 71,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Diagnostics.SymbolStore": {
+   "symbols": 105,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 105,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Diagnostics.Tracing": {
+   "symbols": 122,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 122,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Drawing": {
+   "symbols": 424,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 424,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Drawing.Printing": {
+   "symbols": 20,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 20,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Dynamic": {
+   "symbols": 127,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 127,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Formats.Asn1": {
+   "symbols": 169,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 169,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Formats.Cbor": {
+   "symbols": 98,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 98,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Formats.Tar": {
+   "symbols": 55,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 55,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Globalization": {
+   "symbols": 569,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 569,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.IO": {
+   "symbols": 649,
+   "mapped": 2,
+   "excluded": 0,
+   "unreviewed": 647,
+   "status": "partial",
+   "entries_by_role": {
+    "sink": 2,
+    "source": 1
+   }
+  },
+  "System.IO.Compression": {
+   "symbols": 275,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 275,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.IO.Enumeration": {
+   "symbols": 41,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 41,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.IO.IsolatedStorage": {
+   "symbols": 81,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 81,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.IO.MemoryMappedFiles": {
+   "symbols": 23,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 23,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.IO.Pipelines": {
+   "symbols": 67,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 67,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.IO.Pipes": {
+   "symbols": 94,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 94,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Linq": {
+   "symbols": 333,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 333,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Linq.Expressions": {
+   "symbols": 418,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 418,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Media": {
+   "symbols": 26,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 26,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net": {
+   "symbols": 851,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 851,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.Cache": {
+   "symbols": 13,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 13,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.Http": {
+   "symbols": 259,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 259,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.Http.Headers": {
+   "symbols": 287,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 287,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.Http.Json": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 17,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.Http.Metrics": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 6,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.Mail": {
+   "symbols": 124,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 124,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.Mime": {
+   "symbols": 33,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 33,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.NetworkInformation": {
+   "symbols": 344,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 344,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.PeerToPeer": {
+   "symbols": 11,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 11,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.PeerToPeer.Collaboration": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 10,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.Quic": {
+   "symbols": 91,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 91,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.Security": {
+   "symbols": 250,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 250,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.ServerSentEvents": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 18,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.Sockets": {
+   "symbols": 280,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 280,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Net.WebSockets": {
+   "symbols": 131,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 131,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Numerics": {
+   "symbols": 1703,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 1703,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Numerics.Colors": {
+   "symbols": 30,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 30,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Reflection": {
+   "symbols": 654,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 654,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Reflection.Emit": {
+   "symbols": 811,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 811,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Reflection.Metadata": {
+   "symbols": 1135,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 1135,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Reflection.Metadata.Ecma335": {
+   "symbols": 364,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 364,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Reflection.PortableExecutable": {
+   "symbols": 204,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 204,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Resources": {
+   "symbols": 55,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 55,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime": {
+   "symbols": 28,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 28,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.CompilerServices": {
+   "symbols": 453,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 453,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.ConstrainedExecution": {
+   "symbols": 7,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 7,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.ExceptionServices": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 12,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.InteropServices": {
+   "symbols": 656,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 656,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.InteropServices.ComTypes": {
+   "symbols": 342,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 342,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.InteropServices.Java": {
+   "symbols": 16,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 16,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.InteropServices.JavaScript": {
+   "symbols": 85,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 85,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.InteropServices.Marshalling": {
+   "symbols": 221,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 221,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.InteropServices.ObjectiveC": {
+   "symbols": 12,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 12,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.InteropServices.Swift": {
+   "symbols": 8,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 8,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.InteropServices.WindowsRuntime": {
+   "symbols": 32,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 32,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.Intrinsics": {
+   "symbols": 790,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 790,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.Intrinsics.Arm": {
+   "symbols": 1071,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 1071,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.Intrinsics.Wasm": {
+   "symbols": 65,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 65,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.Intrinsics.X86": {
+   "symbols": 1131,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 1131,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.Loader": {
+   "symbols": 30,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 30,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.Remoting": {
+   "symbols": 2,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 2,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.Serialization": {
+   "symbols": 275,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 275,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.Serialization.DataContracts": {
+   "symbols": 47,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 47,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.Serialization.Formatters": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 6,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.Serialization.Formatters.Binary": {
+   "symbols": 9,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 9,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.Serialization.Json": {
+   "symbols": 32,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 32,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Runtime.Versioning": {
+   "symbols": 38,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 38,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Security": {
+   "symbols": 191,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 191,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Security.AccessControl": {
+   "symbols": 378,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 378,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Security.Authentication": {
+   "symbols": 6,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 6,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Security.Authentication.ExtendedProtection": {
+   "symbols": 18,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 18,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Security.Claims": {
+   "symbols": 56,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 56,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Security.Cryptography": {
+   "symbols": 1890,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 1890,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Security.Cryptography.Pkcs": {
+   "symbols": 258,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 258,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Security.Cryptography.X509Certificates": {
+   "symbols": 357,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 357,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Security.Cryptography.Xml": {
+   "symbols": 306,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 306,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Security.Permissions": {
+   "symbols": 422,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 422,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Security.Policy": {
+   "symbols": 311,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 311,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Security.Principal": {
+   "symbols": 98,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 98,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.ServiceProcess": {
+   "symbols": 25,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 25,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Text": {
+   "symbols": 357,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 357,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Text.Encodings.Web": {
+   "symbols": 30,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 30,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Text.Json": {
+   "symbols": 253,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 253,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Text.Json.Nodes": {
+   "symbols": 59,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 59,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Text.Json.Schema": {
+   "symbols": 11,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 11,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Text.Json.Serialization": {
+   "symbols": 141,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 141,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Text.Json.Serialization.Metadata": {
+   "symbols": 194,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 194,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Text.RegularExpressions": {
+   "symbols": 157,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 157,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Text.Unicode": {
+   "symbols": 179,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 179,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Threading": {
+   "symbols": 419,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 419,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Threading.Channels": {
+   "symbols": 37,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 37,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Threading.RateLimiting": {
+   "symbols": 122,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 122,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Threading.Tasks": {
+   "symbols": 167,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 167,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Threading.Tasks.Dataflow": {
+   "symbols": 152,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 152,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Threading.Tasks.Sources": {
+   "symbols": 19,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 19,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Timers": {
+   "symbols": 21,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 21,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Transactions": {
+   "symbols": 125,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 125,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Web": {
+   "symbols": 28,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 28,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Windows.Input": {
+   "symbols": 4,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 4,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Windows.Markup": {
+   "symbols": 3,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 3,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Xaml.Permissions": {
+   "symbols": 17,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 17,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Xml": {
+   "symbols": 997,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 997,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Xml.Linq": {
+   "symbols": 196,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 196,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Xml.Resolvers": {
+   "symbols": 10,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 10,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Xml.Schema": {
+   "symbols": 380,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 380,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Xml.Serialization": {
+   "symbols": 465,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 465,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Xml.XPath": {
+   "symbols": 128,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 128,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "System.Xml.Xsl": {
+   "symbols": 53,
+   "mapped": 0,
+   "excluded": 0,
+   "unreviewed": 53,
+   "status": "untouched",
+   "entries_by_role": {}
+  },
+  "csharp": {
+   "symbols": 10,
+   "mapped": 1,
+   "excluded": 0,
+   "unreviewed": 9,
+   "status": "partial",
+   "entries_by_role": {
+    "sink": 1
+   }
+  }
+ }
+}

@@ -36,7 +36,8 @@ def render(text):
         out.append(f"  # ── {pkg} " + "─" * max(3, 60 - len(pkg)))
         for e in sorted(by[pkg], key=lambda e: e["api"]):
             out.append(f"  - {one_line(e)}")
-    out += ["", "exclusions:"]
+    if doc.get("exclusions"):
+        out += ["", "exclusions:"]           # a map with none (a seed, csharp-map C114) has no key
     byx = {}
     for x in doc.get("exclusions") or []:
         byx.setdefault(pkg_of_pattern(x["match"], packages), []).append(x)

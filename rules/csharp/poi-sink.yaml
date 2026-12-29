@@ -1,0 +1,163 @@
+# GENERATED from maps/csharp.yaml by build/generate.py — do not edit
+rules:
+- id: poi-csharp-sink-sql--System-Data-Common-DbCommand-ExecuteReaderAsync
+  message: 'sink/sql: System.Data.Common.DbCommand.ExecuteReaderAsync'
+  languages:
+  - csharp
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: sql
+    api: System.Data.Common.DbCommand.ExecuteReaderAsync
+    pkg: System.Data.Common
+    symbol_kind: method
+    since: netcoreapp3.1
+    note: 'seed, provisional (C114): executes the command''s SQL text (CommandText) and returns a reader
+      over its rows: the statement runs here (database/sql.DB.Query, go.yaml L278). Swapped for ExecuteReader,
+      which neither corpus calls; BTCPay''s WalletRepository.cs calls this one (C54 (1))'
+    map: maps/csharp.yaml
+  pattern-either:
+  - pattern: (DbCommand $X).ExecuteReaderAsync(...)
+  - pattern: (DbCommand $X).ExecuteReaderAsync<$MA1>(...)
+  - pattern: (DbCommand $X).ExecuteReaderAsync<$MA1, $MA2>(...)
+  - pattern: (DbCommand $X)?.ExecuteReaderAsync(...)
+  - pattern: (DbCommand $X)?.ExecuteReaderAsync<$MA1>(...)
+  - pattern: (DbCommand $X)?.ExecuteReaderAsync<$MA1, $MA2>(...)
+  - pattern: (DbCommand? $X).ExecuteReaderAsync(...)
+  - pattern: (DbCommand? $X).ExecuteReaderAsync<$MA1>(...)
+  - pattern: (DbCommand? $X).ExecuteReaderAsync<$MA1, $MA2>(...)
+  - pattern: (DbCommand? $X)?.ExecuteReaderAsync(...)
+  - pattern: (DbCommand? $X)?.ExecuteReaderAsync<$MA1>(...)
+  - pattern: (DbCommand? $X)?.ExecuteReaderAsync<$MA1, $MA2>(...)
+  - pattern: (System.Data.Common.DbCommand $X).ExecuteReaderAsync(...)
+  - pattern: (System.Data.Common.DbCommand $X).ExecuteReaderAsync<$MA1>(...)
+  - pattern: (System.Data.Common.DbCommand $X).ExecuteReaderAsync<$MA1, $MA2>(...)
+  - pattern: (System.Data.Common.DbCommand $X)?.ExecuteReaderAsync(...)
+  - pattern: (System.Data.Common.DbCommand $X)?.ExecuteReaderAsync<$MA1>(...)
+  - pattern: (System.Data.Common.DbCommand $X)?.ExecuteReaderAsync<$MA1, $MA2>(...)
+  - pattern: (System.Data.Common.DbCommand? $X).ExecuteReaderAsync(...)
+  - pattern: (System.Data.Common.DbCommand? $X).ExecuteReaderAsync<$MA1>(...)
+  - pattern: (System.Data.Common.DbCommand? $X).ExecuteReaderAsync<$MA1, $MA2>(...)
+  - pattern: (System.Data.Common.DbCommand? $X)?.ExecuteReaderAsync(...)
+  - pattern: (System.Data.Common.DbCommand? $X)?.ExecuteReaderAsync<$MA1>(...)
+  - pattern: (System.Data.Common.DbCommand? $X)?.ExecuteReaderAsync<$MA1, $MA2>(...)
+  - patterns:
+    - pattern-inside: |
+        var $S = $O.$F(...);
+        ...
+    - metavariable-regex:
+        metavariable: $F
+        regex: ^(?:CreateCommand|CreateDbCommand|GetDeleteCommand|GetInsertCommand|GetUpdateCommand|InitializeCommand)$
+    - pattern-either:
+      - pattern: $S.ExecuteReaderAsync(...)
+      - pattern: $S.ExecuteReaderAsync<$MA1>(...)
+      - pattern: $S.ExecuteReaderAsync<$MA1, $MA2>(...)
+      - pattern: $S?.ExecuteReaderAsync(...)
+      - pattern: $S?.ExecuteReaderAsync<$MA1>(...)
+      - pattern: $S?.ExecuteReaderAsync<$MA1, $MA2>(...)
+  - patterns:
+    - pattern-either:
+      - pattern-inside: |
+          foreach (var $E in (List<DbCommand> $L)) { ... }
+      - pattern-inside: |
+          foreach (var $E in (IEnumerable<DbCommand> $L)) { ... }
+      - pattern-inside: |
+          foreach (var $E in (DbCommand[] $L)) { ... }
+      - pattern-inside: |
+          foreach (var $E in (List<System.Data.Common.DbCommand> $L)) { ... }
+      - pattern-inside: |
+          foreach (var $E in (IEnumerable<System.Data.Common.DbCommand> $L)) { ... }
+      - pattern-inside: |
+          foreach (var $E in (System.Data.Common.DbCommand[] $L)) { ... }
+    - pattern-either:
+      - pattern: $E.ExecuteReaderAsync(...)
+      - pattern: $E.ExecuteReaderAsync<$MA1>(...)
+      - pattern: $E.ExecuteReaderAsync<$MA1, $MA2>(...)
+      - pattern: $E?.ExecuteReaderAsync(...)
+      - pattern: $E?.ExecuteReaderAsync<$MA1>(...)
+      - pattern: $E?.ExecuteReaderAsync<$MA1, $MA2>(...)
+- id: poi-csharp-sink-file-read--System-IO-File-ReadAllText
+  message: 'sink/file-read: System.IO.File.ReadAllText'
+  languages:
+  - csharp
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-read
+    api: System.IO.File.ReadAllText
+    pkg: System.IO
+    symbol_kind: method
+    since: netcoreapp3.1
+    args:
+    - 0
+    note: the path — traversal
+    map: maps/csharp.yaml
+  pattern-either:
+  - pattern: File.ReadAllText(...)
+  - pattern: File.ReadAllText<$MA1>(...)
+  - pattern: File.ReadAllText<$MA1, $MA2>(...)
+  - pattern: System.IO.File.ReadAllText(...)
+  - pattern: System.IO.File.ReadAllText<$MA1>(...)
+  - pattern: System.IO.File.ReadAllText<$MA1, $MA2>(...)
+  - pattern: global::System.IO.File.ReadAllText(...)
+  - pattern: global::System.IO.File.ReadAllText<$MA1>(...)
+  - pattern: global::System.IO.File.ReadAllText<$MA1, $MA2>(...)
+- id: poi-csharp-sink-file-write--System-IO-FileStream
+  message: 'sink/file-write: System.IO.FileStream'
+  languages:
+  - csharp
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: file-write
+    api: System.IO.FileStream
+    pkg: System.IO
+    symbol_kind: class
+    since: netcoreapp3.1
+    args:
+    - 0
+    - 1
+    note: 'seed, provisional (C114): constructing a FileStream opens the file at the path given, the FileMode
+      deciding read, create or truncate: mapped as write, the consequential case (os.OpenFile, go.yaml
+      L938)'
+    map: maps/csharp.yaml
+  pattern-either:
+  - pattern: new FileStream(...)
+  - pattern: new FileStream { ... }
+  - pattern: new FileStream(...) { ... }
+  - pattern: FileStream $V = new(...) { ... };
+  - pattern: new System.IO.FileStream(...)
+  - pattern: new System.IO.FileStream { ... }
+  - pattern: new System.IO.FileStream(...) { ... }
+  - pattern: System.IO.FileStream $V = new(...) { ... };
+- id: poi-csharp-sink-reflection--csharp-dynamic
+  message: 'sink/reflection: csharp.dynamic'
+  languages:
+  - csharp
+  severity: INFO
+  metadata:
+    category: security
+    subcategory:
+    - audit
+    role: sink
+    facet: reflection
+    api: csharp.dynamic
+    pkg: csharp
+    symbol_kind: construct
+    since: netcoreapp3.1
+    note: 'seed, provisional (C114): a dynamic-typed value''s members are bound at run time by name, outside
+      the type system (reflect.Value.MethodByName, go.yaml L1020). Swapped for csharp.unsafe, which neither
+      corpus uses'
+    map: maps/csharp.yaml
+  pattern-either:
+  - pattern: dynamic $D = $E;
+  - pattern: (dynamic $D).$F(...)

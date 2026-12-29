@@ -1,0 +1,6 @@
+# csharp-map slice 2 (S17; C28 (5), C48, C49 (a)): an attribute entry, at the attribute's name,
+# on a method (binding $M and $C) and on a class
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: Microsoft.AspNetCore.Authorization.AuthorizeAttribute, role: guard, facet: authz}

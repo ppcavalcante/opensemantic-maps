@@ -1,0 +1,10 @@
+# csharp-map slice 2 (S16; C28 (4), C52): members inherited from the handler bases, written bare,
+# with `this.` and through an inherited property, inside a class whose direct base is one of them
+lang: csharp
+surface: tests/tools/fixtures/csharp-map/forms-surface.txt
+entries:
+  - {api: Microsoft.AspNetCore.Http.HttpRequest.Query, role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Mvc.ControllerBase.Request, role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Http.HttpContext.Request, role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Mvc.RazorPages.PageModel.TryUpdateModelAsync, role: source, facet: http-request}
+  - {api: Microsoft.AspNetCore.Http.Features.IFeatureCollection.Get, role: source, facet: http-request}

@@ -1,0 +1,16 @@
+# C# fixture surface for the write targets (csharp-map slice 2 review round 3 causes C and D): a
+# field, an indexer, a class's properties and a holder whose properties are of their types. Rows
+# in the surface's row shape; Demo.Holder is a made-up name.
+# split: module
+# package Demo Demo
+# package System.Collections.Generic System.Collections.Generic
+# package System.Diagnostics System.Diagnostics
+Demo.Holder	class	netcoreapp3.1	-	-
+Demo.Holder.Map	property	netcoreapp3.1	-	type=System.Collections.Generic.Dictionary`2
+Demo.Holder.Num	field	netcoreapp3.1	-	type=System.Int32
+Demo.Holder.Psi	property	netcoreapp3.1	-	type=System.Diagnostics.ProcessStartInfo
+System.Collections.Generic.Dictionary`2	class	netcoreapp3.1	-	-
+System.Collections.Generic.Dictionary`2.Item	property	netcoreapp3.1	-	-
+System.Diagnostics.ProcessStartInfo	class	netcoreapp3.1	-	-
+System.Diagnostics.ProcessStartInfo.FileName	property	netcoreapp3.1	-	type=System.String
+System.Diagnostics.ProcessStartInfo.WorkingDirectory	property	netcoreapp3.1	-	type=System.String
